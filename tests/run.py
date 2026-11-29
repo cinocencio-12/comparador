@@ -709,6 +709,19 @@ async def p_prioridad(a):
     await a.foto('prioridad')
 
 
+async def p_tiendas_bloquean(a):
+    """Revisión › errores: resumen de cuántas tiendas bloquean la lectura y cuántos artículos."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pruebas',price:'10'};
+      items.push({...b,id:'bq1',product:'A',store:'Tienda Cerrada',checkErr:'blocked'},{...b,id:'bq2',product:'B',store:'tiendacerrada.com',checkErr:'blocked'},
+        {...b,id:'bq3',product:'C',store:'Otra Cerrada',checkErr:'blocked'},{...b,id:'bq4',product:'D',store:'Tienda Abierta',checkErr:'error'});
+      revOpen=true;revKind='err';render();}""")
+    await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('#view')
+    comprobar('Te bloquean 3 tiendas (4 artículos)' in t, f'falta el resumen de tiendas que bloquean (datos: VSGun + las 2 de la prueba): {t[:300]}')
+    comprobar('Tienda Cerrada (2)' in t and 'Otra Cerrada (1)' in t, 'el recuento por tienda está mal')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

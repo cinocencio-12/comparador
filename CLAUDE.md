@@ -96,3 +96,4 @@
 ## Prioridad 0–9 (29 nov 2026)
 - `prio` va de 0 a 9 (9 = lo quiero ya, 0 = algún día). Los antiguos alta/media/baja se leen como 8/5/2 sin migrar (`prioV`); sin prioridad = −1 al ordenar (`prioN`). La del producto es la mayor de sus ofertas pendientes (`groupPrio`).
 - Se pone en Editar, en «Editar N a la vez» y en la ficha (`#pfPrio`, junto a «Avísame»; se guarda en todas sus ofertas pendientes). Chip «Prioridad N» (rojo 7–9, ámbar 4–6, gris 0–3). «Listo para comprar» y Regalos ordenan por prioridad. Prueba `prioridad`.
+- Revisión › Errores de lectura: resumen «Te bloquean N tiendas (M artículos): X (n)…» (`blockedShops`, artículos pendientes con `checkErr:'blocked'`), para decidir si merece la pena leer desde el navegador. Prueba `tiendas_bloquean`.
