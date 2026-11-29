@@ -688,6 +688,27 @@ async def p_familias(a):
     comprobar(await a.pg.evaluate("prodKey") != await a.pg.evaluate("key('WE P08 de prueba')"), 'tocar otra versión no abre su ficha')
 
 
+async def p_prioridad(a):
+    """Prioridad de 0 a 9: «alta» antigua vale 8, la ficha la guarda en todas las ofertas y «Listo para comprar» ordena por ella."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("[prioV({prio:'alta'}),prioV({prio:'baja'}),prioV({prio:'7'}),prioV({prio:''}),prioV({prio:'x'})]")
+    comprobar(r == [8, 2, 7, None, None], f'valores de prioridad mal: {r}')
+    await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pruebas',store:'Tienda P',shipping:'0'};
+      items.push({...b,id:'pr1',product:'Uno',group:'Prio uno',price:'10'},{...b,id:'pr2',product:'Dos',group:'Prio dos',price:'20',prio:'3'},
+        {...b,id:'pr3',product:'Dos',group:'Prio dos',store:'Tienda Q',price:'25'});render();openProd(key('Prio dos'));}""")
+    await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('#pfPrio') == 1, 'falta el selector de prioridad en la ficha')
+    await a.pg.select_option('#pfPrio', '9'); await a.pg.wait_for_timeout(300)
+    r = await a.pg.evaluate("['pr2','pr3'].map(id=>items.find(i=>i.id===id).prio)")
+    comprobar(r == ['9', '9'], f'la prioridad debería ir a todas las ofertas: {r}')
+    comprobar('Prioridad 9' in await a.pg.inner_text('#view'), 'falta el chip «Prioridad 9»')
+    await a.pg.evaluate("()=>{prodKey=null;navTab='lists';listHome=false;tab='buy';render();}")
+    await a.pg.wait_for_timeout(300)
+    nombres = await a.pg.evaluate("[...document.querySelectorAll('#view .buyrow .name')].map(x=>x.textContent)")
+    comprobar(nombres.index('Prio dos') < nombres.index('Prio uno'), f'«Listo para comprar» no ordena por prioridad: {nombres}')
+    await a.foto('prioridad')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

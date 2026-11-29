@@ -19,6 +19,7 @@
   function fillForm(it){
     FORM.forEach(([id,k])=>{const v=it[k];F(id).value=(k==='discountType')?(v||'eur'):(v===0&&['discount','shipping','freeFrom'].includes(k)?'':(MONEY_IDS.includes(id)&&v!==''&&v!=null&&num(v)?fmtIn(num(v)):(v??'')));});
     // Si se leyó en otra moneda, el formulario muestra los importes originales.
+    {const pv=prioV(it);F('fPrio').value=pv==null?'':String(pv);}
     F('fOutEU').checked=it.product?outsideEU(it):false;F('fVatExcl').checked=!!it.vatExcl;F('fNoShip').checked=it.product?shipBlocked(it):false;
     const o=it.orig;F('fCur').innerHTML=curOpts(o?o.currency:'EUR');F('fShipCur').innerHTML=curOpts(o?(o.shipCurrency||o.currency):'EUR');
     const src=o||it;F('fPrice').value=numIn(src.price);F('fShip').value=numIn(src.shipping);F('fFree').value=numIn(src.freeFrom);
@@ -189,7 +190,7 @@
   function openBulk(){const n=sel.size;if(!n)return;
     const opts='<option value="">— ninguno —</option>'+SPECS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
     [1,2].forEach(n=>{$('#bkSpec'+n).innerHTML=opts;bkValField(n);});
-    ['bkCat','bkSub','bkStore','bkBrand','bkPlat','bkTags','bkCompat'].forEach(id=>$('#'+id).value='');$('#bkShip').checked=false;['bkShipV','bkFreeV','bkCodeV'].forEach(id=>$('#'+id).value='');$('#bkShipPick').innerHTML='';
+    ['bkCat','bkSub','bkStore','bkBrand','bkPlat','bkTags','bkCompat','bkPrio'].forEach(id=>$('#'+id).value='');$('#bkShip').checked=false;['bkShipV','bkFreeV','bkCodeV'].forEach(id=>$('#'+id).value='');$('#bkShipPick').innerHTML='';
     $('#bkStoreList').innerHTML=[...new Set(items.map(i=>clean(i.store)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(x=>`<option value="${esc(x)}">`).join('');
     $('#bkTitle').textContent=`Editar ${n} ${n===1?'artículo':'artículos'} a la vez`;$('#bkBg').hidden=$('#bkSheet').hidden=false;}
   function closeBulk(){$('#bkBg').hidden=$('#bkSheet').hidden=true;}
@@ -197,7 +198,7 @@
   $('#selBulk').addEventListener('click',openBulk);$('#bkCancel').addEventListener('click',closeBulk);$('#bkBg').addEventListener('click',closeBulk);
   async function bulkApply(ids,ch){let n=0;
     for(const id of ids){const it=items.find(i=>i.id===id);if(!it)continue;
-      if(ch.store)it.store=ch.store;if(ch.category)it.category=ch.category;if(ch.sub)it.sub=ch.sub;if(ch.brand)it.brand=ch.brand;if(ch.platform)it.platform=ch.platform;
+      if(ch.store)it.store=ch.store;if(ch.category)it.category=ch.category;if(ch.sub)it.sub=ch.sub;if(ch.brand)it.brand=ch.brand;if(ch.platform)it.platform=ch.platform;if(ch.prio!=null&&ch.prio!=='')it.prio=ch.prio;
       if(ch.tags)it.tags=[...new Set([...tagList(it),...splitList(ch.tags)])].join(', ');
       if(ch.compat)it.compat=[...new Set([...compatList(it),...splitList(ch.compat)])].join(', ');
       if(ch.specs&&Object.keys(ch.specs).length)it.specs=cleanSpecs({...(it.specs||{}),...ch.specs});
@@ -214,9 +215,9 @@
   $('#bkApply').addEventListener('click',async()=>{const v=id=>clean($('#'+id).value);
     const nv=id=>{const x=v(id);return x===''?null:parseIn(x);};
     const pick={};document.querySelectorAll('#bkShipPick select[data-shop]').forEach(x=>{if(x.value)pick[x.dataset.shop]=x.value;});
-    const ch={store:v('bkStore'),shipV:nv('bkShipV'),freeV:nv('bkFreeV'),codeV:v('bkCodeV'),pick:$('#bkShip').checked&&Object.keys(pick).length?pick:null,category:v('bkCat'),sub:v('bkSub'),brand:v('bkBrand'),platform:v('bkPlat'),tags:v('bkTags'),compat:v('bkCompat'),specs:{}};
+    const ch={store:v('bkStore'),shipV:nv('bkShipV'),freeV:nv('bkFreeV'),codeV:v('bkCodeV'),pick:$('#bkShip').checked&&Object.keys(pick).length?pick:null,category:v('bkCat'),sub:v('bkSub'),brand:v('bkBrand'),platform:v('bkPlat'),tags:v('bkTags'),compat:v('bkCompat'),prio:v('bkPrio'),specs:{}};
     [1,2].forEach(n=>{const k=$('#bkSpec'+n).value,val=v('bkVal'+n);if(k&&val)ch.specs[k]=val;});
-    const what=[ch.store&&'tienda',ch.shipV!=null&&'portes',ch.freeV!=null&&'envío gratis desde',ch.codeV&&'cupón',ch.pick&&'portes copiados de su tienda',ch.category&&'categoría',ch.sub&&'subcategoría',ch.brand&&'marca',ch.platform&&'modelo',ch.tags&&'etiquetas',ch.compat&&'«Aplica a»',Object.keys(ch.specs).length&&'ficha técnica'].filter(Boolean);
+    const what=[ch.store&&'tienda',ch.shipV!=null&&'portes',ch.freeV!=null&&'envío gratis desde',ch.codeV&&'cupón',ch.pick&&'portes copiados de su tienda',ch.category&&'categoría',ch.sub&&'subcategoría',ch.brand&&'marca',ch.platform&&'modelo',ch.prio!==''&&'prioridad '+ch.prio,ch.tags&&'etiquetas',ch.compat&&'«Aplica a»',Object.keys(ch.specs).length&&'ficha técnica'].filter(Boolean);
     if(!what.length){setStatus('Rellena al menos un dato.','err');return;}
     const n=await bulkApply([...sel],ch);closeBulk();selMode=false;sel.clear();render();setStatus(`Cambiado en ${n} ${n===1?'artículo':'artículos'}: ${what.join(', ')}.${ch.pick?` Copiados en ${ch.filled||0}.`:''}`);});
 

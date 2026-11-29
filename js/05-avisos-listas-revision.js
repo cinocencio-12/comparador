@@ -17,10 +17,17 @@
   document.addEventListener('change',async e=>{const t=e.target;if(t.id==='pfTarget'||t.id==='pfStock'){const list=prodItems().filter(o=>(o.status||'pending')==='pending');
     for(const o of list){if(t.id==='pfTarget'){o.target=parseIn(t.value)||null;o.lastAlert=null;}else o.alertStock=t.checked?'1':'';await put('items',o);}
     setStatus(t.id==='pfTarget'?(parseIn(t.value)>0?`Te avisaré cuando el total baje de ${eur(parseIn(t.value))} en cualquier tienda. Activa «Vigilar precios» en Ajustes para que se compruebe solo al abrir la app.`:'Aviso de precio quitado.'):(t.checked?'Te avisaré si vuelve a haber stock.':'Aviso de stock quitado.'));render();}});
+  // Prioridad del producto desde la ficha: se guarda en todas sus ofertas pendientes
+  document.addEventListener('change',async e=>{if(e.target.id!=='pfPrio')return;const v=e.target.value;const list=prodItems().filter(o=>(o.status||'pending')==='pending');
+    for(const o of list){o.prio=v;await put('items',o);}setStatus(v===''?'Prioridad quitada.':`Prioridad ${v} de 9 guardada.`);render();});
   // ---------- Listas: portada de listas, prioridades ----------
-  const PRIO={alta:['Prioridad alta',3],media:['Prioridad media',2],baja:['Prioridad baja',1]};
-  const prioN=i=>(PRIO[i.prio]||[0,0])[1];
-  const prioChip=i=>PRIO[i.prio]?`<span class="chip prio-${i.prio}">${PRIO[i.prio][0]}</span>`:'';
+  // Prioridad de 0 a 9 (9 = lo quiero ya). Los valores antiguos alta/media/baja valen como 8/5/2 sin migrar nada.
+  const PRIO_OLD={alta:8,media:5,baja:2};
+  const prioV=i=>{const p=i&&i.prio;if(p===''||p==null)return null;if(PRIO_OLD[p]!=null)return PRIO_OLD[p];const n=parseInt(p,10);return n>=0&&n<=9?n:null;};
+  const prioN=i=>{const v=prioV(i);return v==null?-1:v;};
+  const prioLvl=n=>n>=7?'alta':n>=4?'media':'baja';
+  const prioChip=i=>{const v=prioV(i);return v==null?'':`<span class="chip prio-${prioLvl(v)}" title="Prioridad ${v} de 9">Prioridad ${v}</span>`;};
+  const groupPrio=offers=>Math.max(-1,...offers.filter(o=>(o.status||'pending')==='pending').map(prioN));
   function bestOfGroups(list){const g=new Map();list.forEach(i=>{if(!canBuy(i))return;const k=key(groupName(i));const t=calc(i).total;if(!g.has(k)||t<g.get(k).t)g.set(k,{i,t});});return [...g.values()];}
   function renderListsHome(){const P=items.filter(i=>(i.status||'pending')==='pending');const bud=budgets();
     const mine=bestOfGroups(P.filter(i=>!peopleList(i).length));
@@ -28,7 +35,7 @@
     const card=(attrs,ic,title,sub,right)=>`<button type="button" class="lcard" ${attrs}>${ic}<span class="tx"><b>${title}</b><small>${sub}</small></span>${right?`<span class="rt">${right}</span>`:''}</button>`;
     const people=allPeople();
     return `<div class="pf"><h2>Mis listas</h2><div class="psub">Deseos, regalos y lo compartido</div>
-      <div class="lgroup">${card('data-list="me"',cov(mine,'deseos',svgI('me')),'Mis deseos',`${mine.length} ${mine.length===1?'producto':'productos'}${mine.some(x=>x.i.prio==='alta')?' · '+mine.filter(x=>x.i.prio==='alta').length+' con prioridad alta':''}`,eur(mine.reduce((a,b)=>a+b.t,0)))}
+      <div class="lgroup">${card('data-list="me"',cov(mine,'deseos',svgI('me')),'Mis deseos',`${mine.length} ${mine.length===1?'producto':'productos'}${mine.some(x=>prioN(x.i)>=7)?' · '+mine.filter(x=>prioN(x.i)>=7).length+' con prioridad 7–9':''}`,eur(mine.reduce((a,b)=>a+b.t,0)))}
       ${card('data-list="buy"',cov([],'comprar',svgI('bag')),'Listo para comprar','Lo más barato de cada cosa, por tienda','')}</div>
       <h3 class="lh">Regalos</h3><div class="lgroup">${people.map(p=>{const l=bestOfGroups(P.filter(i=>peopleList(i).some(x=>norm(x)===norm(p))));const b=num(bud[norm(p)]);const t=l.reduce((a,c)=>a+c.t,0);
         return card(`data-list="p" data-p="${esc(p)}"`,cov(l,p,'🎁'),`Para ${esc(p)}`,`${l.length} ${l.length===1?'idea':'ideas'}${b?` · presupuesto ${eur(b)}`:''}`,eur(t));}).join('')||'<p class="hint">Aún no hay regalos.</p>'}
