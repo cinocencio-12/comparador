@@ -660,6 +660,83 @@ async def p_releer_ficha(a):
     await a.pg.evaluate("localStorage.removeItem('apiKey')")
 
 
+async def p_familias(a):
+    """Otras versiones del mismo modelo: P08 de WE, KWC y Umarex juntas; un cargador o una Hi-Capa «KP-08» no se mezclan."""
+    await a.abrir(extra=EXTRA)
+    f = await a.pg.evaluate("""()=>[{product:'Luger P08 GBB',brand:'WE'},{product:'Pistola Parabellum CO2'},{product:'KP-08 Hi-Capa'},{platform:'M4A1'},
+      {product:'Beretta 92FS'},{product:'Umarex M9 A3'},{product:'Rhino 50DS',platform:'Rhino 50DS'},{product:'Cosa rara'}].map(famOf)""")
+    comprobar(f == ['Luger P08', 'Luger P08', 'Hi-Capa / 2011', 'M4 / AR-15', 'Beretta 92 / M9', 'Beretta 92 / M9', 'Rhino 50DS', ''], f'familias mal: {f}')
+    await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pistolas',platform:'Luger P08'};
+      items.push({...b,id:'fa1',product:'P08 4 pulgadas',group:'WE P08 de prueba',brand:'WE',store:'Tienda A',price:'110',shipping:'5',specs:{system:'Gas con blowback (GBB)',magCap:'15 rds',license:'No (sin licencia)'}},
+        {...b,id:'fa2',product:'P08 CO2',group:'KWC P08 de prueba',brand:'KWC',store:'Tienda B',price:'120',shipping:'0',specs:{system:'CO₂',magCap:'15 rds',license:'No (sin licencia)'}},
+        {...b,id:'fa3',product:'Legends P08',group:'Umarex P08 de prueba',brand:'Umarex',store:'Tienda C',price:'99',shipping:'4',specs:{system:'CO₂',oem:'KWC',magCap:'21 rds',license:'Sí (marcajes oficiales)'}},
+        {...b,id:'fa4',product:'Cargador P08',group:'Cargador P08 de prueba',category:'Cargadores',brand:'WE',store:'Tienda A',price:'30'},
+        {...b,id:'fa5',product:'Rifle M4',group:'M4 de prueba',platform:'M4',brand:'Specna',store:'Tienda A',price:'200'});
+      render();openProd(key('WE P08 de prueba'));}""")
+    await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('.famlist')
+    comprobar(all(x in t for x in ('WE P08 de prueba', 'KWC P08 de prueba', 'Umarex P08 de prueba')), f'faltan versiones de la P08: {t}')
+    comprobar(await a.n('.famlist .famrow.me') == 1 and 'WE P08 de prueba' in await a.pg.inner_text('.famlist .famrow.me'), 'la propia debería ir primera y marcada como «esta»')
+    comprobar('Cargador P08' not in t and 'M4' not in t, 'mezcla otra categoría o familia')
+    h = await a.pg.evaluate("[...document.querySelectorAll('.lh')].map(x=>x.textContent).find(x=>/versiones/.test(x))")
+    comprobar(h == 'Otras versiones de Luger P08', f'título mal: {h}')
+    hint = await a.pg.evaluate("document.querySelector('.famlist').previousElementSibling.textContent")
+    comprobar('marca' in hint and 'sistema' in hint and 'licencia' in hint and 'cargador' in hint, f'no dice en qué cambian: {hint}')
+    comprobar('Licencia: Sí' in t and '103,00' in t, f'faltan licencia o mejor total de la Umarex: {t}')
+    await a.pg.locator('.famlist').screenshot(path=os.path.join(CAPT, 'familias-p08.png'))
+    await a.pg.click('.famlist .famrow[data-open]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.evaluate("prodKey") != await a.pg.evaluate("key('WE P08 de prueba')"), 'tocar otra versión no abre su ficha')
+
+
+async def p_precio_manual(a):
+    """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{items.push({id:'pm1',status:'pending',images:[],store:'Tienda Manual',category:'Pistolas',product:'Sin leer · 27/11, 01:57',group:'Sin leer · 27/11, 01:57',url:'https://tienda.example/pm',price:''});
+      render();openProd(key('Sin leer · 27/11, 01:57'));}""")
+    await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('.pacts [data-act=manual]') == 1, 'falta «Anotar precio» arriba en la ficha sin leer')
+    await a.pg.click('.pacts [data-act=manual]'); await a.pg.wait_for_timeout(150)
+    comprobar(not await a.pg.evaluate("document.getElementById('mpSheet').hidden"), 'no se abre la hoja de anotar precio')
+    await a.pg.fill('#mpName', 'Pistola de prueba manual'); await a.pg.fill('#mpPrice', '129,95')
+    comprobar('129,95' in await a.pg.inner_text('#mpPrev'), 'la vista previa no enseña el precio')
+    await a.foto('precio-manual')
+    await a.pg.click('#mpSave'); await a.pg.wait_for_timeout(250)
+    it = await a.pg.evaluate("(({product,price,history})=>({product,price,n:history.length,src:history[0].src}))(items.find(i=>i.id==='pm1'))")
+    comprobar(it == {'product': 'Pistola de prueba manual', 'price': '129,95', 'n': 1, 'src': 'manual'}, f'no guarda el precio a mano: {it}')
+    comprobar(await a.pg.evaluate("!isUnread(items.find(i=>i.id==='pm1'))"), 'con nombre y precio ya no debería estar «sin leer»')
+    # Registros de otros días: uno normal y el Black Friday de 2025 con un 20 % sobre el precio normal
+    async def anotar(fecha, precio='', pct=''):
+        await a.pg.evaluate("openManual('pm1')"); await a.pg.wait_for_timeout(100)
+        await a.pg.fill('#mpDate', fecha)
+        if precio: await a.pg.fill('#mpPrice', precio)
+        if pct: await a.pg.fill('#mpPct', pct)
+        await a.pg.click('#mpSave'); await a.pg.wait_for_timeout(200)
+    await anotar('2025-10-15', precio='129,95')
+    await anotar('2025-11-28', pct='20')
+    h = await a.pg.evaluate("items.find(i=>i.id==='pm1').history.map(x=>[x.at.slice(0,10),x.price,x.pct||0])")
+    comprobar([x[0] for x in h] == sorted(x[0] for x in h) and len(h) == 3, f'historial desordenado o incompleto: {h}')
+    comprobar(any(x[0] == '2025-11-28' and abs(x[1] - 103.96) < 0.01 and x[2] == 20 for x in h), f'el % no se aplica sobre el precio normal: {h}')
+    comprobar(await a.pg.evaluate("items.find(i=>i.id==='pm1').price") == '129,95', 'un registro antiguo no debe cambiar el precio actual')
+    # Mismo día otra vez: corrige, no duplica
+    await anotar(await a.pg.evaluate("todayIn()"), precio='119,95')
+    comprobar(await a.pg.evaluate("items.find(i=>i.id==='pm1').history.length") == 3 and await a.pg.evaluate("items.find(i=>i.id==='pm1').price") == '119,95', 'anotar el mismo día debería corregir, no duplicar')
+    # Fechas de rebajas
+    ev = await a.pg.evaluate("""()=>{localStorage.setItem('birthday','10/03');shopSave(shopKeyName('Tienda Manual'),{name:'Tienda Manual',anniv:'15/09'});const it=items.find(i=>i.id==='pm1');
+      return [bfDay(2025),eventsAt(new Date(2025,10,28,12).getTime(),it),eventsAt(new Date(2026,2,12,12).getTime(),it),eventsAt(new Date(2025,8,20,12).getTime(),it),eventsAt(new Date(2025,3,20,12).getTime(),it)];}""")
+    comprobar(ev[0] == 28 and 'Black Friday' in ev[1] and 'Tu cumpleaños' in ev[2] and 'Aniversario de Tienda Manual' in ev[3] and ev[4] == [], f'fechas de rebajas mal: {ev}')
+    await a.pg.evaluate("render();pTab='hist';openProd(key('Pistola de prueba manual'))"); await a.pg.wait_for_timeout(300)
+    r = await a.pg.inner_text('.ptab[data-pt=hist]')
+    comprobar('Black Friday 2025: −20 %' in r, f'no detecta la bajada de Black Friday: {r[:300]}')
+    comprobar('Black Friday' in r.split('−20 %')[1], 'debería decir cuándo es el próximo Black Friday')
+    # Quitar un registro anotado a mano
+    await a.pg.evaluate("document.querySelectorAll('.ptab[data-pt=hist] details').forEach(d=>d.open=true)")
+    vis = await a.pg.evaluate("(()=>{const b=document.querySelector('.hlist [data-mpdel]');const r=b.getBoundingClientRect();return [r.width,r.height,getComputedStyle(b).visibility]})()")
+    comprobar(vis[0] > 0 and vis[1] > 0, f'el botón ✕ de quitar no se ve: {vis}')
+    await a.pg.evaluate("document.querySelector('.hlist [data-mpdel]').click()"); await a.pg.wait_for_timeout(250)
+    comprobar(await a.pg.evaluate("items.find(i=>i.id==='pm1').history.length") == 2, 'no quita el registro a mano')
+    await a.pg.evaluate("localStorage.removeItem('birthday')")
+
+
 async def p_accesorios_y_compra(a):
     await a.abrir(extra=EXTRA)
     await a.pg.evaluate("""()=>{const b={status:'pending',images:[],store:'Taiwangun'};

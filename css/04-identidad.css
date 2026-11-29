@@ -167,3 +167,14 @@ body.nav-home .hello{display:block}
 .rz-band input,#td_paste{font:400 .95rem var(--f-body);padding:9px 10px;border:0;border-radius:var(--r-sm);background:var(--bg);color:var(--fg);min-width:0}
 #td_paste{width:100%;margin-top:6px}
 .rz-band input:focus,#td_paste:focus{outline:2px solid var(--accent);outline-offset:0}
+
+/* Otras versiones del mismo modelo (20-familias.js) */
+.famlist{display:grid;gap:8px}
+.famrow{width:100%}
+.famrow.me{outline:1.5px solid var(--accent);cursor:default}
+.famrow .chip{font-size:.72rem;padding:2px 8px}
+
+/* Rebajas detectadas en el histórico (22-rebajas.js) */
+.rebajas{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rebajas .hint{flex-basis:100%}
+.hlist td .btn.small{padding:2px 8px;min-height:0}

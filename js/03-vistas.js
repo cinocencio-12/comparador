@@ -94,7 +94,7 @@
   function swatch(c){const n=norm(c);const k=Object.keys(COLORS).sort((a,b)=>b.length-a.length).find(x=>n.includes(norm(x)));return k?COLORS[k]:'transparent';}
   // ---------- historial de precios: línea de tiempo ----------
   const DAYMS=86400000;
-  function histPts(it){return (it.history||[]).filter(x=>x.price>0).map(x=>({t:new Date(x.at).getTime(),p:num(x.price),tot:num(x.total),a:x.avail||''})).filter(x=>x.t).sort((a,b)=>a.t-b.t);}
+  function histPts(it){return (it.history||[]).filter(x=>x.price>0).map(x=>({t:new Date(x.at).getTime(),p:num(x.price),tot:num(x.total),a:x.avail||'',src:x.src||'',at:x.at})).filter(x=>x.t).sort((a,b)=>a.t-b.t);}
   function minIn(h,days){const lim=Date.now()-days*DAYMS;const w=h.filter(x=>x.t>=lim);return w.length?w.reduce((a,b)=>b.p<a.p||(b.p===a.p&&b.t>a.t)?b:a):null;}
   const fd=(t,y)=>new Date(t).toLocaleDateString('es-ES',y?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'});
   function histChart(it,range){
@@ -122,7 +122,7 @@
       <div class="hstats">${stat}</div>
       <div class="hrange">${btn('7','7 días')}${btn('30','30 días')}${btn('365','1 año')}${btn('all','Todo')}</div>
       <div class="hwrap">${histChart(it,rng)}</div>
-      ${h.length?`<details class="hlist"><summary>Ver registros</summary><table>${h.slice().reverse().map(x=>`<tr><td>${fd(x.t,true)}</td><td>${eur(x.p)}</td><td>${x.tot?eur(x.tot)+' con portes':''}</td><td>${esc(x.a)}</td></tr>`).join('')}</table></details>`:''}
+      ${h.length?`<details class="hlist"><summary>Ver registros</summary><table>${h.slice().reverse().map(x=>{const ev=typeof eventsAt==='function'?eventsAt(x.t,it):[];return `<tr><td>${fd(x.t,true)}</td><td>${eur(x.p)}</td><td>${x.tot?eur(x.tot)+' con portes':''}</td><td>${esc(x.a)}${ev.length?` <span class="chip">${esc(ev.join(', '))}</span>`:''}${x.src==='manual'?` <span class="chip">a mano</span> <button type="button" class="btn small" data-mpdel="${esc(it.id+'|'+x.at)}" aria-label="Quitar registro">✕</button>`:''}</td></tr>`;}).join('')}</table></details>`:''}
     </details>`;
   }
   function findAny(id){let it=items.find(i=>i.id===id);if(it)return it;try{for(const o of sharedOwners.values())if(o.items.has(id))return o.items.get(id);}catch(e){}return null;}

@@ -21,7 +21,7 @@
 | `14-compatibles.js` | «Aplica a»: qué accesorio sirve para qué artículo, respetando modelo y calibre. |
 | `15-costes.js` | Gasto aproximado de Claude y espacio de fotos (Ajustes). |
 | `17-tiendas.js` | Ficha de cada tienda (portes, IVA, país, envía, contacto…) que vale para todos sus artículos. |
-| `16-arranque.js` | Arranque de la app. Siempre el último (se carga después de 17, 18 y 19). |
+| `16-arranque.js` | Arranque de la app. Siempre el último (se carga después de 17 a 22). |
 
 Los archivos comparten variables globales (no son módulos ES): el orden importa. Un nombre nuevo no debe coincidir con
 uno del navegador (`tests/run.py paneles` lo comprueba).
@@ -30,4 +30,7 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 1. `python3 tests/run.py` → todo en verde.
 2. `python3 tools/bump.py` → sube la versión en `APP_V`, `version.json` y los `?v=` de css/js.
 | `18-tendencias.js` | Pestaña Tendencias: bajadas/subidas por periodo, mínimo histórico, bajada engañosa. |
+| `21-precio-manual.js` | «Anotar precio»: precio o % y fecha a mano al historial (tiendas que no se leen). |
+| `22-rebajas.js` | Fechas de rebajas (Black Friday, Navidad, enero, verano, 11.11, tu cumpleaños, aniversario de la tienda) y cuándo baja cada artículo. |
+| `20-familias.js` | Familias de modelos (Luger P08, M4, MP5…): «Otras versiones de este modelo» en la ficha, con lo que cambia entre ellas. |
 | `19-portes-peso.js` | Tarifas de envío por tramos de peso y zona (ficha de la tienda), peso volumétrico, envío del pedido junto. |

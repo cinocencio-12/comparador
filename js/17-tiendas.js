@@ -24,7 +24,7 @@
   const SHOP_COUNTRIES=[['ES','España'],['PT','Portugal'],['FR','Francia'],['DE','Alemania'],['IT','Italia'],['NL','Países Bajos'],['BE','Bélgica'],['AT','Austria'],['PL','Polonia'],['CZ','Chequia'],['IE','Irlanda'],
     ['GB','Reino Unido'],['CH','Suiza'],['US','Estados Unidos'],['CA','Canadá'],['TW','Taiwán'],['HK','Hong Kong'],['CN','China'],['JP','Japón'],['KR','Corea del Sur'],['SG','Singapur'],['AU','Australia']];
   const PAYS=['Tarjeta','PayPal','Bizum','Transferencia','Contra reembolso','Financiación','Google Pay / Apple Pay'];
-  const SHOP_FIELDS=['name','url','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','tareKg','volDiv','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
+  const SHOP_FIELDS=['name','url','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','tareKg','volDiv','anniv','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
 
   function shopsSaveLocal(){try{localStorage.setItem('shops',JSON.stringify(shops));}catch(e){}}
   async function shopSave(k,patch){if(!k)return;const rec={...(shops[k]||{}),...patch,updatedAt:Date.now()};delete rec.deleted;shops[k]=rec;shopsSaveLocal();
@@ -69,6 +69,7 @@
       <div class="f c2"><label for="td_minOrder">Pedido mínimo (€)</label><input id="td_minOrder" inputmode="decimal" value="${esc(v('minOrder'))}"></div>
       <label class="selbox" style="grid-column:1/-1"><input type="checkbox" id="td_freeAlways" ${v('freeAlways')==='1'?'checked':''}> Envío siempre gratis</label>
       <div class="f c2"><label for="td_code">Cupón / descuento</label><input id="td_code" value="${esc(v('code'))}"></div>
+      <div class="f c2"><label for="td_anniv">Aniversario (día/mes)</label><input id="td_anniv" value="${esc(v('anniv'))}" placeholder="15/09"></div>
       <div class="f c2"><label for="td_days">Plazo de entrega</label><input id="td_days" value="${esc(v('days'))}" placeholder="24-48 h"></div>
       <div class="f c2"><label for="td_pickup">Recogida en tienda</label>${tdSel('td_pickup',[['','—'],['si','Sí'],['no','No']],v('pickup'))}</div>
       <div class="f full spmulti" style="grid-column:1/-1"><span class="lbl">Formas de pago</span><div class="spchips" id="td_payment">${PAYS.map(p=>`<label class="spchip"><input type="checkbox" value="${esc(p)}" ${pays.includes(p)?'checked':''}><span>${esc(p)}</span></label>`).join('')}</div></div>
