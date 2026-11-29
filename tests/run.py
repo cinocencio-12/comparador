@@ -640,6 +640,26 @@ async def p_portes_tabla(a):
     comprobar('29,00' in h, f'el editor no enseña los portes de la tabla: {h!r}')
 
 
+async def p_releer_ficha(a):
+    """Ficha de un artículo «Sin leer»: el botón principal es «Volver a leer», no comprobar precio o stock."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{localStorage.setItem('apiKey','clave-de-prueba');const b={status:'pending',images:[],store:'Tienda Lectura',category:'',group:'Sin leer · prueba'};
+      items.push({...b,id:'ul1',product:'Sin leer · 27/11, 01:57',url:'https://tienda.example/a',price:''},{...b,id:'ul2',product:'Sin leer · 27/11, 01:58',url:'https://tienda.example/b',price:''});
+      window.rereadItem=async it=>{it.product='Leído de prueba';it.price='25';it.group='Sin leer · prueba';await put('items',it);return it;};
+      render();openProd(key('Sin leer · prueba'));}""")
+    await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('#pfReread') == 1, 'falta «Volver a leer» en la ficha sin leer')
+    comprobar('(2)' in await a.pg.inner_text('#pfReread'), 'el botón debería contar las 2 ofertas sin leer')
+    comprobar(await a.n('#pfCheck') == 0 and await a.n('#pfStockChk') == 0, 'con todo sin leer no tiene sentido «Comprobar precio/stock»')
+    comprobar(await a.n('.row-actions [data-act=reread].primary') >= 1, 'la oferta sin leer debería tener «Volver a leer» a la vista')
+    await a.foto('ficha-sin-leer')
+    await a.pg.click('#pfReread'); await a.pg.wait_for_timeout(500)
+    r = await a.pg.evaluate("['ul1','ul2'].map(id=>items.find(i=>i.id===id).price)")
+    comprobar(r == ['25', '25'], f'no ha vuelto a leer las ofertas: {r}')
+    comprobar(await a.n('#pfReread') == 0 and await a.n('#pfCheck') == 1, 'una vez leído debería volver «Comprobar precio»')
+    await a.pg.evaluate("localStorage.removeItem('apiKey')")
+
+
 async def p_accesorios_y_compra(a):
     await a.abrir(extra=EXTRA)
     await a.pg.evaluate("""()=>{const b={status:'pending',images:[],store:'Taiwangun'};

@@ -79,3 +79,7 @@
 - `shipOf`/`hasShipInfo`/`shipSrc` usan la tabla (el portes propio del artículo sigue mandando). Desglose: «tabla por peso: 0,83 kg → tramo 0–3 kg · World 4 · prepago». Sin peso, «Falta: peso para envío».
 - «Tiendas»: resumen de la tabla y envío de todo lo pendiente junto (`orderShip`: suma de pesos, un solo tramo, frente a lo que costaría por separado).
 - Caso de prueba `portes_tabla`: tabla pública de A.F.G. (afg-defense.eu, World 4 = España: 0-3 kg 29 €, -10 kg 32,80 €, -20 kg 37,80 €, -31,5 kg 41,85 €).
+
+## Volver a leer en la ficha (29 nov 2026)
+- Ficha de un producto con ofertas «Sin leer» que tienen enlace o capturas (`canReread`): el primer botón es «Volver a leer (N)» (`#pfReread`, `rereadProduct`: lee todas sus ofertas sin leer con `rereadItem`). «Comprobar precio/stock» solo cuenta y comprueba las ofertas ya leídas (si todas están sin leer, no sale).
+- En la fila de una oferta sin leer, «Volver a leer» va a la vista (en lugar de «Comprobar precio») y el chip dice «Sin datos · pulsa Volver a leer». Prueba `releer_ficha`.

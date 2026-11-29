@@ -227,6 +227,16 @@ Ofertas: ${JSON.stringify(data)}`;
     if(!d)throw err||new Error('no tiene enlace ni captura');
     delete d.imageUrls;delete d.shot;delete d.box;applyRead(it,d);await put('items',it);return it;
   }
+  // Se puede volver a leer si tiene enlace o capturas guardadas.
+  const canReread=it=>!!safeUrl(it.url)||(it.images||[]).some(v=>isBlob(v));
+  // Ficha del producto: «Volver a leer» todas sus ofertas sin leer (botón #pfReread).
+  async function rereadProduct(b){if(!cfg.key){setStatus('Falta la clave de API en Ajustes.','err');return;}
+    const list=prodItems().filter(o=>(o.status||'pending')==='pending'&&isUnread(o)&&canReread(o));if(!list.length)return;
+    b.disabled=true;let ok=0,blocked=0;
+    try{for(let i=0;i<list.length;i++){b.textContent=`Leyendo ${i+1}/${list.length}…`;setStatus(`Leyendo ${shopOf(list[i])}${list.length>1?` (${i+1} de ${list.length})`:''}…`,'busy');
+        try{await rereadItem(list[i]);if(!isUnread(list[i]))ok++;}catch(e){if(/bloquea/.test(e.message||''))blocked++;}}}
+    finally{b.disabled=false;render();}
+    setStatus(ok===list.length?`Leído${list.length>1?`s ${ok} de ${list.length}`:''}.`:`Leídos ${ok} de ${list.length}.${blocked?' La tienda bloquea la lectura: en Editar añade una captura con «+ Fotos» y pulsa «Leer de las capturas».':' Prueba otra vez o rellénalo en Editar.'}`,ok===list.length?'':'err');}
   $('#retryBtn').addEventListener('click',async()=>{
     const list=items.filter(i=>(i.status||'pending')==='pending'&&isUnread(i));let ok=0,blocked=0,i=0;
     $('#retryBtn').disabled=true;
