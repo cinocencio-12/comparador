@@ -297,7 +297,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       return (x.hostname.replace(/^www\./,'')+x.pathname.replace(/\/+$/,'')+(x.search||'')).toLowerCase();}catch(e){return '';}}
   function sameUrlItem(u){const k=urlKey(u);if(!k)return null;
     return items.find(i=>(i.status||'pending')==='pending'&&!isUnread(i)&&safeUrl(i.url)&&urlKey(i.url)===k)||null;}
-  window.addEventListener('hashchange',()=>importFromHash());
+  window.addEventListener('hashchange',()=>importFromHash().finally(()=>{if(typeof batchBar==='function')batchBar();}));
   const bookmarklet=()=>`javascript:(()=>{try{const s=new Set();const m=document.querySelector('meta[property="og:image"]');if(m&&m.content)s.add(m.content);for(const i of document.images){const u=i.currentSrc||i.src;if(/^https?:/.test(u)&&(i.naturalWidth||i.width)>=200)s.add(u)}const d={u:location.href,t:document.title,x:document.body.innerText.replace(/\\n{3,}/g,'\\n\\n').slice(0,30000),i:[...s].slice(0,40)};location.href='${location.origin+location.pathname}#import='+encodeURIComponent(JSON.stringify(d))}catch(e){alert('No se pudo enviar: '+e)}})()`;
 
   let draining=false;

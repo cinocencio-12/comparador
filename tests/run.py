@@ -752,6 +752,29 @@ async def p_marcador_sustituye(a):
     await a.pg.evaluate("localStorage.removeItem('apiKey')")
 
 
+async def p_tanda(a):
+    """«Leer en tanda»: Revisión › Errores ofrece la cola; la barra avanza, salta lo ya arreglado y termina."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{localStorage.removeItem('batchQ');const b={status:'pending',images:[],category:'Pruebas',price:'10'};
+      items.splice(0,items.length,...items.filter(i=>!batchNeeds(i)));
+      items.push({...b,id:'tq1',product:'Uno',store:'Tienda T',url:'https://tienda-t.example/uno',checkErr:'blocked'},
+        {...b,id:'tq2',product:'Sin leer · 1',price:0,store:'Tienda T',url:'https://tienda-t.example/dos'},
+        {...b,id:'tq3',product:'Tres',store:'Tienda T',checkErr:'blocked'});
+      revOpen=true;revKind='err';render();}""")
+    await a.pg.wait_for_timeout(300)
+    comprobar('Leer en tanda (2)' in await a.pg.inner_text('#view'), 'falta «Leer en tanda (2)» (el que no tiene enlace no cuenta)')
+    # sin salir de la página: se simula abrir la tienda
+    await a.pg.evaluate("window.__abiertas=[];window.open=u=>{__abiertas.push(u)};Object.defineProperty(window,'matchMedia',{value:()=>({matches:true})})")
+    await a.pg.click('[data-batch="start"]'); await a.pg.wait_for_timeout(200)
+    r = await a.pg.evaluate("[__abiertas.slice(), document.querySelector('#batchBar')&&document.querySelector('#batchBar').innerText]")
+    comprobar(r[0] == ['https://tienda-t.example/uno'] and '1/2' in r[1], f'la tanda no abre el primero: {r}')
+    # el segundo se arregla por otro lado: se salta y la tanda termina
+    await a.pg.evaluate("Object.assign(items.find(i=>i.id==='tq2'),{product:'Dos',price:'12'});batchBar()")
+    await a.pg.click('[data-batch="next"]'); await a.pg.wait_for_timeout(200)
+    r = await a.pg.evaluate("[__abiertas.length, !!document.querySelector('#batchBar'), localStorage.getItem('batchQ')]")
+    comprobar(r == [1, False, None], f'debería saltar lo arreglado y terminar: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

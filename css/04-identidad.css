@@ -178,3 +178,7 @@ body.nav-home .hello{display:block}
 .rebajas{margin:6px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rebajas .hint{flex-basis:100%}
 .hlist td .btn.small{padding:2px 8px;min-height:0}
+/* Leer en tanda (23-tanda.js) */
+.batchbar{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:56;max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--accent);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.batchbar .bb-t{min-width:0;font-size:.9rem;line-height:1.3}.batchbar .bb-t small{color:var(--muted)}
+.batchbar .bb-a{display:flex;gap:6px;flex-shrink:0}
