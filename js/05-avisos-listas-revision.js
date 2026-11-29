@@ -80,6 +80,24 @@
     if(!k.prio&&o.prio)k.prio=o.prio;
     o.status='discarded';o.discardedAt=new Date().toISOString();o.discardReason=`fusionado con la otra oferta de ${shopOf(k)}`;o.mergedInto=k.id;
     await put('items',k);await put('items',o);return k;}
+  // Dos ofertas de la misma tienda con el mismo enlace son el mismo artículo: se fusionan solas (se queda la más reciente).
+  async function autoFuseSameUrl(){const m=new Map();let n=0;
+    items.filter(i=>(i.status||'pending')==='pending'&&safeUrl(i.url)).forEach(i=>{const k=shopKey(i)+'|'+urlKey(i.url);if(!urlKey(i.url))return;if(!m.has(k))m.set(k,[]);m.get(k).push(i);});
+    for(const v of m.values()){if(v.length<2)continue;let k=v[0];for(const o of v.slice(1)){k=await fuseItems(k,o);n++;}}
+    return n;}
+  // Aviso de dos ofertas de la misma tienda: foto, nombre, total y lo que cambia entre ellas, para decidir sin adivinar.
+  const fuseNS=(a,b)=>'fuse:'+[a.id,b.id].sort().join('|');
+  function fuseDiff(a,b){const out=[];
+    const F=[['Nombre',i=>fullName(i)],['Versión',i=>clean(i.variant)],['Color',i=>clean(i.color)],['Talla',i=>clean(i.size)],['Referencia',i=>clean(i.sku||i.mpn||i.ean)],['Stock',i=>clean(i.availability)]];
+    F.forEach(([l,g])=>{const x=g(a),y=g(b);if((x||y)&&norm(x||'')!==norm(y||''))out.push(`${l}: ${esc(x||'—')} / ${esc(y||'—')}`);});
+    return out;}
+  function fuseBoxHtml(v){const NS=notSame();const [a,b]=v;if(NS.has(fuseNS(a,b)))return '';
+    const ua=urlKey(a.url||''),ub=urlKey(b.url||'');const sameU=ua&&ua===ub;const d=fuseDiff(a,b);
+    const side=(o,n)=>`<div class="fside">${thumb(o)||''}<div><b>${n}. ${esc(fullName(o))}</b><small>${isUnread(o)?'Sin leer':eur(calc(o).total)}</small>${safeUrl(o.url)?`<a class="btn small" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener">Ver ${n}</a>`:''}</div></div>`;
+    const verdict=sameU?'<b class="fok">Mismo enlace ✓: es el mismo artículo.</b>':ua&&ub?'<b class="fwarn">Enlaces distintos.</b>':'';
+    return `<div class="alertbox fusebox"><div class="ft">Hay ${v.length} ofertas de <b>${esc(shopOf(a))}</b>. ${verdict} ${d.length?'Cambia: '+d.join(' · '):(ua&&ub&&!sameU?'No se ve ninguna otra diferencia.':'')}</div>
+      <div class="fsides">${side(a,1)}${side(b,2)}</div>
+      <div class="pacts"><button class="btn small primary" type="button" data-fuse="${a.id}" data-fuse2="${b.id}">Fusionar</button><button class="btn small" type="button" data-notsame="${esc(fuseNS(a,b))}">Son distintos</button></div></div>`;}
   document.addEventListener('click',async e=>{const f=e.target.closest('[data-fuse]');if(!f)return;const a=items.find(i=>i.id===f.dataset.fuse),b=items.find(i=>i.id===f.dataset.fuse2);if(!a||!b)return;
     if(!confirm(`¿Fusionar las dos ofertas de ${shopOf(a)}?\n\nQueda una sola con el historial, fotos y datos de ambas. La otra pasa a Descartados (no se borra).`))return;
     f.disabled=true;const k=await fuseItems(a,b);render();setStatus(`Fusionadas en una sola oferta de ${shopOf(k)}. La otra está en Descartados por si quieres recuperarla.`);});

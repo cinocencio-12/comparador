@@ -775,6 +775,23 @@ async def p_tanda(a):
     comprobar(r == [1, False, None], f'debería saltar lo arreglado y terminar: {r}')
 
 
+async def p_fusion_clara(a):
+    """Ofertas repetidas de una tienda: mismo enlace se fusionan solas; si no, el aviso enseña las diferencias, «Ver 1/2» y «Son distintos»."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],category:'Pruebas',store:'Tienda F',shipping:'4',group:'Bola F'};
+      items.push({...b,id:'fz1',product:'Bola F',price:'10',url:'https://tienda-f.example/bola?utm_source=a',createdAt:'2026-11-01T00:00:00Z'},
+                 {...b,id:'fz2',product:'Bola F',price:'11',url:'https://www.tienda-f.example/bola/',createdAt:'2026-11-02T00:00:00Z'},
+                 {...b,id:'fz3',product:'Bola F',price:'12',color:'Negro',url:'https://tienda-f.example/bola-negra',createdAt:'2026-11-03T00:00:00Z'});
+      const n=await autoFuseSameUrl();const st=id=>items.find(i=>i.id===id).status||'pending';return [n,st('fz1'),st('fz2'),st('fz3')];}""")
+    comprobar(r == [1, 'discarded', 'pending', 'pending'], f'mismo enlace debería fusionarse solo (se queda la más reciente): {r}')
+    await a.pg.evaluate("openProd(key('Bola F'))"); await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('.fusebox')
+    comprobar('Enlaces distintos' in t and 'Color: — / Negro' in t and 'Ver 1' in t and 'Ver 2' in t, f'el aviso no enseña las diferencias: {t}')
+    await a.pg.eval_on_selector('.fusebox', 'e=>e.scrollIntoView()'); await a.foto('fusion_clara')
+    await a.pg.click('.fusebox [data-notsame]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('.fusebox') == 0, '«Son distintos» debería quitar el aviso')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)
