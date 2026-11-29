@@ -3,14 +3,15 @@
   // ---------- comprobar precio y disponibilidad ----------
   // Vuelve a leer la web de la oferta. mode 'price': precio, portes e histórico (y stock de paso);
   // mode 'stock': solo la disponibilidad, sin tocar el precio ni el histórico.
-  async function checkItem(it,mode){
-    if(mode==='stock')return checkStock(it);
+  // page: texto de la página que ya tienes abierta (marcador «Guardar en Comparador»); así no hace falta entrar en la web.
+  async function checkItem(it,mode,page){
+    if(mode==='stock'&&!page)return checkStock(it);
     it.checkErr='';
     if(!safeUrl(it.url))return{ok:false,msg:`${fullName(it)}: no tiene enlace.`};
     const before=calc(it).total;const wasOut=/agotad|sin stock|no disponible|out of stock/.test(norm(it.availability));
     if(!(it.history||[]).length&&num(it.price)>0)it.history=[{at:it.createdAt||new Date().toISOString(),price:calc(it).after,total:calc(it).total,avail:it.availability||''}];
     try{
-      const found=await askClaude({url:it.url,quick:true});const d=fromClaude(found[0],it.url);
+      const found=await askClaude(page?{page}:{url:it.url,quick:true});const d=fromClaude(found[0],it.url);
       if(num(d.price)>0){it.price=d.price;it.discount=d.discount;it.discountType=d.discountType;it.orig=d.orig||null;it.curChecked=true;if(d.code)it.code=d.code;}
       if(d.shipping>0)it.shipping=d.shipping;if(d.freeFrom>0)it.freeFrom=d.freeFrom;webPrevails(it,d);
       it.availability=d.availability||it.availability||'';if(d.vatExcl)it.vatExcl=true;

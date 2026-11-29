@@ -722,6 +722,21 @@ async def p_tiendas_bloquean(a):
     comprobar('Tienda Cerrada (2)' in t and 'Otra Cerrada (1)' in t, 'el recuento por tienda está mal')
 
 
+async def p_marcador_actualiza(a):
+    """Marcador «Guardar en Comparador» en un artículo que ya tenías (mismo enlace, con utm): se actualiza, no se duplica."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{localStorage.setItem('apiKey','clave-de-prueba');cfg.key='clave-de-prueba';
+      items.push({id:'mk1',status:'pending',images:[],product:'Culata de prueba',group:'Culata de prueba',store:'Tienda Bloqueo',url:'https://www.tienda-bloqueo.example/culata/',price:'71.45',shipping:'5',checkErr:'blocked',
+        history:[{at:'2026-11-01T12:00:00.000Z',price:71.45,total:76.45}]});
+      window.askClaude=async o=>{if(!o.page)throw new Error('debería leer el texto de la página, no la web');return [{product:'Culata de prueba',price:'64,90',shipping:'5',availability:'En stock'}];};
+      const n=items.length;location.hash='#import='+encodeURIComponent(JSON.stringify({u:'https://tienda-bloqueo.example/culata?utm_source=x',t:'Culata',x:'Culata de prueba 64,90 €',i:[]}));
+      await new Promise(r=>setTimeout(r,800));const it=items.find(i=>i.id==='mk1');
+      return [items.length-n,num(it.price),it.checkErr,(it.history||[]).length,it.availability];}""")
+    comprobar(r[0] == 0, f'no debería crear otro artículo: {r}')
+    comprobar(r[1] == 64.9 and r[2] == '' and r[3] == 2 and r[4] == 'En stock', f'no se ha actualizado bien: {r}')
+    await a.pg.evaluate("localStorage.removeItem('apiKey')")
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)
