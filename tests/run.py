@@ -566,6 +566,80 @@ async def p_portes_peso(a):
     await a.foto('desglose')
 
 
+TABLA_AFG = """World 3: Delivery to Germany, Austria using payment in advance (card payment or bank transfer):
+Parcel weight	Price (incl. VAT)
+0-3 kg	19,90 €
+3,01-10 kg	24,00 €
+World 4: Delivery to Latvia, Lithuania, Estonia, Sweden, Finland, Spain, Portugal using payment in advance (card payment or bank transfer):
+Parcel weight	Price (incl. VAT)
+0-3 kg	29,00 €
+3,01-10 kg	32,80 €
+10,01-20 kg	37,80 €
+20,01-31,5 kg	41,85 €
+World 5: Delivery to Greece using payment in advance (card payment or bank transfer):
+0-3 kg	88,60 €"""
+
+
+async def p_portes_tabla(a):
+    """Tarifa por tramos de peso y zona (caso de prueba: la tabla pública de A.F.G., zona World 4 = España)."""
+    await a.abrir(extra=EXTRA)
+    z = await a.pg.evaluate("t=>parseRates(t)", TABLA_AFG)
+    comprobar(len(z) == 3, f'debería leer 3 zonas: {z}')
+    w4 = [x for x in z if 'ES' in x['countries']]
+    comprobar(len(w4) == 1 and w4[0]['name'] == 'World 4' and w4[0]['pay'] == 'pre', f'zona de España mal: {w4}')
+    comprobar([(b['to'], b['price']) for b in w4[0]['bands']] == [(3, 29), (10, 32.8), (20, 37.8), (31.5, 41.85)], f'tramos mal: {w4[0]["bands"]}')
+    comprobar(await a.pg.evaluate("[kgOf('818 g'),kgOf('1,33 kg'),kgOf('1.2kg'),kgOf('0,9')]") == [0.818, 1.33, 1.2, 0.9], 'kgOf no entiende los pesos')
+    await a.pg.evaluate("""t=>{const b={status:'pending',images:[],store:'A.F.G. (prueba)',country:'CZ'};
+      shopSave(shopKeyName('A.F.G. (prueba)'),{name:'A.F.G. (prueba)',shipMode:'weight',shipRates:parseRates(t)});
+      items.push({...b,id:'tw1',product:'Cargador de prueba',price:30,shipKg:'0,83'},
+        {...b,id:'tw2',product:'Réplica de prueba',price:120,specs:{weight:'3,4 kg'}},
+        {...b,id:'tw3',product:'Caja de prueba',price:60,shipKg:'2',shipDims:'60 x 40 x 30'},
+        {...b,id:'tw4',product:'Palé de prueba',price:10,shipKg:'40'},
+        {...b,id:'tw5',product:'Sin peso de prueba',price:10});}""", TABLA_AFG)
+    r = await a.pg.evaluate("['tw1','tw2','tw3','tw4','tw5'].map(id=>calc(items.find(i=>i.id===id)).ship)")
+    comprobar(r == [29, 32.8, 29, 0, 0], f'portes por tabla mal (sin volumétrico aún): {r}')
+    comprobar(await a.pg.evaluate("hasShipInfo(items.find(i=>i.id==='tw1'))&&!hasShipInfo(items.find(i=>i.id==='tw4'))&&!hasShipInfo(items.find(i=>i.id==='tw5'))"), 'hasShipInfo no respeta la tabla')
+    comprobar(await a.pg.evaluate("missingList(items.find(i=>i.id==='tw5')).some(m=>m[0]==='peso para envío')"), 'sin peso debería pedir «peso para envío»')
+    s = await a.pg.evaluate("shipSrc(items.find(i=>i.id==='tw1'))")
+    comprobar('tabla por peso' in s and 'World 4' in s and '0–3 kg' in s, f'origen de los portes mal: {s}')
+    comprobar('pasa del último tramo' in await a.pg.evaluate("shipSrc(items.find(i=>i.id==='tw4'))"), 'más de 31,5 kg debería avisar de que pasa del último tramo')
+    # Peso volumétrico (60×40×30/5000 = 14,4 kg) y embalaje (+0,5 kg)
+    await a.pg.evaluate("shopSave(shopKeyName('A.F.G. (prueba)'),{volDiv:'5000',tareKg:'0,5'})")
+    r = await a.pg.evaluate("['tw1','tw2','tw3'].map(id=>calc(items.find(i=>i.id===id)).ship)")
+    comprobar(r == [29, 32.8, 37.8], f'volumétrico o embalaje mal: {r}')
+    # Pedido junto: 0,83 + 3,4 kg + 0,5 de embalaje = 4,73 kg → un solo tramo de 32,80 en vez de 29 + 32,80
+    o = await a.pg.evaluate("orderShip(['tw1','tw2'].map(id=>items.find(i=>i.id===id)))")
+    comprobar(o['price'] == 32.8 and abs(o['kg'] - 4.73) < 0.001 and abs(o['sep'] - 61.8) < 0.001, f'envío del pedido junto mal: {o}')
+    # Destino fuera de la tabla: sin zona, no se inventan portes
+    await a.pg.evaluate("localStorage.setItem('destCountry','IT')")
+    comprobar(await a.pg.evaluate("calc(items.find(i=>i.id==='tw1')).ship") == 0, 'sin zona para el destino no debe poner portes')
+    await a.pg.evaluate("localStorage.removeItem('destCountry')")
+    # Hoja de la tienda: pegar la tabla, guardar y que se conserve
+    await a.pg.evaluate("shopSave('tablanueva',{name:'Tabla Nueva',shipMode:'weight'})")
+    await a.pg.evaluate("openShop('tablanueva',false)"); await a.pg.wait_for_timeout(200)
+    comprobar(await a.pg.evaluate("!document.getElementById('td_rates').hidden"), 'con «según peso» debería verse la tarifa')
+    await a.pg.evaluate("document.querySelector('#td_rates details').open=true")
+    await a.pg.fill('#td_paste', TABLA_AFG); await a.pg.click('#td_pasteGo'); await a.pg.wait_for_timeout(150)
+    comprobar(await a.n('#td_zones .ratezone') == 3 and await a.n('#td_zones .rz-band') == 7, 'pegar la tabla no rellena zonas y tramos')
+    comprobar('se usa para ES' in await a.pg.inner_text('#td_zones .ratezone'), 'la zona de España debería ir primera y marcada')
+    await a.pg.locator('#td_rates').screenshot(path=os.path.join(CAPT, 'tarifa-peso-ficha.png'))
+    await a.pg.click('#tdSave'); await a.pg.wait_for_timeout(200)
+    g = await a.pg.evaluate("shops.tablanueva.shipRates.map(z=>[z.name,z.countries.join(','),z.bands.length])")
+    comprobar(g[0][0] == 'World 4' and 'ES' in g[0][1].split(',') and g[0][2] == 4, f'la tabla no se guarda: {g}')
+    # Un nombre de zona malicioso (p. ej. de un perfil compartido) no ejecuta código
+    await a.pg.evaluate("()=>{window.__x=0;shopSave(shopKeyName('A.F.G. (prueba)'),{shipRates:[{name:'<img src=x onerror=window.__x=1>',countries:['ES'],bands:[{to:3,price:29}]}]});openProd(key(groupName(items.find(i=>i.id==='tw1'))));}")
+    await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.evaluate("window.__x") == 0 and '<img' in await a.pg.inner_text('.costbreak'), 'el nombre de la zona no se escapa en el desglose')
+    await a.pg.evaluate("openShop('tablanueva',false)"); await a.pg.wait_for_timeout(150)
+    comprobar(await a.n('#td_zones .rz-band') == 7, 'al reabrir la ficha la tabla no está')
+    await a.pg.evaluate("document.getElementById('tdCancel').click()")
+    # Editor: el peso enseña los portes de la tabla
+    await a.pg.evaluate("openForm(items.find(i=>i.id==='tw5'))"); await a.pg.wait_for_timeout(250)
+    await a.pg.fill('#fShipKg', '1,2'); await a.pg.wait_for_timeout(100)
+    h = await a.pg.inner_text('#shipKgHint')
+    comprobar('29,00' in h, f'el editor no enseña los portes de la tabla: {h!r}')
+
+
 async def p_accesorios_y_compra(a):
     await a.abrir(extra=EXTRA)
     await a.pg.evaluate("""()=>{const b={status:'pending',images:[],store:'Taiwangun'};

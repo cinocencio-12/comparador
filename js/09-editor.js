@@ -2,7 +2,7 @@
 // Parte del código de la app, que se carga en orden desde index.html (ver js/LEEME.md).
   // ---------- formulario (crear y editar) ----------
   const F=id=>$('#'+id);
-  const FORM=[['fUrl','url'],['fProduct','product'],['fVariant','variant'],['fBrand','brand'],['fGroup','group'],['fPrio','prio'],['fCons','consumable'],['fTarget','target'],['fStockAl','alertStock'],['fCategory','category'],['fSub','sub'],['fSize','size'],['fColor','color'],['fPlatform','platform'],['fCompat','compat'],['fTags','tags'],['fPeople','people'],['fSku','sku'],['fMpn','mpn'],['fEan','ean'],['fStore','store'],['fPrice','price'],['fDisc','discount'],['fDiscType','discountType'],['fCode','code'],['fShip','shipping'],['fFree','freeFrom'],['fUnits','units'],['fDesc','description'],['fNotes','notes']];
+  const FORM=[['fUrl','url'],['fProduct','product'],['fVariant','variant'],['fBrand','brand'],['fGroup','group'],['fPrio','prio'],['fCons','consumable'],['fTarget','target'],['fStockAl','alertStock'],['fCategory','category'],['fSub','sub'],['fSize','size'],['fColor','color'],['fPlatform','platform'],['fCompat','compat'],['fTags','tags'],['fPeople','people'],['fSku','sku'],['fMpn','mpn'],['fEan','ean'],['fStore','store'],['fPrice','price'],['fDisc','discount'],['fDiscType','discountType'],['fCode','code'],['fShip','shipping'],['fFree','freeFrom'],['fShipKg','shipKg'],['fShipDims','shipDims'],['fUnits','units'],['fDesc','description'],['fNotes','notes']];
   let formImgs=[];
   function renderImgEdit(){
     const box=$('#imgEdit');box.querySelectorAll('.th').forEach(n=>n.remove());const add=box.querySelector('.addimg');
@@ -26,7 +26,7 @@
     if(!it.group)F('fGroup').value=it.product?groupName(it):'';
     F('fCompat').value=compatList(it).join(', ');F('fTags').value=tagList(it).join(', ');F('fPeople').value=peopleList(it).join(', ');drawShareBox(it);
     if(/^Sin leer/.test(F('fGroup').value))F('fGroup').value='';
-    fillSpecs(it.specs);
+    fillSpecs(it.specs);if(typeof shipKgHint==='function')shipKgHint();
   }
   // Campo libre, lista (una opción) o casillas (varias). Todos guardan texto, así filtros y comparativas siguen igual.
   const specOpt=k=>SPECS.find(s=>s[0]===k)||[];

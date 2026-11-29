@@ -9,18 +9,22 @@
   // «Portes según peso o pedido»: no se aplican los de la ficha ni los copiados de otro artículo (serían inventados).
   const shipByWeight=it=>{const s=shopRec(it);return !!s&&s.shipMode==='weight';};
   const shipGuessed=it=>shipByWeight(it)&&typeof inh==='function'&&inh(it,'shipping');
-  const shipOf=it=>{const v=num(it.shipping);if(v>0&&!shipGuessed(it))return v;if(/gratis|free/i.test(it.notes||''))return 0;const s=shopRec(it);return s&&s.freeAlways!=='1'&&s.shipMode!=='weight'?num(s.shipping):0;};
+  // Con tabla por peso (19-portes-peso.js), los portes salen del peso del artículo.
+  const tableOf=it=>typeof shipByTable==='function'?shipByTable(it):null;
+  const shipOf=it=>{const v=num(it.shipping);if(v>0&&!shipGuessed(it))return v;if(/gratis|free/i.test(it.notes||''))return 0;const s=shopRec(it);if(s&&s.freeAlways==='1')return 0;
+    if(s&&s.shipMode==='weight'){const t=tableOf(it);return t&&!t.over?t.price:0;}return s?num(s.shipping):0;};
   // De dónde salen los portes de una oferta (para el desglose).
   function shipSrc(it){if(num(it.shipping)>0&&!shipGuessed(it))return inh(it,'shipping')?'copiados de otro artículo':'del artículo';if(/gratis|free/i.test(it.notes||''))return 'gratis';
-    const s=shopRec(it);if(s&&s.freeAlways==='1')return 'gratis (ficha de la tienda)';if(s&&s.shipMode!=='weight'&&num(s.shipping)>0)return 'de la ficha de la tienda';return s&&s.shipMode==='weight'?'sin dato: la tienda cobra según peso':'sin dato';}
+    const s=shopRec(it);if(s&&s.freeAlways==='1')return 'gratis (ficha de la tienda)';if(s&&s.shipMode!=='weight'&&num(s.shipping)>0)return 'de la ficha de la tienda';
+    if(s&&s.shipMode==='weight'){const t=tableOf(it);if(t)return tableSrc(t);return typeof hasTable==='function'&&hasTable(it)?'sin dato: falta el peso del artículo':'sin dato: la tienda cobra según peso';}return 'sin dato';}
   const freeOf=it=>{const v=num(it.freeFrom);if(v>0)return v;const s=shopRec(it);return s?num(s.freeFrom):0;};
-  const hasShipInfo=it=>(num(it.shipping)>0&&!shipGuessed(it))||num(it.freeFrom)>0||/gratis|free/i.test(it.notes||'')||(()=>{const s=shopRec(it);return !!s&&((s.shipMode!=='weight'&&num(s.shipping)>0)||num(s.freeFrom)>0||s.freeAlways==='1');})();
+  const hasShipInfo=it=>(num(it.shipping)>0&&!shipGuessed(it))||(()=>{const t=tableOf(it);return !!t&&!t.over;})()||num(it.freeFrom)>0||/gratis|free/i.test(it.notes||'')||(()=>{const s=shopRec(it);return !!s&&((s.shipMode!=='weight'&&num(s.shipping)>0)||num(s.freeFrom)>0||s.freeAlways==='1');})();
   const vatExclOf=it=>!!it.vatExcl||(()=>{const s=shopRec(it);return !!s&&s.vat==='no';})();
 
   const SHOP_COUNTRIES=[['ES','España'],['PT','Portugal'],['FR','Francia'],['DE','Alemania'],['IT','Italia'],['NL','Países Bajos'],['BE','Bélgica'],['AT','Austria'],['PL','Polonia'],['CZ','Chequia'],['IE','Irlanda'],
     ['GB','Reino Unido'],['CH','Suiza'],['US','Estados Unidos'],['CA','Canadá'],['TW','Taiwán'],['HK','Hong Kong'],['CN','China'],['JP','Japón'],['KR','Corea del Sur'],['SG','Singapur'],['AU','Australia']];
   const PAYS=['Tarjeta','PayPal','Bizum','Transferencia','Contra reembolso','Financiación','Google Pay / Apple Pay'];
-  const SHOP_FIELDS=['name','url','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
+  const SHOP_FIELDS=['name','url','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','tareKg','volDiv','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
 
   function shopsSaveLocal(){try{localStorage.setItem('shops',JSON.stringify(shops));}catch(e){}}
   async function shopSave(k,patch){if(!k)return;const rec={...(shops[k]||{}),...patch,updatedAt:Date.now()};delete rec.deleted;shops[k]=rec;shopsSaveLocal();
@@ -59,6 +63,7 @@
       <div class="f c2"><label for="td_ships">¿Envía a España?</label>${tdSel('td_ships',[['','—'],['si','Sí'],['no','No envía']],v('ships'))}</div>
       <div class="f c2"><label for="td_vat">Precios</label>${tdSel('td_vat',[['','—'],['si','Con IVA'],['no','Sin IVA (se suma)']],v('vat'))}</div>
       <div class="f c2"><label for="td_shipMode">Cómo cobra los portes</label>${tdSel('td_shipMode',[['','Importe fijo'],['weight','Según peso o pedido']],v('shipMode'))}</div>
+      ${ratesHtml(r)}
       <div class="f c2"><label for="td_shipping">Portes (€)</label><input id="td_shipping" inputmode="decimal" value="${esc(v('shipping'))}"></div>
       <div class="f c2"><label for="td_freeFrom">Envío gratis desde (€)</label><input id="td_freeFrom" inputmode="decimal" value="${esc(v('freeFrom'))}"></div>
       <div class="f c2"><label for="td_minOrder">Pedido mínimo (€)</label><input id="td_minOrder" inputmode="decimal" value="${esc(v('minOrder'))}"></div>
@@ -83,7 +88,8 @@
     const name=g('name');if(!name){setStatus('Pon el nombre de la tienda.','err');return;}
     let k=tdKey||shopKeyName(name);const rec={};
     SHOP_FIELDS.forEach(f=>{if(f==='payment')rec.payment=[...document.querySelectorAll('#td_payment input:checked')].map(x=>x.value).join(', ');else if(f==='freeAlways')rec.freeAlways=$('#td_freeAlways').checked?'1':'';else rec[f]=g(f);});
-    ['shipping','freeFrom','minOrder'].forEach(f=>{rec[f]=rec[f]?numIn(parseIn(rec[f])):'';});
+    ['shipping','freeFrom','minOrder','tareKg'].forEach(f=>{rec[f]=rec[f]?numIn(parseIn(rec[f])):'';});rec.volDiv=rec.volDiv?String(Math.round(parseIn(rec.volDiv))||''):'';
+    if($('#td_zones'))rec.shipRates=ratesRead();
     if(rec.url&&!safeUrl(rec.url))rec.url=safeUrl('https://'+rec.url.replace(/^\w+:\/*/,''))||'';
     await shopSave(k,rec);closeShop();render();
     const n=items.filter(i=>shopKey(i)===k&&(i.status||'pending')==='pending').length;
@@ -105,7 +111,7 @@
     if(r.code)c.push(`<span class="chip">Cupón ${esc(r.code)}</span>`);if(r.days)c.push(`<span class="chip">${esc(r.days)}</span>`);
     const con=[];if(r.phone)con.push(`<a href="tel:${esc(r.phone.replace(/[^\d+]/g,''))}">📞 ${esc(r.phone)}</a>`);if(r.whatsapp)con.push(`<a href="https://wa.me/${esc(r.whatsapp.replace(/[^\d]/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`);
     if(r.email&&/^[^\s@<>"]+@[^\s@<>"]+$/.test(r.email))con.push(`<a href="mailto:${esc(r.email)}">✉ ${esc(r.email)}</a>`);
-    return `<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${c.join('')}</div>${con.length?`<div class="hint" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">${con.join('')}</div>`:''}${r.people?`<div class="hint" style="margin-top:4px">👤 ${esc(r.people)}</div>`:''}`;}
+    return `<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${c.join('')}</div>${ratesChips(k)}${con.length?`<div class="hint" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px">${con.join('')}</div>`:''}${r.people?`<div class="hint" style="margin-top:4px">👤 ${esc(r.people)}</div>`:''}`;}
   // Tiendas con ficha pero sin nada pendiente.
   function shopsOthers(usedKeys){const rest=Object.keys(shops).filter(k=>shopRecK(k)&&!usedKeys.has(k)).sort((a,b)=>(shops[a].name||a).localeCompare(shops[b].name||b,'es'));
     return `<div class="actions" style="margin:14px 0 8px"><button class="btn small primary" type="button" id="shopNew">+ Nueva tienda</button></div>${rest.length?`<h3 style="margin:10px 0 6px">Otras tiendas guardadas</h3><div class="list">${rest.map(k=>{const r=shops[k];const u=safeUrl(r.url);
@@ -153,7 +159,7 @@
 
   // Desglose del coste total de una oferta: precio + portes (y de dónde salen) + importación o IVA.
   function costBreak(it){const c=calc(it);const p=[`Precio ${eur(c.after)}`];
-    p.push(c.shipWaived?'portes gratis (supera el mínimo)':c.ship>0?`portes ${eur(c.ship)} (${shipSrc(it)})`:`portes ${shipSrc(it)==='del artículo'?'0':shipSrc(it)}`);
+    p.push(c.shipWaived?'portes gratis (supera el mínimo)':c.ship>0?`portes ${eur(c.ship)} (${esc(shipSrc(it))})`:`portes ${shipSrc(it)==='del artículo'?'0':esc(shipSrc(it))}`);
     if(c.imp>0.005)p.push(`importación ${eur(c.imp)} (IVA ${eur(c.impVat)}${c.impFee?` + gestión ${eur(c.impFee)}`:''}${c.impBank>0.005?` + banco ${eur(c.impBank)}`:''})`);
     if(c.vatAdd>0.005)p.push(`IVA ${eur(c.vatAdd)}`);
     return `<div class="pmeta costbreak">${p.join(' · ')} = <b>${eur(c.total)}</b></div>`;}

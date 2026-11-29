@@ -147,6 +147,7 @@ Ofertas: ${JSON.stringify(data)}`;
     if(d.discountType)it.discountType=d.discountType;if(d.code&&!it.code)it.code=d.code;webPrevails(it,d);
     if((d.description||'').length>(it.description||'').length)it.description=d.description;
     if(d.compat&&!it.compat)it.compat=d.compat;
+    if(d.shipKg&&!clean(it.shipKg))it.shipKg=d.shipKg;
     if(hasSpecs(d))it.specs=mergeSpecs(it.specs,d.specs);
     if(safeUrl(d.url)&&!safeUrl(it.url))it.url=d.url;
     it.notes=clean(d.notes);it.incomplete=!!d.incomplete;

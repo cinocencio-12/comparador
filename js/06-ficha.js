@@ -111,7 +111,7 @@
   // Datos que le faltan a un producto. Cada uno lleva el campo del formulario donde se rellena.
   function missingList(it){const m=[];
     if(!(num(it.price)>0))m.push(['precio','fPrice']);
-    if(!hasShipInfo(it))m.push(['envío','fShip']);
+    if(!hasShipInfo(it))m.push(typeof hasTable==='function'&&hasTable(it)&&!itemKg(it)?['peso para envío','fShipKg']:['envío','fShip']);
     if(!clean(it.category)||/^otros$/i.test(clean(it.category)))m.push(['categoría','fCategory']);
     if(!(it.images||[]).length||(typeof noPhoto!=='undefined'&&noPhoto.has(it.id)))m.push(['fotos','imgEdit']);
     if(!clean(it.store))m.push(['tienda','fStore']);

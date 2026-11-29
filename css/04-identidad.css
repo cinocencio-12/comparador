@@ -162,3 +162,8 @@ body.nav-home .hello{display:block}
 .track .trgo.dn{color:var(--ok,#34d399)}.track .trgo.up{color:var(--bad,#f87171)}
 .track .trall{margin-left:auto;color:var(--accent);font-weight:700}
 .track li[data-open]{cursor:pointer}
+
+/* Tarifa por peso (ficha de la tienda): tramos y pegar tabla con el mismo estilo que el resto del formulario */
+.rz-band input,#td_paste{font:400 .95rem var(--f-body);padding:9px 10px;border:0;border-radius:var(--r-sm);background:var(--bg);color:var(--fg);min-width:0}
+#td_paste{width:100%;margin-top:6px}
+.rz-band input:focus,#td_paste:focus{outline:2px solid var(--accent);outline-offset:0}

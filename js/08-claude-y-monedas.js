@@ -11,6 +11,7 @@ Cada objeto de producto lleva estas claves:
  "ean": código EAN/GTIN/código de barras si aparece, "" si no,
  "category": tipo de producto en español, corto y genérico (ver lista de categorías abajo),
  "sub": subcategoría (ver lista de categorías abajo); "" si no encaja ninguna,
+ "shipKg": peso del producto o del paquete para el envío en kg, si la web lo da (p. ej. «Weight: 1.33 kg» → "1,33"; «830 g» → "0,83"); "" si no aparece,
  "units": unidades que trae el pack o bolsa (4000 BBs → 4000, caja de 12 bolas → 12, bolsa de 50 tees → 50); "" si se vende suelto,
  "size": talla seleccionada o disponible en esta oferta (ropa y calzado: "M", "38", "S/M", "3-4 años"…); si hay varias y ninguna está elegida, lista corta de las disponibles; "" si no aplica,
  "color": color de esta oferta/variante (p. ej. "Negro", "Azul marino", "Estampado flores"); "" si no aplica,
@@ -180,7 +181,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       notes:[clean(d.notes),miss.length?`No visto: ${miss.join(', ')}.`:''].filter(Boolean).join(' '),incomplete:miss.length>0,imageUrls:Array.isArray(d.images)?d.images:[],
       shot:Number.isInteger(d.shot)?d.shot:0,box:d.box,
       availability:clean(d.availability),vatExcl:d.vatExcl===true,currency:normCur(d.currency||'EUR'),country:clean(d.country).toUpperCase().slice(0,2),
-      specs:cleanSpecs(d.specs),sub:clean(d.sub),size:clean(d.size),color:clean(d.color),units:num(d.units)>1?String(Math.round(num(d.units))):'',category:clean(d.category),platform:clean(d.platform),tags:(Array.isArray(d.tags)?d.tags:[]).map(clean).filter(Boolean).slice(0,5).join(', '),compat:(Array.isArray(d.compatible)?d.compatible:String(d.compatible||'').split(',')).map(clean).filter(Boolean).join(', ')};
+      specs:cleanSpecs(d.specs),sub:clean(d.sub),size:clean(d.size),color:clean(d.color),units:num(d.units)>1?String(Math.round(num(d.units))):'',shipKg:typeof kgOf==='function'&&kgOf(d.shipKg)>0?numIn(kgOf(d.shipKg)):'',category:clean(d.category),platform:clean(d.platform),tags:(Array.isArray(d.tags)?d.tags:[]).map(clean).filter(Boolean).slice(0,5).join(', '),compat:(Array.isArray(d.compatible)?d.compatible:String(d.compatible||'').split(',')).map(clean).filter(Boolean).join(', ')};
   }
 
   // Une lo leído en la web con lo leído en la captura: precio y variante de la captura; el resto, lo más completo.

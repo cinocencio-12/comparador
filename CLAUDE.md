@@ -70,3 +70,12 @@
 - Comprar: alternativas solo del mismo producto (`relation` descarta categoría distinta y base↔accesorio); por defecto solo viene marcado el mismo producto en otra tienda; botón principal «Solo marcar comprado». Comprar una base no toca sus accesorios; avisa de cuántos hay pendientes.
 - Descuento fantasma (27 nov 2026): de lo leído por Claude solo cuenta `discount` si hay código de cupón (`discOk`); la rebaja ya aplicada (tachado, «Black Friday -35 %») se restaba dos veces. Arreglo único al abrir (`fixPhantomDiscounts`, marca `fixDisc1`): quita esos descuentos y corrige el histórico.
 - Vincular (28 nov 2026): el selector incluye también lo comprado y las alternativas (marcados «ya comprado»); vincular no cambia su estado.
+
+## Portes por tramos de peso (29 nov 2026)
+- `js/19-portes-peso.js`: en la ficha de la tienda con «Según peso o pedido» aparece «Tarifa por peso»: zonas (nombre, países, prepago / contra reembolso) con tramos «hasta X kg → Y €», embalaje (kg) y divisor volumétrico opcionales. Se guarda en `shops[k].shipRates` (`tareKg`, `volDiv`).
+- «Pegar la tabla de la web» (`parseRates`): lee en el móvil, sin Claude, textos como «World 4: Delivery to … Spain, Portugal using payment in advance · 0-3 kg 29,00 € · 3,01-10 kg 32,80 €…» (varias zonas, países en inglés o español, forma de pago).
+- Destino: España (`destCountry()`, localStorage `destCountry`, por defecto ES). Se usan las zonas con ese país (o sin países); si hay varias, la más barata. Sin zona para el destino o pasando del último tramo: sin dato (no se inventan portes).
+- Peso del artículo: «Peso para envío (kg)» (`shipKg`, también lo lee Claude si la web lo da) o, si no, el de la ficha técnica (`specs.weight`). «Medidas del paquete (cm)» (`shipDims`) + divisor → peso volumétrico; se cobra el mayor, más el embalaje.
+- `shipOf`/`hasShipInfo`/`shipSrc` usan la tabla (el portes propio del artículo sigue mandando). Desglose: «tabla por peso: 0,83 kg → tramo 0–3 kg · World 4 · prepago». Sin peso, «Falta: peso para envío».
+- «Tiendas»: resumen de la tabla y envío de todo lo pendiente junto (`orderShip`: suma de pesos, un solo tramo, frente a lo que costaría por separado).
+- Caso de prueba `portes_tabla`: tabla pública de A.F.G. (afg-defense.eu, World 4 = España: 0-3 kg 29 €, -10 kg 32,80 €, -20 kg 37,80 €, -31,5 kg 41,85 €).
