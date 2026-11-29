@@ -737,6 +737,21 @@ async def p_marcador_actualiza(a):
     await a.pg.evaluate("localStorage.removeItem('apiKey')")
 
 
+async def p_marcador_sustituye(a):
+    """Guardar algo que ya tenías de la misma tienda (mismo enlace, o la vieja sin leer): se queda lo nuevo y la vieja va a Descartados, sin preguntar."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{localStorage.setItem('apiKey','clave-de-prueba');cfg.key='clave-de-prueba';
+      items.push({id:'ms1',status:'pending',images:[],product:'Sin leer · 29/11',store:'Tienda Cartucho',url:'https://tienda-cartucho.example/cartucho',price:0,incomplete:true,notes:'No se pudo leer',createdAt:'2026-11-20T10:00:00.000Z'});
+      window.askClaude=async o=>[{product:'Cartucho de prueba',price:'1,61',shipping:'4',store:'Tienda Cartucho'}];
+      location.hash='#import='+encodeURIComponent(JSON.stringify({u:'https://www.tienda-cartucho.example/cartucho/',t:'Cartucho',x:'Cartucho de prueba 1,61 €',i:[]}));
+      await new Promise(r=>setTimeout(r,1500));
+      const old=items.find(i=>i.id==='ms1');const nuevos=items.filter(i=>i.id!=='ms1'&&(i.status||'pending')==='pending'&&shopKey(i)===shopKey(old));
+      return [old.status,!!old.mergedInto,nuevos.length,nuevos[0]&&num(nuevos[0].price),nuevos[0]&&(nuevos[0].notes||'')];}""")
+    comprobar(r[0] == 'discarded' and r[1], f'la oferta vieja debería ir a Descartados fusionada: {r}')
+    comprobar(r[2] == 1 and r[3] == 1.61 and 'No se pudo leer' not in r[4], f'debería quedar solo la nueva, limpia: {r}')
+    await a.pg.evaluate("localStorage.removeItem('apiKey')")
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

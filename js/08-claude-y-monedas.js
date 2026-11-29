@@ -268,7 +268,14 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
   }
 
   // Tras compartir: si ya tenías ese artículo, se dice y se abre su ficha para vincular o fusionar
-  function afterShare(it){try{const k=key(groupName(it));const same=items.filter(i=>i!==it&&(i.status||'pending')==='pending'&&key(groupName(i))===k);
+  // Misma tienda y mismo enlace (o la vieja estaba sin leer y es el mismo producto): se queda lo recién leído y la vieja pasa a Descartados, sin preguntar.
+  async function replaceOld(it){try{const uk=urlKey(it.url||''),k=key(groupName(it));
+      const old=items.filter(i=>i!==it&&(i.status||'pending')==='pending'&&shopKey(i)===shopKey(it)&&((uk&&safeUrl(i.url)&&urlKey(i.url)===uk)||(isUnread(i)&&key(groupName(i))===k)));
+      if(!old.length)return false;
+      it.checkedAt=new Date().toISOString();// así fuseItems se queda con la nueva
+      for(const o of old){if(isUnread(o))o.notes='';await fuseItems(o,it);}
+      render();openProd(key(groupName(it)));setStatus(`Ya lo tenías de ${shopOf(it)}: lo he cambiado por lo recién leído (${eur(calc(it).total)}). La versión vieja está en Descartados.`);return true;}catch(e){return false;}}
+  async function afterShare(it){if(await replaceOld(it))return;try{const k=key(groupName(it));const same=items.filter(i=>i!==it&&(i.status||'pending')==='pending'&&key(groupName(i))===k);
       if(same.length){openProd(k);setStatus(same.some(o=>shopKey(o)===shopKey(it))?`Ya lo tenías de ${shopOf(it)}: arriba puedes fusionar las dos ofertas.`:`Añadido a «${groupName(it)}» como otra tienda: ya lo comparas con ${same.length} ${same.length===1?'oferta':'ofertas'}.`);return;}
       const m=items.find(i=>i!==it&&(i.status||'pending')==='pending'&&!isUnread(i)&&likely(it,i)&&!notSame().has(pairK(it,i)));
       if(m){openProd(k);setStatus(`Parece «${groupName(m)}» (${shopOf(m)}), que ya tenías. Al final de la ficha puedes vincularlo o decir que no es el mismo.`);}}catch(e){}}
