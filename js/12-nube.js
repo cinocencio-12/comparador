@@ -84,12 +84,12 @@
     if(changed){if(local)await putLocal('items',it);reRender();}
   }
   function listenMine(){
-    let first=true;
+    // Al entrar: lo que este aparato tiene y la nube no, se sube (antes se quedaba solo aquí y las listas no cuadraban).
+    // Se pregunta al servidor aparte: con caché, la escucha puede no volver a avisar si no hay cambios.
+    setTimeout(async()=>{try{const sn=await fs.collection('users').doc(me.uid).collection('items').get({source:'server'});const inCloud=new Set(sn.docs.map(d=>d.id));
+      const solo=items.filter(i=>!i._owner&&!inCloud.has(i.id));for(const it of solo){if(!it.updatedAt)it.updatedAt=Date.now();cloudApi.put(it);}
+      setTimeout(()=>syncDiag(inCloud,solo.length),3000);}catch(e){console.warn('reconciliar',e);}},2500);
     unsubs.push(fs.collection('users').doc(me.uid).collection('items').onSnapshot(async snap=>{
-      // Primera vez: lo que este aparato tiene y la nube no, se sube (antes se quedaba solo aquí y las listas no cuadraban).
-      if(first&&!snap.metadata.fromCache){first=false;const inCloud=new Set(snap.docs.map(d=>d.id));
-        const solo=items.filter(i=>!i._owner&&!inCloud.has(i.id));for(const it of solo){if(!it.updatedAt)it.updatedAt=Date.now();cloudApi.put(it);}
-        setTimeout(()=>syncDiag(inCloud,solo.length),4000);}
       for(const ch of snap.docChanges()){
         if(ch.doc.metadata.hasPendingWrites)continue;
         const d=ch.doc.data();d.id=ch.doc.id;
