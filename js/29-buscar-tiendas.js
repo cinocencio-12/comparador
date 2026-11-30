@@ -27,14 +27,16 @@ Usa solo precios y stock que veas en los resultados; si no los ves, pon null y "
   async function searchKnownShops(q,codes){
     if(!cfg.key)throw new Error('falta la clave de API (ponla en Ajustes)');
     const list=knownShops().slice(0,KS_MAX);if(!list.length)throw new Error('aún no tienes tiendas con enlace');
-    const body={model:cfg.model,max_tokens:3000,messages:[{role:'user',content:[{type:'text',text:KS_PROMPT(q,list,codes)}]}],
+    const body={model:cfg.model,max_tokens:4000,messages:[{role:'user',content:[{type:'text',text:KS_PROMPT(q,list,codes)}]}],
       tools:[{type:'web_search_20250305',name:'web_search',max_uses:8,allowed_domains:list.map(s=>s.host)}]};
     const headers={'content-type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers,body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok){const m=(j.error&&j.error.message)||('error '+r.status);throw new Error(r.status===401?'la clave de API no es válida':m);}
     const txt=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
-    const d=parseJSON(txt);const offs=(d&&Array.isArray(d.offers)?d.offers:Array.isArray(d)?d:[]);
+    const d=parseJSON(txt);let offs=(d&&Array.isArray(d.offers)?d.offers:Array.isArray(d)?d:[]);
+    // Si la respuesta llega cortada, rescata cada oferta completa
+    if(!offs.length)offs=(txt.match(/\{[^{}]*"url"[^{}]*\}/g)||[]).map(x=>{try{return JSON.parse(x);}catch(e){return null;}}).filter(Boolean);
     const hosts=new Set(list.map(s=>s.host));
     return ksClean(offs,hosts);}
   // Limpia lo que devuelve Claude: solo enlaces http(s) de tus tiendas, sin repetir, con el precio en €
@@ -46,25 +48,30 @@ Usa solo precios y stock que veas en los resultados; si no los ves, pon null y "
       .sort((a,b)=>{const sa=/agotad|sin stock|out of stock/i.test(a.avail),sb=/agotad|sin stock|out of stock/i.test(b.avail);if(sa!==sb)return sa?1:-1;return (a.eur||1e9)-(b.eur||1e9);});}
   const ksGoogle=q=>{const hs=knownShops().slice(0,KS_MAX).map(s=>'site:'+s.host);return 'https://www.google.com/search?q='+encodeURIComponent(q+' ('+hs.join(' OR ')+')');};
   // Hoja de resultados
-  let ksQ='',ksBusy=false,ksCodesNow=[];
-  function ksOpen(q,codes){ksQ=clean(q||'');ksCodesNow=codes||[];$('#ksQ').value=ksQ;$('#ksRes').innerHTML=`<p class="hint">Busca solo en tus ${knownShops().length} tiendas conocidas (las de los enlaces de tus artículos, sin las que no te envían).</p>`;
+  let ksQ='',ksBusy=false,ksCodesNow=[],ksKeyNow='';
+  function ksOpen(q,codes,k){ksQ=clean(q||'');ksCodesNow=codes||[];ksKeyNow=k||'';$('#ksQ').value=ksQ;$('#ksRes').innerHTML=`<p class="hint">Busca solo en tus ${knownShops().length} tiendas conocidas (las de los enlaces de tus artículos, sin las que no te envían).</p>`;
     $('#ksBg').hidden=$('#ksSheet').hidden=false;navEnsure&&navEnsure();if(ksQ)ksRun();else setTimeout(()=>$('#ksQ').focus(),50);}
   function ksClose(){$('#ksBg').hidden=$('#ksSheet').hidden=true;}
-  async function ksRun(){const q=clean($('#ksQ').value);if(!q||ksBusy)return;if(q!==ksQ)ksCodesNow=[];ksQ=q;ksBusy=true;const b=$('#ksGo');b.disabled=true;
+  async function ksRun(){const q=clean($('#ksQ').value);if(!q||ksBusy)return;if(q!==ksQ){ksCodesNow=[];ksKeyNow='';}ksQ=q;ksBusy=true;const b=$('#ksGo');b.disabled=true;
     $('#ksRes').innerHTML=`<p class="hint">Buscando «${esc(q)}»${ksCodesNow.length?' y los códigos '+esc(ksCodesNow.join(', ')):''} en tus tiendas, en español e inglés… (unos segundos)</p>`;
     try{const offs=await searchKnownShops(q,ksCodesNow);$('#ksRes').innerHTML=ksHtml(offs,q);}
     catch(e){$('#ksRes').innerHTML=`<p class="hint">No se pudo: ${esc(e.message||String(e))}</p><p><a class="btn small" href="${esc(ksGoogle(q))}" target="_blank" rel="noopener">Buscar en Google en mis tiendas ↗</a></p>`;}
     finally{ksBusy=false;b.disabled=false;}}
-  function ksHtml(offs,q){
+  // Lo que ya tienes en la ficha de ese producto entra en la lista (la búsqueda web no siempre lo encuentra)
+  function ksMine(found){if(!ksKeyNow)return found;const seen=new Set(found.map(o=>urlKey(o.url)));
+    const mine=items.filter(i=>key(groupName(i))===ksKeyNow&&(i.status||'pending')==='pending'&&num(i.price)>0&&safeUrl(i.url||'')&&!seen.has(urlKey(i.url)))
+      .map(i=>({shop:shopOf(i),product:fullName(i),price:num(i.price),cur:'EUR',eur:num(i.price),orig:0,avail:i.availability||'',url:safeUrl(i.url),host:ksHost(i.url),total:calc(i).total,mine:true}));
+    return [...found,...mine].sort((a,b)=>{const sa=/agotad|sin stock|out of stock/i.test(a.avail),sb=/agotad|sin stock|out of stock/i.test(b.avail);if(sa!==sb)return sa?1:-1;return (a.eur||1e9)-(b.eur||1e9);});}
+  function ksHtml(offs,q){offs=ksMine(offs);
     const g=`<p style="margin-top:10px"><a class="btn small" href="${esc(ksGoogle(q))}" target="_blank" rel="noopener">Ver también en Google ↗</a></p>`;
     if(!offs.length)return `<p class="hint">No lo he encontrado en tus tiendas.</p>`+g;
-    return `<p class="hint">${offs.length} ${offs.length===1?'tienda lo tiene':'resultados'} · precio sin portes, según lo que enseña la web (compruébalo al añadir).</p><div class="ksl">${offs.map(o=>{
-      const have=items.some(i=>i.url&&urlKey(i.url)===urlKey(o.url)&&i.status!=='discarded');
+    return `<p class="hint">${offs.length} ${offs.length===1?'resultado':'resultados'}, del más barato al más caro · precio sin portes (el primero es el más barato)${ksKeyNow?'; incluye las tiendas que ya tienes en esta ficha':''}.</p><div class="ksl">${offs.map((o,ix)=>{
+      const have=o.mine||items.some(i=>i.url&&urlKey(i.url)===urlKey(o.url)&&i.status!=='discarded');
       const out=/agotad|sin stock|out of stock/i.test(o.avail);
-      return `<div class="ksr${out?' out':''}"><div><b>${esc(o.shop)}</b> · ${esc(o.product)}<small>${o.price?`${o.cur==='EUR'?eur(o.price):esc(o.price+' '+o.cur)+(o.eur?' ≈ '+eur(o.eur):'')}`:'precio no visto'}${o.orig>o.price&&o.price?` <s>${o.cur==='EUR'?eur(o.orig):esc(o.orig+' '+o.cur)}</s>`:''}${o.avail?' · '+esc(o.avail):''}${o.match?' · encontrado por código':''}</small></div>
+      return `<div class="ksr${out?' out':''}${ix===0&&!out&&o.price?' best':''}"><div>${ix===0&&!out&&o.price?'<span class="chip good">★ el más barato</span> ':''}<b>${esc(o.shop)}</b> · ${esc(o.product)}<small>${o.price?`${o.cur==='EUR'?eur(o.price):esc(o.price+' '+o.cur)+(o.eur?' ≈ '+eur(o.eur):'')}`:'precio no visto'}${o.orig>o.price&&o.price?` <s>${o.cur==='EUR'?eur(o.orig):esc(o.orig+' '+o.cur)}</s>`:''}${o.avail?' · '+esc(o.avail):''}${o.match?' · encontrado por código':''}${o.mine?' · con portes '+eur(o.total):''}</small></div>
         <div class="ksa"><a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">Ver ↗</a>${have?'<span class="chip">ya en tu lista</span>':`<button class="btn small primary" type="button" data-ksadd="${esc(o.url)}">＋ Añadir</button>`}</div></div>`;}).join('')}</div>`+g;}
   document.addEventListener('click',async e=>{
-    const o=e.target.closest('[data-ksopen]');if(o){e.preventDefault();const k=o.dataset.kskey;const offs=k?items.filter(i=>key(groupName(i))===k):[];ksOpen(o.dataset.ksopen||(typeof flt!=='undefined'&&flt.q)||'',ksCodes(offs));return;}
+    const o=e.target.closest('[data-ksopen]');if(o){e.preventDefault();const k=o.dataset.kskey;const offs=k?items.filter(i=>key(groupName(i))===k):[];ksOpen(o.dataset.ksopen||(typeof flt!=='undefined'&&flt.q)||'',ksCodes(offs),k||'');return;}
     const a=e.target.closest('[data-ksadd]');if(a){a.disabled=true;a.textContent='Añadiendo…';try{await processShared([],a.dataset.ksadd);a.replaceWith(Object.assign(document.createElement('span'),{className:'chip',textContent:'añadido'}));}catch(err){a.disabled=false;a.textContent='＋ Añadir';}}
   });
   (()=>{const g=$('#ksGo');if(!g)return;g.addEventListener('click',ksRun);$('#ksQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ksRun();}});

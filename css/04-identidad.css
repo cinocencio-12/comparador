@@ -209,3 +209,4 @@ body.nav-home .hello{display:block}
 .samebox{margin:12px 0;padding:12px 14px;border-radius:16px;border:1.5px solid #f5a524;background:rgba(245,165,36,.10)}
 .samer{display:flex;gap:10px;margin-top:10px;align-items:flex-start}.samer img,.samer .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#fff;flex-shrink:0}
 .samer .t{flex:1;min-width:0}.samer small{display:block;opacity:.9}.samer .good{color:#3ddc97}.samer .pacts{margin-top:6px}
+.ksr.best{outline:2px solid #3ddc97}.chip.good{background:rgba(61,220,151,.18);color:#3ddc97}

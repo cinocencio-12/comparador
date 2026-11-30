@@ -1180,6 +1180,8 @@ async def p_buscar_tiendas(a):
     b = sent.get('body') or ''
     comprobar('173607' in b and '4952839173607' in b, 'desde la ficha no busca por código')
     comprobar('inglés' in b, 'no pide buscar en varios idiomas')
+    t = await a.pg.inner_text('#ksRes')
+    comprobar('el más barato' in t and t.index('el más barato') < t.index('Tienda Dos'), 'no marca el más barato')
 
 
 async def p_mismo_producto(a):
