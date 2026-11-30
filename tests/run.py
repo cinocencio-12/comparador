@@ -874,6 +874,13 @@ async def p_marcador_alternativa(a):
     comprobar(r == [0, 'alt', 27.19], f'la alternativa no se actualiza bien: {r}')
 
 
+async def p_version_ajustes(a):
+    """Ajustes enseña la versión de la app."""
+    await a.abrir(extra=EXTRA)
+    t = await a.pg.evaluate("document.getElementById('appVer').textContent")
+    comprobar(t.startswith('Versión 20'), f'no se ve la versión: {t}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)
