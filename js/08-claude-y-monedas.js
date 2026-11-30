@@ -293,7 +293,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     await processShared([],safeUrl(page.u)||'',page);
   }
   // Enlace sin «#», sin parámetros de campaña (utm_…, fbclid, gclid) y sin «/» final, para reconocer el mismo artículo.
-  function urlKey(u){try{const x=new URL(u);x.hash='';[...x.searchParams.keys()].filter(k=>/^(utm_|fbclid|gclid|mc_|ref$|srsltid)/i.test(k)).forEach(k=>x.searchParams.delete(k));
+  function urlKey(u){try{const x=new URL(u);x.hash='';[...x.searchParams.keys()].filter(k=>/^(utm_|fbclid|gclid|gbraid|wbraid|gad_|_gl$|_ga$|_ke$|msclkid|yclid|igshid|mkt_tok|mc_|ref$|srsltid)/i.test(k)).forEach(k=>x.searchParams.delete(k));
       return (x.hostname.replace(/^www\./,'')+x.pathname.replace(/\/+$/,'')+(x.search||'')).toLowerCase();}catch(e){return '';}}
   function sameUrlItem(u){const k=urlKey(u);if(!k)return null;
     return items.find(i=>(i.status||'pending')==='pending'&&!isUnread(i)&&safeUrl(i.url)&&urlKey(i.url)===k)||null;}

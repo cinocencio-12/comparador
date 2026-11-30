@@ -834,6 +834,13 @@ async def p_incompleto_viejo(a):
     comprobar(r == [False, True], f'la marca vieja de incompleto cuenta mal: {r}')
 
 
+async def p_urlkey_seguimiento(a):
+    """El mismo enlace con parámetros de seguimiento distintos (_gl de Google, gclid…) es el mismo artículo."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""[urlKey('https://www.anareus.cz/gb/x/19815-bls.html?_gl=1*abc*_ga*MTI'),urlKey('https://anareus.cz/gb/x/19815-bls.html'),urlKey('https://t.example/p?id=3&gclid=z&gad_source=1')]""")
+    comprobar(r[0] == r[1] and r[2] == 't.example/p?id=3', f'urlKey no limpia el seguimiento: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)
