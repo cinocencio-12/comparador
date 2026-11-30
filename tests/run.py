@@ -1048,6 +1048,29 @@ async def p_suenos(a):
     comprobar((await a.item('dream1-m132-gunfire'))['status'] == 'discarded', 'al recargar se recupera un sueño descartado')
 
 
+async def p_mis_cosas(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "store": "Tienda X"}
+    extra = [
+        {**base, "id": "mc1", "product": "Rifle Kar98K de prueba", "platform": "Kar98K", "url": "https://x.es/k", "price": 200, "category": "Rifles", "status": "bought", "boughtAt": "2026-11-27T10:00:00Z"},
+        {**base, "id": "mc2", "product": "Montura de visor de prueba", "compat": "Kar98K", "url": "https://x.es/m", "price": 45, "category": "Accesorios", "status": "pending", "prio": 1},
+        {**base, "id": "mc3", "product": "Vainas de prueba", "compat": "Kar98K", "url": "https://x.es/v", "price": 10, "category": "Accesorios", "status": "bought", "boughtAt": "2026-11-27T10:00:00Z"},
+        {**base, "id": "mc4", "product": "Bolas 0,30 de prueba", "url": "https://x.es/b", "price": 15, "category": "Munición", "status": "pending", "consumable": True},
+        {**base, "id": "mc5", "product": "Tees de golf de prueba", "url": "https://x.es/t", "price": 5, "category": "Golf", "status": "bought", "consumable": True, "boughtAt": "2026-11-01T10:00:00Z"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.click('#bnav [data-nav="buys"]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('#tab-gear:not([hidden])') == 1, 'falta la pestaña «Mis cosas» en Compras')
+    await a.pg.click('#tab-gear'); await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('#view')
+    comprobar('Rifle Kar98K de prueba' in t, 'el rifle comprado no sale en Mis cosas')
+    comprobar('Mejoras y accesorios por comprar' in t and 'Montura de visor de prueba' in t, 'la montura pendiente no sale como mejora del rifle')
+    comprobar('Ya los tienes' in t and 'Vainas de prueba' in t, 'las vainas compradas no salen como «ya los tienes»')
+    comprobar('Consumibles generales' in t and 'Bolas 0,30 de prueba' in t and 'Tees de golf de prueba' in t, 'faltan los consumibles generales')
+    await a.foto('mis_cosas')
+    await a.pg.click('[data-gearadd="mc1"]'); await a.pg.wait_for_timeout(400)
+    comprobar(await a.pg.input_value('#fCompat') == 'Kar98K', 'el editor no trae «Aplica a» de la cosa')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

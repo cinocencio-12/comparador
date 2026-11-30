@@ -37,3 +37,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `20-familias.js` | Familias de modelos (Luger P08, M4, MP5…): «Otras versiones de este modelo» en la ficha, con lo que cambia entre ellas. |
 | `19-portes-peso.js` | Tarifas de envío por tramos de peso y zona (ficha de la tienda), peso volumétrico, envío del pedido junto. |
 | `25-suenos.js` | Sueños imposibles (estado `dream`): Listas › Sueños, «Pasar a Sueños» / «Sacar de Sueños» en la ficha, y los sueños que dejó apuntados Claude (miniguns y lanzagranadas de tambor). |
+| `26-mis-cosas.js` | Compras › «Mis cosas»: lo comprado con sus mejoras y accesorios por comprar, los que ya tienes y sus consumibles; consumibles generales (gas, bolas, tees…) y Recompra. |

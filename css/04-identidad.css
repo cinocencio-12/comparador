@@ -192,3 +192,7 @@ body.nav-home .hello{display:block}
 .rvrow [data-open]{cursor:pointer}.rvrow .rvname[data-open]:hover{text-decoration:underline}
 .rvrow .rvpic{display:contents}.rvrow .rvweb{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rvrow a.rvweb{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+
+/* Mis cosas (26-mis-cosas.js) */
+.gear .cpt .chip{white-space:nowrap}
+.gear summary .ic .pic{width:44px;height:44px;border-radius:10px;object-fit:cover}
