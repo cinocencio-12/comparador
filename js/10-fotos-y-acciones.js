@@ -173,7 +173,7 @@
     const days=b?Math.floor((Date.now()-b.at)/864e5):null;
     el.innerHTML=b?`Última copia comprobada: ${new Date(b.at).toLocaleDateString('es-ES')} (${b.n} productos, ${b.f} fotos)${days>=14?' · <b style="color:var(--warn)">haz una nueva</b>':''}.`:`<b style="color:var(--warn)">Aún no has hecho ninguna copia de seguridad.</b> ${(()=>{try{return me}catch(e){return null}})()?'Tus productos también están en la nube con tu cuenta, pero conviene tener una copia propia.':'Sin cuenta, tus productos solo están en este móvil.'}`;}
   drawBackupInfo();
-  $('#keyDel').addEventListener('click',()=>{ls.set('apiKey','');$('#apiKey').value='';setStatus('Clave borrada de este móvil.');});
+  $('#keyDel').addEventListener('click',()=>{ls.set('apiKey','');$('#apiKey').value='';setStatus('Clave borrada de este aparato'+(me&&keyCloudOn()?' y de tu cuenta.':'.'));});
 
   $('#exportBtn').addEventListener('click',async()=>{
     setStatus('Preparando la copia…','busy');

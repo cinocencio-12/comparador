@@ -21,6 +21,11 @@ service cloud.firestore {
       }
     }
 
+    // Datos privados del dueño (p. ej. su clave de Anthropic): solo él los lee y escribe; nadie más, ni las personas con las que comparte.
+    match /users/{uid}/private/{doc} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
+
     // Reservas de regalos («Lo compro yo»).
     // - Solo puede reservar quien ve ese producto, y una sola persona por producto (no se puede pisar).
     // - La ven las mismas personas que ven el producto (viewers = copia de visibleTo comprobada al crear).

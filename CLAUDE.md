@@ -12,7 +12,7 @@
 
 ## Pendiente de revisar (pedido por Carlos, aún no hecho)
 1. Conservación de datos: la lista y las fotos viven en IndexedDB del móvil (y en Firestore si hay sesión). Antes de cualquier cambio de modelo de datos o rediseño grande: copia de seguridad comprobada y migración sin pérdida.
-2. Clave de API de Anthropic: se guarda solo en localStorage del dispositivo y se envía directamente a api.anthropic.com. Revisar riesgos antes de ampliar el uso compartido. Nunca poner claves reales en documentación, capturas ni en el repositorio.
+2. Clave de API de Anthropic: se guarda en localStorage del dispositivo y, si Carlos lo deja marcado, en su cuenta (`users/{uid}/private/keys`, solo el dueño); se envía directamente a api.anthropic.com. Revisar riesgos antes de ampliar el uso compartido. Nunca poner claves reales en documentación, capturas ni en el repositorio.
 
 ## Decisiones (16 nov 2026)
 - No se monta servidor para comprobar precios con la app cerrada: vale el funcionamiento actual (comprobación al abrir).
@@ -102,3 +102,4 @@
 - Leer en tanda (`js/23-tanda.js`): en Revisión › Errores, «Leer en tanda (N)» con los pendientes con enlace que bloquean o están sin leer (`batchNeeds`). Cola en localStorage `batchQ`; barra fija `#batchBar` (i/N, «Abrir siguiente», «Parar»); salta lo ya arreglado. En la app instalada abre la tienda en Chrome (`window.open`), en pestaña de Chrome en la misma. Prueba `tanda`.
 - Ofertas repetidas de una tienda (29 nov 2026): mismo enlace (`urlKey`) = mismo artículo, se fusionan solas al abrir (`autoFuseSameUrl`, se queda la más reciente). Si no, el aviso de la ficha (`fuseBoxHtml`) enseña foto, nombre y total de cada una, «Mismo enlace ✓ / Enlaces distintos», lo que cambia (`fuseDiff`: nombre, versión, color, talla, referencia, stock), «Ver 1 / Ver 2», «Fusionar» y «Son distintos» (`notSame` con clave `fuse:id|id`). Prueba `fusion_clara`.
 - Publicar: Carlos quiere que se suba sin preguntar cuando las pruebas están en verde.
+- Clave en la cuenta (30 nov 2026, decisión de Carlos: su Google tiene doble verificación): `js/24-clave-nube.js`, casilla «Guardarla en mi cuenta» (localStorage `keyCloud`, por defecto sí). Al entrar, si el aparato no tiene clave la baja; guardar/quitar en Ajustes la sube/borra. Va a `users/{uid}/private/keys` (regla nueva en `firestore.rules`, hay que publicarla en Firebase); nunca a `profiles` ni a la copia de seguridad. Prueba `clave_nube`.

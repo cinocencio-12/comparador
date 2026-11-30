@@ -792,6 +792,25 @@ async def p_fusion_clara(a):
     comprobar(await a.n('.fusebox') == 0, '«Son distintos» debería quitar el aviso')
 
 
+async def p_clave_nube(a):
+    """Clave de API en tu cuenta: un aparato sin clave la baja; guardarla la sube; quitarla la borra. Nunca en el perfil."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const store={};
+      const doc=p=>({get:async()=>({exists:p in store,data:()=>store[p]}),set:async v=>{store[p]=v},delete:async()=>{delete store[p]}});
+      fs={doc};me={uid:'u1'};store['users/u1/private/keys']={anthropic:'clave-de-prueba-1'};
+      localStorage.removeItem('apiKey');localStorage.removeItem('keyCloud');
+      await keyCloudSync();const bajada=cfg.key;
+      localStorage.setItem('apiKey','clave-de-prueba-2');await keyCloudSave(cfg.key);const subida=store['users/u1/private/keys'].anthropic;
+      await keyCloudSave('');const borrada=!('users/u1/private/keys' in store);
+      ls.set('keyCloud','0');localStorage.removeItem('apiKey');store['users/u1/private/keys']={anthropic:'x'};await keyCloudSync();const apagada=cfg.key;
+      me=null;fs=null;localStorage.removeItem('apiKey');localStorage.removeItem('keyCloud');
+      return [bajada,subida,borrada,apagada,Object.keys(store)];}""")
+    comprobar(r[:4] == ['clave-de-prueba-1', 'clave-de-prueba-2', True, ''], f'la clave no se sincroniza bien: {r}')
+    comprobar(all(k.startswith('users/u1/private/') for k in r[4]), f'la clave no debe ir a otro sitio: {r[4]}')
+    reglas = open('firestore.rules', encoding='utf-8').read()
+    comprobar('match /users/{uid}/private/{doc}' in reglas and 'request.auth.uid == uid' in reglas, 'falta la regla de users/{uid}/private')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

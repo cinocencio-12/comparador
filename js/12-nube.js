@@ -257,6 +257,7 @@
     if(owner&&owner!==me.uid){items=[];for(const i of await getAll('items'))await delLocal('items',i.id);shops={};shopsSaveLocal();}
     else if(!owner){for(const it of items){if(!it.updatedAt)it.updatedAt=Date.now();cloudApi.put(it);}} // primera vez: sube lo que había en este dispositivo
     ls.set('cloudOwner',me.uid);
+    if(typeof keyCloudSync==='function')keyCloudSync();
     try{const p=await fs.collection('profiles').doc(me.uid).get();profile=p.exists?{contacts:[],defShare:[],...p.data()}:{contacts:[],defShare:[]};
       if(!p.exists)await saveProfile();
       // Fichas de tiendas: se mezclan (gana lo más reciente) y se sube lo que solo estaba en este dispositivo.
