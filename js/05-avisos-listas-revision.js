@@ -36,7 +36,7 @@
     const people=allPeople();
     return `<div class="pf"><h2>Mis listas</h2><div class="psub">Deseos, regalos y lo compartido</div>
       <div class="lgroup">${card('data-list="me"',cov(mine,'deseos',svgI('me')),'Mis deseos',`${mine.length} ${mine.length===1?'producto':'productos'}${mine.some(x=>prioN(x.i)>=7)?' · '+mine.filter(x=>prioN(x.i)>=7).length+' con prioridad 7–9':''}`,eur(mine.reduce((a,b)=>a+b.t,0)))}
-      ${card('data-list="buy"',cov([],'comprar',svgI('bag')),'Listo para comprar','Lo más barato de cada cosa, por tienda','')}</div>
+      ${card('data-list="buy"',cov([],'comprar',svgI('bag')),'Listo para comprar','Lo más barato de cada cosa, por tienda','')}${(()=>{const d=typeof dreamGroups==='function'?dreamGroups():[];return card('data-list="dreams"',cov(d.map(g=>g.offers[0]),'suenos',svgI('spark')),'Sueños imposibles',d.length?`${d.length} ${d.length===1?'sueño':'sueños'} · lo que me encantaría tener`:'Lo que me encantaría tener… aunque dudo que lo compre','');})()}</div>
       <h3 class="lh">Regalos</h3><div class="lgroup">${people.map(p=>{const l=bestOfGroups(P.filter(i=>peopleList(i).some(x=>norm(x)===norm(p))));const b=num(bud[norm(p)]);const t=l.reduce((a,c)=>a+c.t,0);
         return card(`data-list="p" data-p="${esc(p)}"`,cov(l,p,'🎁'),`Para ${esc(p)}`,`${l.length} ${l.length===1?'idea':'ideas'}${b?` · presupuesto ${eur(b)}`:''}`,eur(t));}).join('')||'<p class="hint">Aún no hay regalos.</p>'}
       <form class="newlist" id="newList"><input id="newListName" placeholder="Nueva lista de regalos: nombre de la persona" aria-label="Nombre de la persona"><button class="btn small primary" type="submit">+ Nueva lista</button></form></div>
@@ -47,6 +47,7 @@
   document.addEventListener('click',e=>{const c=e.target.closest('[data-list]');if(!c)return;const k=c.dataset.list;listHome=false;
     if(k==='me'){navTab='explore';tab='compare';flt.person=ME;allMode=true;}
     else if(k==='buy'){tab='buy';}
+    else if(k==='dreams'){tab='dreams';}
     else{tab='gifts';flt.person=c.dataset.p;}
     render();window.scrollTo({top:0});setTimeout(navEnsure,0);});
   document.addEventListener('submit',e=>{if(e.target.id!=='newList')return;e.preventDefault();const n=clean($('#newListName').value);if(!n)return;openForm(null);F('fPeople').value=n;drawAllChips();const d=F('fPeople').closest('details.fsec');if(d)d.open=true;setStatus(`Añade el primer regalo para ${n} y guarda: su lista aparecerá en Listas.`);});

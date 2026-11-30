@@ -1009,6 +1009,45 @@ async def p_costes(a):
     comprobar('1 lectura' in t and '≈' in t, f'Ajustes no enseña el gasto de Claude: {t[:120]}')
 
 
+async def p_suenos(a):
+    extra = [
+        {"id": "sx1", "product": "Minigun M134 de prueba", "store": "Tienda X", "url": "https://x.es/m", "price": 999, "shipping": 0, "discount": 0, "discountType": "eur", "category": "Ametralladoras", "status": "pending", "images": []},
+        {"id": "sx2", "product": "Granada de 40 mm para MGL", "store": "Tienda X", "url": "https://x.es/g", "price": 20, "shipping": 0, "discount": 0, "discountType": "eur", "category": "Munición", "status": "pending", "images": []},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.wait_for_timeout(800)
+    n = await a.pg.evaluate("items.filter(i=>i.status==='dream').length")
+    comprobar(n >= 19, f'no se han añadido los sueños: {n}')
+    comprobar((await a.item('sx1'))['status'] == 'dream', 'la minigun que ya tenía apuntada no pasa a Sueños')
+    comprobar((await a.item('sx2'))['status'] == 'pending', 'una granada (accesorio) no debe ir a Sueños')
+    cz = await a.item('dream1-m134-airsoftshopcz')
+    comprobar(cz['orig']['currency'] == 'CZK' and 1500 < cz['price'] < 4000, f'el precio en coronas no se convierte: {cz.get("price")}')
+    pend = await a.pg.evaluate("groups('pending').some(g=>/M134-A2|ICS MGL/.test(g.name))")
+    comprobar(not pend, 'los sueños no deben salir como pendientes')
+    # Listas › Sueños
+    await a.pg.click('#bnav [data-nav="lists"]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('[data-list="dreams"]') == 1, 'falta la tarjeta Sueños en Listas')
+    await a.pg.click('[data-list="dreams"]'); await a.pg.wait_for_timeout(300)
+    filas = await a.n('.dreamrow')
+    comprobar(filas >= 6, f'la pestaña Sueños enseña {filas} filas')
+    await a.foto('suenos')
+    # Sacar uno: vuelve a la lista
+    k = await a.pg.evaluate("key('Minigun Classic Army M133 Mini Vulcan')")
+    await a.pg.click(f'[data-dreamk="{k}"][data-dto="pending"]'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('dream1-m133-evike'))['status'] == 'pending', '«¡Lo quiero de verdad!» no lo devuelve a la lista')
+    # Ficha: pasar a Sueños otra vez
+    await a.pg.evaluate(f"openProd('{k}')"); await a.pg.wait_for_timeout(300)
+    await a.pg.click(f'#view [data-dreamk="{k}"][data-dto="dream"]'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('dream1-m133-evike'))['status'] == 'dream', 'la ficha no lo pasa a Sueños')
+    comprobar(await a.n(f'#view [data-dreamk="{k}"][data-dto="pending"]') == 1, 'la ficha no ofrece «Sacar de Sueños»')
+    # Solo una vez: al recargar no se duplica ni se vuelve a añadir lo borrado
+    await a.pg.evaluate("(async()=>{const it=items.find(i=>i.id==='dream1-m132-gunfire');it.status='discarded';await put('items',it);})()")
+    await a.pg.reload(); await a.pg.wait_for_timeout(1500)
+    n2 = await a.pg.evaluate("items.filter(i=>i.id.startsWith('dream1-')).length")
+    comprobar(n2 == 18, f'al recargar hay {n2} sueños con id fijo (deberían seguir siendo 18)')
+    comprobar((await a.item('dream1-m132-gunfire'))['status'] == 'discarded', 'al recargar se recupera un sueño descartado')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
