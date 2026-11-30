@@ -40,3 +40,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `26-mis-cosas.js` | Compras › «Mis cosas»: lo comprado con sus mejoras y accesorios por comprar, los que ya tienes y sus consumibles; consumibles generales (gas, bolas, tees…) y Recompra. |
 | `27-buscar-todo.js` | Casillas «Incluir comprados y alternativas» e «Incluir descartados»: al buscar o filtrar en Explorar salen también debajo. |
 | `28-directorio.js` | Directorio de tiendas por temas (airsoft, golf, huerto…) en «Tiendas»; campo «Temas» en la ficha de la tienda; tiendas y primeros artículos de golf apuntados por Claude. |
+| `29-buscar-tiendas.js` | «🔎 Buscar en mis tiendas»: busca un producto solo en las tiendas conocidas (búsqueda web de Claude limitada a sus dominios), con precio, stock, «Ver» y «＋ Añadir»; y la misma búsqueda en Google. |

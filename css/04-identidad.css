@@ -199,3 +199,9 @@ body.nav-home .hello{display:block}
 .incl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92em}
 .incl label{display:flex;align-items:center;gap:6px}
 .incres{margin-top:14px}
+/* Buscar en mis tiendas (29-buscar-tiendas.js) */
+.ksq{display:flex;gap:8px;margin:4px 0 10px}.ksq input{flex:1;min-width:0;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;font:inherit}
+.ksl{display:flex;flex-direction:column;gap:8px}
+.ksr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--card,rgba(255,255,255,.04))}
+.ksr small{display:block;opacity:.85;margin-top:2px}.ksr.out{opacity:.6}.ksa{display:flex;gap:6px;flex-shrink:0;align-items:center}
+.ksbar{margin:10px 2px}

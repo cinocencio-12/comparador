@@ -1138,6 +1138,42 @@ async def p_directorio(a):
     comprobar((await a.pg.evaluate("shopRecK('decathlon').topics")) == 'Golf, Huerto', 'no se guardan los temas elegidos')
 
 
+async def p_buscar_tiendas(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Cargadores"}
+    extra = [
+        {**base, "id": "ks1", "product": "Cargador Zorblax G23 pendiente", "store": "Tienda Uno", "url": "https://tiendauno.es/cargador-g23", "price": 22, "status": "pending"},
+        {**base, "id": "ks2", "product": "Pistola Zorblax", "store": "Tienda Dos", "url": "https://www.tiendados.com/pistola", "price": 90, "status": "bought", "category": "Pistolas"},
+    ]
+    sent = {}
+    offers = {"offers": [
+        {"shop": "Tienda Dos", "product": "Cargador Zorblax G23", "price": 19.5, "currency": "EUR", "orig": 24, "availability": "En stock", "url": "https://www.tiendados.com/cargador-g23"},
+        {"shop": "Tienda Uno", "product": "Cargador Zorblax G23", "price": 22, "currency": "EUR", "availability": "Agotado", "url": "https://tiendauno.es/cargador-g23"},
+        {"shop": "Ajena", "product": "Cargador pirata", "price": 5, "currency": "EUR", "url": "https://ajena.com/x"},
+        {"shop": "Mala", "product": "Truco <img src=x onerror=alert(1)>", "price": 1, "currency": "EUR", "url": "javascript:alert(1)"},
+    ]}
+    async def fake(route):
+        sent['body'] = route.request.post_data
+        await route.fulfill(status=200, content_type='application/json', body=json.dumps({"content": [{"type": "text", "text": json.dumps(offers)}]}))
+    await a.abrir(extra=extra)
+    await a.pg.route('https://api.anthropic.com/**', fake)
+    await a.pg.evaluate("localStorage.setItem('apiKey','clave-de-prueba');cfg.key='clave-de-prueba'")
+    await a.pg.click('#bnav [data-nav="explore"]'); await a.pg.wait_for_timeout(300)
+    await a.pg.fill('#q', 'cargador g23'); await a.pg.wait_for_timeout(500)
+    comprobar(await a.n('[data-ksopen]') >= 1, 'no sale «Buscar en mis tiendas» al buscar')
+    await a.pg.click('.ksbar [data-ksopen]'); await a.pg.wait_for_timeout(900)
+    body = json.loads(sent.get('body') or '{}')
+    tool = (body.get('tools') or [{}])[0]
+    comprobar(tool.get('type', '').startswith('web_search') and set(tool.get('allowed_domains', [])) >= {'tiendauno.es', 'tiendados.com'}, f'no busca solo en mis tiendas: {tool}')
+    comprobar('cargador g23' in json.dumps(body), 'no busca lo escrito')
+    t = await a.pg.inner_text('#ksRes')
+    comprobar('Tienda Dos' in t and '19,50' in t, f'no enseña el resultado de la tienda: {t}')
+    comprobar('pirata' not in t and 'Truco' not in t, 'enseña tiendas que no son mías o enlaces no válidos')
+    comprobar(t.index('Tienda Dos') < t.index('Tienda Uno'), 'lo agotado debe ir después')
+    comprobar('ya en tu lista' in t, 'no marca lo que ya tengo')
+    await a.foto('buscar_tiendas')
+    comprobar(await a.n('#ksRes [data-ksadd]') == 1, 'falta el botón Añadir')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
