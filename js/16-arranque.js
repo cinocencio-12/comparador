@@ -3,13 +3,13 @@
   // ---------- arranque ----------
   (async()=>{
     // Versión nueva: al arrancar se actualiza sola; si estás usando la app, aviso con botón «Actualizar».
-    const APP_V='2026-11-30h';
+    const APP_V='2026-11-30i';
     async function hardUpdate(v){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{});}catch(e){}
       try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}}catch(e){}
       location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now()));}
     function showUpdate(v,stuck){const b=$('#updBar');$('#updTxt').textContent=stuck?'No se ha podido cargar la versión nueva sola.':'Hay una versión nueva de la app.';b.hidden=false;
       $('#updBtn').onclick=()=>{$('#updBtn').disabled=true;$('#updBtn').textContent='Actualizando…';hardUpdate(v);};$('#updLater').onclick=()=>{b.hidden=true;sessionStorage.setItem('updLater',v);};}
-    {const e=document.getElementById('appVer');if(e)e.textContent='Versión '+APP_V;}
+    window.APP_V=APP_V;{const e=document.getElementById('appVer');if(e)e.textContent='Versión '+APP_V;}
     async function checkVersion(boot){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===APP_V)return;
       const tried=sessionStorage.getItem('reloadedFor')===v;const busy=!$('#form').hidden||!$('#shareSheet').hidden||!$('#linkSheet').hidden;
       if(boot&&!tried&&!busy){sessionStorage.setItem('reloadedFor',v);hardUpdate(v);return;}

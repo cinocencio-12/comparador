@@ -881,6 +881,15 @@ async def p_version_ajustes(a):
     comprobar(t.startswith('Versión 20'), f'no se ve la versión: {t}')
 
 
+async def p_diag_sync(a):
+    """Diagnóstico de sincronización: guarda versión, nº de artículos y los que solo están en este aparato."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const store={};fs={doc:p=>({set:async v=>{store[p]=v}})};me={uid:'u1'};
+      const inCloud=new Set(items.slice(1).map(i=>i.id));await syncDiag(inCloud,1);const k=Object.keys(store)[0];const d=store[k];me=null;fs=null;
+      return [k.startsWith('users/u1/private/diag_'),d.items===items.length,d.soloAqui.length,!!d.ver,typeof d.rev.missing];}""")
+    comprobar(r == [True, True, 1, True, 'number'], f'diagnóstico mal: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

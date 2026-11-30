@@ -84,7 +84,12 @@
     if(changed){if(local)await putLocal('items',it);reRender();}
   }
   function listenMine(){
+    let first=true;
     unsubs.push(fs.collection('users').doc(me.uid).collection('items').onSnapshot(async snap=>{
+      // Primera vez: lo que este aparato tiene y la nube no, se sube (antes se quedaba solo aquí y las listas no cuadraban).
+      if(first&&!snap.metadata.fromCache){first=false;const inCloud=new Set(snap.docs.map(d=>d.id));
+        const solo=items.filter(i=>!i._owner&&!inCloud.has(i.id));for(const it of solo){if(!it.updatedAt)it.updatedAt=Date.now();cloudApi.put(it);}
+        setTimeout(()=>syncDiag(inCloud,solo.length),4000);}
       for(const ch of snap.docChanges()){
         if(ch.doc.metadata.hasPendingWrites)continue;
         const d=ch.doc.data();d.id=ch.doc.id;
@@ -99,6 +104,12 @@
       reRender();
     },e=>setSync('☁ Error de sincronización: '+e.message)));
   }
+  // Diagnóstico: cada aparato deja en tu cuenta (parte privada) un resumen de lo que tiene, para comparar móvil y ordenador.
+  async function syncDiag(inCloud,subidos){try{const st={};items.forEach(i=>{const k=i.status||'pending';st[k]=(st[k]||0)+1;});
+      const rev=typeof revData==='function'?Object.fromEntries(revData().map(r=>[r.k,r.list.length])):{};
+      const dev=(navigator.userAgent.match(/Android|iPhone|iPad|Windows|Mac/)||['otro'])[0]+(matchMedia('(display-mode: standalone)').matches?'-app':'-web');
+      await fs.doc(`users/${me.uid}/private/diag_${dev}`).set({at:Date.now(),ver:window.APP_V||'',items:items.length,cloud:inCloud.size,subidos,st,rev,
+        soloAqui:items.filter(i=>!inCloud.has(i.id)).slice(0,60).map(i=>i.id),cats:[...new Set(items.map(i=>i.category||''))]});}catch(e){console.warn('diag',e);}}
   // Lo que otros comparten conmigo (solo lectura).
   function listenShared(){
     if(!me.email)return;
