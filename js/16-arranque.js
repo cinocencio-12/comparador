@@ -29,7 +29,7 @@
     await importFromHash();
     batchBar();
     autoFuseSameUrl().then(n=>{if(n){render();setStatus(`He juntado ${n} ${n===1?'oferta repetida':'ofertas repetidas'} (misma tienda y mismo enlace). Las viejas están en Descartados.`);}}).catch(()=>{});
-    if(typeof seedDreams==='function'){const nd=await seedDreams().catch(()=>0);if(nd){render();setStatus(`✨ ${nd} ${nd===1?'cosa':'cosas'} en Sueños imposibles (Listas › Sueños).`);}}
+    if(typeof seedDreams==='function'){const nd=await seedDreams().catch(()=>0);await patchDreams().catch(()=>0);if(nd){render();setStatus(`✨ ${nd} ${nd===1?'cosa':'cosas'} en Sueños imposibles (Listas › Sueños).`);}}
     await scanPhotos();render();
     fixPhantomDiscounts().catch(()=>{}).finally(()=>autoRegroup().finally(()=>autoWatch()));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainInbox();});

@@ -1095,6 +1095,16 @@ async def p_buscar_todo(a):
     await a.foto('buscar_todo')
     await a.pg.reload(); await a.pg.wait_for_timeout(1200)
     comprobar(await a.pg.evaluate("document.querySelector('#inclOwned').checked&&document.querySelector('#inclDisc').checked"), 'las casillas no se recuerdan')
+async def p_suenos_fotos(a):
+    viejo = {"id": "dream1-m133-gunfire", "product": "Réplica del cañón M133 Mini Vulcan", "store": "Gunfire", "url": "https://gunfire.com/es/products/replica-del-canon-m133-mini-vulcan-1152231698.html", "price": 0, "shipping": 0, "discount": 0, "discountType": "eur", "category": "Ametralladoras", "group": "Minigun Classic Army M133 Mini Vulcan", "status": "dream", "dreamAt": "2026-11-30T16:50:00Z", "images": []}
+    await a.abrir(extra=[viejo])
+    await a.pg.wait_for_timeout(800)
+    it = await a.item('dream1-m133-gunfire')
+    comprobar(len(it.get('images') or []) == 1 and abs(it['price'] - 1512.5) < 0.01, f'el sueño sembrado sin foto no se completa: {it.get("images")} {it.get("price")}')
+    nuevo = await a.item('dream1-m134-airsoftshopcz')
+    comprobar(len(nuevo.get('images') or []) == 1, 'los sueños nuevos no traen foto')
+    sin = await a.pg.evaluate("items.filter(i=>i.id.startsWith('dream1-')&&!(i.images||[]).length).map(i=>i.id)")
+    comprobar(sin == ['dream1-mgl-suministros'], f'sueños sin foto: {sin}')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
