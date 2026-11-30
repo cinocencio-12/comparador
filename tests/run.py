@@ -42,7 +42,7 @@ class App:
         pg = self.pg
         await pg.goto(self.base + '/index.html'); await pg.wait_for_timeout(600)
         await pg.evaluate("""async(items)=>{await new Promise(res=>{const r=indexedDB.open('comparador',1);r.onsuccess=()=>{const t=r.result.transaction('items','readwrite');t.objectStore('items').clear();items.forEach(i=>t.objectStore('items').put(i));t.oncomplete=res;};});}""", DATOS + list(extra))
-        await pg.evaluate(f"localStorage.clear();localStorage.setItem('pref_theme','{tema}')")
+        await pg.evaluate(f"localStorage.clear();localStorage.setItem('pref_theme','{tema}');localStorage.setItem('seed_shopsgolf1','pruebas')")
         await pg.reload(); await pg.wait_for_timeout(1500)
         await pg.evaluate("for(const id of ['settings','authBar','status']){const e=document.getElementById(id);if(e)e.hidden=true;}")
 
@@ -435,7 +435,7 @@ async def p_tiendas(a):
       {id:'td3',product:'Propio',store:'iGUN Airsoft',price:30,shipping:3,status:'pending',images:[],category:'Vainas'});render();}""")
     comprobar(await a.pg.evaluate("missingList(items.find(i=>i.id==='td2')).some(m=>m[0]==='envío')"), 'sin ficha debería faltar el envío')
     await a.pg.click('[data-nav=explore]'); await a.pg.wait_for_timeout(200); await a.pg.click('#tab-shops'); await a.pg.wait_for_timeout(300)
-    await a.pg.click('[data-shopcard=igunairsoft]'); await a.pg.wait_for_timeout(200)
+    await a.pg.click('article.product [data-shopcard=igunairsoft]'); await a.pg.wait_for_timeout(200)
     await a.pg.fill('#td_shipping', '5,95'); await a.pg.fill('#td_freeFrom', '150'); await a.pg.fill('#td_phone', '600 000 000')
     await a.pg.select_option('#td_rating', '5'); await a.pg.fill('#td_people', 'Toni, el de las Luger')
     await a.foto('tienda-ficha')
@@ -454,7 +454,7 @@ async def p_tiendas(a):
     comprobar(r == [True, True], f'país de la tienda o «sí envía» mal: {r}')
     # Nueva tienda sin artículos sale en «Otras tiendas guardadas»
     await a.pg.evaluate("()=>{shopSave('tiendanueva',{name:'Tienda Nueva',rating:'4'});render();}"); await a.pg.wait_for_timeout(200)
-    comprobar(await a.n('[data-shopcard=tiendanueva]') == 1, 'una tienda sin artículos no aparece en Tiendas')
+    comprobar(await a.n('article.product [data-shopcard=tiendanueva]') == 1, 'una tienda sin artículos no aparece en Tiendas')
 
 
 async def p_tiendas_sugerencias(a):
@@ -1105,6 +1105,37 @@ async def p_suenos_fotos(a):
     comprobar(len(nuevo.get('images') or []) == 1, 'los sueños nuevos no traen foto')
     sin = await a.pg.evaluate("items.filter(i=>i.id.startsWith('dream1-')&&!(i.images||[]).length).map(i=>i.id)")
     comprobar(sin == ['dream1-mgl-suministros'], f'sueños sin foto: {sin}')
+
+
+async def p_directorio(a):
+    await a.abrir()
+    await a.pg.evaluate("(async()=>{localStorage.removeItem('seed_shopsgolf1');await seedShopsGolf();render();})()")
+    await a.pg.wait_for_timeout(800)
+    dec = await a.pg.evaluate("shopRecK('decathlon')")
+    comprobar(dec and dec.get('topics') == 'Golf', f'Decathlon no queda en Golf: {dec}')
+    for gid in ('golf1-bolas-inesis-distance-100', 'golf1-red-practica-inesis'):
+        it = await a.item(gid)
+        comprobar(it and it['status'] == 'pending' and it['category'] == 'Golf' and len(it['images']) == 1, f'falta el artículo de golf {gid}')
+    # Una ficha que ya existe no se pisa: solo se le añaden temas
+    await a.pg.evaluate("(async()=>{await shopSave('airsoftpro',{notes:'mi nota',topics:'Radio'});localStorage.removeItem('seed_shopsgolf1');await seedShopsGolf();})()")
+    await a.pg.wait_for_timeout(300)
+    ap = await a.pg.evaluate("shopRecK('airsoftpro')")
+    comprobar(ap['notes'] == 'mi nota' and 'Radio' in ap['topics'] and 'Airsoft' in ap['topics'], f'se pisa la ficha de la tienda: {ap}')
+    n = await a.pg.evaluate("items.filter(i=>i.id.startsWith('golf1-')).length")
+    comprobar(n == 2, f'los de golf se duplican: {n}')
+    # Directorio en Tiendas
+    await a.pg.click('#bnav [data-nav="explore"]'); await a.pg.wait_for_timeout(200)
+    await a.pg.click('#tab-shops'); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("document.getElementById('dirBox').open=true")
+    t = await a.pg.inner_text('#dirBox')
+    comprobar('Golf' in t and 'Decathlon' in t and 'Airsoft' in t, f'el directorio no enseña los temas: {t[:200]}')
+    await a.foto('directorio')
+    await a.pg.click('[data-shopcard="decathlon"]'); await a.pg.wait_for_timeout(300)
+    v = await a.pg.input_value('#td_topics')
+    comprobar(v == 'Golf', f'la ficha no enseña los temas: {v}')
+    await a.pg.click('[data-addtopic="Huerto"]')
+    await a.pg.click('#tdSave'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.pg.evaluate("shopRecK('decathlon').topics")) == 'Golf, Huerto', 'no se guardan los temas elegidos')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

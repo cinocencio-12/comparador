@@ -227,7 +227,8 @@
   // Pendientes agrupados por tienda: lo que pedirías en cada web, con un solo envío por pedido.
   function renderShops(){
     const pend=items.filter(i=>(i.status||'pending')==='pending'&&matches(i));
-    if(!pend.length)return `<div class="empty">${(flt.q||flt.cat||flt.plat||flt.shop||flt.tag)?'Nada coincide con la búsqueda o los filtros.':'No tienes nada pendiente.'}</div>${shopsOthers(new Set())}`;
+    const dirH=typeof dirHtml==='function'?dirHtml():'';
+    if(!pend.length)return dirH+`<div class="empty">${(flt.q||flt.cat||flt.plat||flt.shop||flt.tag)?'Nada coincide con la búsqueda o los filtros.':'No tienes nada pendiente.'}</div>${shopsOthers(new Set())}`;
     // ¿Es esta la oferta más barata de su producto?
     const best=new Map(),cnt=new Map();items.filter(i=>(i.status||'pending')==='pending'&&canBuy(i)).forEach(i=>{const k=key(groupName(i)),t=calc(i).after;cnt.set(k,(cnt.get(k)||0)+1);if(!best.has(k)||t<best.get(k))best.set(k,t);});
     const map=new Map();pend.forEach(i=>{const k=shopKey(i);if(!map.has(k))map.set(k,{k,name:(shopRecK(k)||{}).name||shopOf(i),list:[]});map.get(k).list.push(i);});
@@ -241,7 +242,7 @@
       return{...sh,sub,ship,free,shipNow,imp,impTxt,total:sub+shipNow+imp};
     }).sort((a,b)=>b.list.length-a.list.length||a.name.localeCompare(b.name,'es'));
     const nSug=sugCount();
-    return `${nSug?`<div class="notes" style="margin-bottom:10px"><b>${nSug} ${nSug===1?'tienda tiene':'tiendas tienen'} datos comunes</b> que puedes aplicar a los artículos a los que les faltan: míralos en el recuadro de cada tienda.</div>`:''}<div class="list">${shops.map(sh=>{
+    return dirH+`${nSug?`<div class="notes" style="margin-bottom:10px"><b>${nSug} ${nSug===1?'tienda tiene':'tiendas tienen'} datos comunes</b> que puedes aplicar a los artículos a los que les faltan: míralos en el recuadro de cada tienda.</div>`:''}<div class="list">${shops.map(sh=>{
       const url=sh.list.map(i=>safeUrl(i.url)).find(Boolean);
       let shipTxt=sh.shipNow===0?(sh.ship>0||sh.free>0?'Envío gratis':'Envío: sin dato'):`Envío ${eur(sh.shipNow)}`;
       const left=sh.free>0&&sh.sub<sh.free?`<div class="notes">Te faltan <b>${eur(sh.free-sh.sub)}</b> para el envío gratis (desde ${eur(sh.free)}).</div>`:'';

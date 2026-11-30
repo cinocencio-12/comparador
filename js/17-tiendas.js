@@ -21,10 +21,10 @@
   const hasShipInfo=it=>(num(it.shipping)>0&&!shipGuessed(it))||(()=>{const t=tableOf(it);return !!t&&!t.over;})()||num(it.freeFrom)>0||/gratis|free/i.test(it.notes||'')||(()=>{const s=shopRec(it);return !!s&&((s.shipMode!=='weight'&&num(s.shipping)>0)||num(s.freeFrom)>0||s.freeAlways==='1');})();
   const vatExclOf=it=>!!it.vatExcl||(()=>{const s=shopRec(it);return !!s&&s.vat==='no';})();
 
-  const SHOP_COUNTRIES=[['ES','España'],['PT','Portugal'],['FR','Francia'],['DE','Alemania'],['IT','Italia'],['NL','Países Bajos'],['BE','Bélgica'],['AT','Austria'],['PL','Polonia'],['CZ','Chequia'],['IE','Irlanda'],
+  const SHOP_COUNTRIES=[['ES','España'],['PT','Portugal'],['FR','Francia'],['DE','Alemania'],['IT','Italia'],['NL','Países Bajos'],['BE','Bélgica'],['AT','Austria'],['PL','Polonia'],['CZ','Chequia'],['SK','Eslovaquia'],['IE','Irlanda'],
     ['GB','Reino Unido'],['CH','Suiza'],['US','Estados Unidos'],['CA','Canadá'],['TW','Taiwán'],['HK','Hong Kong'],['CN','China'],['JP','Japón'],['KR','Corea del Sur'],['SG','Singapur'],['AU','Australia']];
   const PAYS=['Tarjeta','PayPal','Bizum','Transferencia','Contra reembolso','Financiación','Google Pay / Apple Pay'];
-  const SHOP_FIELDS=['name','url','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','tareKg','volDiv','anniv','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
+  const SHOP_FIELDS=['name','url','topics','country','ships','vat','shipMode','shipping','freeFrom','freeAlways','minOrder','tareKg','volDiv','anniv','code','days','pickup','payment','rating','address','phone','email','whatsapp','support','people','notes'];
 
   function shopsSaveLocal(){try{localStorage.setItem('shops',JSON.stringify(shops));}catch(e){}}
   async function shopSave(k,patch){if(!k)return;const rec={...(shops[k]||{}),...patch,updatedAt:Date.now()};delete rec.deleted;shops[k]=rec;shopsSaveLocal();
@@ -59,6 +59,7 @@
       <div class="fg">
       <div class="f c3"><label for="td_name">Nombre</label><input id="td_name" value="${esc(v('name'))}"></div>
       <div class="f c3"><label for="td_url">Web</label><input id="td_url" inputmode="url" value="${esc(v('url'))}" placeholder="https://…"></div>
+      ${typeof topicsField==='function'?topicsField(v('topics')):''}
       <div class="f c2"><label for="td_country">País de origen</label>${tdSel('td_country',[['','—'],...SHOP_COUNTRIES,['XX','Otro']],v('country'))}</div>
       <div class="f c2"><label for="td_ships">¿Envía a España?</label>${tdSel('td_ships',[['','—'],['si','Sí'],['no','No envía']],v('ships'))}</div>
       <div class="f c2"><label for="td_vat">Precios</label>${tdSel('td_vat',[['','—'],['si','Con IVA'],['no','Sin IVA (se suma)']],v('vat'))}</div>
