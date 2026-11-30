@@ -1083,13 +1083,13 @@ async def p_buscar_todo(a):
     await a.pg.click('#bnav [data-nav="explore"]'); await a.pg.wait_for_timeout(300)
     await a.pg.fill('#q', 'zorblax'); await a.pg.wait_for_timeout(600)
     t = await a.pg.inner_text('#view')
-    comprobar('Mina Zorblax pendiente' in t and 'comprada' not in t and 'descartada' not in t, 'sin casillas solo debe salir lo pendiente')
+    comprobar('Mina Zorblax pendiente' in t and 'Ya lo tienes' in t and 'Mina Zorblax comprada' in t and 'descartada' not in t, 'al buscar, lo comprado debe salir siempre y lo descartado solo con su casilla')
     await a.pg.evaluate("document.querySelector('#moreF').open=true")
     await a.pg.check('#inclOwned'); await a.pg.wait_for_timeout(300)
     t = await a.pg.inner_text('#view')
-    comprobar('También en lo que ya tienes' in t and 'Mina Zorblax comprada' in t and 'Mina Zorblax alternativa' in t, 'no salen comprados y alternativas')
+    comprobar('Ya lo tienes' in t and 'Mina Zorblax comprada' in t and 'Mina Zorblax alternativa' in t, 'no salen comprados y alternativas')
     comprobar('descartada' not in t, 'no deben salir descartados sin su casilla')
-    await a.pg.check('#inclDisc'); await a.pg.wait_for_timeout(300)
+    await a.pg.click('[data-incldisc]'); await a.pg.wait_for_timeout(300)
     t = await a.pg.inner_text('#view')
     comprobar('En descartados' in t and 'Mina Zorblax descartada' in t and 'cara' in t, 'no salen los descartados')
     await a.foto('buscar_todo')
@@ -1207,6 +1207,35 @@ async def p_mismo_producto(a):
     t = await a.pg.inner_text('#view')
     comprobar('41,79' in t, 'la ficha no enseña el total más barato tras vincular')
     comprobar('¿Es el mismo producto?' not in t, 'sigue proponiendo tras vincular')
+
+
+async def p_categoria_todas(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": []}
+    extra = [
+        {**base, "id": "ct1", "product": "Fusil Zorblax", "group": "Fusil Zorblax", "store": "A", "url": "https://a.es/z", "price": 300, "category": "Rifles", "status": "pending"},
+        {**base, "id": "ct2", "product": "Fusil Zorblax", "group": "Fusil Zorblax", "store": "B", "url": "https://b.es/z", "price": 280, "category": "Rifles", "status": "alt"},
+        {**base, "id": "ct3", "product": "Fusil Zorblax", "group": "Fusil Zorblax", "store": "C", "url": "https://c.es/z", "price": 290, "category": "Fusiles de asalto", "sub": "AEG", "status": "pending"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.evaluate("openProd(key('Fusil Zorblax'))"); await a.pg.wait_for_timeout(400)
+    comprobar('Categorías distintas' in await a.pg.inner_text('#view'), 'no avisa de categorías distintas')
+    await a.pg.evaluate("[...document.querySelectorAll('.badbox button')].find(b=>/Fusiles de asalto/.test(b.textContent)).click()"); await a.pg.wait_for_timeout(400)
+    comprobar('Categorías distintas' not in await a.pg.inner_text('#view'), 'tras elegir categoría el aviso no se va (no cambia las compradas/alternativas)')
+
+
+async def p_fusion_comprados(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Rifles", "store": "Tienda X"}
+    extra = [
+        {**base, "id": "fc1", "product": "Fusil Zorblax", "url": "https://x.es/fusil", "price": 349, "paid": 349, "status": "bought", "boughtAt": "2026-10-27T10:00:00Z"},
+        {**base, "id": "fc2", "product": "FUSIL ZORBLAX", "url": "https://www.x.es/fusil/", "price": 349, "paid": 349, "status": "bought", "boughtAt": "2026-11-30T10:00:00Z"},
+        {**base, "id": "fc3", "product": "Bolas", "url": "https://x.es/bolas", "price": 10, "paid": 10, "status": "bought", "buyNote": "Pedido 1", "category": "Munición"},
+        {**base, "id": "fc4", "product": "Bolas", "url": "https://x.es/bolas", "price": 10, "paid": 10, "status": "bought", "buyNote": "Pedido 2", "category": "Munición"},
+    ]
+    await a.abrir(extra=extra)
+    r = await a.pg.evaluate("""async()=>{await autoFuseSameUrl();const live=items.filter(i=>i.status!=='discarded');
+      const f=live.filter(i=>/zorblax/i.test(i.product));const b=live.filter(i=>i.product==='Bolas');return [f.length,f[0]&&f[0].status,f[0]&&f[0].boughtAt,b.length];}""")
+    comprobar(r[0] == 1 and r[1] == 'bought' and r[2].startswith('2026-10-27'), f'dos compradas con el mismo enlace no se juntan bien: {r}')
+    comprobar(r[3] == 2, 'junta dos compras de verdad (pedidos distintos)')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

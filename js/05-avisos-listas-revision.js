@@ -83,8 +83,14 @@
     await put('items',k);await put('items',o);return k;}
   // Dos ofertas de la misma tienda con el mismo enlace son el mismo artículo: se fusionan solas (se queda la más reciente).
   async function autoFuseSameUrl(){const m=new Map();let n=0;
-    items.filter(i=>(i.status||'pending')==='pending'&&safeUrl(i.url)).forEach(i=>{const k=urlKey(i.url);if(!k)return;/* el enlace ya incluye la tienda */if(!m.has(k))m.set(k,[]);m.get(k).push(i);});
-    for(const v of m.values()){if(v.length<2)continue;let k=v[0];for(const o of v.slice(1)){k=await fuseItems(k,o);n++;}}
+    // Mismo enlace y mismo estado = la misma oferta repetida: pendientes, alternativas y sueños se juntan siempre;
+    // compradas solo si no se distinguen (mismo precio pagado y sin pedido distinto): si no, pueden ser dos compras de verdad.
+    items.filter(i=>['pending','alt','dream','bought'].includes(i.status||'pending')&&safeUrl(i.url)).forEach(i=>{const k=urlKey(i.url);if(!k)return;/* el enlace ya incluye la tienda */const kk=(i.status||'pending')+'|'+k;if(!m.has(kk))m.set(kk,[]);m.get(kk).push(i);});
+    for(const [kk,v0] of m){let v=v0;if(v.length<2)continue;
+      if(kk.startsWith('bought|')){const sig=i=>[num(i.paid||i.price).toFixed(2),clean(i.fromOrder||''),clean(i.buyNote||'')].join('|');const s0=sig(v[0]);if(!v.every(i=>sig(i)===s0))continue;}
+      const st=v[0].status||'pending';const first=v.map(i=>i.boughtAt).filter(Boolean).sort()[0];
+      let k=v[0];for(const o of v.slice(1)){k=await fuseItems(k,o);n++;}
+      if(k&&(k.status||'pending')!==st){k.status=st;}if(k&&st==='bought'&&first){k.boughtAt=first;}if(k)await put('items',k);}
     return n;}
   // Aviso de dos ofertas de la misma tienda: foto, nombre, total y lo que cambia entre ellas, para decidir sin adivinar.
   const fuseNS=(a,b)=>'fuse:'+[a.id,b.id].sort().join('|');
