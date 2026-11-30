@@ -825,6 +825,15 @@ async def p_revision_fila(a):
     comprobar(await a.pg.evaluate("prodKey===key('Fila de prueba')"), 'tocar el nombre no abre la ficha')
 
 
+async def p_incompleto_viejo(a):
+    """Un artículo con la marca «incompleto» antigua pero sin nada que falte no sale en «Datos incompletos»."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>{const b={status:'pending',images:['data:image/png;base64,iVBORw0KGgo='],category:'Pruebas',store:'Tienda I',url:'https://tienda-i.example/x',description:'algo',shipping:'5',price:'10'};
+      items.push({...b,id:'iv1',product:'Completo',incomplete:true},{...b,id:'iv2',product:'Sin portes',incomplete:true,shipping:''});
+      const L=revData(true).find(r=>r.k==='missing').list.map(i=>i.id);return [L.includes('iv1'),L.includes('iv2')];}""")
+    comprobar(r == [False, True], f'la marca vieja de incompleto cuenta mal: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

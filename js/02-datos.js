@@ -71,7 +71,7 @@
   function stateOk(it){
     if(!flt.state)return true;
     if(flt.state==='nophoto')return !(it.images||[]).length||noPhoto.has(it.id);
-    if(flt.state==='missing')return isUnread(it)||!!it.incomplete||!hasShipInfo(it);
+    if(flt.state==='missing')return isUnread(it)||!hasShipInfo(it)||(!!it.incomplete&&(typeof missingList!=='function'||missingList(it).length>0));// la marca «incompleto» vieja no cuenta si ya no falta nada
     if(flt.state==='nocat')return !clean(it.category)||/^otros$/i.test(clean(it.category));
     if(flt.state==='out')return /agotad|sin stock|no disponible/.test(norm(it.availability));
     if(flt.state==='rising')return trendInfo(it).rising;
