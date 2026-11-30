@@ -116,3 +116,7 @@
 
 ## Mis cosas (30 nov 2026)
 - `js/26-mis-cosas.js`, pestaña «🧰 Mis cosas» en Compras (entre Comprados y Descartados): cada cosa comprada que sea réplica (`isBase`) o a la que le sirva algún accesorio tuyo, con «Mejoras y accesorios por comprar» (pendientes o sueños cuyo «Aplica a» la describe, `accessoriesFor`), «Consumibles» y «Ya los tienes»; botón «+ Apuntar accesorio o mejora» (editor con «Aplica a» = su plataforma o nombre). Abajo «Consumibles generales» (marcados consumible que no son de una cosa concreta: gas, bolas, tees, guantes…) y Recompra. Pedido por Carlos para ir añadiendo mejoras a lo comprado (p. ej. montura Kar98K). Prueba `mis_cosas`.
+
+## Buscar en todo (30 nov 2026)
+- `js/27-buscar-todo.js`: en «Filtros y herramientas», casillas «Incluir comprados y alternativas» (localStorage `inclOwned`) e «Incluir descartados» (`inclDisc`). Con alguna búsqueda o filtro activo, Explorar añade debajo «También en lo que ya tienes» y «En descartados» (sin los fusionados, `mergedInto`), con fecha, chip de estado y motivo de descarte. Pedido por Carlos para buscar accesorios sabiendo lo que ya tiene o descartó. Prueba `buscar_todo`.
+- Al comprar, las otras ofertas del mismo producto pasan a alternativa (`alt`, `altOf`) y se ven en la ficha y con la casilla.

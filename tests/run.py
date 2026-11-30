@@ -1071,6 +1071,32 @@ async def p_mis_cosas(a):
     comprobar(await a.pg.input_value('#fCompat') == 'Kar98K', 'el editor no trae «Aplica a» de la cosa')
 
 
+async def p_buscar_todo(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "store": "Tienda X", "category": "Granadas"}
+    extra = [
+        {**base, "id": "bt1", "product": "Mina Zorblax pendiente", "url": "https://x.es/1", "price": 30, "status": "pending"},
+        {**base, "id": "bt2", "product": "Mina Zorblax comprada", "url": "https://x.es/2", "price": 40, "status": "bought", "boughtAt": "2026-11-20T10:00:00Z"},
+        {**base, "id": "bt3", "product": "Mina Zorblax alternativa", "url": "https://x.es/3", "price": 41, "status": "alt", "altOf": "bt2"},
+        {**base, "id": "bt4", "product": "Mina Zorblax descartada", "url": "https://x.es/4", "price": 50, "status": "discarded", "discardReason": "cara"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.click('#bnav [data-nav="explore"]'); await a.pg.wait_for_timeout(300)
+    await a.pg.fill('#q', 'zorblax'); await a.pg.wait_for_timeout(600)
+    t = await a.pg.inner_text('#view')
+    comprobar('Mina Zorblax pendiente' in t and 'comprada' not in t and 'descartada' not in t, 'sin casillas solo debe salir lo pendiente')
+    await a.pg.evaluate("document.querySelector('#moreF').open=true")
+    await a.pg.check('#inclOwned'); await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('#view')
+    comprobar('También en lo que ya tienes' in t and 'Mina Zorblax comprada' in t and 'Mina Zorblax alternativa' in t, 'no salen comprados y alternativas')
+    comprobar('descartada' not in t, 'no deben salir descartados sin su casilla')
+    await a.pg.check('#inclDisc'); await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('#view')
+    comprobar('En descartados' in t and 'Mina Zorblax descartada' in t and 'cara' in t, 'no salen los descartados')
+    await a.foto('buscar_todo')
+    await a.pg.reload(); await a.pg.wait_for_timeout(1200)
+    comprobar(await a.pg.evaluate("document.querySelector('#inclOwned').checked&&document.querySelector('#inclDisc').checked"), 'las casillas no se recuerdan')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

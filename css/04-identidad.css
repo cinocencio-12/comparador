@@ -196,3 +196,6 @@ body.nav-home .hello{display:block}
 /* Mis cosas (26-mis-cosas.js) */
 .gear .cpt .chip{white-space:nowrap}
 .gear summary .ic .pic{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.incl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92em}
+.incl label{display:flex;align-items:center;gap:6px}
+.incres{margin-top:14px}

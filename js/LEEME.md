@@ -38,3 +38,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `19-portes-peso.js` | Tarifas de envío por tramos de peso y zona (ficha de la tienda), peso volumétrico, envío del pedido junto. |
 | `25-suenos.js` | Sueños imposibles (estado `dream`): Listas › Sueños, «Pasar a Sueños» / «Sacar de Sueños» en la ficha, y los sueños que dejó apuntados Claude (miniguns y lanzagranadas de tambor). |
 | `26-mis-cosas.js` | Compras › «Mis cosas»: lo comprado con sus mejoras y accesorios por comprar, los que ya tienes y sus consumibles; consumibles generales (gas, bolas, tees…) y Recompra. |
+| `27-buscar-todo.js` | Casillas «Incluir comprados y alternativas» e «Incluir descartados»: al buscar o filtrar en Explorar salen también debajo. |

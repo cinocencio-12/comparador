@@ -211,7 +211,7 @@
     const nUp=gs.filter(g=>gUp(g)!=null).length;
     if(upSort&&nUp)gs=gs.slice().sort((a,b)=>{const x=gUp(a),y=gUp(b);return x==null?1:y==null?-1:x-y;});
     const upBtn=nUp>=2?`<button type="button" class="upsort" data-upsort aria-pressed="${upSort}">${upSort?'✓ ':''}Más barato por unidad</button>`:'';
-    return back+subChips(inCat)+(gs.length?`<div class="vrow">${viewSeg()}${upBtn}</div>`:'')+renderCompare0(gs);
+    return back+subChips(inCat)+(gs.length?`<div class="vrow">${viewSeg()}${upBtn}</div>`:'')+renderCompare0(gs)+(typeof extraResults==='function'?extraResults(gs):'');
   }
   function renderCompare0(gs){
     if(!gs.length)return (flt.q||flt.cat||flt.plat||flt.shop||flt.tag)?`<div class="empty">Nada coincide con la búsqueda o los filtros.</div>`:`<div class="empty">Nada guardado aún. Desde la tienda en Chrome: <b>Compartir → Comparador</b>. Se guardan fotos, descripción, referencias y precio.</div>`;
