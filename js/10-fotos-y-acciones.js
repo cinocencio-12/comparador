@@ -240,7 +240,8 @@
   const drawAllChips=()=>document.querySelectorAll('.chipbox').forEach(drawChips);
 
   // Productos a revisar: leídos en otra moneda, con pista de otra moneda, o con precio muy alto (posible yen, NT$…).
-  function curSuspects(){return items.filter(i=>i.status!=='discarded'&&(i.orig||guessCur(i)||(num(i.price)>=1500&&!i.curChecked)));}
+  // Lo convertido y ya revisado (curChecked) deja de salir; lo convertido sin revisar sigue saliendo.
+  function curSuspects(){return items.filter(i=>i.status!=='discarded'&&((i.orig&&!i.curChecked)||guessCur(i)||(num(i.price)>=1500&&!i.curChecked)));}
   let curRows=[];
   function openCurReview(all){
     curRows=(all===true?items.filter(i=>i.status!=='discarded'&&!isUnread(i)):curSuspects()).map(i=>{const o=i.orig;return{it:i,cur:o?o.currency:(guessCur(i)||'EUR'),price:o?o.price:num(i.price),ship:o?o.shipping:num(i.shipping),free:o?o.freeFrom:num(i.freeFrom),dirty:!o&&!!guessCur(i)};});

@@ -854,6 +854,15 @@ async def p_mismo_enlace_otro_nombre(a):
     comprobar(r[:3] == ['discarded', 1, 'Tiendaitaca'], f'no sustituye con otro nombre de tienda: {r}')
 
 
+async def p_monedas_revisadas(a):
+    """«Revisar monedas»: lo convertido y ya revisado no vuelve a salir; lo convertido sin revisar sí."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pruebas',store:'Tienda M',price:'10'};
+      items.push({...b,id:'mr1',product:'Revisado',orig:{currency:'USD',price:11,rate:1.1},curChecked:true},{...b,id:'mr2',product:'Sin revisar',orig:{currency:'USD',price:11,rate:1.1}});
+      const ids=curSuspects().map(i=>i.id);return [ids.includes('mr1'),ids.includes('mr2')];}""")
+    comprobar(r == [False, True], f'monedas revisadas mal: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)
