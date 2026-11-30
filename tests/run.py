@@ -1141,7 +1141,7 @@ async def p_directorio(a):
 async def p_buscar_tiendas(a):
     base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Cargadores"}
     extra = [
-        {**base, "id": "ks1", "product": "Cargador Zorblax G23 pendiente", "store": "Tienda Uno", "url": "https://tiendauno.es/cargador-g23", "price": 22, "status": "pending"},
+        {**base, "id": "ks1", "product": "Cargador Zorblax G23 pendiente", "brand": "Tokyo Marui", "mpn": "173607", "store": "Tienda Uno", "url": "https://tiendauno.es/cargador-g23", "price": 22, "status": "pending"},
         {**base, "id": "ks2", "product": "Pistola Zorblax", "store": "Tienda Dos", "url": "https://www.tiendados.com/pistola", "price": 90, "status": "bought", "category": "Pistolas"},
     ]
     sent = {}
@@ -1172,6 +1172,36 @@ async def p_buscar_tiendas(a):
     comprobar('ya en tu lista' in t, 'no marca lo que ya tengo')
     await a.foto('buscar_tiendas')
     comprobar(await a.n('#ksRes [data-ksadd]') == 1, 'falta el botón Añadir')
+    # desde la ficha: busca también por código (Tokyo Marui: referencia de 6 cifras → JAN)
+    await a.pg.click('#ksCancel'); await a.pg.wait_for_timeout(200)
+    await a.pg.evaluate("[...document.querySelectorAll('[data-open]')].find(x=>/Zorblax G23/.test(x.textContent)).click()"); await a.pg.wait_for_timeout(400)
+    sent.clear()
+    await a.pg.click('.pacts [data-ksopen]'); await a.pg.wait_for_timeout(900)
+    b = sent.get('body') or ''
+    comprobar('173607' in b and '4952839173607' in b, 'desde la ficha no busca por código')
+    comprobar('inglés' in b, 'no pide buscar en varios idiomas')
+
+
+async def p_mismo_producto(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Subfusiles", "status": "pending"}
+    extra = [
+        {**base, "id": "mp1", "product": "FULL AUTO MAC11", "brand": "Tokyo Marui", "variant": "Retroceso eléctrico (EBB)", "store": "Tienda Cara", "url": "https://cara.es/mac11", "price": 54.18, "shipping": 11.43},
+        {**base, "id": "mp2", "product": "Réplica EBB MAC11 Tokyo Marui", "brand": "Tokyo Marui", "variant": "Negra", "store": "Tienda Barata", "url": "https://barata.es/mac11", "price": 36.79, "shipping": 5},
+        {**base, "id": "mp3", "product": "Cargador MAC11 Tokyo Marui", "brand": "Tokyo Marui", "store": "Tienda Barata", "url": "https://barata.es/cargador-mac11", "price": 12, "category": "Cargadores"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.evaluate("openProd(key(groupName(items.find(i=>i.id==='mp1'))))"); await a.pg.wait_for_timeout(400)
+    t = await a.pg.inner_text('#view')
+    comprobar('¿Es el mismo producto?' in t and 'Réplica EBB MAC11' in t, 'no propone el mismo producto con otro nombre')
+    comprobar('más barato' in t, 'no dice que el otro es más barato')
+    comprobar('Cargador MAC11' not in t.split('¿Es el mismo producto?')[1].split('Avísame')[0], 'propone un accesorio como si fuera la réplica')
+    await a.foto('mismo_producto')
+    await a.pg.click('[data-samelink]'); await a.pg.wait_for_timeout(400)
+    g = await a.pg.evaluate("[groupName(items.find(i=>i.id==='mp1')),groupName(items.find(i=>i.id==='mp2'))]")
+    comprobar(g[0] == g[1], f'no los vincula: {g}')
+    t = await a.pg.inner_text('#view')
+    comprobar('41,79' in t, 'la ficha no enseña el total más barato tras vincular')
+    comprobar('¿Es el mismo producto?' not in t, 'sigue proponiendo tras vincular')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

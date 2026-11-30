@@ -205,3 +205,7 @@ body.nav-home .hello{display:block}
 .ksr{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--card,rgba(255,255,255,.04))}
 .ksr small{display:block;opacity:.85;margin-top:2px}.ksr.out{opacity:.6}.ksa{display:flex;gap:6px;flex-shrink:0;align-items:center}
 .ksbar{margin:10px 2px}
+/* ¿Es el mismo producto? (30-mismo-producto.js) */
+.samebox{margin:12px 0;padding:12px 14px;border-radius:16px;border:1.5px solid #f5a524;background:rgba(245,165,36,.10)}
+.samer{display:flex;gap:10px;margin-top:10px;align-items:flex-start}.samer img,.samer .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#fff;flex-shrink:0}
+.samer .t{flex:1;min-width:0}.samer small{display:block;opacity:.9}.samer .good{color:#3ddc97}.samer .pacts{margin-top:6px}
