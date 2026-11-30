@@ -1238,6 +1238,35 @@ async def p_fusion_comprados(a):
     comprobar(r[3] == 2, 'junta dos compras de verdad (pedidos distintos)')
 
 
+async def p_vincular_accesorios(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "store": "Tienda X"}
+    extra = [
+        {**base, "id": "va1", "product": "Pistola Zorblax P08", "platform": "Zorblax P08", "url": "https://x.es/p1", "price": 100, "category": "Pistolas", "status": "bought"},
+        {**base, "id": "va2", "product": "Pistola Quimby M9", "platform": "Quimby M9", "url": "https://x.es/p2", "price": 120, "category": "Pistolas", "status": "pending"},
+        {**base, "id": "va3", "product": "Cargador universal Frodo", "url": "https://x.es/c1", "price": 20, "category": "Cargadores", "status": "pending"},
+        {**base, "id": "va4", "product": "Funda Gandalf", "url": "https://x.es/c2", "price": 15, "category": "Accesorios", "status": "pending", "compat": "Zorblax P08"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.evaluate("openProd(key(groupName(items.find(i=>i.id==='va1'))))"); await a.pg.wait_for_timeout(300)
+    await a.pg.click('.pacts [data-vincacc]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.is_visible('#vaSheet'), 'no abre la hoja de vincular accesorios')
+    pre = await a.pg.evaluate("[...document.querySelectorAll('#vaAccList input:checked')].map(i=>i.value)")
+    comprobar(any('gandalf' in v for v in pre), f'no marca los accesorios ya vinculados: {pre}')
+    await a.pg.evaluate("[...document.querySelectorAll('#vaAccList label')].find(l=>/Frodo/.test(l.textContent)).querySelector('input').click()")
+    await a.pg.evaluate("[...document.querySelectorAll('#vaRepList label')].find(l=>/Quimby/.test(l.textContent)).querySelector('input').click()")
+    await a.foto('vincular_accesorios')
+    await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(400)
+    c = await a.pg.evaluate("[items.find(i=>i.id==='va3').compat,items.find(i=>i.id==='va4').compat]")
+    comprobar('Zorblax P08' in c[0] and 'Quimby M9' in c[0], f'el cargador no queda vinculado a las dos réplicas: {c}')
+    comprobar('Quimby M9' in c[1] and 'Zorblax P08' in c[1], f'la funda pierde o no gana vínculos: {c}')
+    # desmarcar desde una réplica lo desvincula
+    await a.pg.evaluate("openVincAcc(items.find(i=>i.id==='va2'))"); await a.pg.wait_for_timeout(200)
+    await a.pg.evaluate("[...document.querySelectorAll('#vaAccList label')].find(l=>/Gandalf/.test(l.textContent)).querySelector('input').click()")
+    await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(300)
+    c = await a.pg.evaluate("items.find(i=>i.id==='va4').compat")
+    comprobar('Quimby' not in c and 'Zorblax P08' in c, f'desmarcar no desvincula bien: {c}')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

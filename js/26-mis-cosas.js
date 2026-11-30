@@ -33,7 +33,7 @@
         ${g.todo.length?`<h3 class="lh">Mejoras y accesorios por comprar</h3><div class="cpts">${g.todo.map(gearRow).join('')}</div>`:''}
         ${g.cons.length?`<h3 class="lh">Consumibles</h3><div class="cpts">${g.cons.map(gearRow).join('')}</div>`:''}
         ${g.have.length?`<h3 class="lh">Ya los tienes</h3><div class="cpts">${g.have.map(gearRow).join('')}</div>`:''}
-        <div class="row-actions"><button class="btn small" type="button" data-open="${esc(k)}">Ver ficha</button><button class="btn small primary" type="button" data-gearadd="${esc(b.id)}">+ Apuntar accesorio o mejora</button></div></div></details>`;}).join('');
+        <div class="row-actions"><button class="btn small" type="button" data-open="${esc(k)}">Ver ficha</button><button class="btn small primary" type="button" data-gearadd="${esc(b.id)}">+ Apuntar accesorio o mejora</button><button class="btn small" type="button" data-vincacc="${esc(b.id)}">🔗 Vincular accesorios</button></div></div></details>`;}).join('');
     // Consumibles generales: los que no son de una cosa concreta (gas, bolas, tees, guantes…)
     const tied=new Set();bases.forEach(b=>gearOf(b).cons.forEach(r=>tied.add(key(groupName(r.i)))));
     const gen=new Map();consAll.filter(i=>!tied.has(key(groupName(i)))).forEach(i=>{const k=key(groupName(i));if(!gen.has(k))gen.set(k,[]);gen.get(k).push(i);});
