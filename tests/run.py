@@ -811,6 +811,20 @@ async def p_clave_nube(a):
     comprobar('match /users/{uid}/private/{doc}' in reglas and 'request.auth.uid == uid' in reglas, 'falta la regla de users/{uid}/private')
 
 
+async def p_revision_fila(a):
+    """Revisión: tocar la foto o el nombre abre la ficha; en lugar de «Ficha», un enlace a la web de la tienda."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{items.push({id:'rf1',status:'pending',images:[],category:'Pruebas',product:'Fila de prueba',group:'Fila de prueba',store:'Tienda R',price:'10',url:'https://www.tienda-r.example/fila?x=1'});
+      revOpen=true;revKind='missing';render();}""")
+    await a.pg.wait_for_timeout(300)
+    fila = a.pg.locator('.rvrow[data-lp="rf1"]')
+    comprobar(await fila.locator('button', has_text='Ficha').count() == 0, 'sigue saliendo el botón «Ficha»')
+    web = fila.locator('a.rvweb')
+    comprobar(await web.count() == 1 and 'tienda-r.example' in await web.inner_text() and await web.get_attribute('href') == 'https://www.tienda-r.example/fila?x=1', 'falta el enlace a la web')
+    await fila.locator('.rvname').click(); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.evaluate("prodKey===key('Fila de prueba')"), 'tocar el nombre no abre la ficha')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

@@ -188,3 +188,7 @@ body.nav-home .hello{display:block}
 .fusebox .fside{display:flex;gap:8px;align-items:flex-start;min-width:0}.fusebox .fside>div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .fusebox .fside b{font-size:.85rem;overflow-wrap:anywhere}.fusebox .fside img{width:48px;height:48px;object-fit:contain;border-radius:8px;background:#fff;flex-shrink:0}
 .fusebox .fok{color:var(--ok,#34d399)}.fusebox .fwarn{color:var(--warn,#fbbf24)}
+/* Revisión: foto y nombre abren la ficha; enlace a la web */
+.rvrow [data-open]{cursor:pointer}.rvrow .rvname[data-open]:hover{text-decoration:underline}
+.rvrow .rvpic{display:contents}.rvrow .rvweb{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvrow a.rvweb{-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
