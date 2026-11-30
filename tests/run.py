@@ -841,6 +841,19 @@ async def p_urlkey_seguimiento(a):
     comprobar(r[0] == r[1] and r[2] == 't.example/p?id=3', f'urlKey no limpia el seguimiento: {r}')
 
 
+async def p_mismo_enlace_otro_nombre(a):
+    """Mismo enlace aunque la tienda se lea con otro nombre: se sustituye y se queda el nombre que ya usabas."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{localStorage.setItem('apiKey','clave-de-prueba');cfg.key='clave-de-prueba';
+      items.push({id:'mo1',status:'pending',images:[],product:'Sin leer · 1',store:'Tiendaitaca',url:'https://www.tienda-itaca.example/item/S1.html',price:0});
+      window.askClaude=async o=>[{product:'Réplica S1',price:'349',shipping:'5',store:'Tienda Itaca Madrid'}];
+      window.__log=[];const ss=window.setStatus;window.setStatus=(m,k)=>{__log.push(m);return ss(m,k);};
+      location.hash='#import='+encodeURIComponent(JSON.stringify({u:'https://www.tienda-itaca.example/item/S1.html',t:'S1',x:'Réplica S1 349 €',i:[]}));
+      await new Promise(r=>setTimeout(r,5000));const v=items.filter(i=>(i.url||'').includes('S1.html')&&(i.status||'pending')==='pending');
+      localStorage.removeItem('apiKey');return [items.find(i=>i.id==='mo1').status,v.length,v[0]&&v[0].store,v.map(i=>[i.id,i.notes]),__log];}""")
+    comprobar(r[:3] == ['discarded', 1, 'Tiendaitaca'], f'no sustituye con otro nombre de tienda: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

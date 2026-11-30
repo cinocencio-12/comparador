@@ -82,7 +82,7 @@
     await put('items',k);await put('items',o);return k;}
   // Dos ofertas de la misma tienda con el mismo enlace son el mismo artículo: se fusionan solas (se queda la más reciente).
   async function autoFuseSameUrl(){const m=new Map();let n=0;
-    items.filter(i=>(i.status||'pending')==='pending'&&safeUrl(i.url)).forEach(i=>{const k=shopKey(i)+'|'+urlKey(i.url);if(!urlKey(i.url))return;if(!m.has(k))m.set(k,[]);m.get(k).push(i);});
+    items.filter(i=>(i.status||'pending')==='pending'&&safeUrl(i.url)).forEach(i=>{const k=urlKey(i.url);if(!k)return;/* el enlace ya incluye la tienda */if(!m.has(k))m.set(k,[]);m.get(k).push(i);});
     for(const v of m.values()){if(v.length<2)continue;let k=v[0];for(const o of v.slice(1)){k=await fuseItems(k,o);n++;}}
     return n;}
   // Aviso de dos ofertas de la misma tienda: foto, nombre, total y lo que cambia entre ellas, para decidir sin adivinar.
