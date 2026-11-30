@@ -863,6 +863,17 @@ async def p_monedas_revisadas(a):
     comprobar(r == [False, True], f'monedas revisadas mal: {r}')
 
 
+async def p_marcador_alternativa(a):
+    """El marcador en la página de una alternativa (status alt) la actualiza; no crea un pendiente repetido."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{localStorage.setItem('apiKey','clave-de-prueba');cfg.key='clave-de-prueba';
+      items.push({id:'ma1',status:'alt',images:[],product:'Manija',store:'Tienda A',url:'https://tienda-a.example/manija',price:'18',shipping:'5',history:[]});
+      window.askClaude=async o=>[{product:'Manija',price:'27,19',shipping:'5',availability:'Disponible'}];
+      const n=items.length;location.hash='#import='+encodeURIComponent(JSON.stringify({u:'https://tienda-a.example/manija',t:'Manija',x:'Manija 27,19 €',i:[]}));
+      await new Promise(r=>setTimeout(r,1500));localStorage.removeItem('apiKey');const it=items.find(i=>i.id==='ma1');return [items.length-n,it.status,num(it.price)];}""")
+    comprobar(r == [0, 'alt', 27.19], f'la alternativa no se actualiza bien: {r}')
+
+
 async def p_precio_manual(a):
     """Anotar precio a mano (tiendas que no se leen): precio o % y fecha → historial; rebajas detectadas por fecha."""
     await a.abrir(extra=EXTRA)

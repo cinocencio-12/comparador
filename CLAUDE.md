@@ -107,3 +107,4 @@
 - «Datos incompletos» (30 nov 2026): la marca vieja `incomplete` solo cuenta si `missingList` aún tiene algo (había 45 artículos completos que salían por la marca). Prueba `incompleto_viejo`.
 - Mismo enlace = mismo artículo aunque la tienda se lea con otro nombre (30 nov 2026): `replaceOld` y `autoFuseSameUrl` comparan solo `urlKey` (que ya lleva el dominio); al sustituir se conserva el nombre de tienda que ya usabas. `urlKey` quita también `_gl`, `_ga`, `gad_*`, `msclkid`… Pruebas `mismo_enlace_otro_nombre`, `urlkey_seguimiento`.
 - «Revisar monedas» (30 nov 2026): lo convertido ya revisado (`curChecked`) no vuelve a salir (`curSuspects`). Ojo: Taiwangun da USD a la lectura desde servidor y EUR a Carlos en su navegador; sus precios buenos salen al leer con el marcador. Prueba `monedas_revisadas`.
+- Marcador en una alternativa (`alt`, 30 nov 2026): `sameUrlItem` también la encuentra y la actualiza (primero busca pendientes). Prueba `marcador_alternativa`.
