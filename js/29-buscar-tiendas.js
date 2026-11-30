@@ -66,7 +66,7 @@ Usa solo precios y stock que veas en los resultados; si no los ves, pon null y "
     const g=`<p style="margin-top:10px"><a class="btn small" href="${esc(ksGoogle(q))}" target="_blank" rel="noopener">Ver también en Google ↗</a></p>`;
     if(!offs.length)return `<p class="hint">No lo he encontrado en tus tiendas.</p>`+g;
     return `<p class="hint">${offs.length} ${offs.length===1?'resultado':'resultados'}, del más barato al más caro · precio sin portes (el primero es el más barato)${ksKeyNow?'; incluye las tiendas que ya tienes en esta ficha':''}.</p><div class="ksl">${offs.map((o,ix)=>{
-      const have=o.mine||items.some(i=>i.url&&urlKey(i.url)===urlKey(o.url)&&i.status!=='discarded');
+      const have=o.mine||items.some(i=>i.url&&urlKey(i.url)===urlKey(o.url)&&(i.status!=='discarded'||i.mergedInto));
       const out=/agotad|sin stock|out of stock/i.test(o.avail);
       return `<div class="ksr${out?' out':''}${ix===0&&!out&&o.price?' best':''}"><div>${ix===0&&!out&&o.price?'<span class="chip good">★ el más barato</span> ':''}<b>${esc(o.shop)}</b> · ${esc(o.product)}<small>${o.price?`${o.cur==='EUR'?eur(o.price):esc(o.price+' '+o.cur)+(o.eur?' ≈ '+eur(o.eur):'')}`:'precio no visto'}${o.orig>o.price&&o.price?` <s>${o.cur==='EUR'?eur(o.orig):esc(o.orig+' '+o.cur)}</s>`:''}${o.avail?' · '+esc(o.avail):''}${o.match?' · encontrado por código':''}${o.mine?' · con portes '+eur(o.total):''}</small></div>
         <div class="ksa"><a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">Ver ↗</a>${have?'<span class="chip">ya en tu lista</span>':`<button class="btn small primary" type="button" data-ksadd="${esc(o.url)}">＋ Añadir</button>`}</div></div>`;}).join('')}</div>`+g;}
