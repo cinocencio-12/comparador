@@ -39,13 +39,20 @@ Usa solo precios y stock que veas en los resultados; si no los ves, pon null y "
     if(!offs.length)offs=(txt.match(/\{[^{}]*"url"[^{}]*\}/g)||[]).map(x=>{try{return JSON.parse(x);}catch(e){return null;}}).filter(Boolean);
     const hosts=new Set(list.map(s=>s.host));
     return ksClean(offs,hosts);}
+  // Total estimado como en la app: portes de la ficha de la tienda (o de sus artículos) e IVA de importación fuera de la UE
+  function ksTotal(o){try{const ref=items.find(i=>ksHost(i.url||'')===o.host);
+      const it={store:ref?ref.store:o.shop,url:o.url,price:o.eur,shipping:0,discount:0,discountType:'eur',category:ref?ref.category:'',status:'pending'};
+      if(o.cur&&o.cur!=='EUR')it.orig={currency:o.cur,price:o.price};else if(ref&&typeof ref.outsideEU==='boolean')it.outsideEU=ref.outsideEU;
+      const t=calc(it).total;return {total:t,known:typeof hasShipInfo==='function'?hasShipInfo(it):false,imp:outsideEU(it)};}catch(e){return {total:o.eur,known:false,imp:false};}}
   // Limpia lo que devuelve Claude: solo enlaces http(s) de tus tiendas, sin repetir, con el precio en €
   function ksClean(offs,hosts){const seen=new Set();
     return (offs||[]).filter(o=>o&&typeof o==='object').map(o=>{const url=safeUrl(clean(o.url||''));const h=ksHost(url);
       const cur=clean(o.currency||'EUR').toUpperCase()||'EUR';const p=num(o.price);const eurP=p>0?(typeof toEUR==='function'?toEUR(p,cur):(cur==='EUR'?p:p/((FX&&FX[cur])||1))):0;
       return {match:/c[oó]d/i.test(o.match||'')?'código':'',shop:clean(o.shop||'')||h,product:clean(o.product||''),price:p,cur,eur:eurP,orig:num(o.orig)||0,avail:clean(o.availability||''),url,host:h};})
       .filter(o=>o.url&&o.product&&(!hosts||[...hosts].some(x=>o.host===x||o.host.endsWith('.'+x)))&&!seen.has(urlKey(o.url))&&seen.add(urlKey(o.url)))
-      .sort((a,b)=>{const sa=/agotad|sin stock|out of stock/i.test(a.avail),sb=/agotad|sin stock|out of stock/i.test(b.avail);if(sa!==sb)return sa?1:-1;return (a.eur||1e9)-(b.eur||1e9);});}
+      .map(o=>{if(o.eur){const t=ksTotal(o);o.total=t.total;o.shipKnown=t.known;o.imp=t.imp;}return o;})
+      .sort(ksSort);}
+  const ksSort=(a,b)=>{const sa=/agotad|sin stock|out of stock|fuera de exist/i.test(a.avail),sb=/agotad|sin stock|out of stock|fuera de exist/i.test(b.avail);if(sa!==sb)return sa?1:-1;return (a.total||a.eur||1e9)-(b.total||b.eur||1e9);};
   const ksGoogle=q=>{const hs=knownShops().slice(0,KS_MAX).map(s=>'site:'+s.host);return 'https://www.google.com/search?q='+encodeURIComponent(q+' ('+hs.join(' OR ')+')');};
   // Hoja de resultados
   let ksQ='',ksBusy=false,ksCodesNow=[],ksKeyNow='';
@@ -60,15 +67,15 @@ Usa solo precios y stock que veas en los resultados; si no los ves, pon null y "
   // Lo que ya tienes en la ficha de ese producto entra en la lista (la búsqueda web no siempre lo encuentra)
   function ksMine(found){if(!ksKeyNow)return found;const seen=new Set(found.map(o=>urlKey(o.url)));
     const mine=items.filter(i=>key(groupName(i))===ksKeyNow&&(i.status||'pending')==='pending'&&num(i.price)>0&&safeUrl(i.url||'')&&!seen.has(urlKey(i.url)))
-      .map(i=>({shop:shopOf(i),product:fullName(i),price:num(i.price),cur:'EUR',eur:num(i.price),orig:0,avail:i.availability||'',url:safeUrl(i.url),host:ksHost(i.url),total:calc(i).total,mine:true}));
-    return [...found,...mine].sort((a,b)=>{const sa=/agotad|sin stock|out of stock/i.test(a.avail),sb=/agotad|sin stock|out of stock/i.test(b.avail);if(sa!==sb)return sa?1:-1;return (a.eur||1e9)-(b.eur||1e9);});}
+      .map(i=>({shop:shopOf(i),product:fullName(i),price:num(i.price),cur:'EUR',eur:num(i.price),orig:0,avail:i.availability||'',url:safeUrl(i.url),host:ksHost(i.url),total:calc(i).total,shipKnown:hasShipInfo(i),imp:outsideEU(i),mine:true}));
+    return [...found,...mine].sort(ksSort);}
   function ksHtml(offs,q){offs=ksMine(offs);
     const g=`<p style="margin-top:10px"><a class="btn small" href="${esc(ksGoogle(q))}" target="_blank" rel="noopener">Ver también en Google ↗</a></p>`;
     if(!offs.length)return `<p class="hint">No lo he encontrado en tus tiendas.</p>`+g;
-    return `<p class="hint">${offs.length} ${offs.length===1?'resultado':'resultados'}, del más barato al más caro · precio sin portes (el primero es el más barato)${ksKeyNow?'; incluye las tiendas que ya tienes en esta ficha':''}.</p><div class="ksl">${offs.map((o,ix)=>{
+    return `<p class="hint">${offs.length} ${offs.length===1?'resultado':'resultados'}, ordenados por total (precio + portes de la tienda + IVA de importación si es de fuera de la UE)${ksKeyNow?'; incluye las tiendas que ya tienes en esta ficha':''}.</p><div class="ksl">${offs.map((o,ix)=>{
       const have=o.mine||items.some(i=>i.url&&urlKey(i.url)===urlKey(o.url)&&(i.status!=='discarded'||i.mergedInto));
-      const out=/agotad|sin stock|out of stock/i.test(o.avail);
-      return `<div class="ksr${out?' out':''}${ix===0&&!out&&o.price?' best':''}"><div>${ix===0&&!out&&o.price?'<span class="chip good">★ el más barato</span> ':''}<b>${esc(o.shop)}</b> · ${esc(o.product)}<small>${o.price?`${o.cur==='EUR'?eur(o.price):esc(o.price+' '+o.cur)+(o.eur?' ≈ '+eur(o.eur):'')}`:'precio no visto'}${o.orig>o.price&&o.price?` <s>${o.cur==='EUR'?eur(o.orig):esc(o.orig+' '+o.cur)}</s>`:''}${o.avail?' · '+esc(o.avail):''}${o.match?' · encontrado por código':''}${o.mine?' · con portes '+eur(o.total):''}</small></div>
+      const out=/agotad|sin stock|out of stock|fuera de exist/i.test(o.avail);
+      return `<div class="ksr${out?' out':''}${ix===0&&!out&&o.price?' best':''}"><div>${ix===0&&!out&&o.price?'<span class="chip good">★ el más barato</span> ':''}<b>${esc(o.shop)}</b> · ${esc(o.product)}<small>${o.price?`${o.cur==='EUR'?eur(o.price):esc(o.price+' '+o.cur)+(o.eur?' ≈ '+eur(o.eur):'')}`:'precio no visto'}${o.orig>o.price&&o.price?` <s>${o.cur==='EUR'?eur(o.orig):esc(o.orig+' '+o.cur)}</s>`:''}${o.avail?' · '+esc(o.avail):''}${o.match?' · encontrado por código':''}${o.total?` · <b>total ${eur(o.total)}</b>${o.imp?' con IVA de importación':''}${o.shipKnown?'':' (sin portes conocidos)'}`:''}</small></div>
         <div class="ksa"><a class="btn small" href="${esc(o.url)}" target="_blank" rel="noopener">Ver ↗</a>${have?'<span class="chip">ya en tu lista</span>':`<button class="btn small primary" type="button" data-ksadd="${esc(o.url)}">＋ Añadir</button>`}</div></div>`;}).join('')}</div>`+g;}
   document.addEventListener('click',async e=>{
     const o=e.target.closest('[data-ksopen]');if(o){e.preventDefault();const k=o.dataset.kskey;const offs=k?items.filter(i=>key(groupName(i))===k):[];ksOpen(o.dataset.ksopen||(typeof flt!=='undefined'&&flt.q)||'',ksCodes(offs),k||'');return;}

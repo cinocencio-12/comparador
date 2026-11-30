@@ -1142,12 +1142,14 @@ async def p_buscar_tiendas(a):
     base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Cargadores"}
     extra = [
         {**base, "id": "ks1", "product": "Cargador Zorblax G23 pendiente", "brand": "Tokyo Marui", "mpn": "173607", "store": "Tienda Uno", "url": "https://tiendauno.es/cargador-g23", "price": 22, "status": "pending"},
+        {**base, "id": "ks9", "product": "Otra cosa", "store": "Tienda USA", "url": "https://tiendausa.com/otra", "price": 10, "status": "bought", "outsideEU": True},
         {**base, "id": "ks2", "product": "Pistola Zorblax", "store": "Tienda Dos", "url": "https://www.tiendados.com/pistola", "price": 90, "status": "bought", "category": "Pistolas"},
     ]
     sent = {}
     offers = {"offers": [
         {"shop": "Tienda Dos", "product": "Cargador Zorblax G23", "price": 19.5, "currency": "EUR", "orig": 24, "availability": "En stock", "url": "https://www.tiendados.com/cargador-g23"},
         {"shop": "Tienda Uno", "product": "Cargador Zorblax G23", "price": 22, "currency": "EUR", "availability": "Agotado", "url": "https://tiendauno.es/cargador-g23"},
+        {"shop": "Tienda USA", "product": "Cargador Zorblax G23 USA", "price": 15, "currency": "USD", "availability": "En stock", "url": "https://tiendausa.com/cargador"},
         {"shop": "Ajena", "product": "Cargador pirata", "price": 5, "currency": "EUR", "url": "https://ajena.com/x"},
         {"shop": "Mala", "product": "Truco <img src=x onerror=alert(1)>", "price": 1, "currency": "EUR", "url": "javascript:alert(1)"},
     ]}
@@ -1170,8 +1172,9 @@ async def p_buscar_tiendas(a):
     comprobar('pirata' not in t and 'Truco' not in t, 'enseña tiendas que no son mías o enlaces no válidos')
     comprobar(t.index('Tienda Dos') < t.index('Tienda Uno'), 'lo agotado debe ir después')
     comprobar('ya en tu lista' in t, 'no marca lo que ya tengo')
+    comprobar('con IVA de importación' in t, 'a lo de fuera de la UE no le suma el IVA de importación')
     await a.foto('buscar_tiendas')
-    comprobar(await a.n('#ksRes [data-ksadd]') == 1, 'falta el botón Añadir')
+    comprobar(await a.n('#ksRes [data-ksadd]') == 2, 'falta el botón Añadir')
     # desde la ficha: busca también por código (Tokyo Marui: referencia de 6 cifras → JAN)
     await a.pg.click('#ksCancel'); await a.pg.wait_for_timeout(200)
     await a.pg.evaluate("[...document.querySelectorAll('[data-open]')].find(x=>/Zorblax G23/.test(x.textContent)).click()"); await a.pg.wait_for_timeout(400)
