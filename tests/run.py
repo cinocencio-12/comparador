@@ -1300,6 +1300,18 @@ async def p_ficha_comprada_botones(a):
     await a.foto('ficha_comprada')
 
 
+async def p_compra_ver_ficha(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "store": "Tienda X"}
+    extra = [{**base, "id": "cv1", "product": "Fusil Quimbo 44", "url": "https://x.es/q", "price": 90, "paid": 85, "category": "Fusiles", "status": "bought", "boughtAt": "2026-11-20T10:00:00Z"}]
+    await a.abrir(extra=extra)
+    await a.pg.click('#bnav [data-nav="buys"]'); await a.pg.wait_for_timeout(300)
+    await a.pg.click('#tab-done'); await a.pg.wait_for_timeout(300)
+    b = a.pg.locator('.buyrow:has-text("Fusil Quimbo 44") [data-open]')
+    comprobar(await b.count() >= 1, 'una compra no tiene botón «Ver ficha»')
+    await b.first.click(); await a.pg.wait_for_timeout(400)
+    comprobar(await a.pg.evaluate("prodKey===key('Fusil Quimbo 44')"), '«Ver ficha» no abre la ficha')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
