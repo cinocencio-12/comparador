@@ -137,4 +137,4 @@
 
 ## Cupones aparte y compras (1 dic 2026)
 - `calc`: un descuento con código (cupón) en algo no comprado NO entra en el total (los cupones caducan); `calc().coupon` = {code, disc, total con cupón}. En lo comprado sí cuenta (es lo que pagaste). Ficha: debajo del desglose, «🏷️ Con el cupón X (−Y) se quedaría en Z · sujeto a comprobar que el descuento siga activo». «Mínimo de 90 días» añade «· hay cupón, sujeto a comprobar dto». Si el producto no tiene nada pendiente y está comprado, la cabecera dice «Lo compraste por» (lo pagado). Pedido por Carlos (Thompson de Evike Europe con CEZAR5). Prueba `cupon_aparte`.
-- Ficha: chip «🔗 N accesorios ↓» (o «N réplicas» en un accesorio) junto al stock que baja a «Sus accesorios en tu lista» (`#pfAcc`, al final de la ficha).
+- Ficha: chip «🔗 N accesorios ↓» (o «N réplicas» en un accesorio) junto al stock que baja a «Sus accesorios en tu lista» (`#pfAcc`, al final de la ficha). También en réplicas ya compradas (prueba `ficha_comprada_botones`).

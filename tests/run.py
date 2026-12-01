@@ -1286,6 +1286,20 @@ async def p_cupon_aparte(a):
     comprobar('Lo compraste por' in await a.pg.inner_text('#view'), 'en algo ya comprado debe decir lo que pagaste')
 
 
+async def p_ficha_comprada_botones(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "store": "Tienda X"}
+    extra = [
+        {**base, "id": "fb1", "product": "Subfusil Zorblax 1928", "platform": "Zorblax 1928", "url": "https://x.es/s", "price": 120, "paid": 114, "category": "Subfusiles", "status": "bought"},
+        {**base, "id": "fb2", "product": "Subfusil Zorblax 1928", "url": "https://y.es/s", "price": 200, "category": "Subfusiles", "status": "alt"},
+        {**base, "id": "fb3", "product": "Tambor Frodo", "compat": "Zorblax 1928", "url": "https://x.es/t", "price": 30, "category": "Cargadores", "status": "pending"},
+    ]
+    await a.abrir(extra=extra)
+    await a.pg.evaluate("openProd(key('Subfusil Zorblax 1928'))"); await a.pg.wait_for_timeout(400)
+    comprobar(await a.n('[data-vincacc]') >= 1, 'en una réplica comprada no sale «Vincular accesorios»')
+    comprobar(await a.n('[data-accjump]') == 1, 'en una réplica comprada no sale el atajo a sus accesorios')
+    await a.foto('ficha_comprada')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
