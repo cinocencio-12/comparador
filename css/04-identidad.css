@@ -211,3 +211,5 @@ body.nav-home .hello{display:block}
 .samer .t{flex:1;min-width:0}.samer small{display:block;opacity:.9}.samer .good{color:#3ddc97}.samer .pacts{margin-top:6px}
 .ksr.best{outline:2px solid #3ddc97}.chip.good{background:rgba(61,220,151,.18);color:#3ddc97}
 .valist{max-height:34vh;overflow:auto;margin-bottom:8px}
+.couponln{color:var(--tag,#f5a524)}
+.chip.accjump{cursor:pointer;border:0}

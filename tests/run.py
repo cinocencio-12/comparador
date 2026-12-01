@@ -1258,6 +1258,8 @@ async def p_vincular_accesorios(a):
     await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(400)
     c = await a.pg.evaluate("[items.find(i=>i.id==='va3').compat,items.find(i=>i.id==='va4').compat]")
     comprobar('Zorblax P08' in c[0] and 'Quimby M9' in c[0], f'el cargador no queda vinculado a las dos réplicas: {c}')
+    t = await a.pg.inner_text('#view')
+    comprobar('accesorios ↓' in t and 'Sus accesorios en tu lista' in t and 'Frodo' in t.split('Sus accesorios en tu lista')[1], 'la ficha de la réplica no enseña sus accesorios (ni el atajo arriba)')
     comprobar('Quimby M9' in c[1] and 'Zorblax P08' in c[1], f'la funda pierde o no gana vínculos: {c}')
     # desmarcar desde una réplica lo desvincula
     await a.pg.evaluate("openVincAcc(items.find(i=>i.id==='va2'))"); await a.pg.wait_for_timeout(200)
@@ -1265,6 +1267,23 @@ async def p_vincular_accesorios(a):
     await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(300)
     c = await a.pg.evaluate("items.find(i=>i.id==='va4').compat")
     comprobar('Quimby' not in c and 'Zorblax P08' in c, f'desmarcar no desvincula bien: {c}')
+
+
+async def p_cupon_aparte(a):
+    base = {"shipping": 0, "discount": 0, "discountType": "eur", "images": [], "category": "Subfusiles", "store": "Tienda X"}
+    extra = [
+        {**base, "id": "cp1", "product": "Subfusil Zorblax", "url": "https://x.es/z", "price": 100, "discount": 5, "discountType": "pct", "code": "ZORB5", "status": "pending"},
+        {**base, "id": "cp2", "product": "Subfusil Quimby", "url": "https://x.es/q", "price": 100, "discount": 5, "discountType": "pct", "code": "QUIM5", "status": "bought", "paid": 95},
+    ]
+    await a.abrir(extra=extra)
+    r = await a.pg.evaluate("[calc(items.find(i=>i.id==='cp1')).total, calc(items.find(i=>i.id==='cp1')).coupon&&calc(items.find(i=>i.id==='cp1')).coupon.total, calc(items.find(i=>i.id==='cp2')).total]")
+    comprobar(abs(r[0]-100) < 0.01 and abs(r[1]-95) < 0.01, f'el cupón no debe entrar en el total de lo pendiente: {r}')
+    comprobar(abs(r[2]-95) < 0.01, f'en lo comprado el cupón sí cuenta: {r}')
+    await a.pg.evaluate("openProd(key('Subfusil Zorblax'))"); await a.pg.wait_for_timeout(300)
+    t = await a.pg.inner_text('#view')
+    comprobar('ZORB5' in t and 'sujeto a comprobar' in t and '95,00' in t, 'la ficha no enseña el cupón aparte')
+    await a.pg.evaluate("openProd(key('Subfusil Quimby'))"); await a.pg.wait_for_timeout(300)
+    comprobar('Lo compraste por' in await a.pg.inner_text('#view'), 'en algo ya comprado debe decir lo que pagaste')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

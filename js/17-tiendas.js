@@ -164,4 +164,4 @@
     p.push(c.shipWaived?'portes gratis (supera el mínimo)':c.ship>0?`portes ${eur(c.ship)} (${esc(shipSrc(it))})`:`portes ${shipSrc(it)==='del artículo'?'0':esc(shipSrc(it))}`);
     if(c.imp>0.005)p.push(`importación ${eur(c.imp)} (IVA ${eur(c.impVat)}${c.impFee?` + gestión ${eur(c.impFee)}`:''}${c.impBank>0.005?` + banco ${eur(c.impBank)}`:''})`);
     if(c.vatAdd>0.005)p.push(`IVA ${eur(c.vatAdd)}`);
-    return `<div class="pmeta costbreak">${p.join(' · ')} = <b>${eur(c.total)}</b></div>`;}
+    return `<div class="pmeta costbreak">${p.join(' · ')} = <b>${eur(c.total)}</b></div>${c.coupon?`<div class="pmeta couponln">🏷️ Con el cupón <b>${esc(c.coupon.code)}</b> (−${eur(c.coupon.disc)}) se quedaría en <b>${eur(c.coupon.total)}</b> · sujeto a comprobar que el descuento siga activo</div>`:''}`;}

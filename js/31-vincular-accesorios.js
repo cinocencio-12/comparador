@@ -35,3 +35,4 @@
     $('#vaGo').addEventListener('click',vaSave);$('#vaCancel').addEventListener('click',closeVincAcc);$('#vaBg').addEventListener('click',closeVincAcc);})();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-vincacc]');if(!b)return;e.preventDefault();const it=b.dataset.vincacc?items.find(i=>i.id===b.dataset.vincacc):null;openVincAcc(it);});
   const vincAccBtn=it=>`<button class="btn small" type="button" data-vincacc="${it?esc(it.id):''}">🔗 ${it&&!isBase(it)?'Sirve para…':'Vincular accesorios'}</button>`;
+  document.addEventListener('click',e=>{if(!e.target.closest('[data-accjump]'))return;const t=$('#pfAcc');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});

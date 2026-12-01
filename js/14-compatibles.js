@@ -25,7 +25,7 @@
     return items.filter(a=>a.status!=='discarded'&&key(groupName(a))!==me&&!isBase(a)&&compatOf(a).some(e=>fits(e,it))).filter(a=>{const k=key(groupName(a));if(seen.has(k))return false;seen.add(k);return true;});}
   function compatHtml(offers){const f=offers[0];const sv=isBase(f)?[]:servesFor(f),ac=isBase(f)?accessoriesFor(f):[];if(!sv.length&&!ac.length)return '';
     const row=i=>`<button type="button" class="cpt" data-open="${esc(key(groupName(i)))}">${thumb(i)||`<span class="ph">${svgI(catIcon(catOf(i)))}</span>`}<span><b>${esc(groupName(i))}</b><small>${esc(catOf(i))}${i.status==='bought'?' · ya lo tienes':''}</small></span></button>`;
-    return `${sv.length?`<h3 class="lh">Sirve para ${accChip(f)}</h3><div class="cpts">${sv.map(row).join('')}</div>`:''}${ac.length?`<h3 class="lh">Sus accesorios en tu lista</h3><div class="cpts">${ac.map(row).join('')}</div>`:''}`;}
+    return `<div id="pfAcc"></div>${sv.length?`<h3 class="lh">Sirve para ${accChip(f)}</h3><div class="cpts">${sv.map(row).join('')}</div>`:''}${ac.length?`<h3 class="lh">Sus accesorios en tu lista</h3><div class="cpts">${ac.map(row).join('')}</div>`:''}`;}
 
   // ---------- base o accesorio, exclusivo o general ----------
   // Base = réplica/arma (por categoría). Accesorio = lo demás. Sin anidar: el accesorio dice en «Aplica a» a qué sirve.

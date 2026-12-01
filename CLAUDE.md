@@ -134,3 +134,7 @@
 
 ## Vincular accesorios (1 dic 2026)
 - `js/31-vincular-accesorios.js`: botón «🔗 Vincular accesorios» en la ficha (en un accesorio dice «🔗 Sirve para…»), en Mis cosas (cada réplica) y en Filtros y herramientas. Hoja `#vaSheet` con dos listas filtrables y marcables: Accesorios (no `isBase`) y Réplicas (`isBase`), por producto y en cualquier estado salvo descartado. Guardar añade a cada accesorio marcado el modelo de cada réplica marcada en «Aplica a» (`vaToken`: su «Modelo / plataforma» o su nombre), sin repetir. Abierta desde una réplica, sus accesorios ya vinculados salen marcados y desmarcar uno le quita las entradas que encajan con ella (`fits`). Pedido por Carlos: vincular varios cargadores con varias réplicas a la vez. Prueba `vincular_accesorios`.
+
+## Cupones aparte y compras (1 dic 2026)
+- `calc`: un descuento con código (cupón) en algo no comprado NO entra en el total (los cupones caducan); `calc().coupon` = {code, disc, total con cupón}. En lo comprado sí cuenta (es lo que pagaste). Ficha: debajo del desglose, «🏷️ Con el cupón X (−Y) se quedaría en Z · sujeto a comprobar que el descuento siga activo». «Mínimo de 90 días» añade «· hay cupón, sujeto a comprobar dto». Si el producto no tiene nada pendiente y está comprado, la cabecera dice «Lo compraste por» (lo pagado). Pedido por Carlos (Thompson de Evike Europe con CEZAR5). Prueba `cupon_aparte`.
+- Ficha: chip «🔗 N accesorios ↓» (o «N réplicas» en un accesorio) junto al stock que baja a «Sus accesorios en tu lista» (`#pfAcc`, al final de la ficha).

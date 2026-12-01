@@ -9,7 +9,7 @@
     const pts=offers.flatMap(o=>histPts(o).filter(x=>x.t>=lim).map(x=>({...x,o})));
     if(pts.length<3)return null;
     const lo=pts.reduce((a,b)=>b.p<a.p?b:a);const avg=pts.reduce((s,x)=>s+x.p,0)/pts.length;
-    if(now<=lo.p*1.005)return {k:'min',txt:'Mínimo de 90 días',now,lo,avg};
+    if(now<=lo.p*1.005)return {k:'min',txt:'Mínimo de 90 días'+(valid.some(o=>calc(o).coupon)?' · hay cupón, sujeto a comprobar dto':''),now,lo,avg};
     if(now<=avg*0.97)return {k:'low',txt:'Por debajo de la media',now,lo,avg};
     if(now>=lo.p*1.10)return {k:'high',txt:`Caro ahora: estuvo a ${eur(lo.p)} el ${new Date(lo.t).toLocaleDateString('es-ES',{day:'numeric',month:'numeric'})}`,now,lo,avg};
     return {k:'mid',txt:'Precio normal',now,lo,avg};}
