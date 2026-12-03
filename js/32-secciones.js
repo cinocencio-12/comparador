@@ -7,7 +7,7 @@
   const DEF_SEC='Airsoft';
   // Sección por defecto de una categoría nueva: 1) por palabras del nombre; 2) por los «Temas» de las tiendas de sus artículos;
   // 3) si sus artículos son réplicas, Airsoft; 4) si no, la propia categoría es su sección (así Huerto, LEGO… salen solas).
-  const SEC_WORDS=[['Golf',/golf|tee\b|tees|palo|hierro|driver|putter/i],['Huerto',/huert|jard[ií]n|planta|semill|maceta|riego|abono|sustrato|arom[aá]tic|frutal/i],
+  const SEC_WORDS=[['Golf',/golf|tee\b|tees|palo|hierro|driver|putter/i],['Huerto',/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|esqueje|semill|maceta|riego|abono|sustrato|arom[aá]tic|frutal/i],
     ['LEGO',/lego/i],['Radio',/radio|walkie|baofeng|antena/i],['Ropa y calzado',/ropa|calzado|zapat|botas/i],
     ['Airsoft',/airsoft|cargador|munici|\bbbs?\b|bolas|granad|lanza|gas\b|bater|lipo|hop.?up|ca[ñn][oó]n|mira|[oó]ptic|visor|silenci|bocacha|funda|chaleco|t[aá]ctic|pieza|accesorio|repuesto|culata|ra[ií]l|linterna|b[ií]pode|vaina|cartucho|r[eé]plica|pistola|rifle|escopeta|subfusil|revólver|revolver/i]];
   let secCache=null,secCacheT=0;

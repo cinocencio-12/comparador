@@ -1,7 +1,7 @@
   // Ficha de planta (Huerto). Campos = enciclopedia del Garden Planner (garden.12segundos.es).
   // «Pegar ficha del Garden Planner»: acepta el objeto tal cual se copia (con comentarios // y comillas simples).
   const GP_URL='https://garden.12segundos.es/';
-  const isPlantCat=c=>/huert|jard[ií]n|planta|semill|arom[aá]tic|frutal|bulbo/i.test(c||'')||(typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
+  const isPlantCat=c=>/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo/i.test(c||'')||(typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
   const GP_MAP={water:{low:'Poco',medium:'Medio',high:'Mucho'},sun:{direct:'Sol directo',full:'Sol directo',partial:'Semisombra',shade:'Sombra'},
     lifecycle:{annual:'Anual',biennial:'Bienal',perennial:'Vivaz (perenne)'},foliage:{evergreen:'Perenne',deciduous:'Caduco'},
     habit:{bushy:'Arbustivo',upright:'Erguido',trailing:'Rastrero',climbing:'Trepador'}};
@@ -39,3 +39,13 @@
     if(!/\{[\s\S]*\}/.test(t))t=prompt('Pega aquí la ficha copiada del Garden Planner:')||'';if(t)gpApply(t);});
   // En la ficha del producto, enlace a la enciclopedia.
   function gpLinkHtml(specs){return specs&&(specs.plSci||specs.plGpId)?`<p class="hint"><a href="${GP_URL}" target="_blank" rel="noopener">🌱 Abrir en Garden Planner ↗</a></p>`:'';}
+  // Huerto por dentro: Plantones, Semillas y Bonsái son categorías de la sección Huerto.
+  // Lo guardado como «Huerto» (o sus subcategorías antiguas) se reparte por el nombre de todo el producto; lo que no encaja se queda en Huerto.
+  const PLANT_CAT_RE=[['Bonsái',/bons[aá]i/i],['Semillas',/semill|\bseeds?\b|sobre de/i],['Plantones',/plant[oó]n|plantel|esqueje|planta\b|plantas\b|maceta \d|\bm\d{1,2}\b|\d+\s*cm|\bpot\b|\bplug\b/i]];
+  const plantCatFor=txt=>{for(const [c,re] of PLANT_CAT_RE)if(re.test(txt))return c;return '';};
+  async function plantRecat(){const groups=new Map();
+    items.forEach(i=>{if((i.status||'pending')==='discarded')return;if(norm(catOf(i))!=='huerto')return;const k=key(groupName(i));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);});
+    let n=0;for(const its of groups.values()){const txt=its.map(i=>[i.product,i.sub,i.platform,i.description&&i.description.slice(0,200)].join(' ')).join(' ');
+      const c=plantCatFor(txt);if(!c)continue;
+      for(const i of its){const old=clean(i.sub);i.category=c;if(/semill|plant[oó]n|plantel|bons/i.test(old))i.sub='';await put('items',i);}n++;}
+    return n;}

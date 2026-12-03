@@ -1370,6 +1370,15 @@ async def p_ficha_planta(a):
     comprobar('Salvia rosmarinus' in html and 'Garden Planner' in html, 'la ficha del producto no enseña la planta')
 
 
+async def p_huerto_categorias(a):
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{window.__noSec=0;const b={status:'pending',images:[],store:'Planeta Huerto',price:3};
+      items.push({...b,id:'hc1',product:'Ficus Ginseng bonsái 8 años',category:'Huerto'},{...b,id:'hc2',product:'Semillas de tomate cherry',category:'Huerto'},
+        {...b,id:'hc3',product:'Romero en maceta 13 cm',category:'Huerto'},{...b,id:'hc4',product:'Manguera extensible 15 m',category:'Huerto'});
+      await plantRecat();secCache=null;return ['hc1','hc2','hc3','hc4'].map(id=>items.find(i=>i.id===id).category).concat(['Plantones','Semillas','Bonsái'].map(secOf));}""")
+    comprobar(r == ['Bonsái', 'Semillas', 'Plantones', 'Huerto', 'Huerto', 'Huerto', 'Huerto'], f'reparto de Huerto mal: {r}')
+    comprobar(await a.pg.evaluate("isPlantCat('Bonsái')&&isPlantCat('Plantones')"), 'Bonsái/Plantones no sacan la ficha de planta')
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

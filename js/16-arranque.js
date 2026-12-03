@@ -3,7 +3,7 @@
   // ---------- arranque ----------
   (async()=>{
     // Versión nueva: al arrancar se actualiza sola; si estás usando la app, aviso con botón «Actualizar».
-    const APP_V='2026-12-03e';
+    const APP_V='2026-12-04a';
     async function hardUpdate(v){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{});}catch(e){}
       try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}}catch(e){}
       location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now()));}
@@ -31,6 +31,7 @@
     autoFuseSameUrl().then(n=>{if(n){render();setStatus(`He juntado ${n} ${n===1?'oferta repetida':'ofertas repetidas'} (misma tienda y mismo enlace). Las viejas están en Descartados.`);}}).catch(()=>{});
     if(typeof seedDreams==='function'){const nd=await seedDreams().catch(()=>0);await patchDreams().catch(()=>0);if(nd){render();setStatus(`✨ ${nd} ${nd===1?'cosa':'cosas'} en Sueños imposibles (Listas › Sueños).`);}}
     if(typeof seedShopsGolf==='function'){const ng=await seedShopsGolf().catch(()=>0);if(ng)render();}
+    if(typeof plantRecat==='function'){const np=await plantRecat().catch(()=>0);if(np)setStatus(`🌱 ${np} ${np===1?'producto de Huerto repartido':'productos de Huerto repartidos'} en Plantones, Semillas y Bonsái.`);}
     await scanPhotos();render();
     fixPhantomDiscounts().catch(()=>{}).finally(()=>autoRegroup().finally(()=>autoWatch()));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainInbox();});
