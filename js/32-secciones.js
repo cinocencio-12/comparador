@@ -5,8 +5,22 @@
   try{window.__noSec=localStorage.getItem('noSec')==='1';}catch(e){}
   let catSec={};try{catSec=JSON.parse(localStorage.getItem('catSec')||'{}')||{};}catch(e){catSec={};}
   const DEF_SEC='Airsoft';
-  const secOf=c=>{const s=catSec[c];if(s&&s.sec)return s.sec;return /golf/i.test(c||'')?'Golf':DEF_SEC;};
-  const secList=()=>[...new Set([DEF_SEC,'Golf',...Object.values(catSec).map(x=>x&&x.sec).filter(Boolean)])];
+  // Sección por defecto de una categoría nueva: 1) por palabras del nombre; 2) por los «Temas» de las tiendas de sus artículos;
+  // 3) si sus artículos son réplicas, Airsoft; 4) si no, la propia categoría es su sección (así Huerto, LEGO… salen solas).
+  const SEC_WORDS=[['Golf',/golf|tee\b|tees|palo|hierro|driver|putter/i],['Huerto',/huert|jard[ií]n|planta|semill|maceta|riego|abono|sustrato|arom[aá]tic|frutal/i],
+    ['LEGO',/lego/i],['Radio',/radio|walkie|baofeng|antena/i],['Ropa y calzado',/ropa|calzado|zapat|botas/i],
+    ['Airsoft',/airsoft|cargador|munici|\bbbs?\b|bolas|granad|lanza|gas\b|bater|lipo|hop.?up|ca[ñn][oó]n|mira|[oó]ptic|visor|silenci|bocacha|funda|chaleco|t[aá]ctic|pieza|accesorio|repuesto|culata|ra[ií]l|linterna|b[ií]pode|vaina|cartucho|r[eé]plica|pistola|rifle|escopeta|subfusil|revólver|revolver/i]];
+  let secCache=null,secCacheT=0;
+  function secAuto(c){const now=Date.now();if(!secCache||now-secCacheT>1500){secCache=new Map();secCacheT=now;}if(secCache.has(c))return secCache.get(c);
+    let r=null;for(const [s,re] of SEC_WORDS)if(re.test(c||'')){r=s;break;}
+    if(!r){const its=items.filter(i=>catOf(i)===c);const cnt=new Map();
+      its.forEach(i=>{const t=String(((typeof shopRecK==='function'&&shopRecK(shopKey(i)))||{}).topics||'').split(',').map(x=>clean(x)).filter(Boolean)[0];if(t)cnt.set(t,(cnt.get(t)||0)+1);});
+      if(cnt.size)r=[...cnt.entries()].sort((a,b)=>b[1]-a[1])[0][0];
+      else if(its.some(isBase)||WEAPON_RE.test(c||''))r=DEF_SEC;
+      else r=its.length?(c===NOCAT?DEF_SEC:c):DEF_SEC;}
+    secCache.set(c,r);return r;}
+  const secOf=c=>{const s=catSec[c];if(s&&s.sec)return s.sec;return secAuto(c);};
+  const secList=()=>[...new Set([DEF_SEC,'Golf','Huerto',...Object.values(catSec).map(x=>x&&x.sec).filter(Boolean),...[...new Set(items.map(catOf))].map(secOf)])];
   function setSec(c,sec){catSec[c]={sec:clean(sec)||DEF_SEC,at:Date.now()};try{localStorage.setItem('catSec',JSON.stringify(catSec));}catch(e){}
     try{window.__cloud&&window.__cloud.saveCatSec&&window.__cloud.saveCatSec(catSec);}catch(e){}}
   function secMerge(remote){let ch=false;for(const [c,r] of Object.entries(remote||{})){if(r&&(!catSec[c]||(r.at||0)>(catSec[c].at||0))){catSec[c]=r;ch=true;}}

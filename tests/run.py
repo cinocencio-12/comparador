@@ -1003,6 +1003,10 @@ async def p_secciones(a):
     # Cambiar la sección de una categoría
     await a.pg.evaluate("()=>{setSec('Pistolas','Golf');render();}")
     comprobar(await a.pg.evaluate("secOf('Pistolas')") == 'Golf', 'no cambia la sección')
+    # Categoría nueva sin reglas: Huerto se reconoce por el nombre; una desconocida de tienda sin temas es su propia sección
+    await a.pg.evaluate("()=>{items.push({id:'sc4',product:'Romero',category:'Huerto',store:'Planeta Huerto',price:2.95,status:'pending',images:[]},{id:'sc5',product:'Taza',category:'Cocina',store:'X',price:5,status:'pending',images:[]});secCache=null;}")
+    r = await a.pg.evaluate("[secOf('Huerto'),secOf('Cocina'),secOf('Cargadores')]")
+    comprobar(r == ['Huerto', 'Cocina', 'Airsoft'], f'secciones automáticas mal: {r}')
 
 
 async def p_importes(a):
