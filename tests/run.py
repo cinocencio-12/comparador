@@ -1334,6 +1334,41 @@ async def p_compra_ver_ficha(a):
     comprobar(await a.pg.evaluate("prodKey===key('Fusil Quimbo 44')"), '«Ver ficha» no abre la ficha')
 
 
+async def p_ficha_planta(a):
+    await a.abrir(extra=EXTRA)
+    await a.pg.click('[data-nav=add]'); await a.pg.wait_for_timeout(200); await a.pg.click('#addLink'); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("()=>{F('fCategory').value='Huerto';F('fCategory').dispatchEvent(new Event('input'));}")
+    vis = await a.pg.evaluate("[!$('#specBox').hidden,$('#specTitle').textContent,!$('#gpPaste').hidden,F('sp_plSun').closest('.f').hidden,F('sp_system').closest('.f').hidden]")
+    comprobar(vis == [True, 'Ficha de la planta', True, False, True], f'Huerto no enseña la ficha de planta: {vis}')
+    txt = """{
+  // === IDENTIFICACIÓN ===
+  id: 'romero',   // ID único interno
+  name: 'Romero', scientificName: 'Salvia rosmarinus', family: 'Lamiaceae',
+  plantingSpaceCm: 60, water: 'low', sun: 'direct',
+  methods: [ { type: 'seed', months: ['Feb', 'Mar'] }, { type: 'transplant', months: ['Mar', 'Abr', 'Sep', 'Oct'] } ],
+  companions: ['tomillo', 'salvia'], antagonists: [],
+  lifecycle: 'perennial', foliage: 'evergreen', flowerColor: ["Azul", "Lila"], habit: 'bushy', usdaZones: { min: 8, max: 10 },
+  specialTreatment: ["Poda de formacion anual"], exotic: false,
+  care: [ "Minimo riego", "Suelo pobre y drenado", "Tolera sequia" ],
+  tips: [ "Repele plagas", "Atrae polinizadores", "Puede vivir 15+ anos" ],
+  color: '#65a30d'
+}"""
+    ok = await a.pg.evaluate("t=>gpApply(t)", txt)
+    comprobar(ok, 'no lee la ficha pegada')
+    sp = await a.pg.evaluate("readSpecs()")
+    esper = {'plSci': 'Salvia rosmarinus', 'plSpace': '60', 'plWater': 'Poco', 'plSun': 'Sol directo', 'plSow': 'Feb, Mar', 'plTrans': 'Mar, Abr, Sep, Oct',
+             'plFriends': 'tomillo, salvia', 'plCycle': 'Vivaz (perenne)', 'plUsda': '8–10', 'plExotic': 'No', 'plCare': 'Minimo riego; Suelo pobre y drenado; Tolera sequia', 'plGpId': 'romero'}
+    mal = {k: sp.get(k) for k, v in esper.items() if sp.get(k) != v}
+    comprobar(not mal, f'campos mal: {mal}')
+    comprobar(await a.pg.input_value('#fProduct') == 'Romero', 'no pone el nombre')
+    await a.foto('ficha_planta')
+    # En la ficha del producto: datos y enlace
+    await a.pg.evaluate("()=>{items.push({id:'pl1',product:'Romero',category:'Huerto',store:'T',price:3,status:'pending',images:[],specs:readSpecs()});closeForm();setNav('home');openProd(key(groupName(items.find(i=>i.id==='pl1'))));pTab='tech';render();}")
+    await a.pg.wait_for_timeout(300)
+    html = await a.pg.evaluate("document.body.innerHTML")
+    comprobar('Salvia rosmarinus' in html and 'Garden Planner' in html, 'la ficha del producto no enseña la planta')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

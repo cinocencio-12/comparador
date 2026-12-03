@@ -26,7 +26,7 @@
     'Piezas internas':['Gearbox','Hop-up','Cañones','Motores','Muelles','Engranajes','Pistón y cilindro'],'Piezas externas':['Guardamanos','Culatas','Empuñaduras','Silenciadores','Raíles'],
     'Ópticas':['Red dot','Visores','Linternas','Láser'],'Equipamiento':['Chalecos y portaplacas','Fundas y cartucheras','Protección ocular','Máscaras','Cascos','Ropa táctica','Botas tácticas','Mochilas tácticas'],
     'Electrónica':['Móviles','Tablets','Ordenadores','Audio','Fotografía','Smart home','Accesorios'],'Hogar':['Cocina','Decoración','Muebles','Textil hogar','Limpieza','Organización'],
-    'Huerto':['Semillas','Plantel y plantones','Plantas aromáticas','Frutales','Plantas de interior','Plantas de exterior','Bulbos','Sustratos y tierra','Abonos y fertilizantes','Tratamientos y fitosanitarios','Riego','Herramientas','Macetas y jardineras','Mesas de cultivo','Invernaderos y túneles','Compostaje','Mallas, tutores y entutorado'],
+    'Huerto':['Semillas','Plantel y plantones','Plantas aromáticas','Frutales','Plantas de interior','Plantas de exterior','Bulbos','Flores','Sustratos y tierra','Abonos y fertilizantes','Tratamientos y fitosanitarios','Riego','Herramientas','Macetas y jardineras','Mesas de cultivo','Invernaderos y túneles','Compostaje','Mallas, tutores y entutorado'],
     'Videojuegos':['Nintendo Switch 2','Nintendo Switch','Xbox Series X|S','Xbox One','PlayStation 5','PlayStation 4','PC','Consolas','Mandos y accesorios','Suscripciones y tarjetas regalo','Ediciones coleccionista','Retro'],
     'Chorradas':['Gadgets','Frikadas y coleccionables','Figuras','Tazas y camisetas','Decoración friki','Bromas y regalos tontos','Llaveros y pines'],
     'Golf':['Drivers','Maderas de calle','Híbridos','Hierros','Wedges','Putters','Juegos completos','Bolas','Bolsas','Carros','Guantes','Zapatos de golf','Ropa de golf','Gorras y viseras','Telémetros y GPS','Tees y accesorios','Fundas','Entrenamiento','Paraguas'],
@@ -59,6 +59,17 @@
     ['material','Material','Metal'],['body','Material cuerpo/receiver','Metal'],['length','Longitud','216 mm'],['weight','Peso','818 g'],['barrel','Cañón interior','100 mm'],
     ['magCap','Capacidad del cargador','15 rds'],['magType','Tipo de cargador','',['Low-cap','Mid-cap','Hi-cap','Cápsula / cartuchos','Tambor (drum)']],['magMaterial','Material del cargador','Metal'],
     ['bbWeight','BBs recomendadas','0,20 g'],['bbBio','BBs biodegradables','',SN],['bbTracer','BBs trazadoras','',SN],['bbGrams','Peso de cada BB','0,25 g'],['bbCount','Unidades en la bolsa','4000'],['safety','Seguro','Palanca'],['holster','Tipo de funda','A, D'],['color','Color','Negro'],['included','Incluye','1 cargador, llave…']];
+  // Ficha de planta (Huerto): mismos campos que la enciclopedia del Garden Planner (js/33-ficha-planta.js).
+  const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const PLANT_SPECS=[['plSci','Nombre científico','Salvia rosmarinus'],['plFamily','Familia botánica','Lamiaceae'],['plSpace','Marco de plantación (cm)','60'],
+    ['plWater','Riego','',['Poco','Medio','Mucho']],['plSun','Sol','',['Sol directo','Semisombra','Sombra']],
+    ['plSow','Siembra (meses)','',MESES,1],['plTrans','Trasplante (meses)','',MESES,1],
+    ['plFriends','Plantas compañeras','tomillo, salvia'],['plFoes','Plantas antagonistas','hinojo'],
+    ['plCycle','Ciclo','',['Anual','Bienal','Vivaz (perenne)']],['plLeaf','Follaje','',['Perenne','Caduco']],['plFlower','Color de flor','Azul, Lila'],
+    ['plHabit','Porte','',['Arbustivo','Erguido','Rastrero','Trepador']],['plUsda','Zonas USDA','8–10'],['plExotic','Exótica','',['Sí','No']],
+    ['plSpecial','Tratamientos especiales','Poda de formación anual'],['plCare','Cuidados','Mínimo riego; suelo pobre y drenado'],['plTips','Consejos','Repele plagas; atrae polinizadores'],['plGpId','Id en Garden Planner','romero']];
+  SPECS.push(...PLANT_SPECS);
+  const isPlantKey=k=>/^pl[A-Z]/.test(k);
   // Rangos: «120 - 250», «120 a 250», «de 120 hasta 250 fps» → «120–250 fps».
   function normRange(v,unit){const m=String(v).replace(',','.').match(/(\d+(?:\.\d+)?)\s*(?:-|–|—|a|hasta|to|~)\s*(\d+(?:\.\d+)?)/i);
     const f=x=>fmtNum(+x,/\./.test(x)?2:0).replace(/,00$/,'');
