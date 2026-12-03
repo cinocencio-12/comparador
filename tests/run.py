@@ -1007,6 +1007,7 @@ async def p_secciones(a):
     await a.pg.evaluate("()=>{items.push({id:'sc4',product:'Romero',category:'Huerto',store:'Planeta Huerto',price:2.95,status:'pending',images:[]},{id:'sc5',product:'Taza',category:'Cocina',store:'X',price:5,status:'pending',images:[]});secCache=null;}")
     r = await a.pg.evaluate("[secOf('Huerto'),secOf('Cocina'),secOf('Cargadores')]")
     comprobar(r == ['Huerto', 'Cocina', 'Airsoft'], f'secciones automáticas mal: {r}')
+    comprobar(await a.pg.evaluate("secOf(NOCAT)") == 'Sin categoría', 'lo sin categoría acaba en una sección (Airsoft)')
 
 
 async def p_importes(a):
