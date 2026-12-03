@@ -1005,8 +1005,8 @@ async def p_secciones(a):
     comprobar(await a.pg.evaluate("secOf('Pistolas')") == 'Golf', 'no cambia la sección')
     # Categoría nueva sin reglas: Huerto se reconoce por el nombre; una desconocida de tienda sin temas es su propia sección
     await a.pg.evaluate("()=>{items.push({id:'sc4',product:'Romero',category:'Huerto',store:'Planeta Huerto',price:2.95,status:'pending',images:[]},{id:'sc5',product:'Taza',category:'Cocina',store:'X',price:5,status:'pending',images:[]});secCache=null;}")
-    r = await a.pg.evaluate("[secOf('Huerto'),secOf('Cocina'),secOf('Cargadores')]")
-    comprobar(r == ['Huerto', 'Cocina', 'Airsoft'], f'secciones automáticas mal: {r}')
+    r = await a.pg.evaluate("[secOf('Huerto'),secOf('Cocina'),secOf('Cargadores'),secOf('Explosivos'),secOf('Bonsái')]")
+    comprobar(r == ['Huerto', 'Cocina', 'Airsoft', 'Airsoft', 'Huerto'], f'secciones automáticas mal: {r}')
     comprobar(await a.pg.evaluate("secOf(NOCAT)") == 'Sin categoría', 'lo sin categoría acaba en una sección (Airsoft)')
 
 
@@ -1377,6 +1377,14 @@ async def p_huerto_categorias(a):
         {...b,id:'hc3',product:'Romero en maceta 13 cm',category:'Huerto'},{...b,id:'hc4',product:'Manguera extensible 15 m',category:'Huerto'});
       await plantRecat();secCache=null;return ['hc1','hc2','hc3','hc4'].map(id=>items.find(i=>i.id===id).category).concat(['Plantones','Semillas','Bonsái'].map(secOf));}""")
     comprobar(r == ['Bonsái', 'Semillas', 'Plantones', 'Huerto', 'Huerto', 'Huerto', 'Huerto'], f'reparto de Huerto mal: {r}')
+    subs = await a.pg.evaluate("['hc1','hc2','hc3','hc4'].map(id=>items.find(i=>i.id===id).sub)")
+    comprobar(subs == ['Árboles formados', 'Hortícolas', 'Aromáticas', 'Riego'], f'subcategorías de Huerto mal: {subs}')
+    await a.pg.evaluate("async()=>{items.push({id:'hc5',product:'Maceta de barro 30 cm',category:'Huerto',status:'pending',images:[],store:'T',price:4});await plantRecat();}")
+    comprobar(await a.pg.evaluate("[items.find(i=>i.id==='hc5').category,items.find(i=>i.id==='hc5').sub]") == ['Huerto', 'Macetas y jardineras'], 'una maceta vacía acaba en Plantones')
+    # Borrar desde Editar (doble toque)
+    await a.pg.evaluate("()=>{setNav('home');openForm(items.find(i=>i.id==='hc4'));}")
+    await a.pg.click('#fDel'); await a.pg.click('#fDel'); await a.pg.wait_for_timeout(200)
+    comprobar(await a.pg.evaluate("!items.some(i=>i.id==='hc4')&&$('#form').hidden"), 'Borrar en Editar no borra')
     comprobar(await a.pg.evaluate("isPlantCat('Bonsái')&&isPlantCat('Plantones')"), 'Bonsái/Plantones no sacan la ficha de planta')
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

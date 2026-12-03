@@ -43,9 +43,31 @@
   // Lo guardado como «Huerto» (o sus subcategorías antiguas) se reparte por el nombre de todo el producto; lo que no encaja se queda en Huerto.
   const PLANT_CAT_RE=[['Bonsái',/bons[aá]i/i],['Semillas',/semill|\bseeds?\b|sobre de/i],['Plantones',/plant[oó]n|plantel|esqueje|planta\b|plantas\b|maceta \d|\bm\d{1,2}\b|\d+\s*cm|\bpot\b|\bplug\b/i]];
   const plantCatFor=txt=>{for(const [c,re] of PLANT_CAT_RE)if(re.test(txt))return c;return '';};
-  async function plantRecat(){const groups=new Map();
-    items.forEach(i=>{if((i.status||'pending')==='discarded')return;if(norm(catOf(i))!=='huerto')return;const k=key(groupName(i));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);});
-    let n=0;for(const its of groups.values()){const txt=its.map(i=>[i.product,i.sub,i.platform,i.description&&i.description.slice(0,200)].join(' ')).join(' ');
-      const c=plantCatFor(txt);if(!c)continue;
-      for(const i of its){const old=clean(i.sub);i.category=c;if(/semill|plant[oó]n|plantel|bons/i.test(old))i.sub='';await put('items',i);}n++;}
+  const AROM=/romero|tomillo|lavanda|salvia|menta|hierbabuena|albahaca|or[eé]gano|perejil|cilantro|eneldo|estrag[oó]n|melisa|cebollino|laurel|stevia|arom[aá]tic|lim[oó]n ?hierba|hierba ?luisa|manzanilla|ruda|santolina|curry/i;
+  const HORT=/tomate|pimiento|lechuga|calabac|pepino|berenjena|cebolla|\bajos?\b|puerro|zanahoria|jud[ií]a|guisante|\bhabas?\b|\bcol\b|coles|br[oó]coli|coliflor|espinaca|acelga|r[aá]bano|calabaza|mel[oó]n|sand[ií]a|ma[ií]z|alcachofa|apio|remolacha|\bkale\b|r[uú]cula|hort[ií]col|huerta/i;
+  const FRUT=/manzano|peral|cerezo|limonero|naranjo|mandarino|olivo|higuera|almendro|ciruelo|melocotonero|albaricoquero|granado|aguacate|kiwi|\bvid\b|parra|ar[aá]ndano|frambues|\bmoras?\b|fresa|frutal|n[ií]spero|caqui|pistacho|nogal|feijoa|mango/i;
+  const FLOR=/rosal|\brosas?\b|geranio|petunia|tulip[aá]n|girasol|clavel|margarita|orqu[ií]dea|hortensia|buganvilla|jazm[ií]n|dalia|lirio|\bflor(es)?\b|camelia|azalea|begonia|cal[eé]ndula|tagete|zinnia|cosmos/i;
+  const BULBO=/bulbo|rizoma|tub[eé]rculo/i;
+  const INTERIOR=/interior|potus|monstera|sansevieria|ficus elastica|calathea|suculent|cactus/i;
+  const BONSAI_SUB=[['Herramientas de bonsái',/tijera|alicate|alambre|pinza|cortarama|herramienta|kit de herramientas/i],['Macetas y bandejas',/maceta|bandeja|tiesto/i],['Sustratos y abonos',/akadama|kiryu|pumita|sustrato|abono|fertiliz/i],['Prebonsái y plantones',/prebons|plant[oó]n|esqueje|semilla/i]];
+  const HUERTO_SUB=[['Riego',/riego|manguera|goteo|aspersor|programador|regadera|difusor/i],['Herramientas',/tijera|azada|rastrillo|pala\b|palas\b|horca|escardill|podadera|serrucho|guantes|carretilla|plantador|herramienta|cuchillo/i],
+    ['Abonos y fertilizantes',/abono|fertiliz|humus|guano|estiércol|estiercol/i],['Sustratos y tierra',/sustrato|tierra|turba|fibra de coco|perlita|vermiculita|arlita/i],['Tratamientos y fitosanitarios',/insectic|fungic|fitosanit|plaga|jab[oó]n pot|aceite de neem|neem|trampa|cobre|azufre|herbicid/i],
+    ['Macetas y jardineras',/maceta|jardinera|tiesto|macetero|plato/i],['Mesas de cultivo',/mesa de cultivo|bancal|huerto urbano/i],['Invernaderos y túneles',/invernadero|t[uú]nel|cubierta|manta t[eé]rmica/i],['Compostaje',/compost/i],['Mallas, tutores y entutorado',/malla|tutor|entutor|ca[ñn]a|red\b|celos[ií]a/i]];
+  function plantSubFor(cat,txt){
+    if(cat==='Bonsái'){for(const [s,re] of BONSAI_SUB)if(re.test(txt))return s;return 'Árboles formados';}
+    if(cat==='Plantones'||cat==='Semillas'){if(AROM.test(txt))return 'Aromáticas';if(FRUT.test(txt))return 'Frutales';if(FLOR.test(txt))return 'Flores';if(HORT.test(txt))return 'Hortícolas';
+      if(cat==='Plantones'){if(BULBO.test(txt))return 'Bulbos';if(INTERIOR.test(txt))return 'De interior';}return '';}
+    for(const [s,re] of HUERTO_SUB)if(re.test(txt))return s;return '';}
+  // Al abrir: lo de la sección Huerto (que no sea ya Plantones/Semillas/Bonsái) se reparte en esas categorías por el nombre,
+  // y todo lo de Huerto sin subcategoría (o con una antigua de la lista vieja) recibe la suya. Por producto, todas sus ofertas a la vez.
+  async function plantRecat(){const groups=new Map();const TGT=['Plantones','Semillas','Bonsái'];
+    items.forEach(i=>{if((i.status||'pending')==='discarded')return;const c=catOf(i);if(c===NOCAT||!(norm(c)==='huerto'||TGT.includes(c)||isPlantCat(c)))return;
+      const k=key(groupName(i));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);});
+    let n=0;for(const its of groups.values()){const txt=its.map(i=>[i.product,i.sub,i.platform,i.brand,i.description&&i.description.slice(0,200)].join(' ')).join(' ');
+      const c0=catOf(its[0]);const tool=HUERTO_SUB.some(([,re])=>re.test(txt))&&!/plant[oó]n|plantel|esqueje|semill|bons[aá]i/i.test(txt)&&![AROM,HORT,FRUT,FLOR].some(re=>re.test(txt));const c=TGT.includes(c0)?c0:((!tool&&plantCatFor(txt))||c0);
+      const subOk=s=>!!s&&(TAXONOMY[c]||[]).some(x=>norm(x)===norm(s));
+      const sub=its.map(i=>clean(i.sub)).find(subOk)||plantSubFor(c,txt);
+      let ch=false;for(const i of its){const s0=clean(i.sub);const ns=subOk(s0)?s0:(sub||(/plant[oó]n|plantel|semill|bons/i.test(s0)?'':s0));
+        if(catOf(i)!==c||s0!==ns){i.category=c;i.sub=ns;await put('items',i);ch=true;}}
+      if(ch)n++;}
     return n;}

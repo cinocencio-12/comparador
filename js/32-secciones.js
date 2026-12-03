@@ -9,7 +9,7 @@
   // 3) si sus artículos son réplicas, Airsoft; 4) si no, la propia categoría es su sección (así Huerto, LEGO… salen solas).
   const SEC_WORDS=[['Golf',/golf|tee\b|tees|palo|hierro|driver|putter/i],['Huerto',/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|esqueje|semill|maceta|riego|abono|sustrato|arom[aá]tic|frutal/i],
     ['LEGO',/lego/i],['Radio',/radio|walkie|baofeng|antena/i],['Ropa y calzado',/ropa|calzado|zapat|botas/i],
-    ['Airsoft',/airsoft|cargador|munici|\bbbs?\b|bolas|granad|lanza|gas\b|bater|lipo|hop.?up|ca[ñn][oó]n|mira|[oó]ptic|visor|silenci|bocacha|funda|chaleco|t[aá]ctic|pieza|accesorio|repuesto|culata|ra[ií]l|linterna|b[ií]pode|vaina|cartucho|r[eé]plica|pistola|rifle|escopeta|subfusil|revólver|revolver/i]];
+    ['Airsoft',/airsoft|explosiv|\bc4\b|claymore|\bminas?\b|humo|smoke|pirot|thunder|cohete|cargador|munici|\bbbs?\b|bolas|granad|lanza|gas\b|bater|lipo|hop.?up|ca[ñn][oó]n|mira|[oó]ptic|visor|silenci|bocacha|funda|chaleco|t[aá]ctic|pieza|accesorio|repuesto|culata|ra[ií]l|linterna|b[ií]pode|vaina|cartucho|r[eé]plica|pistola|rifle|escopeta|subfusil|revólver|revolver/i]];
   let secCache=null,secCacheT=0;
   function secAuto(c){const now=Date.now();if(!secCache||now-secCacheT>1500){secCache=new Map();secCacheT=now;}if(secCache.has(c))return secCache.get(c);
     if(c===NOCAT){secCache.set(c,NOCAT);return NOCAT;}// sin categoría: aparte, para que se vea y se arregle

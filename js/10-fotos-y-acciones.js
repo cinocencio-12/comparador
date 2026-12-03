@@ -75,7 +75,7 @@
   function openForm(it){
     setTimeout(navEnsure,0);setTimeout(()=>applyEM(true),0);
     cpInh.clear();if(it&&it.inherited)Object.entries(it.inherited).forEach(([k,v])=>cpInh.set(k,v));
-    editingId=it?it.id:null;$('#formTitle').textContent=it?'Editar':'Nuevo';
+    editingId=it?it.id:null;$('#formTitle').textContent=it?'Editar':'Nuevo';{const d=$('#fDel');d.hidden=!it;d.classList.remove('armed');d.textContent='Borrar';}
     $('#form').reset();fillForm(it||{});fillCopyList();$('#copyHint').textContent='';$('#imgSearch').hidden=true;formImgs=[...((it&&it.images)||[])];renderImgEdit();drawAllChips();$('#readHint').textContent='';markMissing();
     $('#form').hidden=false;$('#form').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -280,3 +280,10 @@
     render();setStatus(`Moneda corregida en ${n} ${n===1?'producto':'productos'}. Ahora ves el precio en euros y el original debajo. Si alguno no era de otra moneda, cámbialo en Editar → moneda EUR.`);
   });
 
+  // Borrar desde Editar (doble toque): igual que «Más › Borrar» de la ficha.
+  let fDelT=null;
+  $('#fDel').addEventListener('click',async()=>{const b=$('#fDel');const it=items.find(i=>i.id===editingId);if(!it)return;
+    if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='¿Seguro? Pulsa otra vez';clearTimeout(fDelT);fDelT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Borrar';},4000);return;}
+    for(const a of items.filter(a=>a.status==='alt'&&a.altOf===it.id)){a.status='discarded';a.discardedAt=new Date().toISOString();a.discardReason='alternativa de una compra borrada';await put('items',a);}
+    const name=fullName(it);await del('items',it.id);items=items.filter(i=>i.id!==it.id);closeForm();
+    if(prodKey&&!items.some(i=>key(groupName(i))===prodKey))prodKey=null;render();setStatus(`Borrado: ${name}`);});
