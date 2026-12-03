@@ -42,7 +42,7 @@ class App:
         pg = self.pg
         await pg.goto(self.base + '/index.html'); await pg.wait_for_timeout(600)
         await pg.evaluate("""async(items)=>{await new Promise(res=>{const r=indexedDB.open('comparador',1);r.onsuccess=()=>{const t=r.result.transaction('items','readwrite');t.objectStore('items').clear();items.forEach(i=>t.objectStore('items').put(i));t.oncomplete=res;};});}""", DATOS + list(extra))
-        await pg.evaluate(f"localStorage.clear();localStorage.setItem('pref_theme','{tema}');localStorage.setItem('seed_shopsgolf1','pruebas')")
+        await pg.evaluate(f"localStorage.clear();localStorage.setItem('pref_theme','{tema}');localStorage.setItem('seed_shopsgolf1','pruebas');localStorage.setItem('noSec','1')")
         await pg.reload(); await pg.wait_for_timeout(1500)
         await pg.evaluate("for(const id of ['settings','authBar','status']){const e=document.getElementById(id);if(e)e.hidden=true;}")
 
@@ -985,6 +985,24 @@ async def p_vincular_comprado(a):
     await a.pg.evaluate("document.querySelector('#lkList [data-lk]').click()"); await a.pg.click('#lkGo'); await a.pg.wait_for_timeout(300)
     r = await a.pg.evaluate("(()=>{const a=items.find(i=>i.id==='vc1'),b=items.find(i=>i.id==='vc2');return [key(groupName(a))===key(groupName(b)),a.status]})()")
     comprobar(r == [True, 'bought'], f'no vincula con el comprado o le cambia el estado: {r}')
+
+
+async def p_secciones(a):
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{window.__noSec=0;localStorage.removeItem('catSec');catSec={};const b={status:'pending',images:[],store:'T',price:10};
+      items.push({...b,id:'sc1',product:'Bolas de golf',category:'Golf'},{...b,id:'sc2',product:'Tees',category:'Golf · Tees'},{...b,id:'sc3',product:'Glock',category:'Pistolas'});setNav('home');render();}""")
+    await a.pg.wait_for_timeout(200)
+    secs = await a.pg.evaluate("[...document.querySelectorAll('[data-sec]')].map(x=>x.dataset.sec)")
+    comprobar('Golf' in secs and 'Airsoft' in secs, f'Inicio no enseña las secciones: {secs}')
+    await a.foto('secciones')
+    await a.pg.click('[data-sec=Golf]'); await a.pg.wait_for_timeout(200)
+    cats = await a.pg.evaluate("[...document.querySelectorAll('.cattile[data-cat]')].map(x=>x.dataset.cat)")
+    comprobar('Golf' in cats and 'Pistolas' not in cats, f'dentro de Golf salen categorías de airsoft: {cats}')
+    await a.pg.click('[data-sec=""]'); await a.pg.wait_for_timeout(200)
+    comprobar(await a.n('[data-sec=Airsoft]') == 1, 'el botón «Secciones» no vuelve')
+    # Cambiar la sección de una categoría
+    await a.pg.evaluate("()=>{setSec('Pistolas','Golf');render();}")
+    comprobar(await a.pg.evaluate("secOf('Pistolas')") == 'Golf', 'no cambia la sección')
 
 
 async def p_importes(a):

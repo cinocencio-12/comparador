@@ -61,7 +61,8 @@
     if(pending.size){clearTimeout(pendTimer);pendTimer=setTimeout(flush,15000);}
   }
   window.__cloud=null;
-  const cloudApi={saveShop(k,rec){if(!me)return;fs.collection('profiles').doc(me.uid).set({shops:{[k]:rec}},{merge:true}).catch(e=>console.warn('tienda',e));},
+  const cloudApi={saveCatSec(map){if(!me)return;fs.collection('profiles').doc(me.uid).set({catSec:map},{merge:true}).catch(e=>console.warn('secciones',e));},
+    saveShop(k,rec){if(!me)return;fs.collection('profiles').doc(me.uid).set({shops:{[k]:rec}},{merge:true}).catch(e=>console.warn('tienda',e));},
     put(v){if(!me)return;pending.set(v.id,'put');setSync('☁ Guardando…');clearTimeout(pendTimer);pendTimer=setTimeout(flush,700);},
     del(id){if(!me)return;pending.set(id,'del');clearTimeout(pendTimer);pendTimer=setTimeout(flush,700);}};
 
@@ -274,7 +275,8 @@
       // Fichas de tiendas: se mezclan (gana lo más reciente) y se sube lo que solo estaba en este dispositivo.
       shopsMerge(profile.shops);const up={};for(const [k,r] of Object.entries(shops)){const c=(profile.shops||{})[k];if(!c||(r.updatedAt||0)>(c.updatedAt||0))up[k]=r;}
       if(Object.keys(up).length)await fs.collection('profiles').doc(me.uid).set({shops:up},{merge:true});
-      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{if(d.exists&&shopsMerge((d.data()||{}).shops))render();}));}catch(e){}
+      if(secMerge(profile.catSec)|| Object.keys(catSec).length)await fs.collection('profiles').doc(me.uid).set({catSec},{merge:true});
+      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{const dd=d.exists?d.data()||{}:{};const a=shopsMerge(dd.shops),b=secMerge(dd.catSec);if(a||b)render();}));}catch(e){}
     drawContacts();listenMine();listenShared();listenMyResv();render();
   }
   async function onLogout(){

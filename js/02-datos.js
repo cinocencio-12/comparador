@@ -65,7 +65,7 @@
   const byBuyable=(a,b)=>(shipBlocked(a)-shipBlocked(b))||calc(a).total-calc(b).total;
   const APPLY_DEF=['Todos','Pistola','Revólver','Escopeta','Rifle','Sniper','Subfusil','M4','AK','M870','Glock','USP','Hi-Capa','1911','Striker'];
   const TAG_DEF=['Cañón','Hop-up','Goma hop-up','Muelle','Pistón','Gatillo','Válvula','Juntas','Cargador','Óptica','Silenciador','Empuñadura','Funda','Correa','Batería','Gas'];
-  const flt={q:'',cat:'',sub:'',plat:'',shop:'',tag:'',state:'',person:''}; // cada vez que abres la app empieza sin filtros
+  const flt={q:'',sec:'',cat:'',sub:'',plat:'',shop:'',tag:'',state:'',person:''}; // cada vez que abres la app empieza sin filtros
   const shopOf=it=>clean(it.store)||hostOf(it.url)||'Sin tienda';
   // Misma tienda aunque el nombre cambie: «iGUN Airsoft», «Igunairsoft», «igunairsoft.com» → igunairsoft.
   const shopKeyName=s=>norm(s).replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\.(com|es|net|eu|org|shop|store|pt|fr|de|it)(\.[a-z]{2})?\/?.*$/,'').replace(/[^a-z0-9]/g,'');
@@ -88,6 +88,7 @@
   function matches(it){
     if(!personOk(it))return false;
     if(!stateOk(it))return false;
+    if(flt.sec&&secOf(catOf(it))!==flt.sec)return false;
     if(flt.cat&&catOf(it)!==flt.cat)return false;
     if(flt.sub&&norm(it.sub)!==norm(flt.sub))return false;
     if(flt.fac){const a=new Set(attrsOf(it));if(!splitList(flt.fac).every(x=>a.has(x)))return false;}
@@ -137,7 +138,7 @@
   $('#fState').addEventListener('change',e=>{flt.state=e.target.value;render();});
   $('#fPerson').addEventListener('change',e=>{flt.person=e.target.value;render();});
   $('#quick').addEventListener('click',e=>{const b=e.target.closest('[data-qs]');if(!b)return;flt.state=flt.state===b.dataset.qs?'':b.dataset.qs;tab='compare';render();$('#view').scrollIntoView({behavior:'smooth',block:'start'});});
-  function goHome(){prodKey=null;navTab='home';allMode=false;space='mine';flt.sub='';flt.q=flt.cat=flt.plat=flt.shop=flt.tag=flt.state=flt.person='';selMode=false;sel.clear();cmpOpen=false;$('#q').value='';tab='compare';saveFlt();render();window.scrollTo({top:0,behavior:'smooth'});}
+  function goHome(){prodKey=null;navTab='home';allMode=false;space='mine';flt.sub='';flt.sec='';flt.q=flt.cat=flt.plat=flt.shop=flt.tag=flt.state=flt.person='';selMode=false;sel.clear();cmpOpen=false;$('#q').value='';tab='compare';saveFlt();render();window.scrollTo({top:0,behavior:'smooth'});}
   $('#showAll').addEventListener('click',goHome);
   $('#homeBtn').addEventListener('click',goHome);
   document.querySelector('h1').addEventListener('click',goHome);document.querySelector('h1').style.cursor='pointer';

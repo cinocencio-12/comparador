@@ -43,3 +43,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `29-buscar-tiendas.js` | «🔎 Buscar en mis tiendas»: busca un producto solo en las tiendas conocidas (búsqueda web de Claude limitada a sus dominios), con precio, stock, «Ver» y «＋ Añadir»; y la misma búsqueda en Google. |
 | `30-mismo-producto.js` | Ficha: «¿Es el mismo producto?» con los de tu lista que parecen el mismo con otro nombre (`likely`), si salen más baratos, «Vincular aquí» y «Son distintos». |
 | `31-vincular-accesorios.js` | «🔗 Vincular accesorios»: hoja con accesorios y réplicas marcables (varios con varios); añade a cada accesorio el modelo de cada réplica en «Aplica a»; desde una réplica, desmarcar desvincula. |
+| `32-secciones.js` | Secciones (Airsoft, Golf…) por encima de las categorías; la sección se cambia al mantener pulsada la categoría. |

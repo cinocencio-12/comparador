@@ -213,3 +213,6 @@ body.nav-home .hello{display:block}
 .valist{max-height:34vh;overflow:auto;margin-bottom:8px}
 .couponln{color:var(--tag,#f5a524)}
 .chip.accjump{cursor:pointer;border:0}
+
+/* Secciones (Airsoft, Golf…) */
+.secback{display:flex;align-items:center;gap:10px;margin:0 0 10px}.secback b{font-size:1.1rem}

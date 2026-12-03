@@ -67,10 +67,11 @@
     if(ch){const v=ch.images[Math.min(+ch.catCoverI||0,ch.images.length-1)];if(v&&!isBad(v)&&src(v))return src(v);}
     const f=pool.find(i=>(i.images||[]).some(v=>!isBad(v)&&src(v)));return f?src(f.images.find(v=>!isBad(v)&&src(v))):'';}
   function catGrid(list,totalOf,sq){const Q=sq?' sq':'';
+    if(!flt.sec){const sg=secGrid(list);if(sg)return sg;}else list=list.filter(i=>secOf(catOf(i))===flt.sec);
     const m=new Map();list.forEach(i=>{const c=catOf(i);if(!m.has(c))m.set(c,[]);m.get(c).push(i);});
     const cats=[...m.entries()].sort((a,b)=>a[0]===NOCAT?1:b[0]===NOCAT?-1:b[1].length-a[1].length||a[0].localeCompare(b[0],'es'));
     const tot=v=>v.reduce((s,i)=>s+totalOf(i),0);
-    return `<div class="catgrid"><button type="button" class="cattile all${Q}" data-cat="*"><span class="ic">${svgI('all')}</span><span class="tx"><b>Todo</b><small>${list.length} ${list.length===1?'artículo':'artículos'}</small></span></button>`+
+    return `${secBack()}<div class="catgrid"><button type="button" class="cattile all${Q}" data-cat="*"><span class="ic">${svgI('all')}</span><span class="tx"><b>${flt.sec?'Todo '+esc(flt.sec):'Todo'}</b><small>${list.length} ${list.length===1?'artículo':'artículos'}</small></span></button>`+
       cats.map(([c,v])=>{const u=catCoverOf(c);
         return u?`<button type="button" class="cattile photo${Q}" style="${hueOf(c)}" data-cat="${esc(c)}"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="ic">${svgI(catIcon(c))}</span><span class="tx"><b>${esc(c)}</b><small>${v.length} ${v.length===1?'artículo':'artículos'}</small></span></button>`:
         `<button type="button" class="cattile${Q}" style="${hueOf(c)}" data-cat="${esc(c)}"><span class="ic">${svgI(catIcon(c))}</span><span class="tx"><b>${esc(c)}</b><small>${v.length} ${v.length===1?'artículo':'artículos'}</small></span></button>`;}).join('')+`</div>`;
@@ -79,7 +80,7 @@
   function openCatPick(c){const pool=items.filter(i=>catOf(i)===c&&i.status!=='discarded');const ph=[];pool.forEach(i=>(i.images||[]).forEach((v,k)=>{if(!isBad(v)&&src(v))ph.push([i,k,v]);}));
     let m=$('#ccPick');if(!m){m=document.createElement('div');m.id='ccPick';m.className='ccpick';document.body.appendChild(m);}
     const cur=catCoverOf(c);
-    m.innerHTML=`<div class="in"><div class="hd"><b>Portada de «${esc(c)}»</b><button type="button" class="btn small" data-ccclose>Cerrar</button></div><p class="hint">Toca la foto que quieres de portada. Salen las fotos de todos los artículos de esta categoría.</p>${ph.length?`<div class="gr">${ph.map(([i,k,v])=>`<button type="button" data-ccid="${i.id}" data-cci="${k}" class="${src(v)===cur?'on':''}" title="${esc(fullName(i))}"><img src="${esc(src(v))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:'<p class="hint">Ningún artículo de esta categoría tiene fotos todavía.</p>'}</div>`;
+    m.innerHTML=`<div class="in"><div class="hd"><b>Portada de «${esc(c)}»</b><button type="button" class="btn small" data-ccclose>Cerrar</button></div>${secSelect(c)}<p class="hint">Toca la foto que quieres de portada. Salen las fotos de todos los artículos de esta categoría.</p>${ph.length?`<div class="gr">${ph.map(([i,k,v])=>`<button type="button" data-ccid="${i.id}" data-cci="${k}" class="${src(v)===cur?'on':''}" title="${esc(fullName(i))}"><img src="${esc(src(v))}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}</div>`:'<p class="hint">Ningún artículo de esta categoría tiene fotos todavía.</p>'}</div>`;
     m.hidden=false;}
   document.addEventListener('click',async e=>{const p=e.target.closest('[data-ccpick]');if(p){e.stopPropagation();openCatPick(p.dataset.ccpick);return;}
     if(e.target.closest('[data-ccclose]')||e.target.id==='ccPick'){$('#ccPick').hidden=true;return;}
