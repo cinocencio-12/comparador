@@ -3,7 +3,7 @@
   // ---------- arranque ----------
   (async()=>{
     // Versión nueva: al arrancar se actualiza sola; si estás usando la app, aviso con botón «Actualizar».
-    const APP_V='2026-12-04b';
+    const APP_V='2026-12-04c';
     async function hardUpdate(v){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{});}catch(e){}
       try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}}catch(e){}
       location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now()));}
@@ -32,6 +32,8 @@
     if(typeof seedDreams==='function'){const nd=await seedDreams().catch(()=>0);await patchDreams().catch(()=>0);if(nd){render();setStatus(`✨ ${nd} ${nd===1?'cosa':'cosas'} en Sueños imposibles (Listas › Sueños).`);}}
     if(typeof seedShopsGolf==='function'){const ng=await seedShopsGolf().catch(()=>0);if(ng)render();}
     if(typeof plantRecat==='function'){const np=await plantRecat().catch(()=>0);if(np)setStatus(`🌱 ${np} ${np===1?'producto de Huerto ordenado':'productos de Huerto ordenados'} en sus categorías y subcategorías (Plantones, Semillas, Bonsái…).`);}
+    if(typeof legoAutoFill==='function'){const nl=await legoAutoFill().catch(()=>0);if(nl)render();}
+    if(typeof gpAutoFill==='function')gpAutoFill().then(n=>{if(n){setStatus(`🌱 ${n} ${n===1?'planta completada':'plantas completadas'} con la enciclopedia del Garden Planner.`);render();}}).catch(()=>{});
     await scanPhotos();render();
     fixPhantomDiscounts().catch(()=>{}).finally(()=>autoRegroup().finally(()=>autoWatch()));
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainInbox();});

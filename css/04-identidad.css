@@ -216,3 +216,7 @@ body.nav-home .hello{display:block}
 
 /* Secciones (Airsoft, Golf…) */
 .secback{display:flex;align-items:center;gap:10px;margin:0 0 10px}.secback b{font-size:1.1rem}
+/* Enciclopedia del Garden Planner */
+.gpabout{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.gpabout p{margin:4px 0;line-height:1.4}.gpabout .chip{margin:2px 2px 0 0}
+#gpFind input{width:100%}

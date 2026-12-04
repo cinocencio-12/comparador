@@ -137,7 +137,7 @@
     if(act==='check'){b.disabled=true;b.classList.add('working');b.textContent='Comprobando…';setStatus(`Leyendo precio, portes y stock en ${shopOf(it)}…`,'busy');const r=await checkItem(it);render();setStatus(r.msg,r.ok?'':'err');return;}
     if(act==='rebuy'){
       const copy=JSON.parse(JSON.stringify({...it,images:[]}));copy.images=it.images||[];
-      Object.assign(copy,{id:uid(),status:'pending',boughtAt:null,paid:null,createdAt:new Date().toISOString(),discardedAt:null,discardReason:'',history:(it.history||[]).slice()});
+      Object.assign(copy,{id:uid(),status:'pending',boughtAt:null,paid:null,createdAt:new Date().toISOString(),discardedAt:null,discardReason:'',history:(it.history||[]).slice(),buyNote:'',fromOrder:null,qty:1,lastAlert:null,altOf:null,mergedInto:null});
       await put('items',copy);items.push(copy);tab='compare';
       const r=safeUrl(copy.url)?await checkItem(copy):{msg:''};render();
       setStatus(`Añadido otra vez a pendientes: ${fullName(copy)}. ${r.msg||''}`,r.ok===false?'err':'');return;}

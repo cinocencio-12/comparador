@@ -4,7 +4,8 @@
   const isPlantCat=c=>/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo/i.test(c||'')||(typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
   const GP_MAP={water:{low:'Poco',medium:'Medio',high:'Mucho'},sun:{direct:'Sol directo',full:'Sol directo',partial:'Semisombra',shade:'Sombra'},
     lifecycle:{annual:'Anual',biennial:'Bienal',perennial:'Vivaz (perenne)'},foliage:{evergreen:'Perenne',deciduous:'Caduco'},
-    habit:{bushy:'Arbustivo',upright:'Erguido',trailing:'Rastrero',climbing:'Trepador'}};
+    habit:{bushy:'Arbustivo',upright:'Erguido',trailing:'Rastrero',climbing:'Trepador'},diff:{easy:'Fácil',medium:'Media',hard:'Difícil'},
+    level:{low:'Bajo',medium:'Medio',high:'Alto'},polli:{autogamous:'Autógama',entomophilous:'Por insectos',anemophilous:'Por el viento'}};
   const GP_MES={jan:'Ene',ene:'Ene',feb:'Feb',mar:'Mar',apr:'Abr',abr:'Abr',may:'May',jun:'Jun',jul:'Jul',aug:'Ago',ago:'Ago',sep:'Sep',oct:'Oct',nov:'Nov',dec:'Dic',dic:'Dic'};
   const gpMes=m=>GP_MES[norm(m).slice(0,3)]||clean(m);
   // Objeto JS → JSON sin eval: quita comentarios, comillas simples, claves sin comillas y comas finales.
@@ -12,6 +13,7 @@
     let out='',q=null;for(let i=0;i<s.length;i++){const c=s[i];
       if(q){if(c==='\\'){out+=c+s[++i];continue;}if(c===q){out+='"';q=null;continue;}out+=c==='"'?'\\"':c;continue;}
       if(c==='"'||c==="'"){q=c;out+='"';continue;}
+      if(c==='!'&&(s[i+1]==='0'||s[i+1]==='1')&&!/\w/.test(s[i+2]||'')){out+=s[i+1]==='0'?'true':'false';i++;continue;}
       if(c==='/'&&s[i+1]==='/'){while(i<s.length&&s[i]!=='\n')i++;out+='\n';continue;}
       if(c==='/'&&s[i+1]==='*'){i=s.indexOf('*/',i+2);if(i<0)break;i++;continue;}
       out+=c;}
@@ -27,7 +29,12 @@
     m('plCycle',GP_MAP.lifecycle[o.lifecycle]||o.lifecycle);m('plLeaf',GP_MAP.foliage[o.foliage]||o.foliage);m('plFlower',gpList(o.flowerColor));
     m('plHabit',GP_MAP.habit[o.habit]||o.habit);if(o.usdaZones&&o.usdaZones.min!=null)m('plUsda',o.usdaZones.max!=null&&o.usdaZones.max!==o.usdaZones.min?`${o.usdaZones.min}–${o.usdaZones.max}`:o.usdaZones.min);
     if(typeof o.exotic==='boolean')m('plExotic',o.exotic?'Sí':'No');
-    m('plSpecial',gpList(o.specialTreatment,'; '));m('plCare',gpList(o.care,'; '));m('plTips',gpList(o.tips,'; '));m('plGpId',o.id);
+    m('plSpecial',gpList(o.specialTreatment,'; '));m('plCare',gpList(o.care,'; '));m('plTips',gpList(o.tips,'; '));
+    const X=GP_MAP,n1=v=>{v=num(v);return v>0?String(Math.round(v*10)/10).replace('.',','):'';},rg=(r,u)=>r&&r.min!=null?(r.max!=null&&r.max!==r.min?`${n1(r.min)||r.min}–${n1(r.max)||r.max}`:String(r.min).replace('.',','))+(u||''):'';
+    m('plDiff',X.diff[o.cultivationDifficulty]);m('plMaint',X.level[o.maintenanceLevel]);m('plEnv',o.recommendedEnvironment);m('plSoil',o.idealSoil);
+    m('plPh',rg(o.phRange));m('plTemp',rg(o.optimalTempRange,' °C'));if(n1(o.minTemp))m('plMinTemp',n1(o.minTemp)+' °C');if(typeof o.frostResistant==='boolean')m('plFrost',o.frostResistant?'Sí':'No');
+    m('plDepth',n1(o.seedDepthCm));m('plHeight',n1(o.heightCm));m('plWaterL',n1(o.waterLitersPerM2PerWeek));m('plUse',o.utility);m('plPolli',X.polli[o.pollinationDetail]);
+    m('plPests',gpList(o.pests));m('plDiseases',gpList(o.diseases));m('plHarvest',o.harvestNote);m('plDesc',o.description);m('plGpId',o.id);
     return {specs:r,name:clean(o.name)};}
   function gpApply(txt){let o;try{o=gpParse(txt);}catch(e){setStatus('No he podido leer la ficha: '+e.message);return false;}
     const {specs,name}=gpToSpecs(o);if(!Object.keys(specs).length){setStatus('La ficha no trae datos de planta');return false;}

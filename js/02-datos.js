@@ -36,12 +36,12 @@
   const norm=s=>clean(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
   const catOf=it=>clean(it.category)||NOCAT;
   // Unidades por pack: dato del artículo, o deducido del nombre («5000 BBs», «pack de 12», «x24»)
-  function unitsOf(it){const u=num(it.units)||num((it.specs||{}).bbCount);if(u>1)return Math.round(u);
+  function unitsOf(it){const u=num(it.units)||num((it.specs||{}).bbCount)||(isLegoCat(it.category)?num(String((it.specs||{}).legoPieces||'').replace(/[.\s]/g,'')):0);if(u>1)return Math.round(u);
     const t=' '+[it.product,it.variant].map(clean).join(' ')+' ';const N=x=>num(String(x).replace(/[.\s](?=\d{3}\b)/g,''));
     let m=t.match(/(\d{1,3}(?:[.\s]\d{3})+|\d+)\s*(?:bbs?|bolas?|balls?|tees?|uds?\.?|unidades|unid\.?|pcs|piezas|sobres|semillas|cartuchos|balines|pellets|cápsulas|capsulas)\b/i);if(m&&N(m[1])>1)return N(m[1]);
     m=t.match(/\b(?:pack|caja|bolsa|lote|set)\s*(?:de\s*)?(\d{1,5})\b/i);if(m&&N(m[1])>1)return N(m[1]);
     m=t.match(/\s[x×]\s?(\d{1,4})\s/i)||t.match(/\s(\d{1,4})\s?[x×]\s/i);if(m&&N(m[1])>1)return N(m[1]);return 0;}
-  function unitPrice(it){const u=unitsOf(it);if(!u||isUnread(it))return null;const t=calc(it).total;if(!(t>0))return null;const per=u>=500?1000:1;return {v:t/u*per,per,u,lbl:per===1000?'€/1000':'€/ud'};}
+  function unitPrice(it){const u=unitsOf(it);if(!u||isUnread(it))return null;const t=calc(it).total;if(!(t>0))return null;const lego=isLegoCat(it.category);const per=u>=500&&!lego?1000:1;return {v:t/u*per,per,u,lbl:lego?'€/pieza':per===1000?'€/1000':'€/ud'};}
   const upTxt=x=>x?`${fmtNum(x.v,x.v<1?3:2).replace(/(,\d\d\d*?)0+$/,"$1")} ${x.lbl}`:'';
   // Un artículo vinculado en varias tiendas va en una sola categoría: gana la concreta frente a «Otros»/vacía
   const GENERIC=/^(otros?|otras?|varios|varias|miscel[aá]nea|general|sin clasificar|sin categor[ií]a)$/i;

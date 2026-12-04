@@ -143,6 +143,7 @@
   const capW=w=>w?w.charAt(0).toUpperCase()+w.slice(1):'';
   function attrsOf(i){const c=catOf(i),sp=i.specs||{},t=norm([i.product,i.variant,i.sub,i.color].join(' '));const out=[];
     if(AMMO_CAT.test(c))out.push(...ammoAttrs(i));
+    else if(isLegoCat(c)&&typeof legoAttrs==='function')out.push(...legoAttrs(i));
     else{
       if(/golf/i.test(c)&&/\btees?\b/.test(t)||/^tees?$/i.test(clean(i.sub))){const mt=/bamb/.test(t)?'Bambú':/madera|wood/.test(t)?'Madera':/goma|rubber/.test(t)?'Goma':/pl[aá]stic|plastic/.test(t)?'Plástico':'';if(mt)out.push(mt);const h=t.match(/\b(\d{2,3})\s?mm\b/);if(h)out.push(h[1]+' mm');}
       if(/golf/i.test(c)&&/\b(bolas?|balls?)\b/.test(t)){const ly=t.match(/\b(\d)\s?(?:capas|piezas|piece|pieces|layers?)\b/);if(ly)out.push(ly[1]+' capas');out.push(/recuperad|lake|reacondic|usad|segunda mano|refurb/.test(t)?'Recuperadas':'Nuevas');}

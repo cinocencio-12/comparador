@@ -44,3 +44,6 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `30-mismo-producto.js` | Ficha: «¿Es el mismo producto?» con los de tu lista que parecen el mismo con otro nombre (`likely`), si salen más baratos, «Vincular aquí» y «Son distintos». |
 | `31-vincular-accesorios.js` | «🔗 Vincular accesorios»: hoja con accesorios y réplicas marcables (varios con varios); añade a cada accesorio el modelo de cada réplica en «Aplica a»; desde una réplica, desmarcar desvincula. |
 | `32-secciones.js` | Secciones (Airsoft, Golf…) por encima de las categorías; la sección se cambia al mantener pulsada la categoría. |
+| `33-ficha-planta.js` | Ficha de planta (campos del Garden Planner), pegar ficha copiada, categorías y subcategorías de Huerto. |
+| `34-enciclopedia.js` | Enciclopedia del Garden Planner (`data/plantas.json`, se renueva con `tools/gp_sync.py`): buscar en el editor, completar al abrir y «De qué va». |
+| `35-lego.js` | LEGO: ficha del set (tema, piezas, edad…), datos sacados del nombre, €/pieza, filtros y PVP oficial / enlaces en la ficha. |

@@ -47,10 +47,11 @@
   drawSpecGrid();
   function fillSpecs(sp){sp=sp||{};SPECS.forEach(([k])=>setSpec(k,sp[k]));specVis();}
   function readSpecs(){const o={};SPECS.forEach(([k])=>{o[k]=getSpec(k);});return cleanSpecs(o);}
-  function specVis(){const plant=typeof isPlantCat==='function'&&isPlantCat(F('fCategory').value);
-    SPECS.forEach(([k])=>{const f=F('sp_'+k).closest('.f');f.hidden=isPlantKey(k)!==plant&&!clean(getSpec(k));});
-    const filled=SPECS.some(([k])=>clean(getSpec(k)));const box=$('#specBox');box.hidden=!(filled||plant||WEAPON_RE.test(F('fCategory').value+' '+F('fPlatform').value));if(filled)box.open=true;
-    $('#specTitle').textContent=plant?'Ficha de la planta':'Ficha técnica (armas y réplicas)';const gp=$('#gpPaste');if(gp)gp.hidden=!plant;}
+  function specVis(){const plant=typeof isPlantCat==='function'&&isPlantCat(F('fCategory').value);const lego=!plant&&isLegoCat(F('fCategory').value);
+    const grp=k=>isPlantKey(k)?'pl':isLegoKey(k)?'lego':'gen',want=plant?'pl':lego?'lego':'gen';
+    SPECS.forEach(([k])=>{const f=F('sp_'+k).closest('.f');f.hidden=grp(k)!==want&&!clean(getSpec(k));});
+    const filled=SPECS.some(([k])=>clean(getSpec(k)));const box=$('#specBox');box.hidden=!(filled||plant||lego||WEAPON_RE.test(F('fCategory').value+' '+F('fPlatform').value));if(filled)box.open=true;
+    $('#specTitle').textContent=plant?'Ficha de la planta':lego?'Ficha del set LEGO':'Ficha técnica (armas y réplicas)';const gp=$('#gpPaste');if(gp)gp.hidden=!plant;const gf=$('#gpFind');if(gf)gf.hidden=!plant;}
   function subList(){const c=F('fCategory').value;$('#subList').innerHTML=[...new Set([...subsFor(c),...subsUsed(c)])].map(x=>`<option value="${esc(x)}">`).join('');}
   F('fCategory').addEventListener('input',subList);F('fSub').addEventListener('focus',subList);
   F('fCategory').addEventListener('input',specVis);F('fPlatform').addEventListener('input',specVis);

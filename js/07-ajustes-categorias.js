@@ -70,9 +70,28 @@
     ['plFriends','Plantas compañeras','tomillo, salvia'],['plFoes','Plantas antagonistas','hinojo'],
     ['plCycle','Ciclo','',['Anual','Bienal','Vivaz (perenne)']],['plLeaf','Follaje','',['Perenne','Caduco']],['plFlower','Color de flor','Azul, Lila'],
     ['plHabit','Porte','',['Arbustivo','Erguido','Rastrero','Trepador']],['plUsda','Zonas USDA','8–10'],['plExotic','Exótica','',['Sí','No']],
-    ['plSpecial','Tratamientos especiales','Poda de formación anual'],['plCare','Cuidados','Mínimo riego; suelo pobre y drenado'],['plTips','Consejos','Repele plagas; atrae polinizadores'],['plGpId','Id en Garden Planner','romero']];
+    ['plSpecial','Tratamientos especiales','Poda de formación anual'],['plCare','Cuidados','Mínimo riego; suelo pobre y drenado'],['plTips','Consejos','Repele plagas; atrae polinizadores'],
+    ['plDiff','Dificultad','',['Fácil','Media','Difícil']],['plMaint','Mantenimiento','',['Bajo','Medio','Alto']],['plEnv','Dónde','',['Exterior','Interior','Invernadero']],
+    ['plSoil','Suelo ideal','Franco, bien drenado'],['plPh','pH del suelo','6–7'],['plTemp','Temperatura óptima','20–27 °C'],['plMinTemp','Temperatura mínima','12 °C'],['plFrost','Resiste heladas','',['Sí','No']],
+    ['plDepth','Profundidad de siembra (cm)','0,3'],['plHeight','Altura adulta (cm)','150'],['plWaterL','Riego (L/m² por semana)','25'],
+    ['plUse','Uso','',['Hortícola','Frutal','Medicinal','Ornamental','Cultivo alimentario']],['plPolli','Polinización','',['Autógama','Por insectos','Por el viento']],
+    ['plPests','Plagas habituales','Pulgón, araña roja'],['plDiseases','Enfermedades habituales','Mildiu, oídio'],['plHarvest','Cosecha','Cuando el fruto toma su color'],
+    ['plDesc','De qué va (descripción)','Arbusto aromático mediterráneo…'],['plGpId','Id en Garden Planner','romero']];
   SPECS.push(...PLANT_SPECS);
   const isPlantKey=k=>/^pl[A-Z]/.test(k);
+  // Ficha de un set LEGO (como los filtros de lego.com: tema, edad, piezas, intereses). Ver js/35-lego.js.
+  const LEGO_THEMES=['Animal Crossing','Architecture','Art','Avatar','Batman','BrickHeadz','Botanicals','City','Classic','Creator 3 en 1','DC','Disney','DOTS','DREAMZzz','DUPLO','Fortnite',
+    'Friends','Harry Potter','Icons','Ideas','Indiana Jones','Jurassic World','Marvel','Minecraft','Minifiguras','Monkie Kid','NINJAGO','Pokémon','Sonic the Hedgehog','Speed Champions',
+    'Spider-Man','Star Wars','Super Mario','Technic','Wednesday','Wicked','Otro'];
+  const LEGO_INTERESTS=['Vehículos','Coches','Trenes','Aviones y espacio','Edificios y ciudades','Animales','Dinosaurios','Castillos y fantasía','Piratas','Superhéroes','Películas y series','Videojuegos','Arte y decoración','Plantas y flores','Robótica y programación','Deporte'];
+  const LEGO_SPECS=[['legoSet','Número de set','75192'],['legoTheme','Tema (serie)','',LEGO_THEMES],
+    ['legoType','Tipo','',['Set','Minifigura','Polybag','Llavero','Piezas sueltas','Libro o revista','Expositor o vitrina','Iluminación','Accesorio']],
+    ['legoPieces','Piezas','7541'],['legoAge','Edad recomendada','18+'],['legoMinifigs','Minifiguras','8'],['legoYear','Año de lanzamiento','2024'],
+    ['legoStatus','En LEGO.com','',['Novedad','Disponible','Se retira pronto','Retirado','Próximamente']],['legoExcl','Exclusivo LEGO','',['Sí','No']],
+    ['legoInterest','Intereses','',LEGO_INTERESTS,1],['legoSize','Medidas montado','44 × 84 × 21 cm'],['legoRrp','PVP oficial LEGO (€)','849,99']];
+  SPECS.push(...LEGO_SPECS);
+  const isLegoKey=k=>/^lego[A-Z]/.test(k);
+  const isLegoCat=c=>/\blego\b/i.test(c||'')||(typeof secOf==='function'&&!!c&&secOf(c)==='LEGO');
   // Rangos: «120 - 250», «120 a 250», «de 120 hasta 250 fps» → «120–250 fps».
   function normRange(v,unit){const m=String(v).replace(',','.').match(/(\d+(?:\.\d+)?)\s*(?:-|–|—|a|hasta|to|~)\s*(\d+(?:\.\d+)?)/i);
     const f=x=>fmtNum(+x,/\./.test(x)?2:0).replace(/,00$/,'');

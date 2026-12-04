@@ -1387,6 +1387,161 @@ async def p_huerto_categorias(a):
     comprobar(await a.pg.evaluate("!items.some(i=>i.id==='hc4')&&$('#form').hidden"), 'Borrar en Editar no borra')
     comprobar(await a.pg.evaluate("isPlantCat('Bonsái')&&isPlantCat('Plantones')"), 'Bonsái/Plantones no sacan la ficha de planta')
 
+
+async def p_reservas_dos_cuentas(a):
+    """Reservas «Lo compro yo» con dos cuentas (nube simulada): Bea reserva un regalo de Ana; Carmen lo ve reservado; Ana solo lo ve si el regalo es para otra persona."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const store={};
+      const col=(p)=>({doc:id=>({collection:c=>col(p+'/'+id+'/'+c),set:async v=>{store[p+'/'+id]=v},delete:async()=>{delete store[p+'/'+id]}})});
+      fs={collection:c=>col(c)};
+      const regalo={id:'rg1',product:'Juego de mesa',store:'Tienda',price:30,shipping:0,discount:0,discountType:'eur',category:'Juguetes',status:'pending',images:[],people:'Davinia',_viewers:['bea@ejemplo.es','carmen@ejemplo.es']};
+      const deseo={id:'rg2',product:'Libro de Ana',store:'Tienda',price:20,shipping:0,discount:0,discountType:'eur',category:'Libros',status:'pending',images:[],_viewers:['bea@ejemplo.es','carmen@ejemplo.es']};
+      const o={name:'Ana',items:new Map([['rg1',regalo],['rg2',deseo]]),resv:new Map()};
+      sharedOwners.clear();sharedOwners.set('uAna',o);
+      me={uid:'uBea',email:'Bea@Ejemplo.es',displayName:'Bea López'};setNav('lists');tab='shared';listHome=false;space='mine';render();await new Promise(r=>setTimeout(r,50));
+      const out={};out.botones=document.querySelectorAll('[data-resv]').length;
+      document.querySelector('[data-resv][data-rid="rg1"]').click();await new Promise(r=>setTimeout(r,80));
+      document.querySelector('[data-resv][data-rid="rg2"]').click();await new Promise(r=>setTimeout(r,80));
+      out.r1=store['reservations/uAna/items/rg1'];out.r2=store['reservations/uAna/items/rg2'];
+      Object.entries(store).forEach(([k,v])=>o.resv.set(k.split('/').pop(),v));render();
+      out.miBoton=document.querySelector('[data-resv][data-rid="rg1"]').textContent;
+      // Carmen (otra cuenta que ve lo mismo)
+      me={uid:'uCar',email:'carmen@ejemplo.es',displayName:'Carmen'};render();
+      out.carmen=[...document.querySelectorAll('.chip.resv')].map(x=>x.textContent);out.carmenBotones=document.querySelectorAll('[data-resv]').length;
+      // Ana (dueña): solo recibe las reservas con hideOwner==false (lo hace la consulta de listenMyResv y la regla)
+      me={uid:'uAna',email:'ana@ejemplo.es',displayName:'Ana'};
+      myResv.clear();Object.entries(store).filter(([k,v])=>v.hideOwner===false).forEach(([k,v])=>myResv.set(k.split('/').pop(),v));
+      out.ana=[myResvChip({id:'rg1'}),myResvChip({id:'rg2'})];
+      // Bea quita su reserva
+      me={uid:'uBea',email:'bea@ejemplo.es',displayName:'Bea López'};render();document.querySelector('[data-resv][data-rid="rg1"]').click();await new Promise(r=>setTimeout(r,80));
+      out.quitada=!('reservations/uAna/items/rg1' in store);
+      sharedOwners.clear();me=null;fs=null;setNav('home');return out;}""")
+    comprobar(r['botones'] == 2, f'no salen los botones «Lo compro yo»: {r}')
+    comprobar(r['r1'] and r['r1']['by'] == 'bea@ejemplo.es' and r['r1']['byName'] == 'Bea' and r['r1']['hideOwner'] is False and r['r1']['viewers'] == ['bea@ejemplo.es', 'carmen@ejemplo.es'], f'reserva del regalo mal: {r["r1"]}')
+    comprobar(sorted(r['r1'].keys()) == ['at', 'by', 'byName', 'hideOwner', 'viewers'], 'la reserva lleva campos que la regla no deja')
+    comprobar(r['r2'] and r['r2']['hideOwner'] is True, f'el deseo de Ana no se reserva en secreto: {r["r2"]}')
+    comprobar('quitar' in r['miBoton'], f'Bea no ve su reserva: {r["miBoton"]}')
+    comprobar(r['carmen'] == ['Reservado por Bea', 'Reservado por Bea'] and r['carmenBotones'] == 0, f'Carmen no ve que está reservado: {r}')
+    comprobar('Lo compra Bea' in r['ana'][0] and r['ana'][1] == '', f'Ana ve lo que no debe (o no ve el regalo): {r["ana"]}')
+    comprobar(r['quitada'], 'Bea no puede quitar su reserva')
+
+
+async def p_avisos_notificacion(a):
+    """Avisos: precio objetivo y vuelta de stock lanzan una notificación del sistema (una vez) y quedan en el registro."""
+    await a.pg.context.grant_permissions(['notifications'])
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const sent=[];
+      const fake={showNotification:async(t,o)=>{sent.push([t,o.tag])}};navigator.serviceWorker.getRegistration=async()=>fake;
+      localStorage.removeItem('alertLog');
+      const it=items.find(i=>i.id==='f1');it.target=30;it.price=25;it.shipping=4.95;it.lastAlert=null;
+      evalAlerts(it,false);await new Promise(r=>setTimeout(r,50));
+      evalAlerts(it,false);await new Promise(r=>setTimeout(r,50)); // mismo precio: no repite
+      it.alertStock=true;it.availability='En stock';evalAlerts(it,true);await new Promise(r=>setTimeout(r,50));
+      const log=JSON.parse(localStorage.getItem('alertLog')||'[]');
+      return {perm:Notification.permission,sent,log:log.map(x=>x.title)};}""")
+    comprobar(r['perm'] == 'granted', f'permiso: {r["perm"]}')
+    comprobar([s[0].split(':')[0] for s in r['sent']] == ['Precio objetivo', 'Vuelve a haber stock'], f'notificaciones mal (o repetidas): {r["sent"]}')
+    comprobar(r['sent'][0][1] == 'tf1' and r['sent'][1][1] == 'sf1', f'etiquetas de notificación: {r["sent"]}')
+    comprobar(len(r['log']) == 2, f'registro de avisos: {r["log"]}')
+
+
+async def p_precio_pagado(a):
+    """Comprados: editar el precio realmente pagado cambia el total gastado, la ficha («Lo compraste por») y se guarda."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""async()=>{const it=items.find(i=>i.id==='cd1');it.status='bought';it.boughtAt='2026-11-20T10:00:00Z';it.paid=16;await put('items',it);setNav('buys');}""")
+    inp = a.pg.locator('[data-bpaid="cd1"]')
+    await a.pg.evaluate("document.querySelector('[data-bpaid=\"cd1\"]').closest('details').open=true")
+    await inp.fill('13,50'); await inp.dispatch_event('change'); await a.pg.wait_for_timeout(300)
+    it = await a.item('cd1')
+    comprobar(abs(float(it['paid']) - 13.5) < 0.001, f'el precio pagado no se guarda: {it.get("paid")}')
+    txt = await a.pg.evaluate("document.querySelector('#view').innerText")
+    comprobar('13,50' in txt, 'la lista de comprados no enseña lo pagado')
+    await a.pg.evaluate("()=>{const i=items.find(i=>i.id==='cd2');i.status='discarded';setNav('home');openProd(key(groupName(items.find(i=>i.id==='cd1'))));}")
+    await a.pg.wait_for_timeout(300)
+    head = await a.pg.evaluate("(document.querySelector('.phead')||{}).innerText||''")
+    comprobar('Lo compraste por' in head and '13,50' in head, f'la ficha no dice lo pagado: {head!r}')
+
+
+async def p_comprar_otra_vez(a):
+    """«Volver a comprar» / «Comprar otra vez»: crea una oferta pendiente nueva (sin tocar la compra) con su historial."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""async()=>{const it=items.find(i=>i.id==='f1');it.status='bought';it.boughtAt='2026-11-01T10:00:00Z';it.paid=37.95;it.consumable='1';it.buyNote='Pedido 123';
+      it.url='';await put('items',it);setNav('buys');}""")
+    comprobar(await a.n('[data-act="rebuy"][data-id="f1"]') >= 1, 'no sale «Comprar otra vez»')
+    await a.pg.click('[data-act="rebuy"][data-id="f1"] >> nth=0'); await a.pg.wait_for_timeout(400)
+    r = await a.pg.evaluate("""()=>{const o=items.find(i=>i.id==='f1');const c=items.filter(i=>i.id!=='f1'&&i.product==='Acetech Quark R'&&i.status==='pending'&&i.store==='Rangertienda'&&i.id!=='f2');
+      return {orig:[o.status,o.paid,o.boughtAt],n:c.length,copia:c[0]&&{paid:c[0].paid,boughtAt:c[0].boughtAt,hist:(c[0].history||[]).length,group:c[0].group,note:c[0].buyNote||'',lastAlert:c[0].lastAlert||null}};}""")
+    comprobar(r['orig'] == ['bought', 37.95, '2026-11-01T10:00:00Z'], f'la compra original ha cambiado: {r["orig"]}')
+    comprobar(r['n'] == 1, f'no se ha creado la oferta pendiente: {r}')
+    c = r['copia']
+    comprobar(c['paid'] is None and c['boughtAt'] is None and c['hist'] >= 1 and c['group'] == 'Quark R Ranger', f'la copia está mal: {c}')
+    comprobar(c['note'] == '' and c['lastAlert'] is None, f'la copia arrastra datos de la compra: {c}')
+
+
+async def p_enciclopedia(a):
+    """Enciclopedia del Garden Planner (data/plantas.json): buscar en el editor, reconocer por el nombre, completar solo lo vacío y «De qué va» en la ficha."""
+    await a.abrir(extra=EXTRA)
+    d = json.load(open(os.path.join(RAIZ, 'data', 'plantas.json'), encoding='utf-8'))
+    comprobar(len(d['plants']) > 1000 and all('n' in p and p.get('plGpId') for p in d['plants']), 'data/plantas.json vacío o sin nombres')
+    rom = next(p for p in d['plants'] if p['plGpId'] == 'romero')
+    comprobar(rom.get('plSpace') == '60' and rom.get('plSci') == 'Salvia rosmarinus', f'romero mal copiado: {rom}')
+    await a.pg.click('[data-nav=add]'); await a.pg.wait_for_timeout(200); await a.pg.click('#addLink'); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("()=>{F('fCategory').value='Plantones';F('fCategory').dispatchEvent(new Event('input'));}")
+    comprobar(await a.pg.evaluate("!$('#gpFind').hidden&&!F('sp_plDiff').closest('.f').hidden&&F('sp_system').closest('.f').hidden"), 'no sale el buscador o los campos nuevos')
+    await a.pg.evaluate("$('#specBox').open=true;$('#specBox').closest('details:not(#specBox)').open=true"); await a.pg.fill('#gpQ', 'romer'); await a.pg.wait_for_timeout(600)
+    comprobar(await a.n('#gpRes [data-gpid="romero"]') == 1, 'no encuentra el romero')
+    await a.pg.click('#gpRes [data-gpid="romero"]'); await a.pg.wait_for_timeout(200)
+    sp = await a.pg.evaluate("readSpecs()")
+    comprobar(sp.get('plSci') == 'Salvia rosmarinus' and sp.get('plWater') == 'Poco' and sp.get('plDiff') and sp.get('plGpId') == 'romero', f'no rellena desde la enciclopedia: {sp}')
+    comprobar(await a.pg.input_value('#fProduct') == 'Romero', 'no pone el nombre')
+    await a.pg.evaluate("closeForm()")
+    # Reconocer por el nombre: lo concreto gana; plural; nada si no es una planta
+    m = await a.pg.evaluate("""async()=>{await gpLoad();const f=t=>(gpMatch(t)||{}).plGpId||'';
+      return [f('Plantón de Romero en maceta 10,5 cm'),f('Tomates cherry ecológicos M-10'),f('Fresa Albion maceta 1 L'),f('Tijeras de podar Bahco'),f('Salvia rosmarinus 3 L')];}""")
+    comprobar(m[0] == 'romero' and m[1].startswith('tomate') and 'albion' in m[2] and m[3] == '' and m[4] == 'romero', f'reconocimiento por nombre mal: {m}')
+    # Al abrir: solo lo vacío; lo que ya tenías manda
+    n = await a.pg.evaluate("""async()=>{localStorage.removeItem('gpTried');const b={store:'T',price:3,status:'pending',images:[],shipping:0,discount:0,discountType:'eur'};
+      items.push({...b,id:'ep1',product:'Plantón de Romero',category:'Plantones',specs:{plWater:'Mucho'}},{...b,id:'ep2',product:'Tijeras de bonsái',category:'Bonsái'},{...b,id:'ep3',product:'Romero',category:'Pistolas'});
+      const n=await gpAutoFill();const g=id=>items.find(i=>i.id===id).specs||{};return [n,g('ep1').plWater,g('ep1').plSci,!!g('ep2').plGpId,!!g('ep3').plGpId,await gpAutoFill(),items.find(i=>i.id==='ep1').images[0]];}""")
+    comprobar(n[:6] == [1, 'Mucho', 'Salvia rosmarinus', False, False, 0], f'completar al abrir mal: {n}')
+    comprobar(n[6] == 'https://garden.12segundos.es/fotos/cropids/romero.jpg', f'no pone la foto de la enciclopedia: {n[6]}')
+    await a.pg.evaluate("()=>{setNav('home');openProd(key(groupName(items.find(i=>i.id==='ep1'))));pTab='tech';render();}"); await a.pg.wait_for_timeout(300)
+    txt = await a.pg.evaluate("document.querySelector('#view').innerText")
+    comprobar('Dificultad' in txt and 'Salvia rosmarinus' in txt, 'la ficha no enseña la ficha completa de la planta')
+    await a.foto('enciclopedia')
+
+
+async def p_lego(a):
+    """LEGO: ficha del set en el editor, datos sacados del nombre, subcategoría = tema, €/pieza, filtros (tema, edad, piezas) y PVP oficial en la ficha."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>[legoFromName({product:'LEGO Star Wars 75192 Halcón Milenario Millennium Falcon, 7.541 piezas, 18+'}),
+      legoFromName({product:'LEGO Icons Ramo de flores (10280) 756 pcs adultos'}),legoFromName({product:'LEGO Technic 42115 Lamborghini Sián FKP 37, a partir de 18 años'}),
+      legoFromName({product:'Minifigura LEGO Harry Potter 2024'})]""")
+    comprobar(r[0].get('legoSet') == '75192' and r[0].get('legoPieces') == '7541' and r[0].get('legoAge') == '18+' and r[0].get('legoTheme') == 'Star Wars', f'nombre 1 mal: {r[0]}')
+    comprobar(r[1].get('legoSet') == '10280' and r[1].get('legoPieces') == '756' and r[1].get('legoTheme') == 'Icons', f'nombre 2 mal: {r[1]}')
+    comprobar(r[2].get('legoSet') == '42115' and r[2].get('legoAge') == '18+' and r[2].get('legoTheme') == 'Technic', f'nombre 3 mal: {r[2]}')
+    comprobar('legoSet' not in r[3] and r[3].get('legoType') == 'Minifigura', f'un año no es un número de set: {r[3]}')
+    # Editor: con categoría LEGO sale la ficha del set (y no la de réplicas ni la de plantas)
+    await a.pg.click('[data-nav=add]'); await a.pg.wait_for_timeout(200); await a.pg.click('#addLink'); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("()=>{F('fCategory').value='LEGO';F('fCategory').dispatchEvent(new Event('input'));F('fProduct').value='LEGO Technic 42115 Lamborghini Sián, 3696 piezas';F('fProduct').dispatchEvent(new Event('change'));}")
+    v = await a.pg.evaluate("[!$('#specBox').hidden,$('#specTitle').textContent,F('sp_legoPieces').closest('.f').hidden,F('sp_system').closest('.f').hidden,F('sp_plSun').closest('.f').hidden,getSpec('legoPieces'),getSpec('legoSet'),F('fSub').value]")
+    comprobar(v == [True, 'Ficha del set LEGO', False, True, True, '3696', '42115', 'Technic'], f'editor LEGO mal: {v}')
+    await a.pg.evaluate("closeForm()")
+    # Al abrir: completa lo vacío; €/pieza; filtros; PVP
+    r = await a.pg.evaluate("""async()=>{const b={price:600,shipping:0,discount:0,discountType:'eur',status:'pending',images:[],category:'LEGO'};
+      items.push({...b,id:'lg1',product:'LEGO Star Wars 75192 Millennium Falcon 7541 piezas 18+',store:'Amazon',specs:{legoRrp:'849,99',legoMinifigs:'8'}},
+        {...b,id:'lg2',product:'LEGO City Comisaría 60316',store:'T',price:40,specs:{legoPieces:'668',legoAge:'6+'}});
+      const n=await legoAutoFill();const g=id=>items.find(i=>i.id===id);
+      return {n,sp:g('lg1').specs,sub:g('lg1').sub,sub2:g('lg2').sub,up:upTxt(unitPrice(g('lg1'))),at1:attrsOf(g('lg1')),at2:attrsOf(g('lg2'))};}""")
+    comprobar(r['n'] == 2 and r['sp'].get('legoSet') == '75192' and r['sp'].get('legoMinifigs') == '8' and r['sub'] == 'Star Wars' and r['sub2'] == 'City', f'completar al abrir mal: {r}')
+    comprobar(r['up'] == '0,08 €/pieza', f'precio por pieza mal: {r["up"]}')
+    comprobar({'Star Wars', 'Edad 18+', '2000+ piezas', 'Con minifiguras'} <= set(r['at1']) and {'Edad 6+', '500–999 piezas'} <= set(r['at2']), f'filtros LEGO mal: {r["at1"]} {r["at2"]}')
+    await a.pg.evaluate("()=>{setNav('home');openProd(key(groupName(items.find(i=>i.id==='lg1'))));pTab='tech';render();}"); await a.pg.wait_for_timeout(300)
+    txt = await a.pg.evaluate("document.querySelector('#view').innerText")
+    comprobar('PVP oficial LEGO' in txt and '29 % por debajo' in txt and 'Brickset' in txt and '7541 piezas'.replace('7541', '7.541') in txt, f'la ficha no enseña el set: {txt[:600]!r}')
+    await a.foto('lego')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

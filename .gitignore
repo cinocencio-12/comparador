@@ -1,2 +1,3 @@
 tests/capturas/
 __pycache__/
+tests/reglas/node_modules
