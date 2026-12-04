@@ -1568,6 +1568,44 @@ async def p_cola_compartir(a):
     comprobar(r['ok'] == 1 and r['blob'] and r['q'] == '{}', f'el reintento de fotos no va: {r}')
 
 
+async def p_vincular_radios_y_vainas(a):
+    """Vincular: las radios son base (las antenas van con ellas) y un accesorio puede ir con otro (cargador rápido ↔ vainas), visible en las dos fichas; desmarcar lo quita."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>{const b={store:'T',price:10,shipping:0,discount:0,discountType:'eur',status:'pending',images:[]};
+      items.push({...b,id:'rd1',product:'Baofeng UV-5R walkie talkie',category:'Radio'},{...b,id:'rd2',product:'Baofeng UV-5R con batería y cargador',category:'Radio'},
+        {...b,id:'rd3',product:'Baofeng Tactical Folding Antenna SMA-Female 72 cm',category:'Radio'},{...b,id:'rd4',product:'Cable USB de programación Baofeng',category:'Radio'},
+        {...b,id:'vn1',product:'Vainas Chiappa Rhino 6 mm x6',category:'Munición'},{...b,id:'sl1',product:'Cargador rápido Rhino',category:'Accesorios'},
+        {...b,id:'rh1',product:'Chiappa Rhino 50DS',category:'Revólveres',platform:'Chiappa Rhino'});
+      const g=id=>items.find(i=>i.id===id);return [isBase(g('rd1')),isBase(g('rd2')),isBase(g('rd3')),isBase(g('rd4'))];}""")
+    comprobar(r == [True, True, False, False], f'radios / accesorios de radio mal: {r}')
+    # antena con la radio
+    await a.pg.evaluate("()=>{setNav('home');openVincAcc(items.find(i=>i.id==='rd3'));}"); await a.pg.wait_for_timeout(200)
+    await a.pg.fill('#vaRepQ', 'uv-5r'); await a.pg.wait_for_timeout(150)
+    lab = await a.pg.evaluate("[...document.querySelectorAll('#vaRepList label')].map(l=>l.innerText.split('\\n')[0])")
+    comprobar(any('walkie' in x for x in lab), f'no sale la radio a la derecha: {lab}')
+    await a.pg.evaluate("()=>{const c=[...document.querySelectorAll('#vaRepList [data-va=r]')].find(x=>x.closest('label').innerText.includes('walkie'));c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}")
+    await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(200)
+    r = await a.pg.evaluate("[items.find(i=>i.id==='rd3').compat,accessoriesFor(items.find(i=>i.id==='rd1')).map(x=>x.id)]")
+    comprobar(r[1] == ['rd3'], f'la antena no queda con la radio: {r}')
+    # cargador rápido con las vainas y con el revólver
+    await a.pg.evaluate("()=>openVincAcc(items.find(i=>i.id==='sl1'))"); await a.pg.wait_for_timeout(150)
+    await a.pg.fill('#vaRepQ', 'rhino'); await a.pg.wait_for_timeout(150)
+    names = await a.pg.evaluate("[...document.querySelectorAll('#vaRepList label')].map(l=>l.innerText)")
+    comprobar(any('Vainas' in x for x in names) and any('50DS' in x for x in names) and not any('Cargador rápido' in x for x in names), f'a la derecha faltan vainas/revólver o sale él mismo: {names}')
+    await a.pg.evaluate("()=>{for(let k=0;k<5;k++){const c=document.querySelector('#vaRepList [data-va=r]:not(:checked)');if(!c)break;c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}}")
+    await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(200)
+    r = await a.pg.evaluate("()=>{const g=id=>items.find(i=>i.id===id);return [g('sl1').links,g('sl1').compat,goesWith(g('vn1')).map(x=>x.id),goesWith(g('sl1')).map(x=>x.id),accessoriesFor(g('rh1')).map(x=>x.id)];}")
+    comprobar(r[2] == ['sl1'] and r[3] == ['vn1'] and 'sl1' in r[4], f'cargador rápido ↔ vainas / revólver mal: {r}')
+    await a.pg.evaluate("()=>{openProd(key(groupName(items.find(i=>i.id==='vn1'))));render();}"); await a.pg.wait_for_timeout(250)
+    t = await a.pg.evaluate("document.querySelector('#view').innerText")
+    comprobar('Va con' in t and 'Cargador rápido Rhino' in t, 'la ficha de las vainas no enseña el cargador rápido')
+    # desde las vainas, desmarcar el cargador rápido lo desvincula en los dos
+    await a.pg.evaluate("()=>openVincAcc(items.find(i=>i.id==='vn1'))"); await a.pg.wait_for_timeout(150)
+    await a.pg.evaluate("()=>{const c=document.querySelector('#vaRepList [data-va=r]:checked');c.checked=false;c.dispatchEvent(new Event('change',{bubbles:true}));}")
+    await a.pg.click('#vaGo'); await a.pg.wait_for_timeout(200)
+    comprobar(await a.pg.evaluate("goesWith(items.find(i=>i.id==='vn1')).length===0&&goesWith(items.find(i=>i.id==='sl1')).length===0"), 'no se desvincula')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

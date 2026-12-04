@@ -23,13 +23,24 @@
   // Para un artículo: accesorios tuyos que dicen servirle
   function accessoriesFor(it){const me=key(groupName(it));const seen=new Set();
     return items.filter(a=>a.status!=='discarded'&&key(groupName(a))!==me&&!isBase(a)&&compatOf(a).some(e=>fits(e,it))).filter(a=>{const k=key(groupName(a));if(seen.has(k))return false;seen.add(k);return true;});}
-  function compatHtml(offers){const f=offers[0];const sv=isBase(f)?[]:servesFor(f),ac=isBase(f)?accessoriesFor(f):[];if(!sv.length&&!ac.length)return '';
+  // Vínculo directo entre dos artículos que no son base (cargador rápido ↔ vainas): campo links con la clave de producto del otro; se ve en los dos.
+  const linksOf=it=>Array.isArray(it.links)?it.links:[];
+  function goesWith(it){const me=key(groupName(it));const mine=new Set(items.filter(i=>key(groupName(i))===me).flatMap(linksOf));const seen=new Set();
+    return items.filter(i=>i.status!=='discarded'&&key(groupName(i))!==me&&(mine.has(key(groupName(i)))||linksOf(i).includes(me))).filter(i=>{const k=key(groupName(i));if(seen.has(k))return false;seen.add(k);return true;});}
+  function compatHtml(offers){const f=offers[0];const sv=isBase(f)?[]:servesFor(f),ac=isBase(f)?accessoriesFor(f):[],gw=goesWith(f);if(!sv.length&&!ac.length&&!gw.length)return '';
     const row=i=>`<button type="button" class="cpt" data-open="${esc(key(groupName(i)))}">${thumb(i)||`<span class="ph">${svgI(catIcon(catOf(i)))}</span>`}<span><b>${esc(groupName(i))}</b><small>${esc(catOf(i))}${i.status==='bought'?' · ya lo tienes':''}</small></span></button>`;
-    return `<div id="pfAcc"></div>${sv.length?`<h3 class="lh">Sirve para ${accChip(f)}</h3><div class="cpts">${sv.map(row).join('')}</div>`:''}${ac.length?`<h3 class="lh">Sus accesorios en tu lista</h3><div class="cpts">${ac.map(row).join('')}</div>`:''}`;}
+    return `<div id="pfAcc"></div>${sv.length?`<h3 class="lh">Sirve para ${accChip(f)}</h3><div class="cpts">${sv.map(row).join('')}</div>`:''}${ac.length?`<h3 class="lh">Sus accesorios en tu lista</h3><div class="cpts">${ac.map(row).join('')}</div>`:''}${gw.length?`<h3 class="lh">Va con</h3><div class="cpts">${gw.map(row).join('')}</div>`:''}`;}
 
   // ---------- base o accesorio, exclusivo o general ----------
   // Base = réplica/arma (por categoría). Accesorio = lo demás. Sin anidar: el accesorio dice en «Aplica a» a qué sirve.
-  const isBase=it=>WEAPON_RE.test(catOf(it)||'');
+  // Base = réplica/arma (por categoría) o una radio (walkie, emisora): las antenas, cables y baterías de radio son sus accesorios.
+  const RADIO_CAT=/radio|walkie|emisora|transceptor|comunicaci|\bpmr\b|\bcb\b/i;
+  const RADIO_BASE=/walkie|emisora|transceptor|\bhandy\b|\bradio(s)?\b|\b(?:uv|bf|dm|gt|at|ft|tg|kg|dj|th|ic|ft)-?\s?[a-z]?\d{1,4}/i;
+  const RADIO_ACC=/antena|antenna|cable|cargador|charger|bater[ií]a|battery|funda|micr[oó]fono|microphone|auricular|earpiece|headset|adaptador|adapter|clip|correa|soporte|programaci|altavoz|pinganillo|repuesto|pilas?\b|eliminador|base de carga|ptt/i;
+  function isRadioBase(it){if(!RADIO_CAT.test((catOf(it)||'')+' '+(it.sub||'')))return false;
+    const t=[it.product,it.variant].map(clean).join(' ');const head=t.split(/\s(?:con|incluye|incluido|\+|y\s+(?:su|sus))\s/i)[0];
+    if(RADIO_ACC.test(head)&&!/walkie|emisora|transceptor/i.test(head))return false;return RADIO_BASE.test(t);}
+  const isBase=it=>WEAPON_RE.test(catOf(it)||'')||isRadioBase(it);
   const GENERAL_RE=/\b(tod[oa]s|universal|cualquier|gen[eé]ric)/i;
   // exclusive: sirve para una sola base tuya · shared: para varias · general: «todas / universal» · none: sin «Aplica a»
   function accKind(acc){const es=compatOf(acc);if(!es.length)return {k:'none'};if(es.some(e=>GENERAL_RE.test(e)))return {k:'general'};
