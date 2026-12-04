@@ -1542,6 +1542,32 @@ async def p_lego(a):
     await a.foto('lego')
 
 
+async def p_cola_compartir(a):
+    """Compartir varios seguidos: la cola se vacía entera (también lo que llega mientras lee), cada aviso se borra solo tras guardarse,
+    lo que se cortó 3 veces se guarda «Sin leer», y las fotos que no se pudieron copiar se reintentan después."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const leidos=[];const orig=processShared;
+      const add=(id,url,at,extra)=>putLocal('inbox',{id,url,text:'',title:'',files:[],at,...(extra||{})});
+      await add('e1','https://t.es/a','2026-12-04T10:00:00Z');await add('e2','https://t.es/b','2026-12-04T10:00:01Z');
+      await add('e0','https://t.es/z','2026-12-04T09:59:00Z',{tries:3,title:'Cosa cortada'});
+      processShared=async(files,url)=>{const enCola=(await getAll('inbox')).map(e=>e.id);leidos.push([url,enCola.length]);
+        if(url==='https://t.es/a'){await add('e3','https://t.es/c','2026-12-04T10:00:02Z');drainInbox();}
+        const it={id:'q'+leidos.length,product:'Leído '+url,store:'T',url,price:5,shipping:0,discount:0,discountType:'eur',status:'pending',images:[],createdAt:new Date().toISOString()};await put('items',it);items.push(it);return [it];};
+      await drainInbox();await new Promise(r=>setTimeout(r,100));processShared=orig;
+      const resto=(await getAll('inbox')).length;const cortada=items.find(i=>i.url==='https://t.es/z');
+      // reintento de fotos: una con foto como enlace y otra sin ninguna (sin clave no se relee)
+      const it={id:'pf1',product:'Con foto en la web',store:'T',url:'https://t.es/f',price:5,status:'pending',images:['https://t.es/foto.jpg']};items.push(it);await put('items',it);
+      photoLater(it);const vc=viaCopy;viaCopy=async u=>new Blob([new Uint8Array(3000)],{type:'image/jpeg'});
+      const ok=await photoRetry();viaCopy=vc;
+      return {leidos,resto,cortada:cortada&&[cortada.product,cortada.incomplete],ok,blob:items.find(i=>i.id==='pf1').images[0] instanceof Blob,q:localStorage.getItem('photoQ')};}""")
+    urls = [u for u, _ in r['leidos']]
+    comprobar(urls == ['https://t.es/a', 'https://t.es/b', 'https://t.es/c'], f'la cola no se lee entera y en orden: {r["leidos"]}')
+    comprobar(r['leidos'][0][1] == 2, f'el aviso se borra antes de guardarse: {r["leidos"]}')
+    comprobar(r['resto'] == 0, 'la cola no queda vacía')
+    comprobar(r['cortada'] == ['Sin leer · Cosa cortada', True], f'lo que se cortó varias veces se pierde: {r["cortada"]}')
+    comprobar(r['ok'] == 1 and r['blob'] and r['q'] == '{}', f'el reintento de fotos no va: {r}')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

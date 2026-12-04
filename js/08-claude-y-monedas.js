@@ -256,14 +256,15 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       const saved=[];
       for(const it of chosen){it.group=autoGroup(it);if(me&&!it.shareWith)it.shareWith=[...(profile.defShare||[])];await put('items',it);items.push(it);saved.push(it);}
       render();
+      saved.forEach(it=>{if(!(it.images||[]).some(v=>isBlob(v)))photoLater(it);});
       if(single){const it=saved[0],c=calc(it),n=(it.images||[]).length;
         setStatus(`Guardado: ${fullName(it)} · ${eur(c.total)} · ${n} ${n===1?'foto':'fotos'}${it.incomplete?' (revisa: falta algún dato)':''}`);
         afterShare(it);}
       else setStatus(`Guardados ${saved.length} ${saved.length===1?'producto':'productos'}: `+saved.map(it=>`${fullName(it)} (${eur(calc(it).total)})`).join(' · '));
-      return;
+      return saved;
     }catch(err){
       doc={id:uid(),product:'Sin leer · '+new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),variant:'',store:hostOf(sharedUrl||''),url:safeUrl(sharedUrl||''),price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',notes:'No se pudo leer: '+(err.message||err),images:shots,incomplete:true,status:'pending',createdAt:new Date().toISOString()};
-      await put('items',doc);items.push(doc);render();setStatus('Guardado sin datos: '+(err.message||err)+'. Puedes editarlo.','err');return;
+      await put('items',doc);items.push(doc);render();setStatus('Guardado sin datos: '+(err.message||err)+'. Puedes editarlo.','err');return [doc];
     }
   }
 
@@ -304,18 +305,45 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
   window.addEventListener('hashchange',()=>importFromHash().finally(()=>{if(typeof batchBar==='function')batchBar();}));
   const bookmarklet=()=>`javascript:(()=>{try{const s=new Set();const m=document.querySelector('meta[property="og:image"]');if(m&&m.content)s.add(m.content);for(const i of document.images){const u=i.currentSrc||i.src;if(/^https?:/.test(u)&&(i.naturalWidth||i.width)>=200)s.add(u)}const d={u:location.href,t:document.title,x:document.body.innerText.replace(/\\n{3,}/g,'\\n\\n').slice(0,30000),i:[...s].slice(0,40)};location.href='${location.origin+location.pathname}#import='+encodeURIComponent(JSON.stringify(d))}catch(e){alert('No se pudo enviar: '+e)}})()`;
 
-  let draining=false;
+  // Cola de lo compartido (inbox, la llena sw.js). Cada vez que compartes, Android vuelve a abrir la app y corta lo que estaba leyendo:
+  // por eso cada aviso se borra de la cola solo DESPUÉS de guardarse, y la cola se repasa hasta vaciarse (lo que llega mientras tanto, también).
+  // Si un aviso ha fallado 3 veces, se guarda «Sin leer» con su enlace y capturas para no perderlo.
+  let draining=false,drainAgain=false;
   async function drainInbox(){
-    if(draining)return;draining=true;
+    if(draining){drainAgain=true;return;}draining=true;let n=0;
     try{
-    const inbox=await getAll('inbox').catch(()=>[]);
-    for(const e of inbox.sort((a,b)=>a.at.localeCompare(b.at))){
-      const link=safeUrl(e.url)||safeUrl(((e.text||'').match(/https?:\/\/\S+/)||[''])[0])||'';
-      await del('inbox',e.id).catch(()=>{});
-      await processShared(e.files||[],link);
-    }
-    if(location.search.includes('shared'))history.replaceState(null,'','./');
+      for(;;){drainAgain=false;
+        const inbox=(await getAll('inbox').catch(()=>[])).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+        if(!inbox.length)break;const e=inbox[0];n++;
+        const link=safeUrl(e.url)||safeUrl(((e.text||'').match(/https?:\/\/\S+/)||[''])[0])||'';
+        e.tries=(e.tries||0)+1;await put('inbox',e).catch(()=>{});
+        if(inbox.length>1)setStatus(`Cola: ${inbox.length} por leer…`,'busy');
+        if(e.tries>3){const doc={id:uid(),product:'Sin leer · '+(e.title||hostOf(link)||'compartido'),variant:'',store:hostOf(link||''),url:link,price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',
+            notes:'No se pudo leer al compartir (se cortó varias veces).',images:[...(e.files||[])].filter(f=>f&&/^image\//.test(f.type)).slice(0,4),incomplete:true,status:'pending',createdAt:new Date().toISOString()};
+          await put('items',doc);items.push(doc);}
+        else await processShared(e.files||[],link);
+        await del('inbox',e.id).catch(()=>{});
+      }
+      if(location.search.includes('shared'))history.replaceState(null,'','./');
     }finally{draining=false;}
+    if(n>1){render();setStatus(`Cola terminada: ${n} enlaces leídos.`);}
+    photoRetry();
   }
+  // Fotos que no se pudieron guardar al compartir (la tienda no dejó copiarlas o se cortó): se reintentan en cuanto la cola queda libre.
+  // Primero se copia lo que ya tiene como enlace; si no tiene ninguna foto, se vuelve a leer su web (máximo 2 intentos por artículo).
+  const photoLater=it=>{try{const q=JSON.parse(localStorage.getItem('photoQ')||'{}');if(!(it.id in q))q[it.id]=0;localStorage.setItem('photoQ',JSON.stringify(q));}catch(e){}};
+  let photoBusy=false;
+  async function photoRetry(){if(photoBusy||draining||navigator.onLine===false)return 0;photoBusy=true;let ok=0;
+    try{const q=JSON.parse(localStorage.getItem('photoQ')||'{}');
+      for(const id of Object.keys(q)){if(draining)break;const it=items.find(i=>i.id===id);
+        if(!it||it.status==='discarded'||(it.images||[]).some(v=>isBlob(v))||q[id]>=2){delete q[id];continue;}
+        q[id]++;localStorage.setItem('photoQ',JSON.stringify(q));
+        const web=(it.images||[]).filter(v=>typeof v==='string'&&/^https?:/.test(v));let got=false;
+        if(web.length){const out=[];for(const v of web){const b=await viaCopy(v);if(b){out.push(b);got=true;}else out.push(v);}if(got){it.images=[...out,...(it.images||[]).filter(v=>!web.includes(v))];await put('items',it);}}
+        else if(cfg.key&&safeUrl(it.url)&&typeof fillPhotos==='function')got=await fillPhotos(it);
+        if(got){ok++;delete q[id];}
+        localStorage.setItem('photoQ',JSON.stringify(q));}
+    }catch(e){}finally{photoBusy=false;}
+    if(ok){try{await scanPhotos();}catch(e){}render();setStatus(`📷 ${ok} ${ok===1?'artículo ya tiene':'artículos ya tienen'} sus fotos guardadas.`);}return ok;}
   $('#fShot').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';processShared(fs,'');});
 
