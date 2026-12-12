@@ -123,6 +123,11 @@ class Herramientas
                 'inputSchema' => ['type' => 'object', 'properties' => [
                     'ids' => ['type' => 'array', 'items' => ['type' => 'string']], 'grupo' => ['type' => 'string', 'description' => 'Por defecto, el nombre del primero'],
                 ], 'required' => ['ids']], 'annotations' => $escritura],
+            ['name' => 'son_distintos', 'title' => 'Marcar como distintos',
+                'description' => 'Como «Son distintos» de la app: dos productos que parecían el mismo dejan de salir en Posibles duplicados (se guarda en tu perfil y vale en todos tus aparatos).',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'id_1' => ['type' => 'string'], 'id_2' => ['type' => 'string'],
+                ], 'required' => ['id_1', 'id_2']], 'annotations' => $escritura],
             ['name' => 'tiendas_listar', 'title' => 'Ver tiendas',
                 'description' => 'Lista las tiendas guardadas en el comparador con sus portes, envío gratis, país y cupón.',
                 'inputSchema' => ['type' => 'object', 'properties' => new stdClass()], 'annotations' => $soloLectura],
@@ -272,6 +277,7 @@ class Herramientas
             case 'precio_anotar': return $this->anotar($a);
             case 'exportar_copia': return $this->exportar();
             case 'tienda_editar': return $this->tiendaEditar($a);
+            case 'son_distintos': return $this->sonDistintos($a);
             case 'tiendas_listar': return $this->tiendas();
         }
         throw new Exception('Herramienta desconocida: ' . $nombre);
@@ -450,6 +456,30 @@ class Herramientas
         $rec['updatedAt'] = self::ms();
         $this->fs->guardarCampo('profiles/' . $this->uid(), 'shops.`' . $k . '`', $rec);
         return ['ok' => true, 'clave' => $k, 'ficha' => $rec];
+    }
+
+    // Igual que la app: key(groupName(it)) (js/02) y pairK (js/05).
+    private static function claveGrupo($it)
+    {
+        $t = function ($v) { return trim((string)$v); };
+        $g = $t(isset($it['group']) ? $it['group'] : '');
+        if ($g === '') $g = implode(' · ', array_values(array_filter([$t(isset($it['product']) ? $it['product'] : ''), $t(isset($it['variant']) ? $it['variant'] : '')], 'strlen')));
+        if ($g === '') $g = 'Sin nombre';
+        return preg_replace('/\s+/u', ' ', mb_strtolower($g, 'UTF-8'));
+    }
+
+    private function sonDistintos($a)
+    {
+        $x = $this->leerItem(isset($a['id_1']) ? $a['id_1'] : '');
+        $y = $this->leerItem(isset($a['id_2']) ? $a['id_2'] : '');
+        $k = [self::claveGrupo($x), self::claveGrupo($y)];
+        if ($k[0] === $k[1]) throw new Exception('Los dos están en la misma ficha (mismo grupo): no son un posible duplicado.');
+        sort($k, SORT_STRING);
+        $par = implode('||', $k);
+        $p = $this->fs->leer('profiles/' . $this->uid());
+        $ns = $p && isset($p['notSame']) && is_array($p['notSame']) ? array_values($p['notSame']) : [];
+        if (!in_array($par, $ns, true)) { $ns[] = $par; $this->fs->guardarCampo('profiles/' . $this->uid(), 'notSame', $ns); }
+        return ['ok' => true, 'par' => $par, 'total' => count($ns)];
     }
 
     private function exportar()

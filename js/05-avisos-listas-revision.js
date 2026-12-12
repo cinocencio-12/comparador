@@ -66,6 +66,8 @@
   const pendAll=()=>items.filter(i=>(i.status||'pending')==='pending');
   const pairK=(a,b)=>[key(groupName(a)),key(groupName(b))].sort().join('||');
   function notSame(){try{return new Set(JSON.parse(localStorage.getItem('notSame')||'[]'));}catch(e){return new Set();}}
+  // «Son distintos» también en la nube (perfil): así vale en todos tus aparatos y el conector puede anotarlo. Solo se suma, nunca se quita.
+  function notSameMerge(remote){if(!Array.isArray(remote)||!remote.length)return false;const S=notSame();const n=S.size;remote.forEach(k=>{if(typeof k==='string'&&k)S.add(k);});if(S.size===n)return false;try{localStorage.setItem('notSame',JSON.stringify([...S]));}catch(e){}return true;}
   function dupSide(i){const c=calc(i);const det=[clean(i.brand),clean(i.variant),clean(i.size),clean(i.color)].filter(Boolean).join(' · ');const n=items.filter(x=>(x.status||'pending')==='pending'&&key(groupName(x))===key(groupName(i))).length;
     return `<div class="dside">${thumb(i)}<div class="dt"><b>${esc(groupName(i))}</b><small>${esc(shopOf(i))}${n>1?` · ${n} tiendas ya unidas`:''}</small>${det?`<small>${esc(det)}</small>`:''}<span class="dp">${isUnread(i)?'Sin leer':eur(c.total)}${!isUnread(i)&&c.ship>0?` <small>(${eur(c.after)} + ${eur(c.ship)} portes)</small>`:''}</span><span class="da"><button class="btn small" type="button" data-open="${esc(key(groupName(i)))}">Ver ficha</button>${safeUrl(i.url)?`<a class="btn small" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">Web</a>`:''}</span></div></div>`;}
   async function fuseItems(a,b){// conserva la oferta con lectura más reciente; la otra queda descartada con referencia
@@ -156,7 +158,7 @@
   document.addEventListener('click',async e=>{
     if(e.target.closest('#rvBack')){closeReview();return;}
     const c=e.target.closest('[data-rv]');if(c){revKind=c.dataset.rv;render();window.scrollTo({top:0});setTimeout(navEnsure,0);return;}
-    const ns=e.target.closest('[data-notsame]');if(ns){const S=notSame();S.add(ns.dataset.notsame);try{localStorage.setItem('notSame',JSON.stringify([...S]));}catch(err){}setStatus('Anotado: son distintos. Se quedan separados y se siguen vigilando los dos.');render();return;}
+    const ns=e.target.closest('[data-notsame]');if(ns){const S=notSame();S.add(ns.dataset.notsame);try{localStorage.setItem('notSame',JSON.stringify([...S]));}catch(err){}try{window.__cloud&&window.__cloud.saveNotSame&&window.__cloud.saveNotSame([...S]);}catch(err){}setStatus('Anotado: son distintos. Se quedan separados y se siguen vigilando los dos.');render();return;}
     const d=e.target.closest('[data-dupa]');if(d){const a=items.find(i=>i.id===d.dataset.dupa);if(a){openLink(a);lkSel.add(d.dataset.dupb);drawLink();}return;}
     const b=e.target.closest('[data-rva]');if(!b)return;const r=revData().find(x=>x.k===revKind);
     if(b.dataset.rva==='retry'){$('#retryBtn').click();return;}

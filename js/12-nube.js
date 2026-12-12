@@ -61,7 +61,8 @@
     if(pending.size){clearTimeout(pendTimer);pendTimer=setTimeout(flush,15000);}
   }
   window.__cloud=null;
-  const cloudApi={saveCatSec(map){if(!me)return;fs.collection('profiles').doc(me.uid).set({catSec:map},{merge:true}).catch(e=>console.warn('secciones',e));},
+  const cloudApi={saveNotSame(arr){if(!me)return;fs.collection('profiles').doc(me.uid).set({notSame:arr},{merge:true}).catch(e=>console.warn('notSame',e));},
+    saveCatSec(map){if(!me)return;fs.collection('profiles').doc(me.uid).set({catSec:map},{merge:true}).catch(e=>console.warn('secciones',e));},
     saveShop(k,rec){if(!me)return;fs.collection('profiles').doc(me.uid).set({shops:{[k]:rec}},{merge:true}).catch(e=>console.warn('tienda',e));},
     put(v){if(!me)return;pending.set(v.id,'put');setSync('☁ Guardando…');clearTimeout(pendTimer);pendTimer=setTimeout(flush,700);},
     del(id){if(!me)return;pending.set(id,'del');clearTimeout(pendTimer);pendTimer=setTimeout(flush,700);}};
@@ -276,7 +277,8 @@
       shopsMerge(profile.shops);const up={};for(const [k,r] of Object.entries(shops)){const c=(profile.shops||{})[k];if(!c||(r.updatedAt||0)>(c.updatedAt||0))up[k]=r;}
       if(Object.keys(up).length)await fs.collection('profiles').doc(me.uid).set({shops:up},{merge:true});
       if(secMerge(profile.catSec)|| Object.keys(catSec).length)await fs.collection('profiles').doc(me.uid).set({catSec},{merge:true});
-      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{const dd=d.exists?d.data()||{}:{};const a=shopsMerge(dd.shops),b=secMerge(dd.catSec);if(a||b)render();}));}catch(e){}
+      {notSameMerge(profile.notSame);const S=[...notSame()],R=new Set(profile.notSame||[]);if(S.some(k=>!R.has(k)))await fs.collection('profiles').doc(me.uid).set({notSame:S},{merge:true});}
+      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{const dd=d.exists?d.data()||{}:{};const a=shopsMerge(dd.shops),b=secMerge(dd.catSec),c=notSameMerge(dd.notSame);if(a||b||c)render();}));}catch(e){}
     drawContacts();listenMine();listenShared();listenMyResv();render();
   }
   async function onLogout(){

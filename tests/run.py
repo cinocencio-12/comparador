@@ -1606,6 +1606,19 @@ async def p_vincular_radios_y_vainas(a):
     comprobar(await a.pg.evaluate("goesWith(items.find(i=>i.id==='vn1')).length===0&&goesWith(items.find(i=>i.id==='sl1')).length===0"), 'no se desvincula')
 
 
+
+async def p_son_distintos_nube(a):
+    """«Son distintos» se suma desde la nube (perfil.notSame) y deja de salir en Posibles duplicados."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>{localStorage.removeItem('notSame');const b={status:'pending',images:[],store:'T',price:10,category:'Cargadores'};
+      items.push({...b,id:'nd1',product:'Cargador KJW G23 gas 21 bolas'},{...b,id:'nd2',product:'Cargador KJW G23 CO2 21 bolas'});
+      const antes=dupPairs().some(p=>p.map(x=>x.id).sort().join()==='nd1,nd2');
+      const k=pairK(items.find(i=>i.id==='nd1'),items.find(i=>i.id==='nd2'));
+      const c1=notSameMerge([k]),c2=notSameMerge([k]);
+      const despues=dupPairs().some(p=>p.map(x=>x.id).sort().join()==='nd1,nd2');
+      return [antes,c1,c2,despues,JSON.parse(localStorage.getItem('notSame')).includes(k)]}""")
+    comprobar(r[1:] == [True, False, False, True], f'notSame de la nube no se aplica: {r}')
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
