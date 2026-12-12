@@ -79,9 +79,25 @@ class Herramientas
             ['name' => 'articulo_comprado', 'title' => 'Marcar como comprado',
                 'description' => 'Marca un artículo como comprado. Si no se da el precio pagado, se usa precio + portes.',
                 'inputSchema' => ['type' => 'object', 'properties' => [
-                    'id' => ['type' => 'string'], 'precio_pagado' => ['type' => 'number'],
-                    'fecha' => ['type' => 'string', 'description' => 'AAAA-MM-DD; por defecto hoy'],
+                    'id' => ['type' => 'string'], 'precio_pagado' => ['type' => 'number', 'description' => 'Total pagado por todas las unidades, con su parte de portes'],
+                    'cantidad' => ['type' => 'integer', 'description' => 'Unidades compradas (por defecto 1)'],
+                    'pedido' => ['type' => 'string', 'description' => 'Tienda y número de pedido, p. ej. «Anareus 421643»'],
+                    'nota' => ['type' => 'string', 'description' => 'Nota de la compra (portes del pedido, descuentos…)'],
+                    'fecha' => ['type' => 'string', 'description' => 'AAAA-MM-DD; por defecto la que ya tenga o hoy'],
                 ], 'required' => ['id']], 'annotations' => $escritura],
+            ['name' => 'precio_anotar', 'title' => 'Anotar un precio con fecha',
+                'description' => 'Apunta en el historial un precio de una fecha pasada (lo que costó al comprarlo, lo que alguien vio hace 20 días…). Si es el registro más reciente, pasa a ser el precio actual. El mismo día anotado otra vez se corrige, no se duplica.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'id' => ['type' => 'string'], 'precio' => ['type' => 'number', 'description' => 'Precio por unidad, con IVA y sin portes'],
+                    'fecha' => ['type' => 'string', 'description' => 'AAAA-MM-DD (no futura)'],
+                    'portes' => ['type' => 'number', 'description' => 'Portes de ese momento, si se saben'],
+                    'disponibilidad' => ['type' => 'string'],
+                ], 'required' => ['id', 'precio', 'fecha']], 'annotations' => $escritura],
+            ['name' => 'articulos_fusionar', 'title' => 'Fusionar duplicados',
+                'description' => 'Junta dos entradas que son el mismo artículo (p. ej. la misma compra apuntada dos veces): el principal se queda con el historial, fotos y datos de ambos; el otro queda oculto como fusionado (mergedInto), no se borra.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'id_principal' => ['type' => 'string'], 'id_otro' => ['type' => 'string'],
+                ], 'required' => ['id_principal', 'id_otro']], 'annotations' => $escritura],
             ['name' => 'articulo_estado', 'title' => 'Cambiar el estado',
                 'description' => 'Pasa un artículo a pendiente, descartado o sueño imposible (no borra nada).',
                 'inputSchema' => ['type' => 'object', 'properties' => [
@@ -237,6 +253,8 @@ class Herramientas
             case 'articulo_comprado': return $this->comprado($a);
             case 'articulo_estado': return $this->estado($a);
             case 'articulos_vincular': return $this->vincular($a);
+            case 'articulos_fusionar': return $this->fusionar($a);
+            case 'precio_anotar': return $this->anotar($a);
             case 'tiendas_listar': return $this->tiendas();
         }
         throw new Exception('Herramienta desconocida: ' . $nombre);
@@ -358,12 +376,16 @@ class Herramientas
         $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
         $pagado = isset($a['precio_pagado']) ? self::num($a['precio_pagado']) : null;
         if ($pagado === null) $pagado = round((float)(isset($it['price']) ? $it['price'] : 0) + (float)(isset($it['shipping']) ? $it['shipping'] : 0), 2);
-        $fecha = !empty($a['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $a['fecha']) ? $a['fecha'] . 'T12:00:00.000Z' : self::ahora();
+        $fecha = !empty($a['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $a['fecha']) ? $a['fecha'] . 'T12:00:00.000Z'
+            : (!empty($it['boughtAt']) && (isset($it['status']) ? $it['status'] : '') === 'bought' ? $it['boughtAt'] : self::ahora());
         $it['status'] = 'bought';
         $it['boughtAt'] = $fecha;
         $it['paid'] = $pagado;
+        if (isset($a['cantidad'])) $it['qty'] = max(1, (int)round((float)$a['cantidad']));
+        if (!empty($a['pedido'])) $it['fromOrder'] = trim((string)$a['pedido']);
+        if (isset($a['nota'])) $it['buyNote'] = trim((string)$a['nota']);
         $this->guardarItem($it);
-        return ['comprado' => true, 'pagado' => $pagado, 'articulo' => self::resumen($it)];
+        return ['comprado' => true, 'pagado' => $pagado, 'cantidad' => isset($it['qty']) ? $it['qty'] : 1, 'articulo' => self::resumen($it)];
     }
 
     private function estado($a)
@@ -388,6 +410,65 @@ class Herramientas
             $this->guardarItem($it);
         }
         return ['vinculados' => count($items), 'grupo' => $grupo];
+    }
+
+    // Igual que «Anotar precio» de la app (js/21): src 'manual', mismo día se sustituye.
+    private function anotar($a)
+    {
+        $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
+        $p = self::num(isset($a['precio']) ? $a['precio'] : null);
+        if ($p === null || $p <= 0) throw new Exception('Falta un precio válido.');
+        $f = isset($a['fecha']) ? (string)$a['fecha'] : '';
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $f)) throw new Exception('La fecha va como AAAA-MM-DD.');
+        if (strtotime($f) > time() + 86400) throw new Exception('La fecha no puede ser futura.');
+        $at = $f . 'T12:00:00.000Z';
+        $port = isset($a['portes']) ? self::num($a['portes']) : null;
+        $e = ['at' => $at, 'price' => round($p, 2), 'total' => round($p + ($port !== null ? $port : (float)(isset($it['shipping']) ? $it['shipping'] : 0)), 2),
+            'avail' => isset($a['disponibilidad']) ? (string)$a['disponibilidad'] : '', 'src' => 'manual'];
+        $h = array_values(array_filter(isset($it['history']) ? (array)$it['history'] : [], function ($x) use ($f) {
+            return !(is_array($x) && (isset($x['src']) ? $x['src'] : '') === 'manual' && substr((string)$x['at'], 0, 10) === $f);
+        }));
+        $ultimo = 0;
+        foreach ($h as $x) if (is_array($x) && !empty($x['at'])) $ultimo = max($ultimo, strtotime($x['at']));
+        $h[] = $e;
+        usort($h, function ($x, $y) { return strtotime($x['at']) - strtotime($y['at']); });
+        $it['history'] = $h;
+        $actual = strtotime($at) >= $ultimo;
+        if ($actual) { $it['price'] = round($p, 2); $it['manualAt'] = $at; $it['checkedAt'] = self::ahora(); }
+        $this->guardarItem($it);
+        return ['anotado' => true, 'precio_actual' => $actual, 'registros' => count($h), 'articulo' => self::resumen($it)];
+    }
+
+    // Igual que fuseItems de la app (js/05): historial y fotos juntos, datos vacíos rellenados; el otro, descartado con mergedInto.
+    private function fusionar($a)
+    {
+        $k = $this->leerItem(isset($a['id_principal']) ? $a['id_principal'] : '');
+        $o = $this->leerItem(isset($a['id_otro']) ? $a['id_otro'] : '');
+        if ($k['id'] === $o['id']) throw new Exception('Son el mismo artículo.');
+        $h = [];
+        foreach (array_merge(isset($k['history']) ? (array)$k['history'] : [], isset($o['history']) ? (array)$o['history'] : []) as $x) {
+            if (is_array($x) && !empty($x['at'])) $h[$x['at'] . '|' . (isset($x['price']) ? $x['price'] : '')] = $x;
+        }
+        uasort($h, function ($x, $y) { return strcmp((string)$x['at'], (string)$y['at']); });
+        $k['history'] = array_values($h);
+        $im = isset($k['images']) ? (array)$k['images'] : [];
+        $vistas = array_map(function ($v) { return json_encode($v); }, $im);
+        foreach (isset($o['images']) ? (array)$o['images'] : [] as $v) if (!in_array(json_encode($v), $vistas, true)) $im[] = $v;
+        $k['images'] = $im;
+        foreach (['url', 'brand', 'variant', 'sku', 'mpn', 'ean', 'platform', 'compat', 'size', 'color', 'sub', 'category', 'description', 'code', 'availability', 'group'] as $f) {
+            if (trim((string)(isset($k[$f]) && is_scalar($k[$f]) ? $k[$f] : '')) === '' && isset($o[$f]) && is_scalar($o[$f]) && trim((string)$o[$f]) !== '') $k[$f] = $o[$f];
+        }
+        $nk = trim((string)(isset($k['notes']) ? $k['notes'] : ''));
+        $no = trim((string)(isset($o['notes']) ? $o['notes'] : ''));
+        if ($no !== '' && mb_strpos($nk, $no) === false) $k['notes'] = trim($nk . "\n" . $no);
+        if (!empty($o['specs'])) $k['specs'] = array_merge((array)$o['specs'], isset($k['specs']) ? (array)$k['specs'] : []);
+        $o['status'] = 'discarded';
+        $o['discardedAt'] = self::ahora();
+        $o['discardReason'] = 'fusionado con la otra entrada de ' . (isset($k['store']) ? $k['store'] : 'la tienda');
+        $o['mergedInto'] = $k['id'];
+        $this->guardarItem($k);
+        $this->guardarItem($o);
+        return ['fusionado' => true, 'queda' => self::resumen($k), 'oculto' => $o['id']];
     }
 
     private function tiendas()
