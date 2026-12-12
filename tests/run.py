@@ -1619,6 +1619,14 @@ async def p_son_distintos_nube(a):
       return [antes,c1,c2,despues,JSON.parse(localStorage.getItem('notSame')).includes(k)]}""")
     comprobar(r[1:] == [True, False, False, True], f'notSame de la nube no se aplica: {r}')
 
+
+async def p_nube_quita_campos(a):
+    """Si en la nube desaparece un campo (supuestos, error de lectura), también se quita en el aparato."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""()=>{const loc={id:'qc1',product:'X',inherited:{freeFrom:'z'},checkErr:'blocked',updatedAt:1};const it={id:'qc1',product:'X',updatedAt:2};
+      Object.assign(loc,it);for(const k of CLOUD_CLEARABLE)if(!(k in it))delete loc[k];return [!!loc.inherited,!!loc.checkErr,loc.product]}""")
+    comprobar(r == [False, False, 'X'], f'no se quitan los campos borrados en la nube: {r}')
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

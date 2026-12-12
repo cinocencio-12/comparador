@@ -85,6 +85,8 @@
         imgSet(v.ref.owner+'/'+v.ref.it+'/'+v.ref.id,b);let m=blobRefs.get(b);if(!m){m=new Map();blobRefs.set(b,m);}m.set(it.id,v.ref.id);it.images[i]=b;changed=true;}catch(e){}}
     if(changed){if(local)await putLocal('items',it);reRender();}
   }
+  // Campos que, si desaparecen en la nube (otro aparato o el conector los quitó), también se quitan aquí; Object.assign solo no los borraba.
+  const CLOUD_CLEARABLE=['inherited','checkErr','incomplete','mergedInto','noShip'];
   function listenMine(){
     // Al entrar: lo que este aparato tiene y la nube no, se sube (antes se quedaba solo aquí y las listas no cuadraban).
     // Se pregunta al servidor aparte: con caché, la escucha puede no volver a avisar si no hay cambios.
@@ -100,7 +102,7 @@
         if(loc&&(loc.updatedAt||0)>(d.updatedAt||0)){cloudApi.put(loc);continue;}
         if(loc&&(loc.updatedAt||0)===(d.updatedAt||0))continue;
         const it=await fromCloud(d,me.uid);
-        if(loc)Object.assign(loc,it);else items.push(it);
+        if(loc){Object.assign(loc,it);for(const k of CLOUD_CLEARABLE)if(!(k in it))delete loc[k];}else items.push(it);
         await putLocal('items',loc||it);fetchImages(loc||it,me.uid,true);
       }
       reRender();
