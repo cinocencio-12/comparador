@@ -198,6 +198,16 @@ class Firestore
         $this->http('PATCH', $this->base() . '/' . self::ruta($ruta), json_encode(['fields' => self::aCampos($datos)]));
     }
 
+    // Cambia solo un campo (p. ej. shops.`clave`) sin tocar el resto del documento.
+    public function guardarCampo($ruta, $campo, $valor)
+    {
+        $url = $this->base() . '/' . self::ruta($ruta) . '?updateMask.fieldPaths=' . rawurlencode($campo);
+        $partes = explode('.', $campo);
+        $obj = $valor;
+        for ($i = count($partes) - 1; $i >= 0; $i--) $obj = [trim($partes[$i], '`') => $obj];
+        $this->http('PATCH', $url, json_encode(['fields' => self::aCampos($obj)]));
+    }
+
     public function buscarIgual($coleccion, $campo, $valor)
     {
         $q = ['structuredQuery' => [

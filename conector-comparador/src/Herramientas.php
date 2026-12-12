@@ -53,6 +53,7 @@ class Herramientas
             'etiquetas' => ['type' => 'string'],
             'fotos' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Direcciones de fotos del producto'],
             'estado' => ['type' => 'string', 'enum' => ['pendiente', 'sueño imposible'], 'description' => 'Por defecto pendiente'],
+            'quitar_error' => ['type' => 'boolean', 'description' => 'Solo al editar: quita la marca de error de lectura (poner un precio nuevo ya la quita)'],
         ];
         $soloLectura = ['readOnlyHint' => true, 'destructiveHint' => false];
         $escritura = ['readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false];
@@ -93,6 +94,18 @@ class Herramientas
                     'portes' => ['type' => 'number', 'description' => 'Portes de ese momento, si se saben'],
                     'disponibilidad' => ['type' => 'string'],
                 ], 'required' => ['id', 'precio', 'fecha']], 'annotations' => $escritura],
+            ['name' => 'tienda_editar', 'title' => 'Editar la ficha de una tienda',
+                'description' => 'Rellena la ficha de una tienda (portes a España, envío gratis desde, siempre gratis, según peso, país, si envía, cupón, notas). Vale para todos sus artículos que no tengan su propio dato. Solo cambia lo que se envía.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'tienda' => ['type' => 'string', 'description' => 'Nombre de la tienda (se compara sin mayúsculas, espacios ni dominio)'],
+                    'portes' => ['type' => 'number'], 'envio_gratis_desde' => ['type' => 'number'],
+                    'siempre_gratis' => ['type' => 'boolean'], 'segun_peso' => ['type' => 'boolean'],
+                    'pais' => ['type' => 'string'], 'envia' => ['type' => 'boolean', 'description' => 'false = no envía a España'],
+                    'cupon' => ['type' => 'string'], 'notas' => ['type' => 'string'], 'web' => ['type' => 'string'],
+                ], 'required' => ['tienda']], 'annotations' => $escritura],
+            ['name' => 'exportar_copia', 'title' => 'Copia completa para revisar',
+                'description' => 'Guarda en el servidor (carpeta privada) una copia completa de los artículos y de tu perfil (tiendas, secciones) para revisarla fuera. Devuelve solo cuántos hay.',
+                'inputSchema' => ['type' => 'object', 'properties' => new stdClass()], 'annotations' => $soloLectura],
             ['name' => 'articulos_fusionar', 'title' => 'Fusionar duplicados',
                 'description' => 'Junta dos entradas que son el mismo artículo (p. ej. la misma compra apuntada dos veces): el principal se queda con el historial, fotos y datos de ambos; el otro queda oculto como fusionado (mergedInto), no se borra.',
                 'inputSchema' => ['type' => 'object', 'properties' => [
@@ -255,6 +268,8 @@ class Herramientas
             case 'articulos_vincular': return $this->vincular($a);
             case 'articulos_fusionar': return $this->fusionar($a);
             case 'precio_anotar': return $this->anotar($a);
+            case 'exportar_copia': return $this->exportar();
+            case 'tienda_editar': return $this->tiendaEditar($a);
             case 'tiendas_listar': return $this->tiendas();
         }
         throw new Exception('Herramienta desconocida: ' . $nombre);
@@ -355,7 +370,7 @@ class Herramientas
         $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
         $c = isset($a['cambios']) && is_array($a['cambios']) ? $a['cambios'] : [];
         $d = self::mapear($c);
-        if (!$d && empty($c['fotos'])) throw new Exception('No hay cambios que aplicar.');
+        if (!$d && empty($c['fotos']) && empty($c['quitar_error'])) throw new Exception('No hay cambios que aplicar.');
         $precioAntes = isset($it['price']) ? (float)$it['price'] : null;
         if (isset($d['specs'])) {
             $d['specs'] = array_merge(isset($it['specs']) ? (array)$it['specs'] : [], $d['specs']);
@@ -367,6 +382,7 @@ class Herramientas
             $it['images'] = $imgs;
         }
         if (isset($d['price']) && $d['price'] !== $precioAntes) self::apuntarPrecio($it);
+        if (isset($d['price']) || !empty($c['quitar_error'])) { $it['checkErr'] = ''; }
         $this->guardarItem($it);
         return ['editado' => true, 'campos' => array_keys($d), 'articulo' => self::resumen($it)];
     }
@@ -410,6 +426,37 @@ class Herramientas
             $this->guardarItem($it);
         }
         return ['vinculados' => count($items), 'grupo' => $grupo];
+    }
+
+    private function tiendaEditar($a)
+    {
+        $nombre = trim((string)(isset($a['tienda']) ? $a['tienda'] : ''));
+        $k = self::shopKey($nombre);
+        if ($k === '') throw new Exception('Falta la tienda.');
+        $p = $this->fs->leer('profiles/' . $this->uid());
+        $shops = $p && isset($p['shops']) && is_array($p['shops']) ? $p['shops'] : [];
+        $rec = isset($shops[$k]) && is_array($shops[$k]) ? $shops[$k] : [];
+        unset($rec['deleted']);
+        if (empty($rec['name'])) $rec['name'] = $nombre;
+        $map = ['portes' => 'shipping', 'envio_gratis_desde' => 'freeFrom', 'pais' => 'country', 'cupon' => 'code', 'notas' => 'notes', 'web' => 'url'];
+        foreach ($map as $es => $en) if (isset($a[$es]) && $a[$es] !== '') $rec[$en] = in_array($en, ['shipping', 'freeFrom'], true) ? (float)$a[$es] : trim((string)$a[$es]);
+        if (isset($a['siempre_gratis'])) $rec['freeAlways'] = $a['siempre_gratis'] ? '1' : '';
+        if (isset($a['segun_peso'])) $rec['shipMode'] = $a['segun_peso'] ? 'weight' : '';
+        if (isset($a['envia'])) $rec['ships'] = $a['envia'] ? 'si' : 'no';
+        $rec['updatedAt'] = self::ms();
+        $this->fs->guardarCampo('profiles/' . $this->uid(), 'shops.`' . $k . '`', $rec);
+        return ['ok' => true, 'clave' => $k, 'ficha' => $rec];
+    }
+
+    private function exportar()
+    {
+        $items = $this->fs->listar($this->col());
+        $perfil = $this->fs->leer('profiles/' . $this->uid());
+        $dir = dirname(__DIR__) . '/privado';
+        $f = $dir . '/copia-revision.json';
+        file_put_contents($f, json_encode(['items' => $items, 'profile' => $perfil, 'at' => self::ahora()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        @chmod($f, 0600);
+        return ['ok' => true, 'articulos' => count($items), 'archivo' => 'privado/copia-revision.json', 'bytes' => filesize($f)];
     }
 
     // Igual que «Anotar precio» de la app (js/21): src 'manual', mismo día se sustituye.
