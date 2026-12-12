@@ -1,0 +1,411 @@
+<?php
+// Conector Comparador · Herramientas.php
+// Herramientas MCP sobre los artículos del Comparador (Firestore: users/{uid}/items/{id}).
+// Escribe los documentos con el mismo formato que la app (js/12-nube.js), para que el móvil los recoja solo.
+
+class Herramientas
+{
+    private $fs;
+    private $cfg;
+    private $uid;
+
+    // Nombres en castellano que acepta el conector → campo de la app.
+    const CAMPOS = [
+        'producto' => 'product', 'variante' => 'variant', 'marca' => 'brand', 'modelo' => 'platform',
+        'tienda' => 'store', 'url' => 'url', 'precio' => 'price', 'moneda' => 'currency',
+        'portes' => 'shipping', 'envio_gratis_desde' => 'freeFrom', 'cupon' => 'code', 'descuento' => 'discount',
+        'categoria' => 'category', 'subcategoria' => 'sub', 'grupo' => 'group', 'aplica_a' => 'compat',
+        'ficha' => 'specs', 'disponibilidad' => 'availability', 'notas' => 'notes', 'descripcion' => 'description',
+        'etiquetas' => 'tags', 'color' => 'color', 'talla' => 'size', 'prioridad' => 'prio',
+        'sku' => 'sku', 'ean' => 'ean', 'mpn' => 'mpn', 'iva_no_incluido' => 'vatExcl',
+    ];
+    const ESTADOS = ['pending' => 'pendiente', 'bought' => 'comprado', 'discarded' => 'descartado', 'dream' => 'sueño imposible', 'alt' => 'alternativa'];
+
+    public function __construct($fs, $cfg)
+    {
+        $this->fs = $fs;
+        $this->cfg = $cfg;
+    }
+
+    // ---------- descripción de las herramientas (tools/list) ----------
+    public static function lista()
+    {
+        $art = [
+            'producto' => ['type' => 'string', 'description' => 'Nombre del artículo'],
+            'tienda' => ['type' => 'string', 'description' => 'Nombre de la tienda'],
+            'url' => ['type' => 'string', 'description' => 'Enlace a la ficha del artículo en la tienda'],
+            'precio' => ['type' => 'number', 'description' => 'Precio actual (con IVA, sin portes)'],
+            'moneda' => ['type' => 'string', 'description' => 'Código ISO: EUR, USD, GBP, PLN, CZK… (por defecto EUR)'],
+            'portes' => ['type' => 'number'],
+            'envio_gratis_desde' => ['type' => 'number'],
+            'cupon' => ['type' => 'string'],
+            'marca' => ['type' => 'string'],
+            'modelo' => ['type' => 'string'],
+            'variante' => ['type' => 'string'],
+            'categoria' => ['type' => 'string', 'description' => 'Categoría de la app: Pistolas, Cargadores, Piezas externas, Equipamiento, Golf, LEGO…'],
+            'subcategoria' => ['type' => 'string'],
+            'grupo' => ['type' => 'string', 'description' => 'Nombre común para vincular el mismo artículo de varias tiendas'],
+            'aplica_a' => ['type' => 'string', 'description' => 'Para accesorios: a qué réplica o artículo sirve (p. ej. «WE P08»)'],
+            'ficha' => ['type' => 'object', 'description' => 'Ficha técnica con las claves de la app: system, gas, fps, ms, joules, blowback, hopup, caliber, fireMode, magCap, magType, magMaterial, material, length, weight, bbWeight, shotsPerFill, safety, holster, color, included…'],
+            'disponibilidad' => ['type' => 'string'],
+            'notas' => ['type' => 'string'],
+            'descripcion' => ['type' => 'string'],
+            'etiquetas' => ['type' => 'string'],
+            'fotos' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Direcciones de fotos del producto'],
+            'estado' => ['type' => 'string', 'enum' => ['pendiente', 'sueño imposible'], 'description' => 'Por defecto pendiente'],
+        ];
+        $soloLectura = ['readOnlyHint' => true, 'destructiveHint' => false];
+        $escritura = ['readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false];
+        return [
+            ['name' => 'ping', 'title' => 'Comprobar el conector',
+                'description' => 'Comprueba que el conector llega a Firebase y cuántos artículos hay.',
+                'inputSchema' => ['type' => 'object', 'properties' => new stdClass()], 'annotations' => $soloLectura],
+            ['name' => 'articulos_buscar', 'title' => 'Buscar artículos',
+                'description' => 'Busca artículos del comparador por texto (nombre, marca, tienda, grupo, notas), categoría, tienda o estado. Devuelve una lista corta; para ver todo, usa articulo_leer.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'texto' => ['type' => 'string'], 'categoria' => ['type' => 'string'], 'tienda' => ['type' => 'string'],
+                    'estado' => ['type' => 'string', 'enum' => ['pendiente', 'comprado', 'descartado', 'sueño imposible', 'alternativa', 'todos'], 'description' => 'Por defecto: pendientes y comprados'],
+                    'max' => ['type' => 'integer', 'description' => 'Máximo de resultados (por defecto 50)'],
+                ]], 'annotations' => $soloLectura],
+            ['name' => 'articulo_leer', 'title' => 'Leer un artículo',
+                'description' => 'Devuelve todos los datos de un artículo (ficha técnica, historial de precios, estado…), sin las fotos.',
+                'inputSchema' => ['type' => 'object', 'properties' => ['id' => ['type' => 'string']], 'required' => ['id']], 'annotations' => $soloLectura],
+            ['name' => 'articulo_crear', 'title' => 'Añadir un artículo',
+                'description' => 'Añade un artículo al comparador. Si ya existe uno de la misma tienda con el mismo enlace, lo actualiza en lugar de duplicarlo.',
+                'inputSchema' => ['type' => 'object', 'properties' => $art, 'required' => ['producto', 'tienda']], 'annotations' => $escritura],
+            ['name' => 'articulo_editar', 'title' => 'Editar un artículo',
+                'description' => 'Cambia datos de un artículo. Solo toca lo que se envía; la ficha técnica se combina con la que ya tiene. Si cambia el precio, se apunta en el historial.',
+                'inputSchema' => ['type' => 'object', 'properties' => ['id' => ['type' => 'string'], 'cambios' => ['type' => 'object', 'properties' => $art]], 'required' => ['id', 'cambios']], 'annotations' => $escritura],
+            ['name' => 'articulo_comprado', 'title' => 'Marcar como comprado',
+                'description' => 'Marca un artículo como comprado. Si no se da el precio pagado, se usa precio + portes.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'id' => ['type' => 'string'], 'precio_pagado' => ['type' => 'number'],
+                    'fecha' => ['type' => 'string', 'description' => 'AAAA-MM-DD; por defecto hoy'],
+                ], 'required' => ['id']], 'annotations' => $escritura],
+            ['name' => 'articulo_estado', 'title' => 'Cambiar el estado',
+                'description' => 'Pasa un artículo a pendiente, descartado o sueño imposible (no borra nada).',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'id' => ['type' => 'string'], 'estado' => ['type' => 'string', 'enum' => ['pendiente', 'descartado', 'sueño imposible']],
+                ], 'required' => ['id', 'estado']], 'annotations' => $escritura],
+            ['name' => 'articulos_vincular', 'title' => 'Vincular artículos',
+                'description' => 'Vincula el mismo artículo de varias tiendas poniéndoles el mismo grupo.',
+                'inputSchema' => ['type' => 'object', 'properties' => [
+                    'ids' => ['type' => 'array', 'items' => ['type' => 'string']], 'grupo' => ['type' => 'string', 'description' => 'Por defecto, el nombre del primero'],
+                ], 'required' => ['ids']], 'annotations' => $escritura],
+            ['name' => 'tiendas_listar', 'title' => 'Ver tiendas',
+                'description' => 'Lista las tiendas guardadas en el comparador con sus portes, envío gratis, país y cupón.',
+                'inputSchema' => ['type' => 'object', 'properties' => new stdClass()], 'annotations' => $soloLectura],
+        ];
+    }
+
+    // ---------- utilidades ----------
+    private function uid()
+    {
+        if ($this->uid) return $this->uid;
+        if (!empty($this->cfg['uid'])) return $this->uid = $this->cfg['uid'];
+        $p = $this->fs->buscarIgual('profiles', 'email', strtolower($this->cfg['email']));
+        if (!$p) throw new Exception('No encuentro tu cuenta del comparador. Pon tu UID en config.php.');
+        return $this->uid = $p[0]['id'];
+    }
+
+    private function col()
+    {
+        return 'users/' . $this->uid() . '/items';
+    }
+
+    private static function nuevoId()
+    {
+        return base_convert((string)(int)(microtime(true) * 1000), 10, 36) . substr(base_convert(bin2hex(random_bytes(4)), 16, 36), 0, 5);
+    }
+
+    private static function ahora()
+    {
+        return gmdate('Y-m-d\TH:i:s.000\Z');
+    }
+
+    private static function ms()
+    {
+        return (int)round(microtime(true) * 1000);
+    }
+
+    private static function shopKey($s)
+    {
+        $s = strtolower(trim((string)$s));
+        $s = preg_replace('#^https?://#', '', $s);
+        $s = preg_replace('#^www\.#', '', $s);
+        $s = preg_replace('#/.*$#', '', $s);
+        $s = preg_replace('#\.(com|es|net|org|eu|pl|cz|sk|de|fr|it|pt|co\.uk|uk|shop|store)$#', '', $s);
+        return preg_replace('#[^a-z0-9]#', '', $s);
+    }
+
+    private static function urlKey($u)
+    {
+        return rtrim(preg_replace('#^https?://(www\.)?#', '', strtolower(trim((string)$u))), '/');
+    }
+
+    private static function estadoApp($e)
+    {
+        $e = strtolower(trim((string)$e));
+        $m = ['pendiente' => 'pending', 'comprado' => 'bought', 'descartado' => 'discarded', 'sueño imposible' => 'dream', 'sueno imposible' => 'dream', 'alternativa' => 'alt'];
+        return isset($m[$e]) ? $m[$e] : (isset(self::ESTADOS[$e]) ? $e : null);
+    }
+
+    private static function num($v)
+    {
+        if ($v === null || $v === '') return null;
+        if (is_string($v)) $v = str_replace(',', '.', preg_replace('/[^0-9,.\-]/', '', $v));
+        return is_numeric($v) ? round((float)$v, 2) : null;
+    }
+
+    // Pasa los datos recibidos (en castellano) a campos de la app.
+    private static function mapear($a)
+    {
+        $o = [];
+        foreach ($a as $k => $v) {
+            $c = isset(self::CAMPOS[$k]) ? self::CAMPOS[$k] : (in_array($k, self::CAMPOS, true) ? $k : null);
+            if ($c === null) continue;
+            if (in_array($c, ['price', 'shipping', 'freeFrom', 'discount'], true)) {
+                $v = self::num($v);
+                if ($v === null) continue;
+            } elseif ($c === 'specs') {
+                $v = is_array($v) ? array_map(function ($x) { return is_scalar($x) ? (string)$x : json_encode($x, JSON_UNESCAPED_UNICODE); }, $v) : [];
+            } elseif ($c === 'currency') {
+                $v = strtoupper(trim((string)$v));
+            } elseif (is_string($v)) {
+                $v = trim($v);
+            }
+            $o[$c] = $v;
+        }
+        return $o;
+    }
+
+    private static function resumen($i)
+    {
+        return [
+            'id' => $i['id'],
+            'producto' => isset($i['product']) ? $i['product'] : '',
+            'marca' => isset($i['brand']) ? $i['brand'] : '',
+            'tienda' => isset($i['store']) ? $i['store'] : '',
+            'precio' => isset($i['price']) ? $i['price'] : null,
+            'moneda' => isset($i['currency']) ? $i['currency'] : 'EUR',
+            'portes' => isset($i['shipping']) ? $i['shipping'] : null,
+            'estado' => self::ESTADOS[isset($i['status']) && isset(self::ESTADOS[$i['status']]) ? $i['status'] : 'pending'],
+            'categoria' => trim((isset($i['category']) ? $i['category'] : '') . (empty($i['sub']) ? '' : ' / ' . $i['sub'])),
+            'grupo' => isset($i['group']) ? $i['group'] : '',
+            'url' => isset($i['url']) ? $i['url'] : '',
+        ];
+    }
+
+    private function leerItem($id)
+    {
+        if (!preg_match('/^[A-Za-z0-9_\-]{1,80}$/', (string)$id)) throw new Exception('Identificador no válido.');
+        $it = $this->fs->leer($this->col() . '/' . $id);
+        if (!$it) throw new Exception('No existe ningún artículo con id ' . $id);
+        return $it;
+    }
+
+    private function guardarItem($it)
+    {
+        $it['updatedAt'] = self::ms();
+        if (!isset($it['visibleTo'])) $it['visibleTo'] = [];
+        if (!isset($it['images'])) $it['images'] = [];
+        // La ficha técnica siempre es un mapa (aunque esté vacía), como en la app.
+        $it['specs'] = (object)(isset($it['specs']) && is_array($it['specs']) ? $it['specs'] : []);
+        $this->fs->guardar($this->col() . '/' . $it['id'], $it);
+    }
+
+    private static function apuntarPrecio(&$it)
+    {
+        if (!isset($it['price']) || $it['price'] === null) return;
+        $total = round((float)$it['price'] + (float)(isset($it['shipping']) ? $it['shipping'] : 0), 2);
+        $h = isset($it['history']) && is_array($it['history']) ? $it['history'] : [];
+        $h[] = ['at' => self::ahora(), 'price' => (float)$it['price'], 'total' => $total, 'avail' => isset($it['availability']) ? (string)$it['availability'] : '', 'src' => 'claude'];
+        $it['history'] = $h;
+        $it['checkedAt'] = self::ahora();
+    }
+
+    // ---------- herramientas ----------
+    public function ejecutar($nombre, $a)
+    {
+        $a = is_array($a) ? $a : [];
+        switch ($nombre) {
+            case 'ping': return $this->ping();
+            case 'articulos_buscar': return $this->buscar($a);
+            case 'articulo_leer': return $this->leer($a);
+            case 'articulo_crear': return $this->crear($a);
+            case 'articulo_editar': return $this->editar($a);
+            case 'articulo_comprado': return $this->comprado($a);
+            case 'articulo_estado': return $this->estado($a);
+            case 'articulos_vincular': return $this->vincular($a);
+            case 'tiendas_listar': return $this->tiendas();
+        }
+        throw new Exception('Herramienta desconocida: ' . $nombre);
+    }
+
+    private function ping()
+    {
+        $items = $this->fs->listar($this->col());
+        $porEstado = [];
+        foreach ($items as $i) {
+            $e = self::ESTADOS[isset($i['status']) && isset(self::ESTADOS[$i['status']]) ? $i['status'] : 'pending'];
+            $porEstado[$e] = (isset($porEstado[$e]) ? $porEstado[$e] : 0) + 1;
+        }
+        return ['ok' => true, 'proyecto' => $this->cfg['proyecto'], 'articulos' => count($items), 'por_estado' => $porEstado];
+    }
+
+    private function buscar($a)
+    {
+        $items = $this->fs->listar($this->col());
+        $est = isset($a['estado']) ? $a['estado'] : '';
+        $estApp = $est === 'todos' ? null : ($est ? self::estadoApp($est) : '');
+        $txt = isset($a['texto']) ? mb_strtolower(trim($a['texto'])) : '';
+        $palabras = $txt === '' ? [] : preg_split('/\s+/', $txt);
+        $cat = isset($a['categoria']) ? mb_strtolower(trim($a['categoria'])) : '';
+        $tienda = isset($a['tienda']) ? self::shopKey($a['tienda']) : '';
+        $max = isset($a['max']) ? max(1, min(300, (int)$a['max'])) : 50;
+        $out = [];
+        foreach ($items as $i) {
+            $st = isset($i['status']) ? $i['status'] : 'pending';
+            if ($estApp === '' && !in_array($st, ['pending', 'bought'], true)) continue;
+            if ($estApp && $st !== $estApp) continue;
+            if ($cat && mb_strpos(mb_strtolower((isset($i['category']) ? $i['category'] : '') . ' ' . (isset($i['sub']) ? $i['sub'] : '')), $cat) === false) continue;
+            if ($tienda && self::shopKey(isset($i['store']) ? $i['store'] : '') !== $tienda) continue;
+            if ($palabras) {
+                $heno = mb_strtolower(implode(' ', array_map('strval', array_filter([
+                    isset($i['product']) ? $i['product'] : '', isset($i['brand']) ? $i['brand'] : '', isset($i['store']) ? $i['store'] : '',
+                    isset($i['group']) ? $i['group'] : '', isset($i['platform']) ? $i['platform'] : '', isset($i['variant']) ? $i['variant'] : '',
+                    isset($i['notes']) ? $i['notes'] : '', isset($i['compat']) ? $i['compat'] : '', isset($i['tags']) ? $i['tags'] : '',
+                ], 'is_scalar'))));
+                $vale = true;
+                foreach ($palabras as $p) if (mb_strpos($heno, $p) === false) { $vale = false; break; }
+                if (!$vale) continue;
+            }
+            $out[] = self::resumen($i);
+        }
+        $total = count($out);
+        return ['encontrados' => $total, 'mostrados' => min($total, $max), 'articulos' => array_slice($out, 0, $max)];
+    }
+
+    private function leer($a)
+    {
+        $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
+        $it['fotos'] = count(isset($it['images']) ? $it['images'] : []);
+        unset($it['images']);
+        return $it;
+    }
+
+    private function crear($a)
+    {
+        $d = self::mapear($a);
+        if (empty($d['product']) || empty($d['store'])) throw new Exception('Faltan el producto y la tienda.');
+        $existente = null;
+        if (!empty($d['url'])) {
+            foreach ($this->fs->listar($this->col()) as $i) {
+                if (self::shopKey(isset($i['store']) ? $i['store'] : '') === self::shopKey($d['store'])
+                    && self::urlKey(isset($i['url']) ? $i['url'] : '') === self::urlKey($d['url'])) {
+                    $existente = $i;
+                    break;
+                }
+            }
+        }
+        if ($existente) {
+            $r = $this->editar(['id' => $existente['id'], 'cambios' => $a]);
+            $r['aviso'] = 'Ya existía en esa tienda con el mismo enlace: se ha actualizado en lugar de duplicarlo.';
+            return $r;
+        }
+        $it = array_merge([
+            'id' => self::nuevoId(), 'product' => '', 'store' => '', 'price' => 0, 'currency' => 'EUR',
+            'discount' => 0, 'discountType' => 'eur', 'category' => '', 'status' => 'pending', 'createdAt' => self::ahora(),
+        ], $d);
+        $est = isset($a['estado']) ? self::estadoApp($a['estado']) : null;
+        if ($est === 'dream') $it['status'] = 'dream';
+        if (!isset($it['specs'])) $it['specs'] = [];
+        $fotos = isset($a['fotos']) && is_array($a['fotos']) ? $a['fotos'] : [];
+        $it['images'] = [];
+        foreach (array_slice($fotos, 0, 8) as $u) {
+            if (preg_match('#^https?://#i', (string)$u)) $it['images'][] = ['u' => (string)$u];
+        }
+        $it['history'] = [];
+        if (!empty($it['price'])) self::apuntarPrecio($it);
+        $it['addedBy'] = 'claude';
+        $this->guardarItem($it);
+        return ['creado' => true, 'articulo' => self::resumen($it)];
+    }
+
+    private function editar($a)
+    {
+        $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
+        $c = isset($a['cambios']) && is_array($a['cambios']) ? $a['cambios'] : [];
+        $d = self::mapear($c);
+        if (!$d && empty($c['fotos'])) throw new Exception('No hay cambios que aplicar.');
+        $precioAntes = isset($it['price']) ? (float)$it['price'] : null;
+        if (isset($d['specs'])) {
+            $d['specs'] = array_merge(isset($it['specs']) ? (array)$it['specs'] : [], $d['specs']);
+        }
+        $it = array_merge($it, $d);
+        if (!empty($c['fotos']) && is_array($c['fotos'])) {
+            $imgs = isset($it['images']) && is_array($it['images']) ? $it['images'] : [];
+            foreach ($c['fotos'] as $u) if (preg_match('#^https?://#i', (string)$u)) $imgs[] = ['u' => (string)$u];
+            $it['images'] = $imgs;
+        }
+        if (isset($d['price']) && $d['price'] !== $precioAntes) self::apuntarPrecio($it);
+        $this->guardarItem($it);
+        return ['editado' => true, 'campos' => array_keys($d), 'articulo' => self::resumen($it)];
+    }
+
+    private function comprado($a)
+    {
+        $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
+        $pagado = isset($a['precio_pagado']) ? self::num($a['precio_pagado']) : null;
+        if ($pagado === null) $pagado = round((float)(isset($it['price']) ? $it['price'] : 0) + (float)(isset($it['shipping']) ? $it['shipping'] : 0), 2);
+        $fecha = !empty($a['fecha']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $a['fecha']) ? $a['fecha'] . 'T12:00:00.000Z' : self::ahora();
+        $it['status'] = 'bought';
+        $it['boughtAt'] = $fecha;
+        $it['paid'] = $pagado;
+        $this->guardarItem($it);
+        return ['comprado' => true, 'pagado' => $pagado, 'articulo' => self::resumen($it)];
+    }
+
+    private function estado($a)
+    {
+        $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
+        $e = self::estadoApp(isset($a['estado']) ? $a['estado'] : '');
+        if (!in_array($e, ['pending', 'discarded', 'dream'], true)) throw new Exception('Estado no válido: usa pendiente, descartado o sueño imposible.');
+        if ($e === 'pending') { $it['boughtAt'] = null; $it['paid'] = null; }
+        $it['status'] = $e;
+        $this->guardarItem($it);
+        return ['ok' => true, 'articulo' => self::resumen($it)];
+    }
+
+    private function vincular($a)
+    {
+        $ids = isset($a['ids']) && is_array($a['ids']) ? array_values(array_unique($a['ids'])) : [];
+        if (count($ids) < 2) throw new Exception('Hacen falta al menos dos artículos.');
+        $items = array_map(function ($id) { return $this->leerItem($id); }, $ids);
+        $grupo = !empty($a['grupo']) ? trim($a['grupo']) : (!empty($items[0]['group']) ? $items[0]['group'] : $items[0]['product']);
+        foreach ($items as $it) {
+            $it['group'] = $grupo;
+            $this->guardarItem($it);
+        }
+        return ['vinculados' => count($items), 'grupo' => $grupo];
+    }
+
+    private function tiendas()
+    {
+        $p = $this->fs->leer('profiles/' . $this->uid());
+        $s = $p && isset($p['shops']) && is_array($p['shops']) ? $p['shops'] : [];
+        $o = [];
+        foreach ($s as $k => $t) {
+            if (!is_array($t)) continue;
+            $o[] = array_filter([
+                'clave' => $k, 'nombre' => isset($t['name']) ? $t['name'] : '', 'web' => isset($t['url']) ? $t['url'] : '',
+                'temas' => isset($t['topics']) ? $t['topics'] : '', 'pais' => isset($t['country']) ? $t['country'] : '',
+                'envia' => isset($t['ships']) ? $t['ships'] : '', 'portes' => isset($t['shipping']) ? $t['shipping'] : '',
+                'envio_gratis_desde' => isset($t['freeFrom']) ? $t['freeFrom'] : '', 'pedido_minimo' => isset($t['minOrder']) ? $t['minOrder'] : '',
+                'cupon' => isset($t['code']) ? $t['code'] : '', 'plazo' => isset($t['days']) ? $t['days'] : '',
+                'valoracion' => isset($t['rating']) ? $t['rating'] : '', 'notas' => isset($t['notes']) ? $t['notes'] : '',
+            ], function ($v) { return $v !== '' && $v !== false && $v !== null; });
+        }
+        return ['tiendas' => count($o), 'lista' => $o];
+    }
+}

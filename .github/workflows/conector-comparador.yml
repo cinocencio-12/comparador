@@ -1,0 +1,47 @@
+# Despliega el Conector Comparador en OVH por SFTP cada vez que cambia su carpeta.
+# Secretos (Settings → Secrets and variables → Actions): OVH_SFTP_USER, OVH_SFTP_PASSWORD,
+# FIREBASE_CLAVE (contenido del .json de la cuenta de servicio), CONECTOR_TOKEN, COMPARADOR_EMAIL.
+# Opcionales: OVH_SFTP_HOST (por defecto ssh.cluster103.hosting.ovh.net) y OVH_DESTINO (por defecto www/conector-comparador).
+name: Desplegar conector comparador
+on:
+  push:
+    branches: [main]
+    paths: ['conector-comparador/**', '.github/workflows/conector-comparador.yml']
+  workflow_dispatch:
+concurrency: conector-comparador
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.OVH_SFTP_HOST || 'ssh.cluster103.hosting.ovh.net' }}
+      USUARIO: ${{ secrets.OVH_SFTP_USER }}
+      CLAVE_SFTP: ${{ secrets.OVH_SFTP_PASSWORD }}
+      DESTINO: ${{ secrets.OVH_DESTINO || 'www/conector-comparador' }}
+      TOKEN: ${{ secrets.CONECTOR_TOKEN }}
+      CORREO: ${{ secrets.COMPARADOR_EMAIL }}
+      FB_CLAVE: ${{ secrets.FIREBASE_CLAVE }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar secretos
+        id: s
+        run: |
+          falta=""
+          for v in USUARIO CLAVE_SFTP TOKEN CORREO FB_CLAVE; do [ -z "${!v}" ] && falta="$falta $v"; done
+          if [ -n "$falta" ]; then echo "::warning::Faltan secretos:$falta. No se despliega."; echo "ok=no" >> "$GITHUB_OUTPUT"; else echo "ok=si" >> "$GITHUB_OUTPUT"; fi
+      - name: Preparar config.php y clave
+        if: steps.s.outputs.ok == 'si'
+        working-directory: conector-comparador
+        run: |
+          [[ "$TOKEN" =~ ^[A-Za-z0-9_-]{32,}$ ]] || { echo "::error::CONECTOR_TOKEN debe tener 32+ letras/números"; exit 1; }
+          umask 077
+          printf '%s' "$FB_CLAVE" > privado/clave-servicio.json
+          python3 -c "import json;d=json.load(open('privado/clave-servicio.json'));assert d.get('client_email') and d.get('private_key')" || { echo "::error::FIREBASE_CLAVE no es una clave de cuenta de servicio válida"; exit 1; }
+          php -r '$c=["token"=>getenv("TOKEN"),"proyecto"=>"comparador12","clave_servicio"=>"__DIR__/privado/clave-servicio.json","cache_token"=>"__DIR__/privado/token.cache","email"=>strtolower(getenv("CORREO")),"uid"=>""];
+            $s="<?php\nreturn ".var_export($c,true).";\n"; $s=str_replace(["\x27__DIR__/privado/clave-servicio.json\x27","\x27__DIR__/privado/token.cache\x27"],["__DIR__ . \x27/privado/clave-servicio.json\x27","__DIR__ . \x27/privado/token.cache\x27"],$s); file_put_contents("config.php",$s);'
+          php -l config.php && php -l index.php && php -l src/Firestore.php && php -l src/Herramientas.php
+      - name: Subir por SFTP
+        if: steps.s.outputs.ok == 'si'
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -u "$USUARIO","$CLAVE_SFTP" "sftp://$HOST" -e "set sftp:auto-confirm yes; set net:max-retries 2; mkdir -p -f $DESTINO; mirror -R --verbose --exclude-glob .git* --exclude-glob '*.cache' conector-comparador $DESTINO; chmod 600 $DESTINO/config.php $DESTINO/privado/clave-servicio.json; bye"
+          echo "Desplegado en $HOST:$DESTINO"

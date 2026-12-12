@@ -1,0 +1,12 @@
+# Conector Comparador
+Options -Indexes
+RewriteEngine On
+RewriteRule ^mcp/([A-Za-z0-9_-]+)/?$ index.php?t=$1 [QSA,L]
+# Pasa la cabecera Authorization a PHP (por si se usa en vez del token en la dirección)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# Nada de esto se sirve por web
+<FilesMatch "^(config\.php|config\.example\.php|LEEME\.md|.*\.json|.*\.cache)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/.*/(src|privado)/
