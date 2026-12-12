@@ -54,6 +54,8 @@ class Herramientas
             'fotos' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Direcciones de fotos del producto'],
             'estado' => ['type' => 'string', 'enum' => ['pendiente', 'sueño imposible'], 'description' => 'Por defecto pendiente'],
             'quitar_error' => ['type' => 'boolean', 'description' => 'Solo al editar: quita la marca de error de lectura (poner un precio nuevo ya la quita)'],
+            'moneda_revisada' => ['type' => 'boolean', 'description' => 'Solo al editar: el precio en € ya está comprobado (sale de «Revisar monedas»)'],
+            'quitar_supuestos' => ['type' => 'boolean', 'description' => 'Solo al editar: los portes/cupón copiados de otro artículo dejan de ser «supuestos»'],
         ];
         $soloLectura = ['readOnlyHint' => true, 'destructiveHint' => false];
         $escritura = ['readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => false];
@@ -370,7 +372,7 @@ class Herramientas
         $it = $this->leerItem(isset($a['id']) ? $a['id'] : '');
         $c = isset($a['cambios']) && is_array($a['cambios']) ? $a['cambios'] : [];
         $d = self::mapear($c);
-        if (!$d && empty($c['fotos']) && empty($c['quitar_error'])) throw new Exception('No hay cambios que aplicar.');
+        if (!$d && empty($c['fotos']) && empty($c['quitar_error']) && empty($c['moneda_revisada']) && empty($c['quitar_supuestos'])) throw new Exception('No hay cambios que aplicar.');
         $precioAntes = isset($it['price']) ? (float)$it['price'] : null;
         if (isset($d['specs'])) {
             $d['specs'] = array_merge(isset($it['specs']) ? (array)$it['specs'] : [], $d['specs']);
@@ -383,6 +385,8 @@ class Herramientas
         }
         if (isset($d['price']) && $d['price'] !== $precioAntes) self::apuntarPrecio($it);
         if (isset($d['price']) || !empty($c['quitar_error'])) { $it['checkErr'] = ''; }
+        if (!empty($c['moneda_revisada'])) $it['curChecked'] = true;
+        if (!empty($c['quitar_supuestos'])) unset($it['inherited']);
         $this->guardarItem($it);
         return ['editado' => true, 'campos' => array_keys($d), 'articulo' => self::resumen($it)];
     }
