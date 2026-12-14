@@ -1627,6 +1627,18 @@ async def p_nube_quita_campos(a):
       Object.assign(loc,it);for(const k of CLOUD_CLEARABLE)if(!(k in it))delete loc[k];return [!!loc.inherited,!!loc.checkErr,loc.product]}""")
     comprobar(r == [False, False, 'X'], f'no se quitan los campos borrados en la nube: {r}')
 
+async def p_fotos_por_producto(a):
+    """Revisión › Sin fotografías: si otra tienda del mismo producto tiene foto buena, no se pide; una foto marcada rota que vuelve a cargar deja de estarlo."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const b={price:9,shipping:0,discount:0,discountType:'eur',status:'pending',category:'Gas y baterías',group:'ASG CO2 x10'};
+      const png=await (await fetch('icons/icon-192.png')).blob();
+      items.push({...b,id:'fp1',product:'ASG CO2 x10',store:'AFG',url:'https://afg.es/co2',images:['https://127.0.0.1:1/rota.jpg']},{...b,id:'fp2',product:'ASG CO2 x10',store:'Tienda',url:'https://t.es/co2',images:[png]},
+        {...b,id:'fp3',product:'Otra cosa sin foto',group:'',store:'T',url:'https://t.es/x',images:[]});
+      BAD.add('https://127.0.0.1:1/rota.jpg');await scanPhotos();const a1=[noPhoto.has('fp1'),noPhoto.has('fp3'),missingList(items.find(i=>i.id==='fp1')).some(m=>m[0]==='fotos')];
+      const ok=location.origin+'/icons/icon-192.png';BAD.add(ok);const n=await reprobeBad(5);return [...a1,n>=1,BAD.has(ok),BAD.has('https://127.0.0.1:1/rota.jpg')];}""")
+    comprobar(r == [False, True, False, True, False, True], f'fotos por producto mal: {r}')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

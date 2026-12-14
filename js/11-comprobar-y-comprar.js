@@ -313,8 +313,11 @@ Productos: ${JSON.stringify(list)}`;
   const noPhoto=new Set();
   async function isShot(v){if(typeof v==='string')return false;try{const b=await createImageBitmap(v);return b.height>b.width*1.4;}catch(e){return false;}}
   async function scanPhotos(){
-    noPhoto.clear();
-    for(const it of items){const im=it.images||[];let lacks=!im.length;if(!lacks){lacks=true;for(const v of im){if(!isBad(v)&&!(await isShot(v))){lacks=false;break;}}}if(lacks&&(it.url||im.length))noPhoto.add(it.id);}
+    noPhoto.clear();const okGroup=new Set(),lack=[];
+    for(const it of items){const im=it.images||[];let lacks=!im.length;if(!lacks){lacks=true;for(const v of im){if(!isBad(v)&&!(await isShot(v))){lacks=false;break;}}}
+      if(lacks){if(it.url||im.length)lack.push(it);}else if(it.status!=='discarded')okGroup.add(key(groupName(it)));}
+    // si otra oferta del mismo producto (otra tienda) ya tiene foto buena, el producto tiene fotos: no se pide buscar
+    for(const it of lack)if(!okGroup.has(key(groupName(it))))noPhoto.add(it.id);
     const n=noPhoto.size;$('#photoBar').hidden=!n||!cfg.key;
     $('#photoTxt').textContent=`${n} ${n===1?'producto no tiene':'productos no tienen'} foto del producto.`;
   }

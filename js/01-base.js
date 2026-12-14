@@ -62,6 +62,12 @@
     let n=0;const fail=async u=>{if(BAD.has(u))return;const c=await viaCopy(u);if(c){for(const it of items){const k=(it.images||[]).indexOf(u);if(k>=0){it.images[k]=c;await put('items',it);}}clearTimeout(badT);badT=setTimeout(()=>render(),1500);return;}BAD.add(u);n++;try{localStorage.setItem('badImg',JSON.stringify([...BAD].slice(-500)));}catch(e){}clearTimeout(badT);badT=setTimeout(async()=>{try{await scanPhotos();}catch(e){}render();if(n)setStatus(`${n} ${n===1?'foto ya no carga':'fotos ya no cargan'} (la tienda la cambió). Las tienes en Revisión → Sin fotografías.`);},1500);};
     [...urls].forEach((u,k)=>setTimeout(()=>{const im=new Image();im.referrerPolicy='no-referrer';im.onerror=()=>fail(u);im.src=u;},k*60));}
   setTimeout(()=>{try{if(navigator.onLine!==false)probeImgs();}catch(e){}},4000);
+  // Una foto marcada como rota puede haber fallado solo una vez (sin cobertura, web lenta): al abrir se prueban otra vez hasta 40; las que cargan dejan de estar rotas.
+  function reprobeBad(max){const list=[...BAD].slice(-(max||40));let back=0,left=list.length;if(!left)return Promise.resolve(0);
+    return new Promise(res=>list.forEach((u,k)=>setTimeout(()=>{const im=new Image();im.referrerPolicy='no-referrer';
+      const done=ok=>{if(ok&&(im.naturalWidth||0)>1){BAD.delete(u);back++;}if(--left===0){if(back){try{localStorage.setItem('badImg',JSON.stringify([...BAD]));}catch(e){}}res(back);}};
+      im.onload=()=>done(true);im.onerror=()=>done(false);im.src=u;},k*80)));}
+  setTimeout(()=>{if(navigator.onLine===false)return;reprobeBad(40).then(async n=>{if(!n)return;try{await scanPhotos();}catch(e){}render();}).catch(()=>{});},6000);
   setTimeout(()=>{copyWebImgs(40).then(n=>{if(n)setStatus(`${n} ${n===1?'foto guardada':'fotos guardadas'} en el móvil: ya no dependen de la web de la tienda.`);}).catch(()=>{});},15000);
   const imgTag=(v,attrs)=>{const u=src(v);if(isBad(v))return `<img src="icons/icon-192.png" alt="Foto no disponible" data-bad="1" ${attrs||''}>`;return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="__bad(this)" ${attrs||''}>`:`<span class="th" style="display:inline-block;width:56px;height:56px;border-radius:8px;background:var(--line)" ${attrs||''}></span>`;};
   async function grabImage(u){
