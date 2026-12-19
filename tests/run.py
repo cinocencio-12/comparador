@@ -1672,6 +1672,17 @@ async def p_precio_portes_total(a):
     await a.foto('precio-portes-total')
 
 
+async def p_comprobar_ahora(a):
+    # Ficha: «Comprobar precio» y «Comprobar stock» también en lo comprado, y precio de hoy frente a lo pagado (19 dic 2026).
+    it = {"id": "cpa1", "product": "Granada Hexa T238", "store": "Quimera Airsoft", "url": "https://q.es/h", "price": 80, "shipping": 5.75, "discount": 0, "discountType": "eur", "category": "Granadas", "status": "bought", "paid": 92.70, "boughtAt": "2026-12-01T10:00:00Z", "checkedAt": "2026-12-19T10:00:00Z", "images": []}
+    await a.abrir(extra=[it])
+    await a.pg.evaluate("openProd('granada hexa t238')"); await a.pg.wait_for_timeout(400)
+    comprobar(await a.n('#pfCheck') == 1 and await a.n('#pfStockChk') == 1, 'faltan «Comprobar precio/stock» en lo comprado')
+    tx = await a.pg.evaluate("document.querySelector('.phead .pnow')?.innerText||''")
+    comprobar('85,75' in tx and '6,95' in tx, f'precio de hoy incorrecto: {tx}')
+    await a.foto('comprobar-ahora')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

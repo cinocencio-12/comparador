@@ -311,3 +311,11 @@ img[data-bad]{object-fit:contain!important;padding:14%;box-sizing:border-box;opa
 .ccard .ptrio .tt b{font-weight:850}
 .ccard .ptrio+.pr b{display:none}
 .ccard .ptrio+.pr small:not(.est):not(.upr){display:none}
+
+/* Ficha: comprobar precio en la cabecera y precio de hoy de lo comprado */
+.phead>div:first-child{flex-shrink:0}
+.phead .pfnow{align-self:center;white-space:nowrap;flex-shrink:0}
+.phead .pnow{display:block;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.phead .pnow b{color:var(--fg)}
+.phead .pnow i{font-style:normal;font-weight:700}
+.phead .pnow i.dn{color:var(--ok,#3c9)}.phead .pnow i.up{color:var(--danger)}
