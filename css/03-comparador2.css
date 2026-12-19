@@ -300,3 +300,14 @@ img[data-bad]{object-fit:contain!important;padding:14%;box-sizing:border-box;opa
 .rvdup.v2 .dp{font:850 1.1rem var(--f-display);margin-top:2px}.rvdup.v2 .dp small{font:500 .72rem var(--f-body);color:var(--muted)}
 .rvdup.v2 .da{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .rvdup.v2 .dbtn{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+
+/* Artículo · portes · total en la tarjeta */
+.ccard .ptrio{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:.8rem}
+.ccard .ptrio>span{display:flex;flex-direction:column;line-height:1.15}
+.ccard .ptrio small{color:var(--muted);font-size:.68rem}
+.ccard .ptrio b{font:700 .9rem var(--f-mono)}
+.ccard .ptrio b.est{color:var(--warn);font-weight:600}
+.ccard .ptrio small.fr{color:var(--ok,var(--muted))}
+.ccard .ptrio .tt b{font-weight:850}
+.ccard .ptrio+.pr b{display:none}
+.ccard .ptrio+.pr small:not(.est):not(.upr){display:none}

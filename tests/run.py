@@ -1661,6 +1661,17 @@ async def p_fotos_por_producto(a):
     comprobar(r == [False, True, False, True, False, True], f'fotos por producto mal: {r}')
 
 
+async def p_precio_portes_total(a):
+    # Tarjeta: precio del artículo, portes y total por separado (pedido por Carlos, 19 dic 2026).
+    await a.abrir()
+    await a.pg.click('[data-nav=explore]'); await a.pg.wait_for_timeout(200)
+    await a.pg.click('.cattile[data-cat=Cargadores]'); await a.pg.wait_for_timeout(300)
+    tx = await a.pg.evaluate("[...document.querySelectorAll('.ccard .ptrio')].map(x=>x.innerText.replace(/\\s+/g,' '))")
+    comprobar(tx and all('Artículo' in x and 'Portes' in x and 'Total' in x for x in tx), f'faltan artículo/portes/total: {tx}')
+    comprobar(any('35,90' in x and '9,90' in x and '45,80' in x for x in tx), f'desglose incorrecto: {tx}')
+    await a.foto('precio-portes-total')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

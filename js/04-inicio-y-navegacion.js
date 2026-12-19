@@ -108,13 +108,17 @@
   document.addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(b){openG.clear();setPref('view',b.dataset.vw);render();return;}
     const c=e.target.closest('[data-open]');if(c){openProd(c.dataset.open);return;}
     const k=e.target.closest('[data-collapse]');if(k){openG.delete(k.dataset.collapse);render();}});
+  // Precio del artículo, portes y total por separado: el total solo engaña (los portes cambian si juntas más cosas) y el precio solo también.
+  function priceTrio(it,c){const fr=freeOf(it);const sh=c.shipWaived?'gratis':c.ship>0?eur(c.ship):hasShipInfo(it)?'gratis':'sin dato';
+    const extra=c.imp+c.vatAdd;
+    return `<span class="ptrio"><span><small>Artículo</small><b>${eur(c.after)}</b></span><span><small>Portes</small><b class="${sh==='sin dato'?'est':''}">${sh}</b>${fr>0&&!c.shipWaived&&c.ship>0?`<small class="fr">gratis desde ${eur(fr)}</small>`:''}</span>${extra>0.005?`<span><small>${c.imp>0.005?'Importación':'IVA'}</small><b>${eur(extra)}</b></span>`:''}<span class="tt"><small>Total</small><b>${eur(c.total)}</b></span></span>`;}
   function compactCard(g){const valid=g.offers.filter(canBuy);const lt=valid.length?valid.reduce((a,b)=>calc(b).total<calc(a).total?b:a):g.offers[0];
     const img=(g.offers.slice().sort((a,b)=>String(b.coverAt||'').localeCompare(String(a.coverAt||''))).find(o=>(o.images||[])[0])||{}).images;const c=calc(lt);const shops=new Set(g.offers.map(shopOf)).size;
     const noShip=!(num(lt.shipping)>0)&&!(num(lt.freeFrom)>0)&&!/gratis|free/i.test(lt.notes||'');
     const up=unitPrice(lt);const lbl=(up?`<small class="upr">${upTxt(up)}</small>`:'')+(!valid.length?'<small class="est">sin precio</small>':noShip?'<small class="est">sin portes</small>':(inh(lt,'shipping')||inh(lt,'freeFrom'))?'<small class="est">portes supuestos</small>':outsideEU(lt)?'<small class="est">total estimado</small>':'<small>coste total</small>');
     const allOut=g.offers.every(o=>/agotad|sin stock|no disponible|out of stock/.test(norm(o.availability)));
     const sub=[lt.brand,lt.variant].map(clean).filter(Boolean).join(' · ');
-    return `<button type="button" class="ccard" data-open="${esc(key(g.name))}"><span class="ph">${img&&img[0]?imgTag(img[0],''):svgI(catIcon(g.cat))}</span><span class="bd"><h3>${esc(g.name)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}<span class="sub">${shops} ${shops===1?'tienda':'tiendas'}${shops>1?' · comparación activa':''}</span><span class="chips">${momentChip(moment(g.offers))}${allOut?'<span class="chip err">Agotado</span>':''}${prioChip({prio:groupPrio(g.offers)})}</span><span class="pr"><b>${valid.length?eur(c.total):'—'}</b>${lbl}</span><span class="go">Ver ofertas y evolución ›</span></span></button>`;}
+    return `<button type="button" class="ccard" data-open="${esc(key(g.name))}"><span class="ph">${img&&img[0]?imgTag(img[0],''):svgI(catIcon(g.cat))}</span><span class="bd"><h3>${esc(g.name)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}<span class="sub">${shops} ${shops===1?'tienda':'tiendas'}${shops>1?' · comparación activa':''}</span><span class="chips">${momentChip(moment(g.offers))}${allOut?'<span class="chip err">Agotado</span>':''}${prioChip({prio:groupPrio(g.offers)})}</span>${valid.length?priceTrio(lt,c):''}<span class="pr"><b>${valid.length?eur(c.total):'—'}</b>${lbl}</span><span class="go">Ver ofertas y evolución ›</span></span></button>`;}
 
 
 
