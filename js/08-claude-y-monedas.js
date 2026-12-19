@@ -72,7 +72,9 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
   }
   const PAGE_PROMPT=p=>`Este es el contenido de una página de una tienda online que el usuario tiene abierta en su navegador y ha decidido guardar (URL: ${p.u}; título: ${p.t}). Extrae los datos de compra. `+MULTI+
     `Fotos que hay en la página (elige para "images" solo las del producto, en buena resolución):\n${(p.i||[]).join('\n')}\n\nTEXTO DE LA PÁGINA:\n${p.x}\n\n`+FIELDS;
-  async function askClaude({images,url,page,quick}){
+  // Texto que viene con el enlace al compartir (título de Chrome, «9,99€ | Nombre…» de la app de AliExpress…): pista por si la web no se deja leer.
+  const HINT_PROMPT=h=>`\nAl compartirlo venía este texto: «${h}». Si web_fetch falla, redirige a otra web o la página no trae el producto (tienda que bloquea, página que solo carga con JavaScript, enlace corto), saca de ese texto el nombre del producto y, si lo dice, el precio y la moneda; pon "fromShareText":true y no inventes lo que el texto no diga (el resto, vacío).`;
+  async function askClaude({images,url,page,quick,hint}){
     if(!cfg.key)throw new Error('falta la clave de API (ponla en Ajustes)');
     const content=[];
     for(const b of images||[])content.push({type:'image',source:{type:'base64',media_type:b.type||'image/jpeg',data:await toB64(b)}});
@@ -91,6 +93,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       headers['anthropic-beta']='web-fetch-2025-09-10';
     } else content.push({type:'text',text:SHOT_PROMPT+(url?`\nLa URL de la página es: ${url}`:'')});
     if(!quick)content[content.length-1].text+=catHint();
+    if(hint&&!quick&&!page)content[content.length-1].text+=HINT_PROMPT(hint);
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers,body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok){const m=(j.error&&j.error.message)||('error '+r.status);throw new Error(r.status===401?'la clave de API no es válida':m);}
@@ -99,6 +102,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     const d=parseJSON(txt);
     let list=d&&Array.isArray(d.products)?d.products:Array.isArray(d)?d:(d&&typeof d==='object'?[d]:[]);
     list=list.filter(p=>p&&typeof p==='object'&&(p.product||p.price)).slice(0,12);
+    if(hint&&list.length&&(fetchErr||list.some(p=>p.fromShareText)))return list.map(p=>({...p,fromShareText:true}));
     if(!list.length||(!(images||[]).length&&list.every(p=>!(num(p.price)>0))&&/oh noes|botstopper|denegado|bloque|captcha/i.test(txt))){
       if(/oh noes|botstopper|denegado|bloque|captcha/i.test(txt))throw new Error('esta tienda bloquea la lectura automática de su web; comparte una captura');
       if(fetchErr||/oh noes|botstopper|captcha|access denied|cloudflare/i.test(txt))throw new Error('esta tienda bloquea la lectura automática de su web; comparte una captura');
@@ -221,7 +225,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     });
   }
 
-  async function processShared(files,sharedUrl,page){
+  async function processShared(files,sharedUrl,page,hint){
     const list=[...files].filter(f=>/^image\//.test(f.type)).slice(0,4);
     if(!list.length&&!sharedUrl)return;
     tab='compare';
@@ -230,12 +234,13 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     const parts=[];for(const b of shots)parts.push(...await slices(b));
     let doc;
     try{
-      const found=await askClaude({images:parts.slice(0,10),url:sharedUrl,page});
+      const found=await askClaude({images:parts.slice(0,10),url:sharedUrl,page,hint:parts.length?'':hint});
       const single=found.length===1;
       setStatus(single?'Guardando las fotos del producto…':`Guardando ${found.length} productos y sus fotos…`,'busy');
       const cands=[];
       for(const raw of found){
         const d=fromClaude(raw,single?sharedUrl:(clean(raw.url)?'':sharedUrl));
+        if(raw.fromShareText){d.incomplete=true;d.notes=[d.notes,'Datos sacados del texto compartido: la web no se deja leer. Comprueba precio y portes (o usa el marcador o una captura).'].filter(Boolean).join(' · ');}
         if(page&&single&&!d.imageUrls.length)d.imageUrls=(page.i||[]).slice(0,6);
         // Con captura de una sola ficha: abre también su web para traer descripción completa, fotos y referencias.
         if(single&&shots.length&&d.url&&!/amazon\./i.test(d.url)){
@@ -263,7 +268,8 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       else setStatus(`Guardados ${saved.length} ${saved.length===1?'producto':'productos'}: `+saved.map(it=>`${fullName(it)} (${eur(calc(it).total)})`).join(' · '));
       return saved;
     }catch(err){
-      doc={id:uid(),product:'Sin leer · '+new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),variant:'',store:hostOf(sharedUrl||''),url:safeUrl(sharedUrl||''),price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',notes:'No se pudo leer: '+(err.message||err),images:shots,incomplete:true,status:'pending',createdAt:new Date().toISOString()};
+      const g=hintGuess(hint);
+      doc={id:uid(),product:'Sin leer · '+(g.name||new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})),variant:'',store:hostOf(sharedUrl||''),url:safeUrl(sharedUrl||''),price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',notes:'No se pudo leer: '+(err.message||err)+(g.price>0?` · Precio que venía al compartir: ${eur(g.price)}`:''),images:shots,incomplete:true,status:'pending',createdAt:new Date().toISOString()};
       await put('items',doc);items.push(doc);render();setStatus('Guardado sin datos: '+(err.message||err)+'. Puedes editarlo.','err');return [doc];
     }
   }
@@ -305,6 +311,14 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
   window.addEventListener('hashchange',()=>importFromHash().finally(()=>{if(typeof batchBar==='function')batchBar();}));
   const bookmarklet=()=>`javascript:(()=>{try{const s=new Set();const m=document.querySelector('meta[property="og:image"]');if(m&&m.content)s.add(m.content);for(const i of document.images){const u=i.currentSrc||i.src;if(/^https?:/.test(u)&&(i.naturalWidth||i.width)>=200)s.add(u)}const d={u:location.href,t:document.title,x:document.body.innerText.replace(/\\n{3,}/g,'\\n\\n').slice(0,30000),i:[...s].slice(0,40)};location.href='${location.origin+location.pathname}#import='+encodeURIComponent(JSON.stringify(d))}catch(e){alert('No se pudo enviar: '+e)}})()`;
 
+  // Título y texto del aviso sin el enlace ni rótulos genéricos («AliExpress», «¡Mira esto!»), para usarlos de pista.
+  function shareHint(e,link){const t=[e.title,e.text].map(x=>String(x||'').replace(/https?:\/\/\S+/g,' ').replace(/\s+/g,' ').trim()).filter(x=>x.length>2);
+    const out=[...new Set(t)].filter((x,i,a)=>!a.some((y,j)=>j!==i&&y.length>x.length&&y.includes(x))).join(' · ').slice(0,400);
+    return /[a-z]{3}/i.test(out.replace(/aliexpress|amazon|ebay|temu|shein|mira esto|echa un vistazo|check (this|it) out/gi,''))?out:'';}
+  // Nombre (y precio, si lo dice) sacados de la pista sin Claude, para que lo no leído no quede como «Sin leer · fecha».
+  function hintGuess(h){h=String(h||'');if(!h)return {};const pm=h.match(/(?:€|EUR)\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*(?:€|EUR)/i);
+    const name=h.replace(/(?:€|EUR)\s*\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s*(?:€|EUR)/gi,' ').replace(/^[\s|·:!¡-]*(¡?mira esto!?|¡?echa un vistazo[^|·:]*[:!]?)/i,'').split(/\s[|·–-]\s|\s\|/).map(x=>x.trim()).filter(x=>x.length>2&&!/^(aliexpress|amazon(\.es)?|ebay)$/i.test(x)).sort((a,b)=>b.length-a.length)[0]||'';
+    return {name:name.slice(0,120),price:pm?num((pm[1]||pm[2]).replace(',','.')):0};}
   // Cola de lo compartido (inbox, la llena sw.js). Cada vez que compartes, Android vuelve a abrir la app y corta lo que estaba leyendo:
   // por eso cada aviso se borra de la cola solo DESPUÉS de guardarse, y la cola se repasa hasta vaciarse (lo que llega mientras tanto, también).
   // Si un aviso ha fallado 3 veces, se guarda «Sin leer» con su enlace y capturas para no perderlo.
@@ -321,7 +335,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
         if(e.tries>3){const doc={id:uid(),product:'Sin leer · '+(e.title||hostOf(link)||'compartido'),variant:'',store:hostOf(link||''),url:link,price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',
             notes:'No se pudo leer al compartir (se cortó varias veces).',images:[...(e.files||[])].filter(f=>f&&/^image\//.test(f.type)).slice(0,4),incomplete:true,status:'pending',createdAt:new Date().toISOString()};
           await put('items',doc);items.push(doc);}
-        else await processShared(e.files||[],link);
+        else await processShared(e.files||[],link,null,shareHint(e,link));
         await del('inbox',e.id).catch(()=>{});
       }
       if(location.search.includes('shared'))history.replaceState(null,'','./');

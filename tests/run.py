@@ -1568,6 +1568,28 @@ async def p_cola_compartir(a):
     comprobar(r['ok'] == 1 and r['blob'] and r['q'] == '{}', f'el reintento de fotos no va: {r}')
 
 
+async def p_texto_compartido(a):
+    """Tienda que no se deja leer (Armería Nassar, enlace corto de AliExpress): el título y el texto que vienen al compartir se usan de pista;
+    si Claude tampoco puede, el artículo queda «Sin leer · <nombre>» (no con la fecha) y apunta el precio que venía."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{
+      const h1=shareHint({title:'AliExpress',text:'¡Mira esto! 3,45€ | Colimador láser rojo universal para rifle https://a.aliexpress.com/_EjuxeeO'},'https://a.aliexpress.com/_EjuxeeO');
+      const h2=shareHint({title:'Colimador láser rojo universal - Armería Nassar',text:'https://armerianassar.net/es/complementos/4092-colimador-laser-rojo-universal.html'},'');
+      const h3=shareHint({title:'AliExpress',text:'https://a.aliexpress.com/_x'},'');
+      const g=hintGuess(h1);
+      // Claude no responde: se guarda sin leer con el nombre de la pista
+      localStorage.removeItem('apiKey');const saved=await processShared([],'https://a.aliexpress.com/_EjuxeeO',null,h1);
+      // Claude responde desde el texto (la web falló)
+      const f=window.fetch;let prompt='';window.fetch=async(u,o)=>{prompt=JSON.parse(o.body).messages[0].content.at(-1).text;
+        return new Response(JSON.stringify({content:[{type:'web_fetch_tool_result',content:{type:'web_fetch_tool_result_error',error_code:'url_not_accessible'}},{type:'text',text:'{"products":[{"product":"Colimador láser rojo universal","price":"3,45","currency":"EUR","store":"AliExpress","fromShareText":true}]}'}]}),{status:200});};
+      localStorage.setItem('apiKey','sk-prueba');let got=null;try{got=await askClaude({url:'https://a.aliexpress.com/_EjuxeeO',hint:h1});}catch(e){got=String(e);}localStorage.removeItem('apiKey');window.fetch=f;
+      return {h1,h2,h3,g,saved:saved&&[saved[0].product,saved[0].notes],got,pista:prompt.includes('3,45€')};}""")
+    comprobar('Colimador' in r['h1'] and 'http' not in r['h1'] and 'Nassar' in r['h2'] and r['h3'] == '', f'pista mal: {r}')
+    comprobar(r['g']['name'].startswith('Colimador') and abs(r['g']['price'] - 3.45) < 0.001, f'nombre/precio de la pista mal: {r["g"]}')
+    comprobar(r['saved'][0].startswith('Sin leer · Colimador') and '3,45' in r['saved'][1], f'lo no leído no lleva el nombre: {r["saved"]}')
+    comprobar(r['pista'] and isinstance(r['got'], list) and r['got'][0]['fromShareText'], f'Claude no recibe la pista o no se usa: {r}')
+
+
 async def p_vincular_radios_y_vainas(a):
     """Vincular: las radios son base (las antenas van con ellas) y un accesorio puede ir con otro (cargador rápido ↔ vainas), visible en las dos fichas; desmarcar lo quita."""
     await a.abrir(extra=EXTRA)
