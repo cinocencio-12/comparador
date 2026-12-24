@@ -235,3 +235,11 @@ body.nav-home .hello{display:block}
 .pcsvg text{font:600 10px var(--f-body);fill:var(--muted)}
 .pcsvg .hl{fill:none;stroke-width:2.5}
 .pctip{position:absolute;z-index:2;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+
+/* Mi ficha (38-mi-ficha.js) */
+.myficha textarea{font:inherit;line-height:1.45}
+.mynotes{white-space:pre-wrap;line-height:1.45}
+.mylinks{display:flex;flex-direction:column;gap:6px}
+.mylink{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.mylink a{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--fg)}
+.mylink a b{overflow-wrap:anywhere}.mylink small{color:var(--muted)}

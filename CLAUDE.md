@@ -182,3 +182,8 @@
 
 ## Gráfica comparativa (24 dic 2026)
 - `js/37-grafica.js`, arriba en la pestaña Histórico de la ficha (`prodChartHtml`), al estilo de la de hopup.store que le gustó a Carlos: una línea por tienda (colores fijos), eje de euros con rejilla, meses abajo, selector de año / 12 meses / Todo, «Precio» o «Con portes», línea discontinua desde el último registro hasta hoy y leyenda para ocultar tiendas (no deja ocultar la última). Al tocar o pasar el dedo, el punto más cercano dice fecha, tienda, precio, con portes y si fue «a mano» o «del carrito». SVG propio, sin librerías ni Claude. Prueba `grafica_comparativa` (captura en `tests/capturas/grafica-comparativa.png`).
+
+## Mi ficha (24 dic 2026)
+- `js/38-mi-ficha.js`, pestaña «Mi ficha» en la ficha del producto (pedido por Carlos): dos apartados propios, «📝 Notas» (texto libre) y «🔗 Enlaces» (título + enlace, ✕ para quitar). Es del producto: se guarda en todas sus ofertas no descartadas (`myNotes`, `myLinks` = una línea «Título | https://…», `myAt`) y se enseña la más reciente. Solo enlaces http(s) (`safeUrl`), texto con `esc`. En listas compartidas se ve sin editar.
+- Conector: `mis_notas` y `mis_enlaces` en crear/editar (ponen `myAt`; hay que volver a subir `conector-comparador/` por FileZilla).
+- Sembrado una vez (`seed_rec7a`): en el Krytac Barrett REC7 DI de Carlos (id `mxz7i1a2kyo2k` o plataforma REC7 réplica) notas y 23 enlaces de lo buscado el 24 dic (despiece con referencias, bocachas 14 mm CCW, cargadores, batería, mejoras); no pisa una ficha que ya tenga algo. Ese día se añadieron por el conector, con «Aplica a: REC7 DI»: bocacha negra Krytac (Powair6, 8,90 €), Midcap Krytac 150 (Airsoftzone, 23,90 €) y LiPo Titan 1000 mAh stick Deans (Gunfire, 37,25 €). Prueba `mi_ficha`.

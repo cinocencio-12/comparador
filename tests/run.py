@@ -93,10 +93,10 @@ async def p_ficha(a):
     await a.pg.click('[data-nav=explore]'); await a.pg.wait_for_timeout(200)
     await a.pg.click('.cattile[data-cat=Pistolas]'); await a.pg.wait_for_timeout(300)
     await a.pg.evaluate("[...document.querySelectorAll('[data-open]')].find(x=>x.querySelector('img')).click()"); await a.pg.wait_for_timeout(400)
-    comprobar(await a.n('.ptabs [data-ptab]') == 4, 'faltan las pestañas de la ficha')
+    comprobar(await a.n('.ptabs [data-ptab]') == 5, 'faltan las pestañas de la ficha (Comparativa, Histórico, Detalles, Compras, Mi ficha)')
     await a.pg.click('[data-ptab=hist]'); await a.pg.wait_for_timeout(150)
     vis = await a.pg.evaluate("[...document.querySelectorAll('.ptab')].map(p=>!p.hidden)")
-    comprobar(vis == [False, True, False, False], 'las pestañas no cambian')
+    comprobar(vis == [False, True, False, False, False], 'las pestañas no cambian')
     # foto principal desde el visor
     await a.pg.click('.pgal [data-lb]', button='right'); await a.pg.wait_for_timeout(300)
     comprobar(not await a.pg.evaluate("document.getElementById('lb').hidden"), 'mantener pulsada la foto no abre el visor')
@@ -1827,6 +1827,35 @@ async def p_grafica_comparativa(a):
       const D=PC_DATA[key('Pistola Gráfica')];const p0=D.pts.find(p=>p.v===120);
       svg.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:rc.left+p0.cx/D.W*rc.width,clientY:rc.top+p0.cy/D.H*rc.height}));}""")
     await a.pg.screenshot(path=os.path.join(CAPT, 'grafica-comparativa.png'))
+
+
+async def p_mi_ficha(a):
+    """Mi ficha: notas y enlaces propios del producto, guardados en todas sus ofertas, solo enlaces http(s), texto escapado; sembrado del REC7 una vez."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{window.__x=0;const b={status:'pending',images:[],group:'Fusil Prueba MF'};
+      items.push({...b,id:'mf1',product:'Fusil Prueba MF',store:'Tienda A',price:'100'},{...b,id:'mf2',product:'Fusil Prueba MF',store:'Tienda B',price:'110'});
+      setNav('explore');openProd(key('Fusil Prueba MF'));pTab='mine';render();await new Promise(r=>setTimeout(r,50));
+      const tab=!!document.querySelector('[data-ptab="mine"]')&&!document.querySelector('.ptab[data-pt="mine"]').hidden;
+      $('#myNotes').value='Muelle M120 <img src=x onerror="window.__x=1">';$('#mySaveNotes').click();await new Promise(r=>setTimeout(r,80));
+      $('#myLT').value='Manual';$('#myLU').value='https://ejemplo.test/manual.pdf';$('#myAddLink').click();await new Promise(r=>setTimeout(r,80));
+      $('#myLT').value='Malo';$('#myLU').value='javascript:alert(1)';$('#myAddLink').click();await new Promise(r=>setTimeout(r,80));
+      $('#myLU').value='https://ejemplo.test/otra';$('#myAddLink').click();await new Promise(r=>setTimeout(r,80));
+      const a1=[...document.querySelectorAll('.mylink a')].map(x=>x.getAttribute('href'));
+      const g=id=>items.find(i=>i.id===id);const igual=g('mf1').myLinks===g('mf2').myLinks&&g('mf1').myNotes===g('mf2').myNotes;
+      document.querySelector('[data-mydel="0"]').click();await new Promise(r=>setTimeout(r,80));
+      const a2=[...document.querySelectorAll('.mylink a')].map(x=>x.getAttribute('href'));const notas=$('#myNotes').value;
+      // sembrado del REC7 (réplica de prueba)
+      localStorage.removeItem('seed_rec7a');
+      items.push({status:'bought',images:[],id:'mfr',product:'Fusil Prueba REC7',platform:'REC7 DI',category:'Fusiles de asalto',store:'Tienda C',price:'600'});
+      await seedRec7();const sem=g('mfr').myLinks.split('\\n').length;const semN=/KA194-10U/.test(g('mfr').myNotes);
+      g('mfr').myNotes='mío';await seedRec7();
+      return {tab,a1,a2,igual,notas,x:window.__x,sem,semN,noRepite:g('mfr').myNotes==='mío'};}""")
+    comprobar(r['tab'], 'no sale la pestaña Mi ficha')
+    comprobar(r['a1'] == ['https://ejemplo.test/manual.pdf', 'https://ejemplo.test/otra'], f'enlaces mal (o deja javascript:): {r["a1"]}')
+    comprobar(r['igual'], 'no se guarda en todas las ofertas del producto')
+    comprobar(r['a2'] == ['https://ejemplo.test/otra'], f'quitar enlace mal: {r["a2"]}')
+    comprobar(r['notas'].startswith('Muelle M120') and r['x'] == 0, f'notas mal o ejecuta código: {r}')
+    comprobar(r['sem'] >= 20 and r['semN'] and r['noRepite'], f'sembrado del REC7 mal: {r}')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

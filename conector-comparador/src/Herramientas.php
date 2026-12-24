@@ -18,6 +18,7 @@ class Herramientas
         'ficha' => 'specs', 'disponibilidad' => 'availability', 'notas' => 'notes', 'descripcion' => 'description',
         'etiquetas' => 'tags', 'color' => 'color', 'talla' => 'size', 'prioridad' => 'prio',
         'sku' => 'sku', 'ean' => 'ean', 'mpn' => 'mpn', 'iva_no_incluido' => 'vatExcl',
+        'mis_notas' => 'myNotes', 'mis_enlaces' => 'myLinks',
     ];
     const ESTADOS = ['pending' => 'pendiente', 'bought' => 'comprado', 'discarded' => 'descartado', 'dream' => 'sueño imposible', 'alt' => 'alternativa'];
 
@@ -49,6 +50,8 @@ class Herramientas
             'ficha' => ['type' => 'object', 'description' => 'Ficha técnica con las claves de la app: system, gas, fps, ms, joules, blowback, hopup, caliber, fireMode, magCap, magType, magMaterial, material, length, weight, bbWeight, shotsPerFill, safety, holster, color, included…'],
             'disponibilidad' => ['type' => 'string'],
             'notas' => ['type' => 'string'],
+            'mis_notas' => ['type' => 'string', 'description' => '«Mi ficha» del producto, apartado Notas (texto libre de Carlos). Se guarda en el artículo editado; la app enseña la más reciente de las ofertas del producto.'],
+            'mis_enlaces' => ['type' => 'string', 'description' => '«Mi ficha», apartado Enlaces: una línea por enlace, «Título | https://…». Sustituye la lista entera.'],
             'descripcion' => ['type' => 'string'],
             'etiquetas' => ['type' => 'string'],
             'fotos' => ['type' => 'array', 'items' => ['type' => 'string'], 'description' => 'Direcciones de fotos del producto'],
@@ -212,6 +215,8 @@ class Herramientas
             }
             $o[$c] = $v;
         }
+        // «Mi ficha»: la app se queda con la más reciente de las ofertas del producto
+        if (isset($o['myNotes']) || isset($o['myLinks'])) $o['myAt'] = gmdate('Y-m-d\\TH:i:s.000\\Z');
         return $o;
     }
 
