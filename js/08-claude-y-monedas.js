@@ -101,7 +101,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     const txt=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n');
     const d=parseJSON(txt);
     let list=d&&Array.isArray(d.products)?d.products:Array.isArray(d)?d:(d&&typeof d==='object'?[d]:[]);
-    list=list.filter(p=>p&&typeof p==='object'&&(p.product||p.price)).slice(0,12);
+    list=list.filter(p=>p&&typeof p==='object'&&(p.product||p.price||(quick&&clean(p.availability)))).slice(0,12);// al comprobar, un agotado sin precio vale (dice el stock)
     if(hint&&list.length&&(fetchErr||list.some(p=>p.fromShareText)))return list.map(p=>({...p,fromShareText:true}));
     if(!list.length||(!(images||[]).length&&list.every(p=>!(num(p.price)>0))&&/oh noes|botstopper|denegado|bloque|captcha/i.test(txt))){
       if(/oh noes|botstopper|denegado|bloque|captcha/i.test(txt))throw new Error('esta tienda bloquea la lectura automática de su web; comparte una captura');

@@ -1683,6 +1683,71 @@ async def p_comprobar_ahora(a):
     await a.foto('comprobar-ahora')
 
 
+async def p_agrupar_rapido(a):
+    """Agrupar al abrir: solo con artículos nuevos, pide solo los grupos de 2 o más, respeta «Son distintos», no separa lo ya vinculado y un fallo no se repite en cada arranque."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const sent=[];let reply={groups:[]};const of=window.fetch;
+      window.fetch=async(u,o)=>{if(String(u).includes('api.anthropic.com')){sent.push(JSON.parse(o.body).messages[0].content);
+        return new Response(JSON.stringify({content:[{type:'text',text:JSON.stringify(reply)}]}),{status:200});}return of(u,o);};
+      localStorage.setItem('apiKey','clave-de-prueba');const b={price:10,shipping:0,discount:0,discountType:'eur',status:'pending',images:[],category:'Pistolas'};
+      const old='2026-01-01T00:00:00Z';
+      items.push({...b,id:'ag1',product:'WE Luger P08 4 pulgadas',store:'iGUN',group:'Luger P08 4"',createdAt:old},{...b,id:'ag2',product:'Luger P08 WE 4"',store:'Gunfire',group:'Luger P08 4"',createdAt:old},
+        {...b,id:'ag4',product:'Pistola rara',store:'X',group:'Rara',createdAt:old});
+      localStorage.setItem('regroup',JSON.stringify({t:Date.now()-30*3600e3,n:1}));
+      // 1) sin nada nuevo: no llama a Claude
+      items.forEach(i=>{if(!i.createdAt||i.createdAt>old)i.createdAt=old;});
+      await autoRegroup();const llamadas0=sent.length;
+      // 2) algo nuevo: llama, pide solo grupos de 2+, junta con el nombre que ya tenía el grupo
+      localStorage.setItem('regroup',JSON.stringify({t:Date.now()-30*3600e3,n:1}));
+      items.push({...b,id:'ag3',product:'Luger P08 de WE (4 inch)',store:'Taiwangun',group:'Luger WE 4 inch',createdAt:new Date().toISOString()});
+      reply={groups:[{name:'WE P08 4',ids:['ag1','ag3']}]};await autoRegroup();
+      const g=id=>items.find(i=>i.id===id).group;const out={llamadas0,llamadas1:sent.length,pide:/SOLO los grupos de 2 o más/.test(sent[0]||'')&&/ofertas nuevas/.test(sent[0]||''),
+        grupos:[g('ag1'),g('ag2'),g('ag3')]};
+      // 3) «Son distintos» se respeta
+      const s=JSON.parse(localStorage.getItem('notSame')||'[]');s.push(pairK(items.find(i=>i.id==='ag4'),items.find(i=>i.id==='ag1')));localStorage.setItem('notSame',JSON.stringify(s));
+      reply={groups:[{name:'x',ids:['ag4','ag1']}]};await regroup(true);out.rara=g('ag4');
+      // 4) si falla, no se repite en el siguiente arranque
+      localStorage.setItem('regroup',JSON.stringify({t:Date.now()-30*3600e3,n:1}));items.push({...b,id:'ag5',product:'Nueva',store:'Y',createdAt:new Date().toISOString()});
+      window.fetch=async()=>new Response('{}',{status:500});await autoRegroup();const t1=JSON.parse(localStorage.getItem('regroup')).t;
+      window.fetch=of;return {...out,apuntado:Date.now()-t1<60000};}""")
+    comprobar(r['llamadas0'] == 0, f'llama a Claude sin nada nuevo: {r}')
+    comprobar(r['llamadas1'] == 1 and r['pide'], f'no pide solo lo nuevo y los grupos de 2+: {r}')
+    comprobar(r['grupos'] == ['Luger P08 4"'] * 3, f'al juntar separa lo vinculado o cambia el nombre: {r["grupos"]}')
+    comprobar(r['rara'] == 'Rara', 'junta parejas marcadas «Son distintos»')
+    comprobar(r['apuntado'], 'un fallo hace que se repita en cada arranque')
+
+
+async def p_atras_foto(a):
+    """Atrás de Android con una foto ampliada abierta: cierra la foto y deja la ficha (y donde estaba)."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const it=items.find(i=>(i.images||[]).length&&(i.status||'pending')==='pending');
+      setNav('explore');openProd(key(groupName(it)));await new Promise(r=>setTimeout(r,50));
+      const t=document.querySelector('[data-lb]');if(!t)return {sinFoto:true};t.click();await new Promise(r=>setTimeout(r,50));
+      const abierta=!document.getElementById('lb').hidden;history.back();await new Promise(r=>setTimeout(r,300));
+      const r1={abierta,foto:!document.getElementById('lb').hidden,ficha:!!prodKey};history.back();await new Promise(r=>setTimeout(r,300));
+      return {...r1,fichaDespues:!!prodKey};}""")
+    comprobar(not r.get('sinFoto'), 'no hay foto en la ficha de prueba')
+    comprobar(r['abierta'] and not r['foto'] and r['ficha'], f'atrás no cierra primero la foto: {r}')
+    comprobar(not r['fichaDespues'], f'el segundo atrás no cierra la ficha: {r}')
+
+
+async def p_comprobar_agotado(a):
+    """Comprobar en una web agotada sin precio: vale el stock; si la lectura rápida no saca nada, prueba una completa."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{localStorage.setItem('apiKey','clave-de-prueba');const of=window.fetch;let n=0;const quickIs=[];
+      let resp=[{text:'{"products":[{"availability":"Agotado (falta temporal)"}]}'}];
+      window.fetch=async(u,o)=>{if(String(u).includes('api.anthropic.com')){const b=JSON.parse(o.body);quickIs.push(b.max_tokens);const t=resp[Math.min(n++,resp.length-1)];
+        return new Response(JSON.stringify({content:[{type:'text',text:t.text}]}),{status:200});}return of(u,o);};
+      const it={id:'cag1',product:'Correa Kar98k',store:'TaiwanGun',url:'https://tienda.example/correa',price:17.38,status:'pending',images:[],availability:'En stock'};items.push(it);
+      const a1=await checkItem(it,'stock');const a2=await checkItem(it,'price');const av=it.availability;
+      // la rápida no da nada; la completa sí
+      n=0;resp=[{text:'{"products":[]}'},{text:'{"products":[{"product":"Correa Kar98k","price":15,"availability":"En stock"}]}'}];
+      const a3=await checkItem(it,'price');window.fetch=of;
+      return {a1:a1.ok,a2:a2.ok,av,a3:a3.ok,precio:it.price,llamadas:n};}""")
+    comprobar(r['a1'] and r['a2'] and 'Agotado' in r['av'], f'un agotado sin precio da error: {r}')
+    comprobar(r['a3'] and r['precio'] == 15 and r['llamadas'] == 2, f'no reintenta con lectura completa: {r}')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

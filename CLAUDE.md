@@ -169,3 +169,8 @@
 ## Texto que viene al compartir (19 dic 2026)
 - Hay tiendas que no se dejan leer desde servidor (Armería Nassar da error; AliExpress solo carga con JavaScript y su enlace corto a.aliexpress.com redirige a otra web, que web_fetch no sigue). Antes el título y el texto del aviso de Android se tiraban.
 - `shareHint` (título + texto sin el enlace ni rótulos genéricos) va a `askClaude({hint})`: si la web falla, Claude saca nombre y precio de ese texto (`fromShareText`; el artículo queda incompleto con nota para comprobar). Si tampoco, `hintGuess` deja «Sin leer · <nombre>» y apunta el precio que venía. Prueba `texto_compartido`.
+
+## Arranque, comprobar y atrás (24 dic 2026)
+- «Agrupando productos iguales…» al abrir tardaba: mandaba a Claude TODAS las ofertas y le pedía devolverlas todas (respuesta enorme, a veces cortada, y si fallaba se repetía en cada arranque). Ahora (`autoRegroup`/`regroup`) va como mucho cada 20 h y solo si hay artículos nuevos desde la última vez (se apunta antes de llamar), manda una oferta por producto, pide solo los grupos de 2 o más y parejas solo para lo nuevo, respeta «Son distintos», junta con el nombre de grupo que ya tenían y va en silencio, sin bloquear la vigilancia de precios. Prueba `agrupar_rapido`.
+- Comprobar precio/stock en una web agotada sin precio («Artículo no disponible», TaiwanGun) daba «no se han encontrado datos»: en la lectura rápida vale un resultado con solo disponibilidad, y si la rápida no saca nada se intenta una lectura completa (`askQuick`). Prueba `comprobar_agotado`.
+- Atrás de Android con una foto ampliada (`#lb`) la cierra primero, sin mover la ficha. Prueba `atras_foto`.

@@ -3,13 +3,14 @@
   // ---------- botón «atrás» del móvil: vuelve un paso dentro de la app en vez de salir ----------
   const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden;};
   function navDeep(){return vis('linkSheet')||vis('shareSheet')||vis('form')||vis('settings')||vis('addSheet')||!!prodKey||revOpen||navTab!=='home'||selMode||cmpOpen||!!flt.sub||!!flt.cat||allMode||!!flt.q||!!flt.state||space!=='mine';}
-  function navLevel(){return [vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
+  function navLevel(){return [vis('lb'),vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
   let hDepth=0;
   function navEnsure(){try{const d=navLevel()+1;while(hDepth<d){history.pushState({cmp:1,d:hDepth+1},'');hDepth++;}}catch(e){}}
   // Cada toque deja las entradas de «atrás» preparadas (con toque, Android no las salta)
   document.addEventListener('click',()=>setTimeout(navEnsure,0),true);
   document.addEventListener('change',()=>setTimeout(navEnsure,0),true);
   function navBack(){
+    if(vis('lb')){$('#lb').hidden=true;return true;}// la foto ampliada se cierra antes que la ficha
     if(vis('cpSheet')){closeCopy();return true;}
     if(vis('mpSheet')){closeManual();return true;}
     if(vis('bkSheet')){closeBulk();return true;}
@@ -35,7 +36,7 @@
     if(navTab==='explore'&&flt.person===ME){flt.person='';allMode=false;navTab='lists';listHome=true;render();return true;}
     if(navTab!=='home'){setNav('home');return true;}
     return false;}
-  window.addEventListener('popstate',()=>{hDepth=Math.max(0,hDepth-1);if(navBack()){if(!vis('form'))window.scrollTo({top:0});}else if(hDepth>0)history.back();});
+  window.addEventListener('popstate',()=>{hDepth=Math.max(0,hDepth-1);const wasLb=vis('lb');if(navBack()){if(!vis('form')&&!wasLb)window.scrollTo({top:0});}else if(hDepth>0)history.back();});
 
   // ---------- Comparador 2.0: preferencias, navegación por secciones e Inicio ----------
   let navTab='home';const openG=new Set();

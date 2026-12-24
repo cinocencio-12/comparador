@@ -4,6 +4,8 @@
   // Vuelve a leer la web de la oferta. mode 'price': precio, portes e histórico (y stock de paso);
   // mode 'stock': solo la disponibilidad, sin tocar el precio ni el histórico.
   // page: texto de la página que ya tienes abierta (marcador «Guardar en Comparador»); así no hace falta entrar en la web.
+  // Lectura rápida; si no saca nada (página rara, agotado sin precio…), una lectura completa antes de dar error.
+  async function askQuick(url){try{return await askClaude({url,quick:true});}catch(e){if(!/no se han encontrado/.test(e.message||''))throw e;return await askClaude({url});}}
   async function checkItem(it,mode,page){
     if(mode==='stock'&&!page)return checkStock(it);
     it.checkErr='';
@@ -11,7 +13,7 @@
     const before=calc(it).total;const wasOut=/agotad|sin stock|no disponible|out of stock/.test(norm(it.availability));
     if(!(it.history||[]).length&&num(it.price)>0)it.history=[{at:it.createdAt||new Date().toISOString(),price:calc(it).after,total:calc(it).total,avail:it.availability||''}];
     try{
-      const found=await askClaude(page?{page}:{url:it.url,quick:true});const d=fromClaude(found[0],it.url);
+      const found=page?await askClaude({page}):await askQuick(it.url);const d=fromClaude(found[0],it.url);
       if(num(d.price)>0){it.price=d.price;it.discount=d.discount;it.discountType=d.discountType;it.orig=d.orig||null;it.curChecked=true;if(d.code)it.code=d.code;}
       if(d.shipping>0)it.shipping=d.shipping;if(d.freeFrom>0)it.freeFrom=d.freeFrom;webPrevails(it,d);
       it.availability=d.availability||it.availability||'';if(d.vatExcl)it.vatExcl=true;
@@ -29,7 +31,7 @@
     if(!safeUrl(it.url))return{ok:false,msg:`${fullName(it)}: no tiene enlace.`};
     const isOut=a=>/agotad|sin stock|no disponible|out of stock/.test(norm(a));const prev=it.availability||'';const wasOut=isOut(prev);
     try{
-      const found=await askClaude({url:it.url,quick:true});const d=fromClaude(found[0],it.url);
+      const found=await askQuick(it.url);const d=fromClaude(found[0],it.url);
       it.availability=d.availability||'';it.checkedAt=new Date().toISOString();it.stockAt=it.checkedAt;
       evalAlerts(it,wasOut);await put('items',it);
       const now=it.availability,back=wasOut&&now&&!isOut(now),gone=!wasOut&&isOut(now);
@@ -112,32 +114,53 @@
     const alerts=items.filter(i=>(i.status||'pending')==='pending'&&trendInfo(i).rising).length;
     setStatus(`Precios vigilados: ${due.length} comprobados · ${downs} bajan · ${ups} suben${alerts?` · ${alerts} con subida reciente (filtro «Precio subiendo»)`:''}.`);
   }
+  // Al abrir: solo si hay artículos nuevos desde la última vez (y como mucho una vez cada 20 h). Se apunta ANTES de llamar,
+  // así un fallo no lo repite en cada arranque. Va en silencio: solo avisa si junta algo.
   async function autoRegroup(){
     if(!cfg.key)return;const n=items.filter(i=>(i.status||'pending')==='pending'&&!isUnread(i)).length;if(n<2)return;
     let last={};try{last=JSON.parse(localStorage.getItem('regroup')||'{}');}catch(e){}
-    if(last.n===items.length||(last.t&&Date.now()-last.t<20*3600e3))return;
-    await regroup(true);
+    if(last.t&&Date.now()-last.t<20*3600e3)return;
+    const since=last.t?new Date(last.t).toISOString():'';
+    const fresh=items.filter(i=>i.status!=='discarded'&&i.status!=='alt'&&!isUnread(i)&&(!since||String(i.createdAt||'')>since));
+    try{localStorage.setItem('regroup',JSON.stringify({t:Date.now(),n:items.length}));}catch(e){}
+    if(!fresh.length)return;
+    await regroup(true,since?fresh:null);
   }
-  async function regroup(silent){
+  // Pide a Claude qué ofertas son el mismo producto. Solo devuelve los grupos de 2 o más (antes devolvía TODAS las ofertas
+  // y con listas grandes tardaba mucho o la respuesta llegaba cortada). Con «fresh», solo se buscan parejas para lo nuevo.
+  // No junta parejas marcadas «Son distintos» y, al juntar, usa el nombre de grupo que ya tenían (no separa vinculaciones).
+  async function regroup(silent,fresh){
     if(!cfg.key){setStatus('Falta la clave de API en Ajustes.','err');return;}
     const list=items.filter(i=>i.status!=='discarded'&&i.status!=='alt'&&!isUnread(i));if(list.length<2)return;
-    const b=$('#regroupBtn');b.disabled=true;setStatus(silent?'Agrupando productos iguales de distintas tiendas…':'Buscando productos iguales en distintas tiendas…','busy');
+    const b=$('#regroupBtn');b.disabled=true;if(!silent)setStatus('Buscando productos iguales en distintas tiendas…','busy');
     try{
-      const data=list.map(i=>({id:i.id,nombre:i.product,variante:i.variant,marca:i.brand,ref_fabricante:i.mpn,ean:i.ean,tienda:shopOf(i),precio:calc(i).after}));
-      const prompt=`Estas son ofertas de productos guardadas desde distintas tiendas online. Agrupa las que son EXACTAMENTE el mismo producto y la misma variante (mismo modelo, misma versión, mismo color/tamaño/capacidad si importa), aunque cada tienda lo escriba distinto. NO juntes versiones distintas (p. ej. Full vs Lite, cañón largo vs corto, pack de 2 vs 1). Si dudas, no las juntes.
-Responde SOLO JSON: {"groups":[{"name": nombre corto y claro del producto con su variante, "ids":[...]}]} incluyendo TODAS las ofertas (las que no tienen pareja van solas en su grupo).
-Ofertas: ${JSON.stringify(data)}`;
+      // una oferta por producto (sus otras tiendas ya están juntas) para no repetir
+      const seen=new Set(),reps=[];for(const i of list){const k=key(groupName(i));if(seen.has(k))continue;seen.add(k);reps.push(i);}
+      const row=i=>({id:i.id,nombre:i.product,variante:i.variant,marca:i.brand,ref_fabricante:i.mpn,ean:i.ean,tienda:shopOf(i)});
+      const freshIds=fresh?new Set(fresh.map(i=>i.id)):null;
+      const nuevos=fresh?reps.filter(i=>freshIds.has(i.id)||fresh.some(f=>key(groupName(f))===key(groupName(i)))):null;
+      if(fresh&&!nuevos.length)return;
+      const prompt=`Estas son ofertas de productos guardadas desde distintas tiendas online. Busca las que son EXACTAMENTE el mismo producto y la misma variante (mismo modelo, misma versión, mismo color/tamaño/capacidad si importa), aunque cada tienda lo escriba distinto. NO juntes versiones distintas (p. ej. Full vs Lite, cañón largo vs corto, pack de 2 vs 1). Si dudas, no las juntes.
+Responde SOLO JSON: {"groups":[{"name": nombre corto y claro del producto con su variante, "ids":[...]}]} con SOLO los grupos de 2 o más ofertas (lo que no tiene pareja no lo pongas).${nuevos?`
+Busca pareja solo para estas ofertas nuevas: ${JSON.stringify(nuevos.map(row))}
+Entre todas estas:`:''}
+Ofertas: ${JSON.stringify(reps.map(row))}`;
       const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':cfg.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-        body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:8000,messages:[{role:'user',content:prompt}]})});
+        body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:4000,messages:[{role:'user',content:prompt}]})});
       const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('error '+r.status));
       const d=parseJSON((j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n'))||{};
-      let joined=0,changed=0;
-      for(const g of d.groups||[]){const ids=(g.ids||[]).filter(id=>list.some(i=>i.id===id));if(!ids.length||!clean(g.name))continue;
-        if(ids.length>1)joined++;
-        for(const id of ids){const it=items.find(i=>i.id===id);if(it&&it.group!==clean(g.name)){it.group=clean(g.name);await put('items',it);changed++;}}}
-      try{localStorage.setItem('regroup',JSON.stringify({t:Date.now(),n:items.length}));}catch(e){}
-      render();setStatus(`Agrupados: ${joined} ${joined===1?'producto aparece':'productos aparecen'} en varias tiendas. Si alguno está mal unido, usa «Desvincular» o «Vincular».`);
-    }catch(e){if(!silent)setStatus('No se pudo agrupar: '+(e.message||e),'err');else setStatus('');}
+      let joined=0,changed=0;const ns=notSame();
+      for(const g of d.groups||[]){const gs=(g.ids||[]).map(id=>list.find(i=>i.id===id)).filter(Boolean);if(gs.length<2||!clean(g.name))continue;
+        const keys=[...new Set(gs.map(i=>key(groupName(i))))];if(keys.length<2)continue;// ya estaban juntas
+        if(gs.some((x,ix)=>gs.some((y,iy)=>iy>ix&&ns.has(pairK(x,y)))))continue;// «Son distintos»
+        // nombre: el de grupo que más ofertas tenga ya (así lo vinculado sigue junto); si ninguno, el propuesto
+        const cnt=k=>list.filter(i=>key(groupName(i))===k).length;const best=keys.sort((x,y)=>cnt(y)-cnt(x))[0];
+        const name=cnt(best)>1?groupName(list.find(i=>key(groupName(i))===best)):clean(g.name);
+        joined++;for(const k of keys){for(const it of items.filter(i=>i.status!=='discarded'&&key(groupName(i))===k)){if(it.group!==name){it.group=name;await put('items',it);changed++;}}}}
+      if(!fresh)try{localStorage.setItem('regroup',JSON.stringify({t:Date.now(),n:items.length}));}catch(e){}
+      if(changed)render();
+      if(!silent||joined)setStatus(joined?`Agrupados: ${joined} ${joined===1?'producto aparece':'productos aparecen'} en varias tiendas. Si alguno está mal unido, usa «Desvincular» o «Vincular».`:'No he encontrado productos iguales en distintas tiendas.');
+    }catch(e){if(!silent)setStatus('No se pudo agrupar: '+(e.message||e),'err');}
     finally{b.disabled=false;}
   }
 
