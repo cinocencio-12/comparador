@@ -3,7 +3,7 @@
   // ---------- arranque ----------
   (async()=>{
     // Versión nueva: al arrancar se actualiza sola; si estás usando la app, aviso con botón «Actualizar».
-    const APP_V='2026-12-24a';
+    const APP_V='2026-12-24b';
     async function hardUpdate(v){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{});}catch(e){}
       try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}}catch(e){}
       location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now()));}
@@ -35,6 +35,6 @@
     if(typeof legoAutoFill==='function'){const nl=await legoAutoFill().catch(()=>0);if(nl)render();}
     if(typeof gpAutoFill==='function')gpAutoFill().then(n=>{if(n){setStatus(`🌱 ${n} ${n===1?'planta completada':'plantas completadas'} con la enciclopedia del Garden Planner.`);render();}}).catch(()=>{});
     await scanPhotos();render();
-    fixPhantomDiscounts().catch(()=>{}).finally(()=>{autoWatch();autoRegroup().catch(()=>{});});
+    fixPhantomDiscounts().catch(()=>{}).finally(()=>autoWatch());// agrupar ya no va solo al abrir: botón «Agrupar productos iguales» (Filtros y herramientas)
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)drainInbox();});
   })();
