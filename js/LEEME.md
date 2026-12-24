@@ -47,3 +47,5 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 | `33-ficha-planta.js` | Ficha de planta (campos del Garden Planner), pegar ficha copiada, categorías y subcategorías de Huerto. |
 | `34-enciclopedia.js` | Enciclopedia del Garden Planner (`data/plantas.json`, se renueva con `tools/gp_sync.py`): buscar en el editor, completar al abrir y «De qué va». |
 | `35-lego.js` | LEGO: ficha del set (tema, piezas, edad…), datos sacados del nombre, €/pieza, filtros y PVP oficial / enlaces en la ficha. |
+- `36-carrito.js`: «Pegar carrito» (leer un carrito copiado de la web sin Claude, emparejar con la lista, total con portes e importación, actualizar precios o marcar comprado).
+- `37-grafica.js`: gráfica comparativa del Histórico (una línea por tienda, años, con portes, tocar un punto).

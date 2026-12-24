@@ -50,7 +50,7 @@
       return `<details class="orow"><summary><span class="st" style="${hueOf(shopOf(o))}"><span class="sav">${esc((shopOf(o)||'?').replace(/^www\./,'').charAt(0).toUpperCase())}</span>${esc(shopOf(o))}</span><span class="tt ${isBest?'best':''}">${isUnread(o)?'—':eur(c.total)}${safeUrl(o.url)?`<a class="gostore" href="${esc(safeUrl(o.url))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Ir a la tienda ↗</a>`:''}</span><span class="bk">${isUnread(o)?'Sin leer':`${eur(c.after)}${num(o.discount)>0?' con dto.':''} · ${c.ship>0?'+'+eur(c.ship)+' portes':l==='sin portes'?'portes: sin dato':'portes gratis'}${imp>0.005?' · +'+eur(imp)+' importación':''}${c.vatAdd?' · +'+eur(c.vatAdd)+' IVA':''}${unitPrice(o)?` · <b class="upr">${upTxt(unitPrice(o))}</b> (${fmtNum(unitsOf(o),0)} uds)`:''}`} ${isBest?'<span class="chip lowtot">Mejor total</span>':''}${lc?`<span class="chip low">${l}</span>`:''}${availChip(o)}</span></summary><div class="od">${offerRow(o,false,calc(lt).total,true,{single,lowTotal:isBest})}</div></div>`;}).join('')}</div></details>`;
     // Histórico
     let yb=null;offers.forEach(o=>{const m=minIn(histPts(o),365);if(m&&(!yb||m.p<yb.p))yb={...m,o};});
-    const hist=`<div class="ptab" data-pt="hist" ${pTab==='hist'?'':'hidden'}><p class="ptsub">${yb?`Lo más barato del año: ${eur(yb.p)} el ${fd(yb.t)} en ${esc(shopOf(yb.o))}`:'Mínimos, máximos y tendencia'}</p><div class="in">${offers.map(o=>`<div class="hsec"><b>${esc(shopOf(o))}</b>${trendHtml(o)}${typeof rebajasHtml==='function'?rebajasHtml(o):''}${histBox(o)}<button class="btn small" type="button" data-act="manual" data-id="${o.id}" style="margin-top:6px">Anotar precio</button></div>`).join('')}</div></div>`;
+    const hist=`<div class="ptab" data-pt="hist" ${pTab==='hist'?'':'hidden'}><p class="ptsub">${yb?`Lo más barato del año: ${eur(yb.p)} el ${fd(yb.t)} en ${esc(shopOf(yb.o))}`:'Mínimos, máximos y tendencia'}</p><div class="in">${typeof prodChartHtml==='function'?prodChartHtml(prodKey,pcOffers(prodKey)):''}${offers.map(o=>`<div class="hsec"><b>${esc(shopOf(o))}</b>${trendHtml(o)}${typeof rebajasHtml==='function'?rebajasHtml(o):''}${histBox(o)}<button class="btn small" type="button" data-act="manual" data-id="${o.id}" style="margin-top:6px">Anotar precio</button></div>`).join('')}</div></div>`;
     // Ficha técnica
     const pick=k=>{for(const o of offers){const v=clean(o[k]);if(v)return v;}return '';};
     const specs={};offers.forEach(o=>Object.assign(specs,mergeSpecs(specs,o.specs)));
@@ -262,7 +262,8 @@
         ${sh.impTxt?`<div style="padding:0 14px 12px"><div class="notes" style="color:var(--fg)"><b>${esc(sh.impTxt)}</b> · incluido en el total.</div></div>`:''}
         ${left?`<div style="padding:0 14px 12px">${left}</div>`:''}</article>`;}).join('')}</div>${shopsOthers(new Set(shops.map(s=>s.k)))}`;
   }
-  function renderBuy(gs){
+  function renderBuy(gs){return (typeof cartBtn==='function'?cartBtn():'')+renderBuy0(gs);}
+  function renderBuy0(gs){
     if(!gs.length)return (flt.q||flt.cat||flt.plat||flt.shop||flt.tag)?`<div class="empty">Nada coincide con la búsqueda o los filtros.</div>`:`<div class="empty">Aquí verás la opción más barata de cada producto, lista para pagar.</div>`;
     let total=0,worst=0;
     gs=gs.map((g,ix)=>({g,ix,p:groupPrio(g.offers)})).sort((a,b)=>b.p-a.p||a.ix-b.ix).map(x=>x.g);
@@ -306,9 +307,10 @@
   }
   function renderDone(){
     const done=items.filter(i=>i.status==='bought'&&matches(i)).sort((a,b)=>(b.boughtAt||'').localeCompare(a.boughtAt||''));
-    if(!done.length)return `<div class="empty">Lo que marques como comprado aparecerá aquí.</div>`;
+    const cb=typeof cartBtn==='function'?cartBtn():'';
+    if(!done.length)return cb+`<div class="empty">Lo que marques como comprado aparecerá aquí.</div>`;
     const sum=done.reduce((s,i)=>s+(num(i.paid)||calc(i).total),0);
-    return renderRebuy()+`<div class="list">${done.map(i=>{const paid=num(i.paid)||calc(i).total;const now=calc(i).total;const ch=i.checkedAt&&i.checkedAt>(i.boughtAt||'')&&Math.abs(now-paid)>0.005;
+    return cb+renderRebuy()+`<div class="list">${done.map(i=>{const paid=num(i.paid)||calc(i).total;const now=calc(i).total;const ch=i.checkedAt&&i.checkedAt>(i.boughtAt||'')&&Math.abs(now-paid)>0.005;
       return `<div class="buyrow"><div class="who">${thumb(i)}<div style="min-width:0"><div class="name">${esc(fullName(i))}</div><div class="meta">${esc(shopOf(i))} · ${esc(catOf(i))}${i.boughtAt?' · '+new Date(i.boughtAt).toLocaleDateString('es-ES'):''}${ch?` · <b style="color:${now<paid?'var(--accent)':'var(--danger)'}">ahora ${eur(now)}</b>`:''} ${availChip(i)}</div></div></div><div class="total">${eur(paid)}</div>
       ${boughtEdit(i)}
       ${histHtml(i)}

@@ -1748,6 +1748,87 @@ async def p_comprobar_agotado(a):
     comprobar(r['a3'] and r['precio'] == 15 and r['llamadas'] == 2, f'no reintenta con lectura completa: {r}')
 
 
+async def p_pegar_carrito(a):
+    """Pegar carrito: se lee sin Claude (líneas, cantidad por subtotal, total y cambio a €), se empareja con la lista, suma portes e importación y marca comprado repartiendo lo pagado."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{let llamadas=0;const of=window.fetch;window.fetch=async(u,o)=>{if(String(u).includes('anthropic'))llamadas++;return of(u,o);};
+      const b={status:'pending',images:[],shipping:'',discount:'',history:[]};
+      items.push({...b,id:'ct1',product:'Pistola Prueba P10 4 pulgadas',variant:'madera',store:'Tienda Formosa',price:'95'},
+        {...b,id:'ct2',product:'Pistola Prueba P10 6 pulgadas',variant:'madera',store:'Tienda Formosa',price:'99'},
+        {...b,id:'ct3',product:'Cargador de gas Prueba P10',store:'Otra Tienda',price:'20'});
+      const txt=['TIENDA FORMOSA Shopping cart','1','Carro de la compra','2','Información de envío',
+        'Nombre del producto\tPrecio\tCantidad\tBono total\tTotal parcial\tCancelar',
+        'Pistola Prueba P10 Edición 4 Pulgadas','Cachas de madera S\tNTD 3190\t','1','31\tNTD 3190\t','取消',
+        'Pistola Prueba P10 Versión de 6 pulgadas','Madera M\tNTD 3440\t','1','34\tNTD 3440\t','取消',
+        'Cargador de gas Prueba P10','BK\tNTD 500\t','2','10\tNTD 1000\t','取消',
+        'Correa de cuero marrón rara','Única\tNTD 640\t','1','6\tNTD 640\t','取消',
+        'Total:\tNTD 8270\t','La conversión de moneda es solo como referencia','EUR € 232.07\t','Tenga en cuenta que los gastos de envío no incluyen aranceles'].join('\\n');
+      const c=parseCart(txt);
+      openCart('');$('#ctText').value=txt;ctRead();
+      const picks=CT.cart.lines.map(l=>l.pick);const sk=CT.sk;
+      CT.shipV='2750';CT.shipCur='TWD';ctDraw();const tot=ctCalc();
+      const html=$('#ctRes').innerHTML;
+      await ctApply(true);
+      const g=id=>items.find(i=>i.id===id);const nuevo=items.filter(i=>/Correa de cuero/.test(i.product));const otra=items.filter(i=>i.product==='Cargador de gas Prueba P10'&&shopKey(i)===sk);
+      window.fetch=of;
+      return {n:c.lines.length,qtys:c.lines.map(l=>l.qty),total:c.total,cur:c.cur,eur:c.eur,precio1:c.lines[0].price,nombre1:c.lines[0].name,var1:c.lines[0].variant,
+        picks,sk,tot:Math.round(tot.total*100)/100,goods:Math.round(tot.goods*100)/100,hayTotal:html.includes('en total'),
+        st1:g('ct1').status,paid1:g('ct1').paid,pr1:g('ct1').price,src:(g('ct1').history.slice(-1)[0]||{}).src,qty3:otra.length?otra[0].qty:0,
+        nuevo:nuevo.length?nuevo[0].status:'',ct3:g('ct3').status,llamadas,
+        muestra:(shops[sk]&&shops[sk].shipSamples||[]).length,
+        suma:Math.round(items.filter(i=>i.fromOrder&&i.fromOrder.startsWith('carrito-')).reduce((s,i)=>s+num(i.paid),0)*100)/100};}""")
+    comprobar(r['n'] == 4 and r['qtys'] == [1, 1, 2, 1], f'no lee bien las líneas o cantidades (el bono no es cantidad): {r}')
+    comprobar(r['total'] == 8270 and r['cur'] == 'TWD' and r['eur'] == 232.07, f'no lee el total o el cambio: {r}')
+    comprobar(r['nombre1'].startswith('Pistola Prueba P10 Edición 4') and r['var1'] == 'Cachas de madera S' and r['precio1'] == 3190, f'nombre/variante/precio mal: {r}')
+    comprobar(r['sk'] == 'tiendaformosa', f'no reconoce la tienda: {r}')
+    comprobar(r['picks'][0] == 'ct1' and r['picks'][1] == 'ct2' and r['picks'][2] == 'ct3' and r['picks'][3] == 'new', f'empareja mal (4 frente a 6 pulgadas): {r["picks"]}')
+    comprobar(r['goods'] == 232.07, f'no usa el cambio de la tienda: {r}')
+    # 232,07 + 2750/35,635 (77,17) = 309,24 → IVA 21 % 64,94 + aduana 10 + banco 2 % 6,18 = 390,36
+    comprobar(abs(r['tot'] - 390.36) < 0.05 and r['hayTotal'], f'total con portes e importación mal: {r["tot"]}')
+    comprobar(r['st1'] == 'bought' and r['src'] == 'carrito' and abs(r['suma'] - r['tot']) < 0.05, f'no marca comprado o lo pagado no suma el total: {r}')
+    comprobar(r['qty3'] == 2 and r['ct3'] == 'pending' and r['nuevo'] == 'bought', f'cargador de otra tienda o línea nueva mal: {r}')
+    comprobar(r['muestra'] == 1, 'no guarda los portes del pedido en la ficha de la tienda')
+    comprobar(r['llamadas'] == 0, 'pegar carrito llama a Claude')
+
+
+async def p_grafica_comparativa(a):
+    """Histórico: gráfica con una línea por tienda, eje de euros, meses, selector de año, precio/con portes, ocultar tiendas y aviso del punto tocado."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const y=new Date().getFullYear();const d=(m,dd)=>new Date(y,m,dd,12).toISOString();
+      const h=(arr)=>arr.map(([m,dd,p])=>({at:d(m,dd),price:p,total:p+9.5}));
+      const b={status:'pending',images:[],group:'Pistola Gráfica'};
+      items.push({...b,id:'gr1',product:'Pistola Gráfica',store:'Tienda Uno',price:'90',history:h([[0,20,150],[3,1,150],[8,19,120],[11,5,90]])},
+        {...b,id:'gr2',product:'Pistola Gráfica',store:'Tienda Dos',price:'110',history:h([[1,10,140],[6,2,125],[10,1,110]])});
+      setNav('explore');openProd(key('Pistola Gráfica'));pTab='hist';render();await new Promise(r=>setTimeout(r,60));
+      const box=document.querySelector('.pchart');if(!box)return {sin:true};
+      const circ=box.querySelectorAll('svg circle:not(.hl)').length,paths=box.querySelectorAll('svg path').length;
+      const txt=box.querySelector('svg').textContent;const per=[...box.querySelectorAll('[data-pcper]')].map(x=>x.textContent);
+      const leg=box.querySelectorAll('[data-pchide]').length;
+      // tocar un punto
+      const svg=box.querySelector('svg');const rc=svg.getBoundingClientRect();const D=PC_DATA[key('Pistola Gráfica')];const p0=D.pts.find(p=>p.v===120);
+      svg.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:rc.left+p0.cx/D.W*rc.width,clientY:rc.top+p0.cy/D.H*rc.height}));
+      const tip=document.querySelector('.pctip');const tipT=tip.hidden?'':tip.textContent;
+      // con portes
+      document.querySelector('[data-pcmode][data-v="tot"]').click();const vTot=PC_DATA[key('Pistola Gráfica')].pts.map(p=>p.v);
+      // ocultar una tienda
+      document.querySelector('[data-pchide][data-id="gr2"]').click();const n1=PC_DATA[key('Pistola Gráfica')].pts.length;
+      document.querySelector('[data-pchide][data-id="gr1"]').click();const n2=PC_DATA[key('Pistola Gráfica')].pts.length;// no deja ocultar la última
+      return {circ,paths,meses:/ene/.test(txt)&&/dic/.test(txt),euros:/€/.test(txt),per,leg,tipT,maxTot:Math.max(...vTot),n1,n2};}""")
+    comprobar(not r.get('sin'), 'no sale la gráfica en el Histórico')
+    comprobar(r['circ'] == 7 and r['paths'] >= 2, f'no dibuja los puntos y líneas de las dos tiendas: {r}')
+    comprobar(r['meses'] and r['euros'], f'faltan meses o euros en los ejes: {r}')
+    comprobar('12 meses' in r['per'] and 'Todo' in r['per'] and r['leg'] == 2, f'faltan periodos o leyenda: {r}')
+    comprobar('Tienda Uno' in r['tipT'] and '120' in r['tipT'], f'al tocar no dice fecha/tienda/precio: {r["tipT"]}')
+    comprobar(r['maxTot'] == 159.5, f'«Con portes» no usa el total: {r}')
+    comprobar(r['n1'] == 4 and r['n2'] == 4, f'ocultar tiendas mal: {r}')
+    await a.pg.set_viewport_size({'width': 420, 'height': 900})
+    await a.pg.evaluate("""async()=>{document.querySelector('[data-pchide][data-id="gr2"]').click();document.querySelector('[data-pcmode][data-v="p"]').click();
+      const box=document.querySelector('.pchart');box.scrollIntoView();await new Promise(r=>setTimeout(r,50));const svg=box.querySelector('svg');const rc=svg.getBoundingClientRect();
+      const D=PC_DATA[key('Pistola Gráfica')];const p0=D.pts.find(p=>p.v===120);
+      svg.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:rc.left+p0.cx/D.W*rc.width,clientY:rc.top+p0.cy/D.H*rc.height}));}""")
+    await a.pg.screenshot(path=os.path.join(CAPT, 'grafica-comparativa.png'))
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 
