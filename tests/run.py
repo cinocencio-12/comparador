@@ -1829,6 +1829,21 @@ async def p_grafica_comparativa(a):
     await a.pg.screenshot(path=os.path.join(CAPT, 'grafica-comparativa.png'))
 
 
+async def p_mi_ficha_notas(a):
+    """Enlaces «Mi ficha: título | https://…» escritos en las notas (conector): pasan a Mi ficha de todas las ofertas, sin repetir, y salen de la nota."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const g=id=>items.find(i=>i.id===id);const b={images:[],group:'Pistola Prueba MN'};
+      items.push({...b,status:'bought',id:'mn1',product:'Pistola Prueba MN',store:'Tienda A',price:'100',myNotes:'mía',myLinks:'Viejo | https://ejemplo.test/viejo',myAt:'2026-01-01',
+        notes:'Garantía 2 años\\n\\nMi ficha: Manual (PDF) | https://ejemplo.test/manual.pdf\\nMi ficha: Viejo | https://ejemplo.test/viejo\\nMi ficha: Malo | javascript:alert(1)'},
+        {...b,status:'pending',id:'mn2',product:'Pistola Prueba MN',store:'Tienda B',price:'110',notes:'otra'});
+      const n=await myImport();const n2=await myImport();
+      return {n,n2,l1:g('mn1').myLinks,l2:g('mn2').myLinks,mine:g('mn2').myNotes,notes:g('mn1').notes,otra:g('mn2').notes};}""")
+    bien = 'Viejo | https://ejemplo.test/viejo\nManual (PDF) | https://ejemplo.test/manual.pdf'
+    comprobar(r['n'] == 1 and r['n2'] == 0, f'cuenta mal o repite: {r}')
+    comprobar(r['l1'] == bien and r['l2'] == bien and r['mine'] == 'mía', f'enlaces o notas mal: {r}')
+    comprobar(r['notes'].startswith('Garantía 2 años') and 'manual.pdf' not in r['notes'] and 'javascript:' in r['notes'] and r['otra'] == 'otra', f'nota mal: {r}')
+
+
 async def p_mi_ficha(a):
     """Mi ficha: notas y enlaces propios del producto, guardados en todas sus ofertas, solo enlaces http(s), texto escapado; sembrado del REC7 una vez."""
     await a.abrir(extra=EXTRA)

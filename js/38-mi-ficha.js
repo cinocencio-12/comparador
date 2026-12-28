@@ -34,6 +34,23 @@
     const d=t.closest('[data-mydel]');if(d){const L=String(myOf(prodItems()).links||'').split('\n').map(l=>l.trim()).filter(Boolean);L.splice(+d.dataset.mydel,1);
       const notes=$('#myNotes')?$('#myNotes').value.replace(/\s+$/,''):null;await mySave({notes,links:L.join('\n')});setStatus('Enlace quitado.');return;}});
 
+  // ---------- enlaces que llegan por el conector dentro de las notas del artículo (28 dic 2026) ----------
+  // Una línea «Mi ficha: Título | https://…» en `notes` pasa a los Enlaces del producto (en todas sus ofertas, sin repetir) y se quita de la nota.
+  const MY_LINE=/^\s*mi ficha:\s*(.+?)\s*\|\s*(https?:\/\/\S+)\s*$/i;
+  let myImpBusy=false,myImpTimer=null;
+  async function myImport(){if(myImpBusy)return 0;myImpBusy=true;let n=0;try{
+    for(const it of items.filter(i=>!i._owner&&i.status!=='discarded'&&/mi ficha:/i.test(String(i.notes||'')))){
+      const add=[],keep=[];for(const l of String(it.notes||'').split('\n')){const m=l.match(MY_LINE);if(m&&safeUrl(m[2]))add.push({t:m[1].replace(/\|/g,'/'),u:m[2]});else keep.push(l);}
+      if(!add.length)continue;
+      const k=key(groupName(it));const all=items.filter(i=>!i._owner&&i.status!=='discarded'&&key(groupName(i))===k);if(!all.includes(it))all.push(it);
+      const cur=myOf(all);const have=new Set(myLinksParse(cur.links).map(x=>x.u));
+      const L=String(cur.links||'').split('\n').map(l=>l.trim()).filter(Boolean);
+      for(const a of add)if(!have.has(a.u)){have.add(a.u);L.push(a.t+' | '+a.u);n++;}
+      it.notes=keep.join('\n').replace(/\n{3,}/g,'\n\n').trim();const now=new Date().toISOString();
+      for(const o of all){o.myNotes=cur.notes;o.myLinks=L.join('\n');o.myAt=now;await put('items',o);}}
+    }finally{myImpBusy=false;}return n;}
+  function myImportSoon(){clearTimeout(myImpTimer);myImpTimer=setTimeout(()=>myImport().then(n=>{if(n)render();}).catch(()=>{}),1200);}
+
   // ---------- sembrado: lo buscado el 24 dic 2026 para el Krytac Barrett REC7 DI de Carlos ----------
   const REC7_NOTES=`Modelo: KTAEG-BREC7C-BK (REC7 DI Carbine, 1.ª generación). Caja Nautilus V2 con rodamientos de 8 mm, FET, motor Krytac 30K High Torque largo, hop-up rotativo, cañón interior 416 mm × 6,05, exterior 16", guardamanos M-LOK 15", miras KRISS, conector T-plug (Deans). Ojo: no es el MK3 (KTAEG-B3REC7C, con ECU, gatillo CMC, motor Neo y hop-up Gen 2); mirar la caja.
 

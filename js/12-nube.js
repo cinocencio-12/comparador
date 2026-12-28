@@ -106,6 +106,7 @@
         await putLocal('items',loc||it);fetchImages(loc||it,me.uid,true);
       }
       reRender();
+      if(typeof myImportSoon==='function')myImportSoon();// enlaces «Mi ficha: …» que deja el conector en las notas
     },e=>setSync('☁ Error de sincronización: '+e.message)));
   }
   // Diagnóstico: cada aparato deja en tu cuenta (parte privada) un resumen de lo que tiene, para comparar móvil y ordenador.
