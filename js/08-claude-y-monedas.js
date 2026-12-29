@@ -67,8 +67,8 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
   function parseJSON(t){try{return JSON.parse(t);}catch(e){}const m=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(m){try{return JSON.parse(m[1]);}catch(e){}}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1));}catch(e){}}return null;}
 
   function catHint(){
-    const cats=allCats().map(c=>c[0]).filter(c=>c!==NOCAT);
-    return `\nCategorías que ya uso: ${cats.length?cats.join(', '):'(ninguna aún)'}. En "category" usa una de ellas si encaja; si no, usa una de esta lista de categorías con sus subcategorías: ${Object.entries(TAXONOMY).map(([c,v])=>c+' ('+v.join(', ')+')').join('; ')}. Si nada encaja, crea una corta y genérica en plural. Nunca uses «Otros», «Varios» ni «General». En Munición, la subcategoría es solo el calibre (BBs 6 mm, Balines 4,5 mm); si son bio, trazadoras, su color o su peso van en specs (bbBio, bbTracer, bbGrams, bbCount) y en color. Los sets de LEGO van en "LEGO" (con su tema como subcategoría); el resto de juguetes, en "Juguetes". Las plantas vivas (plantones, plantel, macetas con planta) van en "Plantones"; las semillas en "Semillas"; los bonsáis y lo de bonsái en "Bonsái"; el resto de huerto y jardín (riego, herramientas, abonos, macetas vacías…) en "Huerto"; todo lo de golf en "Golf". Los videojuegos, consolas y sus accesorios van en "Videojuegos", con la plataforma como subcategoría (Nintendo Switch 2, Nintendo Switch, Xbox Series X|S, PlayStation 5…). Gadgets, frikadas, caprichos y regalos de broma van en "Chorradas". La ropa, el calzado y los complementos de moda van en Ropa, Calzado o Complementos (no en Equipamiento, salvo que sea táctico).\nEn "sub" pon la subcategoría de esa lista que mejor encaje ("" si ninguna).`;
+    const cats=[...new Set([...allCats().map(c=>c[0]).filter(c=>c!==NOCAT),...ownCats()])];
+    return `\nCategorías que ya uso: ${cats.length?cats.join(', '):'(ninguna aún)'}. En "category" usa una de ellas si encaja; si no, usa una de esta lista de categorías con sus subcategorías: ${Object.entries(TAXONOMY).map(([c,v])=>c+' ('+v.join(', ')+')').join('; ')}. Si ninguna encaja de verdad, no fuerces: propón una nueva, corta y genérica en plural (la app preguntará antes de crearla). Nunca uses «Otros», «Varios» ni «General». En Munición, la subcategoría es solo el calibre (BBs 6 mm, Balines 4,5 mm); si son bio, trazadoras, su color o su peso van en specs (bbBio, bbTracer, bbGrams, bbCount) y en color. Los sets de LEGO van en "LEGO" (con su tema como subcategoría); el resto de juguetes, en "Juguetes". Las plantas vivas (plantones, plantel, macetas con planta) van en "Plantones"; las semillas en "Semillas"; los bonsáis y lo de bonsái en "Bonsái"; el resto de huerto y jardín (riego, herramientas, abonos, macetas vacías…) en "Huerto"; todo lo de golf en "Golf". Los videojuegos, consolas y sus accesorios van en "Videojuegos", con la plataforma como subcategoría (Nintendo Switch 2, Nintendo Switch, Xbox Series X|S, PlayStation 5…). Gadgets, frikadas, caprichos y regalos de broma van en "Chorradas". La ropa, el calzado y los complementos de moda van en Ropa, Calzado o Complementos (no en Equipamiento, salvo que sea táctico).\nEn "sub" pon la subcategoría de esa lista que mejor encaje ("" si ninguna).`;
   }
   const PAGE_PROMPT=p=>`Este es el contenido de una página de una tienda online que el usuario tiene abierta en su navegador y ha decidido guardar (URL: ${p.u}; título: ${p.t}). Extrae los datos de compra. `+MULTI+
     `Fotos que hay en la página (elige para "images" solo las del producto, en buena resolución):\n${(p.i||[]).join('\n')}\n\nTEXTO DE LA PÁGINA:\n${p.x}\n\n`+FIELDS;
@@ -248,6 +248,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
           try{const w=fromClaude((await askClaude({url:d.url}))[0],d.url);mergeWeb(d,w);}catch(e){}
           setStatus('Guardando las fotos del producto…','busy');
         }
+        catFromRead(d);
         const webImgs=await grabImages(d.imageUrls);
         const part=parts[Math.min(Math.max(d.shot,0),parts.length-1)];
         const crop=part&&shots.length?await cropBox(part,d.box):null;
@@ -264,13 +265,14 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
       saved.forEach(it=>{if(!(it.images||[]).some(v=>isBlob(v)))photoLater(it);});
       if(single){const it=saved[0],c=calc(it),n=(it.images||[]).length;
         setStatus(`Guardado: ${fullName(it)} · ${eur(c.total)} · ${n} ${n===1?'foto':'fotos'}${it.incomplete?' (revisa: falta algún dato)':''}`);
-        afterShare(it);}
+        await afterShare(it);askCats([it]);}
       else setStatus(`Guardados ${saved.length} ${saved.length===1?'producto':'productos'}: `+saved.map(it=>`${fullName(it)} (${eur(calc(it).total)})`).join(' · '));
+      if(!single)askCats(saved);
       return saved;
     }catch(err){
       const g=hintGuess(hint);
       doc={id:uid(),product:'Sin leer · '+(g.name||new Date().toLocaleString('es-ES',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})),variant:'',store:hostOf(sharedUrl||''),url:safeUrl(sharedUrl||''),price:0,discount:0,discountType:'eur',code:'',shipping:0,freeFrom:0,description:'',notes:'No se pudo leer: '+(err.message||err)+(g.price>0?` · Precio que venía al compartir: ${eur(g.price)}`:''),images:shots,incomplete:true,status:'pending',createdAt:new Date().toISOString()};
-      await put('items',doc);items.push(doc);render();setStatus('Guardado sin datos: '+(err.message||err)+'. Puedes editarlo.','err');return [doc];
+      await put('items',doc);items.push(doc);render();setStatus('Guardado sin datos: '+(err.message||err)+'. Puedes editarlo.','err');askCats([doc]);return [doc];
     }
   }
 

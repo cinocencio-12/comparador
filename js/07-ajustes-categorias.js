@@ -16,16 +16,16 @@
 
   // ---------- categorías y subcategorías ----------
   const TAXONOMY={
-    'Ropa':['Blusas','Camisas','Camisetas','Tops','Jerséis y sudaderas','Faldas','Vestidos','Monos','Pantalones','Vaqueros','Shorts','Leggings','Abrigos','Chaquetas','Americanas','Chalecos','Ropa interior','Sujetadores','Calcetines y medias','Pijamas','Batas','Ropa de baño','Ropa deportiva'],
-    'Calzado':['Botines','Botas','Playeras','Zapatillas deportivas','Tacones','Bailarinas','Mocasines','Sandalias','Chanclas','Zapatillas de casa','Náuticos'],
-    'Complementos':['Bolsos','Mochilas','Carteras y monederos','Pañuelos','Bufandas','Fulares','Gorros y sombreros','Guantes','Cinturones','Gafas de sol','Relojes','Colgantes y collares','Pendientes','Pulseras','Anillos','Diademas','Accesorios de pelo','Paraguas'],
-    'Belleza':['Perfumes','Maquillaje','Cuidado facial','Cuidado corporal','Pelo','Uñas','Herramientas de belleza'],
-    'Juguetes':['Construcción','Figuras y muñecos','Coches, pistas y vehículos','Radiocontrol y drones','Robots y programación','Ciencia y experimentos','Juegos de mesa','Puzles','Cartas coleccionables','Peluches','Manualidades y dibujo','Disfraces','Aire libre (patinetes, bicis, pelotas)','Lanzadores de espuma','Instrumentos musicales','Libros y cómics infantiles'],
+    'Ropa':['Camisetas','Polos','Blusas','Camisas','Tops','Jerséis y sudaderas','Faldas','Vestidos','Monos','Pantalones','Vaqueros','Shorts','Leggings','Abrigos','Chaquetas','Americanas','Chalecos','Ropa interior','Sujetadores','Calcetines y medias','Pijamas','Batas','Ropa de baño','Ropa deportiva','Trajes','Ropa infantil','Ropa de trabajo','Uniformes'],
+    'Calzado':['Botines','Botas','Playeras','Zapatillas deportivas','Tacones','Bailarinas','Mocasines','Sandalias','Chanclas','Zapatillas de casa','Náuticos','Calzado infantil','Calzado de trabajo','Plantillas y cordones'],
+    'Complementos':['Bolsos','Mochilas','Carteras y monederos','Pañuelos','Bufandas','Fulares','Gorros y sombreros','Guantes','Cinturones','Gafas de sol','Relojes','Colgantes y collares','Pendientes','Pulseras','Anillos','Diademas','Accesorios de pelo','Paraguas','Corbatas y pajaritas','Bolsos de fiesta','Riñoneras','Llaveros y pines'],
+    'Belleza':['Perfumes','Maquillaje','Cuidado facial','Cuidado corporal','Pelo','Uñas','Afeitado y barba','Protección solar','Secadores y planchas','Herramientas de belleza'],
+    'Juguetes':['Construcción','Figuras y muñecos','Coches, pistas y vehículos','Radiocontrol y drones','Robots y programación','Ciencia y experimentos','Peluches','Primera infancia','Muñecas y accesorios','Cocinitas y oficios','Manualidades y dibujo','Disfraces','Aire libre (patinetes, bicis, pelotas)','Lanzadores de espuma','Instrumentos musicales','Libros y cómics infantiles'],
     'Pistolas':['Gas blowback','CO2','Muelle','Eléctricas'],'Revólveres':['CO2','Gas','Muelle'],'Rifles':['AEG','Francotirador','Gas (GBBR)','Escopetas','Subfusiles'],
     'Cargadores':['Pistola','Rifle','Hi-cap','Mid-cap','Low-cap'],'Munición':['BBs 6 mm','Balines 4,5 mm','Granadas y cartuchos'],'Gas y baterías':['Green gas','CO2','Baterías LiPo','Cargadores de batería'],
     'Piezas internas':['Gearbox','Hop-up','Cañones','Motores','Muelles','Engranajes','Pistón y cilindro'],'Piezas externas':['Guardamanos','Culatas','Empuñaduras','Silenciadores','Raíles'],
     'Ópticas':['Red dot','Visores','Linternas','Láser'],'Equipamiento':['Chalecos y portaplacas','Fundas y cartucheras','Protección ocular','Máscaras','Cascos','Ropa táctica','Botas tácticas','Mochilas tácticas'],
-    'Electrónica':['Móviles','Tablets','Ordenadores','Audio','Fotografía','Smart home','Accesorios'],'Hogar':['Cocina','Decoración','Muebles','Textil hogar','Limpieza','Organización'],
+    'Electrónica':['Cables y adaptadores','Pilas y cargadores','Baterías externas','Componentes y Arduino','Drones','GPS y localizadores','Relojes inteligentes','Accesorios'],'Hogar':['Cocina','Menaje y vajilla','Decoración','Muebles','Colchones y descanso','Ropa de cama','Baño y toallas','Textil hogar','Alfombras y cortinas','Limpieza','Organización'],
     'Plantones':['Hortícolas','Aromáticas','Frutales','Flores','De interior','De exterior','Bulbos'],
     'Semillas':['Hortícolas','Aromáticas','Flores','Frutales'],
     'Bonsái':['Prebonsái y plantones','Árboles formados','Herramientas de bonsái','Macetas y bandejas','Sustratos y abonos'],
@@ -33,7 +33,52 @@
     'Videojuegos':['Nintendo Switch 2','Nintendo Switch','Xbox Series X|S','Xbox One','PlayStation 5','PlayStation 4','PC','Consolas','Mandos y accesorios','Suscripciones y tarjetas regalo','Ediciones coleccionista','Retro'],
     'Chorradas':['Gadgets','Frikadas y coleccionables','Figuras','Tazas y camisetas','Decoración friki','Bromas y regalos tontos','Llaveros y pines'],
     'Golf':['Drivers','Maderas de calle','Híbridos','Hierros','Wedges','Putters','Juegos completos','Bolas','Bolsas','Carros','Guantes','Zapatos de golf','Ropa de golf','Gorras y viseras','Telémetros y GPS','Tees y accesorios','Fundas','Entrenamiento','Paraguas'],
-    'LEGO':['Batman y DC','Marvel','Spider-Man','Star Wars','Harry Potter','Technic','Icons y Creator Expert','Ideas','City','Creator 3 en 1','Speed Champions','Ninjago','Architecture','Botanicals','Minifiguras','Piezas sueltas','Expositores y vitrinas','Iluminación LED']};
+    'LEGO':['Batman y DC','Marvel','Spider-Man','Star Wars','Harry Potter','Technic','Icons y Creator Expert','Ideas','City','Creator 3 en 1','Speed Champions','Ninjago','Architecture','Botanicals','Minifiguras','Piezas sueltas','Expositores y vitrinas','Iluminación LED'],
+    // Lo típico de unos grandes almacenes (29 dic 2026, pedido por Carlos). Comida no.
+    'Bebés':['Ropa de bebé','Pañales e higiene','Carritos y paseo','Sillas de coche','Cunas y habitación','Biberones y lactancia','Tronas y comidas','Vigilabebés','Juguetes de bebé','Seguridad infantil','Premamá'],
+    'Juegos':['Juegos de mesa','Puzles','Cartas coleccionables','Rol y miniaturas','Ajedrez y clásicos','Magia','Billar, dardos y futbolín'],
+    'Libros y cómics':['Novela','Infantil y juvenil','Cómic y manga','Técnicos y estudio','Historia','Cocina','Idiomas','Libros electrónicos'],
+    'Música e instrumentos':['Guitarras y bajos','Teclados y pianos','Percusión','Viento','Accesorios de instrumentos','Vinilos y CD','Micrófonos y grabación'],
+    'Cine y series':['Blu-ray y DVD','Ediciones coleccionista','Merchandising','Pósteres'],
+    'Manualidades':['Pintura y dibujo','Costura y punto','Scrapbooking','Modelismo y maquetas','Cerámica y modelado','Kits creativos'],
+    'Fiestas y disfraces':['Disfraces','Globos y decoración','Cumpleaños','Halloween','Carnaval','Vajilla de fiesta'],
+    'Coleccionismo':['Figuras','Monedas y billetes','Sellos','Cromos y cartas','Maquetas y miniaturas','Antigüedades','Militaria'],
+    'Papelería y oficina':['Bolígrafos y plumas','Cuadernos y agendas','Material escolar','Mochilas escolares','Archivo y carpetas','Sillas y mesas de oficina','Impresión y tinta'],
+    'Móviles y tablets':['Móviles','Tablets','Fundas y protectores','Cargadores','Soportes','Recambios'],
+    'Informática':['Portátiles','Sobremesa','Monitores','Teclados y ratones','Componentes de PC','Almacenamiento','Redes y wifi','Impresoras','Software','Impresión 3D'],
+    'Imagen y sonido':['Televisores','Proyectores','Barras de sonido','Altavoces','Auriculares','Alta fidelidad','Reproductores y TV Box','Soportes de TV'],
+    'Fotografía':['Cámaras réflex y sin espejo','Cámaras compactas','Cámaras instantáneas','Cámaras de acción','Objetivos','Flashes e iluminación','Trípodes y estabilizadores','Filtros','Tarjetas de memoria','Bolsas y mochilas','Baterías y cargadores','Fondos y estudio','Álbumes y marcos'],
+    'Telescopios y prismáticos':['Telescopios','Oculares y filtros','Monturas y trípodes','Prismáticos','Monoculares','Visión nocturna y térmica','Microscopios','Estaciones meteorológicas'],
+    'Radio':['Walkies','Emisoras','Antenas','Baterías y cargadores de radio','Micrófonos y auriculares','Cables y programación','Receptores','Fundas y accesorios de radio'],
+    'Domótica':['Enchufes e interruptores','Bombillas inteligentes','Sensores','Termostatos','Altavoces inteligentes','Centralitas y pasarelas','Persianas y motores'],
+    'Seguridad del hogar':['Cámaras de vigilancia','Alarmas','Cerraduras','Videoporteros','Cajas fuertes','Detectores de humo y gas'],
+    'Electrodomésticos':['Lavado y secado','Frigoríficos y congeladores','Hornos y microondas','Lavavajillas','Aspiradores y robots','Cafeteras','Freidoras de aire','Robots de cocina','Plancha','Climatización','Pequeño electrodoméstico'],
+    'Iluminación':['Lámparas de techo','Lámparas de mesa y pie','Bombillas','Tiras LED','Exterior','Linternas de hogar'],
+    'Herramientas y bricolaje':['Herramientas eléctricas','Herramientas manuales','Medición','Tornillería y fijación','Pintura','Fontanería','Electricidad','Soldadura','Escaleras','Cajas y almacenaje','Protección laboral','Adhesivos y selladores'],
+    'Jardín y terraza':['Muebles de exterior','Barbacoas','Piscinas y spa','Cortacéspedes y maquinaria','Sombrillas y toldos','Iluminación solar','Casetas y arcones','Decoración de jardín'],
+    'Mascotas':['Perros','Gatos','Aves','Peces y acuarios','Roedores','Camas y transportines','Correas y arneses','Higiene','Juguetes para mascotas'],
+    'Navidad':['Árboles y belenes','Luces','Adornos','Calendarios de adviento','Cestas y regalos'],
+    'Salud y bienestar':['Tensiómetros y termómetros','Básculas','Masaje','Higiene dental','Ortopedia y sujeción','Botiquín','Gafas y lentillas','Descanso'],
+    'Maletas y viaje':['Maletas de cabina','Maletas grandes','Bolsas de viaje','Neceseres','Organizadores de maleta','Almohadas y accesorios de viaje'],
+    'Coche y moto':['Accesorios de coche','Recambios','Neumáticos','Limpieza de coche','Audio y GPS de coche','Aceites y líquidos','Cascos de moto','Ropa de moto','Accesorios de moto'],
+    'Movilidad':['Patinetes eléctricos','Bicis eléctricas','Recambios y accesorios','Candados'],
+    'Deportes':['Fútbol','Baloncesto','Tenis','Pádel','Artes marciales y boxeo','Patinaje','Nieve y esquí','Equitación','Tiro con arco','Otros deportes'],
+    'Fitness y running':['Zapatillas de running','Ropa técnica','Pesas y mancuernas','Máquinas','Yoga y pilates','Pulsómetros','Accesorios de entrenamiento'],
+    'Ciclismo':['Bicicletas','Cascos y gafas','Ropa de ciclismo','Componentes','Luces y ciclocomputadores','Herramientas y mantenimiento','Portabicis'],
+    'Natación y playa':['Bañadores y gafas','Snorkel y buceo','Surf y paddle surf','Hinchables','Sombrillas y sillas de playa','Kayak y náutica'],
+    'Montaña y camping':['Tiendas de campaña','Sacos y esterillas','Mochilas de montaña','Ropa de montaña','Botas de montaña','Cocina de camping','Frontales y linternas','Escalada','Navajas y multiherramienta','Neveras portátiles'],
+    'Pesca':['Cañas','Carretes','Señuelos y anzuelos','Sedales','Cajas y accesorios','Ropa de pesca'],
+    'Tarjetas regalo':['Tiendas','Experiencias','Suscripciones']};
+  // Departamentos: agrupan las categorías en la hoja «¿En qué categoría va?» y son la sección de las nuevas.
+  const DEPTS=[['👕','Moda y belleza',['Ropa','Calzado','Complementos','Belleza','Maletas y viaje']],['🧸','Niños y juegos',['Bebés','Juguetes','Juegos','LEGO','Videojuegos','Fiestas y disfraces']],
+    ['📷','Tecnología e imagen',['Fotografía','Telescopios y prismáticos','Móviles y tablets','Informática','Imagen y sonido','Electrónica','Radio','Domótica']],
+    ['🏠','Casa',['Hogar','Electrodomésticos','Iluminación','Herramientas y bricolaje','Seguridad del hogar','Mascotas','Salud y bienestar','Navidad']],
+    ['🌱','Huerto y jardín',['Huerto','Plantones','Semillas','Bonsái','Jardín y terraza']],['⚽','Deporte y aire libre',['Deportes','Golf','Fitness y running','Ciclismo','Natación y playa','Montaña y camping','Pesca']],
+    ['📚','Cultura y ocio',['Libros y cómics','Música e instrumentos','Cine y series','Manualidades','Coleccionismo','Papelería y oficina','Chorradas','Tarjetas regalo']],['🚗','Motor',['Coche y moto','Movilidad']],
+    ['🎯','Airsoft',['Pistolas','Revólveres','Rifles','Cargadores','Munición','Gas y baterías','Piezas internas','Piezas externas','Ópticas','Equipamiento']]];
+  const DEPT_OF=new Map(DEPTS.flatMap(([,n,l])=>l.map(c=>[c,n])));
+  // Las que ya existían conservan su sección de siempre (reglas de 32-secciones.js); solo las nuevas toman la de su departamento.
+  const SEC_KEEP=new Set(['Ropa','Calzado','Complementos','Belleza','Juguetes','LEGO','Videojuegos','Electrónica','Radio','Hogar','Huerto','Plantones','Semillas','Bonsái','Golf','Chorradas','Pistolas','Revólveres','Rifles','Cargadores','Munición','Gas y baterías','Piezas internas','Piezas externas','Ópticas','Equipamiento']);
   const ROPA_RE=/^(ropa|calzado|complementos|belleza)$/i;
   function subsFor(cat){const k=Object.keys(TAXONOMY).find(x=>norm(x)===norm(cat));return k?TAXONOMY[k]:[];}
   function subsUsed(cat){return [...new Set(items.filter(i=>catOf(i)===cat&&clean(i.sub)).map(i=>clean(i.sub)))];}

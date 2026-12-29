@@ -200,7 +200,7 @@
   function closeBulk(){$('#bkBg').hidden=$('#bkSheet').hidden=true;}
   [1,2].forEach(n=>$('#bkSpec'+n).addEventListener('change',()=>bkValField(n)));
   $('#selBulk').addEventListener('click',openBulk);$('#bkCancel').addEventListener('click',closeBulk);$('#bkBg').addEventListener('click',closeBulk);
-  async function bulkApply(ids,ch){let n=0;
+  async function bulkApply(ids,ch){let n=0;if(ch.category)ch.category=catEnsure(ch.category);
     for(const id of ids){const it=items.find(i=>i.id===id);if(!it)continue;
       if(ch.store)it.store=ch.store;if(ch.category)it.category=ch.category;if(ch.sub)it.sub=ch.sub;if(ch.brand)it.brand=ch.brand;if(ch.platform)it.platform=ch.platform;if(ch.prio!=null&&ch.prio!=='')it.prio=ch.prio;
       if(ch.tags)it.tags=[...new Set([...tagList(it),...splitList(ch.tags)])].join(', ');

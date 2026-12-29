@@ -1,7 +1,7 @@
   // Ficha de planta (Huerto). Campos = enciclopedia del Garden Planner (garden.12segundos.es).
   // «Pegar ficha del Garden Planner»: acepta el objeto tal cual se copia (con comentarios // y comillas simples).
   const GP_URL='https://garden.12segundos.es/';
-  const isPlantCat=c=>/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo/i.test(c||'')||(typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
+  const isPlantCat=c=>c!=='Jardín y terraza'&&/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo/i.test(c||'')||(c!=='Jardín y terraza'&&typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
   const GP_MAP={water:{low:'Poco',medium:'Medio',high:'Mucho'},sun:{direct:'Sol directo',full:'Sol directo',partial:'Semisombra',shade:'Sombra'},
     lifecycle:{annual:'Anual',biennial:'Bienal',perennial:'Vivaz (perenne)'},foliage:{evergreen:'Perenne',deciduous:'Caduco'},
     habit:{bushy:'Arbustivo',upright:'Erguido',trailing:'Rastrero',climbing:'Trepador'},diff:{easy:'Fácil',medium:'Media',hard:'Difícil'},

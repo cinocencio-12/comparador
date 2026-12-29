@@ -2023,6 +2023,50 @@ async def p_cestas_compartidas(a):
     await a.pg.evaluate("me=null;fs=null")
 
 
+async def p_categorias_propias(a):
+    """Al guardar algo sin categoría conocida se pregunta: generales, propias aparte y crear; sin preguntar si se reconoce."""
+    b = {"status": "pending", "images": [], "discount": 0, "discountType": "eur", "shipping": 3, "price": 10, "store": "Tienda Cat"}
+    await a.abrir(extra=[{**b, "id": "mc1", "product": "Señuelo flotante", "url": "https://cat.test/1", "category": "Inventos"}])
+    await a.pg.evaluate("""()=>{cfg.key='x';window.__lee={};askClaude=async o=>[{product:'Caña telescópica',store:'Tienda Cat',price:25,shipping:3,images:[],...window.__lee,url:o.url}];}""")
+    lee = lambda d, u: a.pg.evaluate("async([d,u])=>{window.__lee=d;await processShared([],u);await new Promise(r=>setTimeout(r,400));return [vis('mcSheet'),items[items.length-1].category,items[items.length-1].id]}", [d, u])
+    r = await lee({"product": "Pistola de prueba", "category": "pistolas"}, "https://cat.test/a")
+    comprobar(r[:2] == [False, 'Pistolas'], f'una reconocida no debe preguntar: {r}')
+    r = await lee({"category": "Cetrería <img src=x onerror=window.__x=1>"}, "https://cat.test/b")
+    comprobar(r[0] and r[1] == '', f'no pregunta con una desconocida: {r}'); cid = r[2]
+    comprobar((await a.pg.input_value('#mcName')).startswith('Cetrería'), 'no propone la idea leída')
+    await a.pg.fill('#mcName', 'Cetrería'); await a.foto('categoria-pregunta')
+    await a.pg.click('#mcNew button'); await a.pg.wait_for_timeout(400)
+    r = await a.pg.evaluate("id=>[vis('mcSheet'),items.find(i=>i.id===id).category,ownCats(),genCats().includes('Cetrería'),secOf('Cetrería'),secOf('Pistolas')]", cid)
+    comprobar(r[:5] == [False, 'Cetrería', ['Cetrería'], False, '⭐ Propias'] and r[5] != '⭐ Propias', f'la propia se mezcla con las generales: {r}')
+    # Otra tienda del mismo producto: se copia sin preguntar. General con subcategoría. Cola de dos.
+    r = await lee({"category": ""}, "https://cat2.test/c"); comprobar(r[:2] == [False, 'Cetrería'], f'no copia la del mismo producto: {r}')
+    await a.pg.evaluate("()=>{const b={status:'pending',images:[],price:5,store:'T',category:''};items.push({...b,id:'q1',product:'Cosa rara uno'},{...b,id:'q2',product:'Artilugio dos'});askCats(items.slice(-2));}")
+    await a.pg.wait_for_timeout(200); await a.pg.click('#mcBody [data-mccat="Hogar"]'); await a.pg.click('[data-mcsub="Cocina"]'); await a.pg.wait_for_timeout(500)
+    comprobar(await a.pg.evaluate("[items.find(i=>i.id==='q1').category,items.find(i=>i.id==='q1').sub,mcCur&&mcCur.id].join()") == 'Hogar,Cocina,q2', 'subcategoría o cola mal')
+    await a.pg.evaluate("navBack()"); await a.pg.wait_for_timeout(400)
+    comprobar(not await a.pg.evaluate("vis('mcSheet')"), 'atrás no cierra la hoja')
+    await a.pg.evaluate("openProd(key(groupName(items.find(i=>i.id==='q2'))))")
+    comprobar(await a.n('[data-askcat=q2]') == 1, 'la ficha no deja poner la categoría')
+    # Grandes almacenes: buscador por subcategoría, departamentos y sección de las nuevas sin mover las de siempre
+    await a.pg.evaluate("openCatAsk({id:'q2'})"); await a.pg.wait_for_timeout(200)
+    comprobar(await a.n('#mcGen h4') >= 8, 'faltan departamentos'); await a.foto('categoria-departamentos')
+    await a.pg.fill('#mcFind', 'telescopio'); await a.foto('categoria-buscar'); await a.pg.click('[data-mcboth="Telescopios y prismáticos|Telescopios"]'); await a.pg.wait_for_timeout(300)
+    r = await a.pg.evaluate("""()=>{const i=items.find(i=>i.id==='q2');const h=q=>{const d=document.createElement('div');d.innerHTML=mcGen(q);return d.textContent;};const rep=Object.entries(TAXONOMY).filter(([c,v])=>new Set(v).size!==v.length).map(x=>x[0]);
+      return {q:[i.category,i.sub],cam:h('camiseta').includes('Ropa › Camisetas'),wal:h('walkie').includes('Radio › Walkies'),beb:h('bebes').includes('Bebés'),sec:[secOf('Fotografía'),secOf('Golf'),secOf('LEGO'),secOf('Pistolas')],rep,sinDep:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c)),mal:[...DEPT_OF.keys()].filter(c=>!TAXONOMY[c])};}""")
+    comprobar(r['q'] == ['Telescopios y prismáticos', 'Telescopios'] and r['cam'] and r['wal'] and r['beb'], f'buscar en subcategorías mal: {r}')
+    comprobar(r['sec'] == ['Tecnología e imagen', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
+    await a.pg.evaluate("items.find(i=>i.id==='q2').category=''")
+    # Escrita en Editar = propia; renombrar y borrar; pasar una inventada a propias; nube privada
+    await a.pg.evaluate("openForm(items.find(i=>i.id==='q2'))"); await a.pg.fill('#fCategory', 'Camping'); await a.pg.evaluate("$('#form').requestSubmit()"); await a.pg.wait_for_timeout(500)
+    r = await a.pg.evaluate("""async()=>{const o1=ownCats().join();await mcRename('Camping','Acampada');const o2=[ownCats().join(),items.find(i=>i.id==='q2').category];mcPut('Inventos');const o3=secOf('Inventos');
+      const S={};fs={doc:p=>({get:async()=>({exists:!!S[p],data:()=>S[p]}),set:async v=>{S[p]={c:{...((S[p]||{}).c||{}),...v.c}}},onSnapshot:()=>()=>{}})};me={uid:'u1',email:'a@ejemplo.es'};await mcCloudSync();const antes=ownCats().join();mcForget();const vacio=ownCats().length;await mcCloudSync();const des=ownCats().join();fs=null;me=null;return {o1,o2,o3,rutas:Object.keys(S),antes,vacio,des};}""")
+    comprobar(r['o1'] == 'Camping,Cetrería' and r['o2'] == ['Acampada,Cetrería', 'Acampada'] and r['o3'] == '⭐ Propias', f'crear en Editar, renombrar o pasar a propia mal: {r}')
+    comprobar(r['rutas'] == ['users/u1/private/cats'] and r['vacio'] == 0 and r['antes'] == r['des'], f'nube de categorías mal: {r}')
+    comprobar(not await a.pg.evaluate("window.__x||0"), 'el nombre de una categoría ejecuta código')
+    await a.pg.evaluate("()=>{window.__noSec=false;closeProd();setNav('explore');}"); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('[data-sec="⭐ Propias"]') == 1, 'no sale la sección Propias'); await a.foto('categorias-secciones')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

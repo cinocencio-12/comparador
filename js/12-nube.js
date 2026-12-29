@@ -271,11 +271,11 @@
   async function onLogin(user){
     me=user;window.__cloud=cloudApi;drawAuth();
     const owner=ls.get('cloudOwner','');
-    if(owner&&owner!==me.uid){items=[];for(const i of await getAll('items'))await delLocal('items',i.id);shops={};shopsSaveLocal();csForget();}
+    if(owner&&owner!==me.uid){items=[];for(const i of await getAll('items'))await delLocal('items',i.id);shops={};shopsSaveLocal();csForget();mcForget();}
     else if(!owner){for(const it of items){if(!it.updatedAt)it.updatedAt=Date.now();cloudApi.put(it);}} // primera vez: sube lo que había en este dispositivo
     ls.set('cloudOwner',me.uid);
     if(typeof keyCloudSync==='function')keyCloudSync();
-    csCloudSync();
+    csCloudSync();mcCloudSync();
     try{const p=await fs.collection('profiles').doc(me.uid).get();profile=p.exists?{contacts:[],defShare:[],...p.data()}:{contacts:[],defShare:[]};
       if(!p.exists)await saveProfile();
       // Fichas de tiendas: se mezclan (gana lo más reciente) y se sube lo que solo estaba en este dispositivo.
@@ -288,7 +288,7 @@
   }
   async function onLogout(){
     unsubs.forEach(u=>{try{u();}catch(e){}});unsubs=[];for(const o of sharedOwners.values())o.unsub&&o.unsub();sharedOwners.clear();
-    me=null;window.__cloud=null;$('#tab-shared').hidden=true;shops={};shopsSaveLocal();csForget();
+    me=null;window.__cloud=null;$('#tab-shared').hidden=true;shops={};shopsSaveLocal();csForget();mcForget();
     // Al salir se borra la copia de este dispositivo (sigue en la nube).
     for(const i of await getAll('items'))await delLocal('items',i.id);items=[];ls.set('cloudOwner','');
     try{indexedDB.deleteDatabase('comparador-img');}catch(e){}
