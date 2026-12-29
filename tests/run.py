@@ -1921,6 +1921,60 @@ async def p_envios_promos(a):
     comprobar(not await a.pg.evaluate("window.__x||0"), 'una promo ejecuta código')
 
 
+async def p_cestas(a):
+    """Cestas por meses (2 por mes) y sueltas: portes una vez por tienda, mover, comprado, nube privada y copia."""
+    img = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='white'/%3E%3Ccircle cx='100' cy='100' r='60' fill='%23COL'/%3E%3C/svg%3E"
+    b = {"status": "pending", "discount": 0, "discountType": "eur", "category": "Accesorios", "country": "ES", "freeFrom": 0}
+    its = [{**b, "id": "ce1", "product": "Linterna", "store": "Tienda Uno", "url": "https://uno.test/1", "price": 20, "shipping": 5, "images": [img.replace('COL', 'f59e0b')]},
+        {**b, "id": "ce2", "product": "Correa táctica", "store": "Tienda Uno", "url": "https://uno.test/2", "price": 10, "shipping": 5, "images": [img.replace('COL', '10b981')]},
+        {**b, "id": "ce3", "product": "Guantes", "store": "Tienda Dos", "url": "https://dos.test/3", "price": 30, "shipping": 4, "freeFrom": 50, "images": [img.replace('COL', '6366f1')]},
+        {**b, "id": "ce4", "product": "Linterna", "store": "Tienda Dos", "url": "https://dos.test/4", "price": 22, "shipping": 4, "images": []}]
+    await a.abrir(extra=its)
+    comprobar(await a.n('.hmod .cs-card.add') >= 1, 'Inicio no enseña Mis cestas')
+    r = await a.pg.evaluate("""()=>{const m=csNow();const x=csCreate(m,'Airsoft <img src=x onerror=window.__x=1>'),y=csCreate(m,''),z=csCreate(m,'');const f=[1,2,3].map(()=>csCreate('',''));
+      csAddTo(x,csBestIds(['ce1','ce4','ce2','ce3']));csPut(x);window.cx=x.id;window.cy=y.id;const c=csCalc(x);
+      return {z:typeof z,f:f.every(o=>o.id)&&new Set(f.map(o=>o.name)).size,n:c.n,tot:c.total,ship:c.ship,dif:x.name!==y.name};}""")
+    comprobar(r['z'] == 'string' and r['f'] == 3, f'el máximo es 2 por mes y las sueltas no tienen ese límite: {r}')
+    comprobar(r['n'] == 3 and abs(r['ship'] - 9) < 0.01 and abs(r['tot'] - 69) < 0.01, f'portes una vez por tienda mal: {r}')
+    await a.pg.evaluate("setNav('lists')"); await a.pg.click('[data-list=baskets]'); await a.pg.wait_for_timeout(300)
+    await a.foto('cestas', True)
+    comprobar(await a.n('.cs-card[data-csopen]') == 5, 'no salen las cestas')
+    await a.pg.locator('.cs-card[data-csopen]').first.click(); await a.pg.wait_for_timeout(300)
+    await a.foto('cesta-abierta', True)
+    # Cantidad y envío gratis al llegar al mínimo (30 × 2 ≥ 50)
+    await a.pg.locator('.cs-it', has_text='Guantes').locator('[data-csq="1"]').click()
+    r = await a.pg.evaluate("(()=>{const c=csCalc(csGet(cx));return [c.total,c.ship]})()")
+    comprobar(abs(r[0] - 95) < 0.01 and r[1] == 5, f'cantidad o envío gratis mal: {r}')
+    # Cambiar de tienda la linterna
+    await a.pg.select_option('[data-csswap="ce1"]', 'ce4')
+    comprobar(await a.pg.evaluate("csGet(cx).lines.some(l=>l.i==='ce4')&&!csGet(cx).lines.some(l=>l.i==='ce1')"), 'no cambia de tienda')
+    # Mover conserva la cantidad
+    await a.pg.locator('.cs-it', has_text='Guantes').locator('[data-csto]').click(); await a.pg.wait_for_timeout(150); await a.foto('cesta-mover')
+    await a.pg.evaluate("document.querySelector(`[data-cspick='${cy}']`).click()")
+    r = await a.pg.evaluate("[csGet(cy).lines,csGet(cx).lines.length,vis('csSheet')]")
+    comprobar(r == [[{'i': 'ce3', 'q': 2}], 2, False], f'mover mal: {r}')
+    # Comprado sale del total; borrar no toca los artículos; atrás vuelve a la lista de cestas
+    r = await a.pg.evaluate("""()=>{const g=i=>items.find(x=>x.id===i);g('ce2').status='bought';render();const c=csCalc(csGet(cx));const out=[c.done.length,c.total,document.querySelectorAll('.cs-it.done').length];navBack();out.push(csCur,listHome);return out;}""")
+    comprobar(r[0] == 1 and abs(r[1] - 26) < 0.01 and r[2] == 1 and r[3] is None and r[4] is False, f'comprado o atrás mal: {r}')
+    # Ficha: botón y hoja
+    await a.pg.evaluate("openProd(key('Linterna'))"); await a.pg.wait_for_timeout(200)
+    comprobar('En 1 cesta' in await a.pg.inner_text('[data-csadd]'), 'la ficha no dice que está en una cesta')
+    await a.pg.click('[data-csadd]'); await a.pg.select_option('#csNMon', ''); await a.pg.fill('#csNName', 'Regalos'); await a.pg.click('[data-cscreate]')
+    comprobar(await a.pg.evaluate("csList().some(b=>b.name==='Regalos'&&b.lines.length===1)"), 'no crea la cesta desde la ficha')
+    # Nube (simulada): solo en la parte privada, gana lo más reciente y el borrado viaja
+    r = await a.pg.evaluate("""async()=>{const S={};const d=p=>({get:async()=>({exists:!!S[p],data:()=>S[p]}),set:async v=>{S[p]={b:{...((S[p]||{}).b||{}),...v.b}}},onSnapshot:()=>()=>{}});
+      const f0=fs,m0=me;fs={doc:d};me={uid:'u1',email:'a@ejemplo.es'};const n=csList().length;await csCloudSync();const rutas=Object.keys(S);
+      const viejo=JSON.parse(JSON.stringify(csGet(cy)));csPut({id:cy,del:true,at:viejo.at});await new Promise(r=>setTimeout(r,20));csMerge({[cy]:viejo});
+      const out={rutas,n,subidas:Object.keys(S[rutas[0]].b).length,borrada:!csGet(cy),nube:S[rutas[0]].b[cy].del,art:!!items.find(i=>i.id==='ce3')};csForget();out.vacio=csList().length;await csCloudSync();out.vuelve=csList().length;fs=f0;me=m0;return out;}""")
+    comprobar(r['rutas'] == ['users/u1/private/baskets'] and r['subidas'] == r['n'] and r['borrada'] and r['nube'] and r['art'], f'nube de cestas mal: {r}')
+    comprobar(r['vacio'] == 0 and r['vuelve'] == r['n'] - 1, f'no se recuperan de la nube: {r}')
+    await a.pg.reload(); await a.pg.wait_for_timeout(1200)
+    comprobar(await a.pg.evaluate("csList().length") == r['n'] - 1, 'no se guardan al recargar')
+    comprobar(not await a.pg.evaluate("window.__x||0"), 'el nombre de una cesta ejecuta código')
+    await a.pg.evaluate("setPref('theme','light');setNav('home')"); await a.pg.wait_for_timeout(300)
+    await a.pg.locator('.cs-row').scroll_into_view_if_needed(); await a.foto('cestas-inicio-claro')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

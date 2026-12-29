@@ -149,7 +149,7 @@
     if(act==='bought'){openBuy(it);return;}
     await put('items',it);render();
   });
-  ['compare','shops','trends','buy','done','gear','discarded','gifts','dreams','shared'].forEach(t=>$('#tab-'+t).addEventListener('click',()=>{tab=t;render();}));
+  ['compare','shops','trends','buy','done','gear','discarded','gifts','baskets','dreams','shared'].forEach(t=>$('#tab-'+t).addEventListener('click',()=>{tab=t;if(t==='baskets'){csCur=null;csEdit=false;}render();}));
 
   // ---------- visor de fotos ----------
   let lbIt=null,lbI=0;
@@ -179,7 +179,7 @@
   $('#exportBtn').addEventListener('click',async()=>{
     setStatus('Preparando la copia…','busy');
     const out=[];for(const it of items){const imgs=[];for(const b of (it.images||[]).filter(v=>typeof v==='string'||isBlob(v)))imgs.push(typeof b==='string'?{url:b}:{type:b.type,data:await toB64(b)});out.push({...it,images:imgs});}
-    const json=JSON.stringify({v:2,at:new Date().toISOString(),items:out});
+    const json=JSON.stringify({v:2,at:new Date().toISOString(),items:out,baskets});
     // Comprobación: se vuelve a leer la copia y se cuentan productos y fotos antes de entregarla.
     let chk;try{chk=JSON.parse(json);}catch(e){setStatus('La copia ha salido corrupta. No se ha guardado.','err');return;}
     const nI=(chk.items||[]).length,nF=(chk.items||[]).reduce((a,i)=>a+(i.images||[]).filter(x=>x.data||x.url).length,0),expF=items.reduce((a,i)=>a+(i.images||[]).filter(v=>typeof v==='string'||isBlob(v)).length,0);
@@ -195,7 +195,7 @@
     try{const j=JSON.parse(await f.text());const nIn=(j.items||[]).length;const nNew=(j.items||[]).filter(x=>!items.some(i=>i.id===x.id)).length;
       if(!confirm(`La copia tiene ${nIn} productos (${nNew} que no tienes ahora). Se añaden y se actualizan; no se borra nada de lo que ya tienes. ¿Restaurar?`))return;
       for(const it of j.items||[]){it.images=(it.images||[]).map(im=>{if(im.url)return im.url;const bin=atob(im.data);const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:im.type||'image/jpeg'});});await put('items',it);}
-      items=await getAll('items');render();setStatus('Copia restaurada.');}catch(err){setStatus('No se pudo restaurar: '+err.message,'err');}
+      items=await getAll('items');if(csMerge(j.baskets))csCloudSync();render();setStatus('Copia restaurada.');}catch(err){setStatus('No se pudo restaurar: '+err.message,'err');}
   });
 
   // ---------- campos de etiquetas (Aplica a / Etiquetas) ----------

@@ -1,0 +1,52 @@
+/* Comparador · 05-cestas.css — Cestas de la compra (js/40-cestas.js) */
+.cs-hero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px;color:#fff;background:linear-gradient(120deg,#5b21b6,#7c3aed 45%,#db2777);box-shadow:0 14px 34px -14px rgba(124,58,237,.7)}
+.cs-hero::after{content:"";position:absolute;right:-40px;top:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.13)}
+.cs-hero h2{margin:0;font:850 1.6rem var(--f-display);color:#fff}
+.cs-hero p{margin:4px 0 14px;opacity:.92;font-size:.92rem;max-width:32ch}
+.cs-hero .cs-nums{display:flex;gap:22px;margin-bottom:14px}.cs-hero .cs-nums b{display:block;font:800 1.25rem var(--f-display)}.cs-hero .cs-nums small{opacity:.88;font-size:.76rem}
+.cs-new{border:0;border-radius:999px;padding:12px 20px;font:750 .98rem var(--f-body);cursor:pointer;color:#241400;background:linear-gradient(90deg,#ff7a1a,#ffb020);position:relative;z-index:1}
+.cs-month{display:flex;align-items:baseline;gap:10px;margin:22px 4px 10px}.cs-month h3{margin:0;font:800 1.15rem var(--f-display)}.cs-month span{color:var(--muted);font-size:.8rem}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:760px){.cs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cs-card{display:flex;flex-direction:column;text-align:left;border:0;padding:0;overflow:hidden;border-radius:22px;background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 10px 24px -16px rgba(0,0,0,.55);cursor:pointer;font:inherit;min-width:0;transition:transform .15s}
+.cs-card:active{transform:scale(.975)}
+.cs-cov{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:118px;padding:8px;box-sizing:border-box;background:linear-gradient(135deg,hsl(var(--cs) 72% 48%),hsl(calc(var(--cs) + 48) 78% 56%))}
+.cs-cov.n1{grid-template-columns:1fr}.cs-cov img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff;border-radius:12px}
+.cs-cov.n3 img:first-child{grid-row:span 2}.cs-cov.n3,.cs-cov.n4{grid-template-rows:1fr 1fr}
+.cs-cov .em{grid-column:1/-1;grid-row:1/-1;align-self:center;justify-self:center;font-size:2.7rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.cs-cov img,.cs-cov .em{min-width:0}
+.cs-tx{padding:10px 12px 12px;min-width:0}.cs-tx b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-tx small{display:block;color:var(--muted);font-size:.78rem;margin-top:1px}.cs-tx .cs-tot{font:800 1.2rem var(--f-display);margin-top:6px}
+.cs-bar{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.cs-bar i{display:block;height:100%;background:#34d399;border-radius:9px}
+.cs-card.add{align-items:center;justify-content:center;min-height:96px;background:transparent;box-shadow:none;border:2px dashed var(--line);color:var(--muted);font-weight:700;gap:6px}
+.cs-card.add span{font-size:1.9rem;line-height:1}
+.cs-row{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.cs-row::-webkit-scrollbar{display:none}
+.cs-row .cs-card{flex:0 0 168px;scroll-snap-align:start}
+.cs-top{border-radius:26px;padding:18px;color:#fff;background:linear-gradient(135deg,hsl(var(--cs) 66% 36%),hsl(calc(var(--cs) + 48) 68% 42%))}
+.cs-top .cs-back{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:8px 14px;font:700 .88rem var(--f-body);cursor:pointer}
+.cs-top h2{margin:14px 0 0;color:#fff;font:850 1.55rem var(--f-display);overflow-wrap:anywhere}.cs-top .mt{opacity:.92;font-size:.9rem}
+.cs-top .big{display:block;font:850 2.4rem var(--f-display);margin-top:10px;line-height:1.05}.cs-top .br{font-size:.86rem;opacity:.94;margin-top:4px}
+.cs-top .cs-bar{background:rgba(255,255,255,.28);margin-top:14px}
+.cs-shop{margin-top:14px;border-radius:22px;background:var(--surface);box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.cs-shop>header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 14px 6px}.cs-shop>header h3{margin:0;font:800 1.05rem var(--f-display);min-width:0;overflow-wrap:anywhere}.cs-shop>header b{font:800 1.1rem var(--f-display);flex:none}
+.cs-shop .cost{padding:0 14px 8px;color:var(--muted);font-size:.82rem}
+.cs-it{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+.cs-it .ph{width:60px;height:60px;border-radius:14px;background:#fff;object-fit:contain}.cs-it span.ph{display:flex;align-items:center;justify-content:center;background:var(--line);font-size:1.5rem}
+.cs-it .nm{font-weight:650;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.cs-it .pr{font:800 1.05rem var(--f-display);text-align:right}
+.cs-it .ct{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.cs-it.done .nm,.cs-it.done .ph{opacity:.55}.cs-it.done .nm{text-decoration:line-through}
+.cs-it select{max-width:100%;min-width:0;flex:1 1 150px}
+.cs-q{display:inline-flex;align-items:center;border-radius:999px;box-shadow:0 0 0 1px var(--line)}.cs-q button{width:36px;height:36px;border:0;background:none;color:var(--fg);font-size:1.2rem;cursor:pointer}.cs-q b{min-width:22px;text-align:center}
+.cs-pick{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:10px 12px;margin-top:8px;background:var(--bg);color:var(--fg);font:inherit;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.cs-pick.on{box-shadow:0 0 0 2px hsl(var(--cs) 72% 58%)}
+.cs-pick .dot{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;background:linear-gradient(135deg,hsl(var(--cs) 72% 48%),hsl(calc(var(--cs) + 48) 78% 56%))}
+.cs-pick .tx{flex:1;min-width:0}.cs-pick .tx small{display:block;color:var(--muted);font-size:.8rem}.cs-pick .ok{font-weight:800}
+.cs-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cs-form label{font-size:.82rem;color:var(--muted);min-width:0}.cs-form input,.cs-form select{width:100%;box-sizing:border-box;margin-top:4px}
+.cs-it{position:relative;padding-right:44px}
+.cs-x{position:absolute;top:8px;right:4px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:1rem;cursor:pointer}
+.cs-form input,.cs-form select,.cs-it select{font:500 1rem var(--f-body);padding:11px 12px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.cs-it select{font-size:.88rem;padding:9px 10px}
+.cs-form input:focus,.cs-form select:focus,.cs-it select:focus{outline:2px solid var(--accent)}
+body.nav-cestas #quick,body.nav-cestas #filters,body.nav-cestas #activeFlt,body.nav-cestas .homesearch{display:none!important}
+.cs-it .ct{margin-right:-36px;gap:6px}.cs-q button{width:32px}

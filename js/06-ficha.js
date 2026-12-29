@@ -42,7 +42,7 @@
     const unreadR=offers.filter(o=>(o.status||'pending')==='pending'&&canReread(o)&&isUnread(o)).length;
     // Lo comprado también se puede comprobar (para ver si ha bajado desde que lo pagaste).
     const chk=chkList(all).length;
-    const acts=goBig+`<div class="pacts">${unreadR?`<button class="btn small primary" type="button" id="pfReread">Volver a leer${unreadR>1?' ('+unreadR+')':''}</button>`:''}${unreadR||!chk||!pend.length?`<button class="btn small" type="button" data-act="manual" data-id="${(offers.find(o=>(o.status||'pending')==='pending'&&isUnread(o))||lt).id}">Anotar precio</button>`:''}${chk?`<button class="btn small primary" type="button" id="pfCheck" data-mode="price">Comprobar precio${chk>1?' ('+chk+')':''}</button><button class="btn small primary" type="button" id="pfStockChk" data-mode="stock">Comprobar stock${chk>1?' ('+chk+')':''}</button>`:''}<button class="btn small" type="button" data-act="share" data-id="${lt.id}">Compartir</button><button class="btn small" type="button" data-act="edit" data-id="${lt.id}">Editar</button><button class="btn small" type="button" data-link="${lt.id}">Vincular</button>${typeof ksBtn==='function'?ksBtn(groupName(lt),key(groupName(lt))):''}${typeof vincAccBtn==='function'?vincAccBtn(lt):''}<button class="btn small" type="button" data-act="dup" data-id="${lt.id}">+ Otra tienda</button>${typeof dreamBtn==='function'?dreamBtn(all):''}</div>`;
+    const acts=goBig+`<div class="pacts">${unreadR?`<button class="btn small primary" type="button" id="pfReread">Volver a leer${unreadR>1?' ('+unreadR+')':''}</button>`:''}${unreadR||!chk||!pend.length?`<button class="btn small" type="button" data-act="manual" data-id="${(offers.find(o=>(o.status||'pending')==='pending'&&isUnread(o))||lt).id}">Anotar precio</button>`:''}${chk?`<button class="btn small primary" type="button" id="pfCheck" data-mode="price">Comprobar precio${chk>1?' ('+chk+')':''}</button><button class="btn small primary" type="button" id="pfStockChk" data-mode="stock">Comprobar stock${chk>1?' ('+chk+')':''}</button>`:''}<button class="btn small" type="button" data-act="share" data-id="${lt.id}">Compartir</button><button class="btn small" type="button" data-act="edit" data-id="${lt.id}">Editar</button><button class="btn small" type="button" data-link="${lt.id}">Vincular</button>${typeof ksBtn==='function'?ksBtn(groupName(lt),key(groupName(lt))):''}${typeof vincAccBtn==='function'?vincAccBtn(lt):''}<button class="btn small" type="button" data-act="dup" data-id="${lt.id}">+ Otra tienda</button>${typeof dreamBtn==='function'?dreamBtn(all):''}${typeof csBtn==='function'?csBtn(all):''}</div>`;
     // Comparación
     const single=valid.length<2;
     const cmp=`<div class="ptab" data-pt="cmp" ${pTab==='cmp'?'':'hidden'}><p class="ptsub">${offers.length} ${offers.length===1?'oferta':'ofertas'} · precio, portes, importación y total</p><div class="in">${offers.map(o=>{const c=calc(o);const [l,lc]=costLbl(o);const isBest=!single&&o===lt;
@@ -98,19 +98,20 @@
     $('#sTotal').textContent=eur(pend.reduce((s,g)=>{const v=g.offers.filter(canBuy);return s+(v.length?Math.min(...v.map(o=>calc(o).total)):0);},0));
     renderFilters();
     $('#groupList').innerHTML=[...new Set(items.map(groupName))].map(p=>`<option value="${esc(p)}">`).join('');
-    ['compare','shops','trends','buy','done','gear','discarded','gifts','dreams','shared'].forEach(t=>$('#tab-'+t).setAttribute('aria-selected',t===tab));
+    ['compare','shops','trends','buy','done','gear','discarded','gifts','baskets','dreams','shared'].forEach(t=>$('#tab-'+t).setAttribute('aria-selected',t===tab));
     document.body.classList.toggle('nav-home',navTab==='home');
     {const q=$('#qn-rev'),rc=revCount();if(q)q.textContent=rc;const nb=$('#navRevN');const nn=revNew();if(nb){nb.hidden=!nn;nb.textContent=huevo(nn);nb.title=`${nn} nuevas desde tu última visita · ${rc} en total`;}}
     document.querySelectorAll('#bnav [data-nav]').forEach(b=>{if(b.dataset.nav===navTab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    if(navTab!=='home'){const vis=NAVTABS[navTab]||NAVTABS.explore;['compare','shops','trends','buy','done','gear','discarded','gifts','dreams','shared'].forEach(t=>{const b=$('#tab-'+t);b.hidden=!vis.includes(t)||(t==='shared'&&!owners().length);});}
+    if(navTab!=='home'){const vis=NAVTABS[navTab]||NAVTABS.explore;['compare','shops','trends','buy','done','gear','discarded','gifts','baskets','dreams','shared'].forEach(t=>{const b=$('#tab-'+t);b.hidden=!vis.includes(t)||(t==='shared'&&!owners().length);});}
     const v=$('#view');
     drawSelBar();
     document.body.classList.toggle('nav-prod',!!prodKey||revOpen||(navTab==='lists'&&listHome&&space==='mine'));
+    document.body.classList.toggle('nav-cestas',navTab==='lists'&&!listHome&&tab==='baskets'&&!prodKey&&!revOpen);
     if(prodKey){v.innerHTML=renderProd();return;}
     if(revOpen){v.innerHTML=renderReview();return;}
     if(navTab==='lists'&&listHome&&space==='mine'){v.innerHTML=renderListsHome();return;}
     if(navTab==='home'){let nm='';try{nm=me&&(me.displayName||me.email)||'';}catch(e){}nm=clean(nm).split(/\s|@/)[0];$('#hello h2').textContent=nm?`Hola, ${nm}`:'Hola';v.innerHTML=renderHome();return;}
-    v.innerHTML=(cmpOpen&&sel.size>1?`<div class="actions" style="margin-bottom:8px"><b>Comparando ${sel.size}</b><button class="btn small" type="button" id="cmpClose">Cerrar comparación</button></div>${compareTable()}<div style="height:14px"></div>`:'')+(tab==='compare'?renderCompare(pend):tab==='shops'?renderShops():tab==='trends'?renderTrends():tab==='buy'?renderBuy(pend):tab==='done'?renderDone():tab==='gear'?renderGear():tab==='gifts'?renderGifts():tab==='dreams'?renderDreams():tab==='shared'?renderShared():renderDiscarded());
+    v.innerHTML=(cmpOpen&&sel.size>1?`<div class="actions" style="margin-bottom:8px"><b>Comparando ${sel.size}</b><button class="btn small" type="button" id="cmpClose">Cerrar comparación</button></div>${compareTable()}<div style="height:14px"></div>`:'')+(tab==='compare'?renderCompare(pend):tab==='shops'?renderShops():tab==='trends'?renderTrends():tab==='buy'?renderBuy(pend):tab==='done'?renderDone():tab==='gear'?renderGear():tab==='gifts'?renderGifts():tab==='dreams'?renderDreams():tab==='baskets'?renderBaskets():tab==='shared'?renderShared():renderDiscarded());
     const cc=$('#cmpClose');if(cc)cc.onclick=()=>{cmpOpen=false;render();};
   }
   const thumb=it=>(it.images||[]).length?imgTag(it.images[0],`class="pic" data-lb="${it.id}" data-i="0"`):'';
