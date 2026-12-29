@@ -2052,8 +2052,8 @@ async def p_categorias_propias(a):
     comprobar(await a.n('#mcGen h4') >= 8, 'faltan departamentos'); await a.foto('categoria-departamentos')
     await a.pg.fill('#mcFind', 'telescopio'); await a.foto('categoria-buscar'); await a.pg.click('[data-mcboth="Telescopios y prismáticos|Telescopios"]'); await a.pg.wait_for_timeout(300)
     r = await a.pg.evaluate("""()=>{const i=items.find(i=>i.id==='q2');const h=q=>{const d=document.createElement('div');d.innerHTML=mcGen(q);return d.textContent;};const rep=Object.entries(TAXONOMY).filter(([c,v])=>new Set(v).size!==v.length).map(x=>x[0]);
-      return {q:[i.category,i.sub],cam:h('camiseta').includes('Ropa › Camisetas'),wal:h('walkie').includes('Radio › Walkies'),beb:h('bebes').includes('Bebés'),sec:[secOf('Fotografía'),secOf('Golf'),secOf('LEGO'),secOf('Pistolas')],rep,sinDep:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c)),mal:[...DEPT_OF.keys()].filter(c=>!TAXONOMY[c])};}""")
-    comprobar(r['q'] == ['Telescopios y prismáticos', 'Telescopios'] and r['cam'] and r['wal'] and r['beb'], f'buscar en subcategorías mal: {r}')
+      return {q:[i.category,i.sub],cam:h('camiseta').includes('Ropa › Camisetas'),wal:h('walkie').includes('Radio › Walkies'),beb:h('bebes').includes('Bebés'),afi:['numismática','aeromodelismo','filatelia','monedas','astronomía','radioafición','minerales','supervivencia'].filter(q=>/Ninguna/.test(h(q))),sec:[secOf('Fotografía'),secOf('Golf'),secOf('LEGO'),secOf('Pistolas')],rep,sinDep:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c)),mal:[...DEPT_OF.keys()].filter(c=>!TAXONOMY[c])};}""")
+    comprobar(r['q'] == ['Telescopios y prismáticos', 'Telescopios'] and r['cam'] and r['wal'] and r['beb'] and not r['afi'], f'buscar en subcategorías mal: {r}')
     comprobar(r['sec'] == ['Tecnología e imagen', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
     await a.pg.evaluate("items.find(i=>i.id==='q2').category=''")
     # Escrita en Editar = propia; renombrar y borrar; pasar una inventada a propias; nube privada

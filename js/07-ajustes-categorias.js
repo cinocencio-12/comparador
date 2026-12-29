@@ -40,15 +40,16 @@
     'Libros y cómics':['Novela','Infantil y juvenil','Cómic y manga','Técnicos y estudio','Historia','Cocina','Idiomas','Libros electrónicos'],
     'Música e instrumentos':['Guitarras y bajos','Teclados y pianos','Percusión','Viento','Accesorios de instrumentos','Vinilos y CD','Micrófonos y grabación'],
     'Cine y series':['Blu-ray y DVD','Ediciones coleccionista','Merchandising','Pósteres'],
-    'Manualidades':['Pintura y dibujo','Costura y punto','Scrapbooking','Modelismo y maquetas','Cerámica y modelado','Kits creativos'],
+    'Manualidades':['Pintura y dibujo','Costura y punto','Scrapbooking','Bisutería y abalorios','Marroquinería','Cerámica y modelado','Kits creativos'],
     'Fiestas y disfraces':['Disfraces','Globos y decoración','Cumpleaños','Halloween','Carnaval','Vajilla de fiesta'],
-    'Coleccionismo':['Figuras','Monedas y billetes','Sellos','Cromos y cartas','Maquetas y miniaturas','Antigüedades','Militaria'],
+    'Coleccionismo':['Numismática (monedas y billetes)','Filatelia (sellos)','Medallas y pins','Figuras','Cromos y cartas','Miniaturas','Antigüedades','Militaria','Minerales y fósiles','Relojes de colección','Plumas y mecheros','Detectores de metales','Álbumes, cápsulas y vitrinas'],
+    'Modelismo y radiocontrol':['Aeromodelismo','Helicópteros RC','Drones y FPV','Coches RC','Barcos RC','Trenes y maquetas ferroviarias','Maquetas para montar','Emisoras y receptores RC','Motores, variadores y servos','Baterías y cargadores RC','Pinturas y herramientas de modelismo'],
     'Papelería y oficina':['Bolígrafos y plumas','Cuadernos y agendas','Material escolar','Mochilas escolares','Archivo y carpetas','Sillas y mesas de oficina','Impresión y tinta'],
     'Móviles y tablets':['Móviles','Tablets','Fundas y protectores','Cargadores','Soportes','Recambios'],
     'Informática':['Portátiles','Sobremesa','Monitores','Teclados y ratones','Componentes de PC','Almacenamiento','Redes y wifi','Impresoras','Software','Impresión 3D'],
     'Imagen y sonido':['Televisores','Proyectores','Barras de sonido','Altavoces','Auriculares','Alta fidelidad','Reproductores y TV Box','Soportes de TV'],
     'Fotografía':['Cámaras réflex y sin espejo','Cámaras compactas','Cámaras instantáneas','Cámaras de acción','Objetivos','Flashes e iluminación','Trípodes y estabilizadores','Filtros','Tarjetas de memoria','Bolsas y mochilas','Baterías y cargadores','Fondos y estudio','Álbumes y marcos'],
-    'Telescopios y prismáticos':['Telescopios','Oculares y filtros','Monturas y trípodes','Prismáticos','Monoculares','Visión nocturna y térmica','Microscopios','Estaciones meteorológicas'],
+    'Telescopios y prismáticos':['Telescopios','Oculares y filtros','Monturas y trípodes','Cámaras astronómicas','Prismáticos','Monoculares','Visión nocturna y térmica','Microscopios','Estaciones meteorológicas'],
     'Radio':['Walkies','Emisoras','Antenas','Baterías y cargadores de radio','Micrófonos y auriculares','Cables y programación','Receptores','Fundas y accesorios de radio'],
     'Domótica':['Enchufes e interruptores','Bombillas inteligentes','Sensores','Termostatos','Altavoces inteligentes','Centralitas y pasarelas','Persianas y motores'],
     'Seguridad del hogar':['Cámaras de vigilancia','Alarmas','Cerraduras','Videoporteros','Cajas fuertes','Detectores de humo y gas'],
@@ -66,7 +67,7 @@
     'Fitness y running':['Zapatillas de running','Ropa técnica','Pesas y mancuernas','Máquinas','Yoga y pilates','Pulsómetros','Accesorios de entrenamiento'],
     'Ciclismo':['Bicicletas','Cascos y gafas','Ropa de ciclismo','Componentes','Luces y ciclocomputadores','Herramientas y mantenimiento','Portabicis'],
     'Natación y playa':['Bañadores y gafas','Snorkel y buceo','Surf y paddle surf','Hinchables','Sombrillas y sillas de playa','Kayak y náutica'],
-    'Montaña y camping':['Tiendas de campaña','Sacos y esterillas','Mochilas de montaña','Ropa de montaña','Botas de montaña','Cocina de camping','Frontales y linternas','Escalada','Navajas y multiherramienta','Neveras portátiles'],
+    'Montaña y camping':['Tiendas de campaña','Sacos y esterillas','Mochilas de montaña','Ropa de montaña','Botas de montaña','Cocina de camping','Frontales y linternas','Escalada','Navajas y multiherramienta','Supervivencia','Neveras portátiles'],
     'Pesca':['Cañas','Carretes','Señuelos y anzuelos','Sedales','Cajas y accesorios','Ropa de pesca'],
     'Tarjetas regalo':['Tiendas','Experiencias','Suscripciones']};
   // Departamentos: agrupan las categorías en la hoja «¿En qué categoría va?» y son la sección de las nuevas.
@@ -74,7 +75,7 @@
     ['📷','Tecnología e imagen',['Fotografía','Telescopios y prismáticos','Móviles y tablets','Informática','Imagen y sonido','Electrónica','Radio','Domótica']],
     ['🏠','Casa',['Hogar','Electrodomésticos','Iluminación','Herramientas y bricolaje','Seguridad del hogar','Mascotas','Salud y bienestar','Navidad']],
     ['🌱','Huerto y jardín',['Huerto','Plantones','Semillas','Bonsái','Jardín y terraza']],['⚽','Deporte y aire libre',['Deportes','Golf','Fitness y running','Ciclismo','Natación y playa','Montaña y camping','Pesca']],
-    ['📚','Cultura y ocio',['Libros y cómics','Música e instrumentos','Cine y series','Manualidades','Coleccionismo','Papelería y oficina','Chorradas','Tarjetas regalo']],['🚗','Motor',['Coche y moto','Movilidad']],
+    ['📚','Cultura y ocio',['Libros y cómics','Música e instrumentos','Cine y series','Manualidades','Coleccionismo','Modelismo y radiocontrol','Papelería y oficina','Chorradas','Tarjetas regalo']],['🚗','Motor',['Coche y moto','Movilidad']],
     ['🎯','Airsoft',['Pistolas','Revólveres','Rifles','Cargadores','Munición','Gas y baterías','Piezas internas','Piezas externas','Ópticas','Equipamiento']]];
   const DEPT_OF=new Map(DEPTS.flatMap(([,n,l])=>l.map(c=>[c,n])));
   // Las que ya existían conservan su sección de siempre (reglas de 32-secciones.js); solo las nuevas toman la de su departamento.
