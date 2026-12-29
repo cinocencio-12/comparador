@@ -107,6 +107,8 @@
       }
       reRender();
       csMineReady=true;csPubSoon();
+      if(typeof astroSoon==='function')astroSoon();
+      if(typeof csImportSoon==='function')csImportSoon();// «Cesta: nombre | 2026-12» en las notas
       if(typeof myImportSoon==='function')myImportSoon();// enlaces «Mi ficha: …» que deja el conector en las notas
     },e=>setSync('☁ Error de sincronización: '+e.message)));
   }

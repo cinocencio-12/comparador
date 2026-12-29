@@ -32,7 +32,7 @@
     try{const s=await d.get();const rem=(s.exists&&(s.data()||{}).b)||{};csMerge(rem);
       const up={};for(const [k,b] of Object.entries(baskets))if(!rem[k]||(b.at||0)>(rem[k].at||0))up[k]=b;
       if(Object.keys(up).length)await d.set({b:up},{merge:true});
-      if(csUnsub)csUnsub();csUnsub=d.onSnapshot(x=>{if(csMerge((x.exists&&(x.data()||{}).b)||{}))render();},()=>{});csReady=true;render();
+      if(csUnsub)csUnsub();csUnsub=d.onSnapshot(x=>{if(csMerge((x.exists&&(x.data()||{}).b)||{}))render();},()=>{});csReady=true;csImportSoon();render();
     }catch(e){console.warn('cestas',e);if(csList().length&&/permission/i.test(String(e&&(e.code||e.message)||'')))setStatus('Tus cestas solo están en este aparato: falta publicar en Firebase la regla de users/{uid}/private.','err');}}
   function csForget(){if(csUnsub){try{csUnsub();}catch(e){}csUnsub=null;}baskets={};csCur=null;csShForget();csSaveLocal();}
 
@@ -41,6 +41,19 @@
     if(csList().length>=CS_MAX)return `Ya tienes ${CS_MAX} cestas: borra alguna antigua.`;
     let nm=clean(name).slice(0,60);if(!nm){const base=month?csMonthTxt(month):'Cesta';let n=month?1:l.length+1;nm=month?base:`${base} ${n}`;while(l.some(b=>b.name===nm))nm=`${base}${month?' ·':''} ${++n}`;}
     const b={id:'cs'+uid(),name:nm,month,lines:[],c:Math.max(Date.now(),...csList().map(x=>(x.c||0)+1))};csPut(b);return b;}
+
+  // El conector mete cosas en una cesta con una línea en las notas del artículo: «Cesta: nombre» o «Cesta: nombre | 2026-12».
+  // Con sesión espera a tener las cestas de la nube, para no pisar una que ya exista. El id sale del nombre: dos aparatos a la vez no la duplican.
+  const CS_LINE=/^\s*cesta:\s*([^|]{1,60}?)\s*(?:\|\s*(\d{4}-\d{2})?\s*)?$/i;let csImpTimer=0,csImpBusy=false;
+  async function csImport(){if(csImpBusy||(csDoc()&&!csReady))return 0;csImpBusy=true;let n=0;try{const todo=new Map(),its=[];
+    for(const it of items.filter(i=>!i._owner&&i.status!=='discarded'&&/cesta:/i.test(String(i.notes||'')))){const keep=[];let hit=false;
+      for(const l of String(it.notes).split('\n')){const m=l.match(CS_LINE);if(!m){keep.push(l);continue;}hit=true;const k=norm(m[1]);if(!todo.has(k))todo.set(k,{name:m[1],month:csOk(m[2]||''),ids:[]});todo.get(k).ids.push(it.id);}
+      if(hit)its.push([it,keep.join('\n').replace(/\n{3,}/g,'\n\n').trim()]);}
+    for(const [k,t] of todo){const b=csList().find(x=>!x.guest&&norm(x.name)===k)||{id:'csn'+k.replace(/[^a-z0-9]/g,'').slice(0,40),name:clean(t.name),month:t.month,lines:[],c:Date.now()};if(baskets[b.id]&&baskets[b.id].del){delete b.del;}
+      const a=csAddTo(b,t.ids);if(a){csPut(b);n+=a;}}
+    for(const [it,nt] of its){it.notes=nt;await put('items',it);}
+    }finally{csImpBusy=false;}return n;}
+  function csImportSoon(){clearTimeout(csImpTimer);csImpTimer=setTimeout(()=>csImport().then(n=>{if(n)render();}).catch(()=>{}),1300);}
 
   // ---------- cuentas ----------
   // Si la oferta se fusionó con otra, se sigue a la que quedó.

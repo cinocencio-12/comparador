@@ -54,3 +54,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `40-cestas.js`: cestas de la compra por meses o sueltas (Listas › Cestas, módulo de Inicio); estilos en `css/05-cestas.css`.
 - `41-cestas-compartidas.js`: cestas entre varias personas (cada una publica sus líneas en su cuenta y lee las de las demás).
 - `42-mis-categorias.js`: categorías propias aparte de las generales y pregunta de categoría al guardar algo no reconocido.
+- `43-astronomia.js`: ordena las cosas de telescopio en sus categorías (Telescopios, Accesorios de telescopio, Astrofotografía…).

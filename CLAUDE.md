@@ -208,3 +208,8 @@
 - «Bodas y celebraciones» (con comuniones y bautizos) y Bebés ampliada (29 dic 2026).
 - Departamentos (29 dic 2026, dictado por Carlos): «Ferretería y bricolaje» propio, «Salud y deporte» (con Nutrición deportiva) y «Cocina y vinos» (los vinos son la excepción a «comida no»), «Belleza y perfumería» (Perfumes va sola, aparte de Cosmética y cremas), «Imagen y óptica» (Microscopios fuera de Telescopios), Arte, Electroestimulación (Compex), Camping y acampada aparte de Montaña, Plantas y flores aparte del Huerto, Labores y costura (ganchillo, amigurumi) aparte de Manualidades; manga en Libros, sus figuras y los Funko en Coleccionismo; y departamento «Videojuegos» con una categoría por plataforma (Nintendo, PlayStation, Xbox, PC gaming).
 - Deportes ampliada a 34 y «Baile y danza» como categoría propia dentro de Salud y deporte (29 dic 2026).
+
+## Astronomía (30 dic 2026)
+- Departamento «Astronomía y óptica» con categorías propias, como airsoft (pedido por Carlos): Telescopios (por tipo de montura y óptica, no por marca), Monturas de telescopio, Accesorios de telescopio, Astrofotografía, Prismáticos y Microscopios. La antigua «Telescopios y prismáticos» ya no existe.
+- `js/43-astronomia.js` (`astroRecat`, al abrir y al llegar cambios de la nube): lo guardado como «Astronomía» o «Telescopios y prismáticos», y lo de telescopio en «Ópticas» (airsoft), pasa a su sitio por el nombre. Prueba `astronomia`.
+- Cestas desde el conector: línea «Cesta: nombre | 2026-12» (mes opcional) en las notas de un artículo → la app crea la cesta si no existe, lo mete y quita la línea (`csImport`). Prueba `cesta_notas`.

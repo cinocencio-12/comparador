@@ -1829,6 +1829,28 @@ async def p_grafica_comparativa(a):
     await a.pg.screenshot(path=os.path.join(CAPT, 'grafica-comparativa.png'))
 
 
+async def p_astronomia(a):
+    """Lo de telescopio guardado en «Astronomía», «Telescopios y prismáticos» u «Ópticas» pasa a su categoría; lo de airsoft no se toca."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],price:9,store:'T'};const L=[['Telescopio Celestron NexStar 8SE','Astronomía'],['Ocular Celestron X-Cel LX 12 mm','Astronomía'],['Cámara ZWO ASI662MC','Astronomía'],
+      ['Filtro UV-IR de 1,25" CMOS Optimized','Ópticas'],['Filtro solar Celestron EclipSmart 8"','Astronomía'],['Módulo WiFi Celestron SkyPortal','Astronomía'],['Celestron Cuña Ecuatorial HD PRO','Telescopios y prismáticos'],['Batería Celestron PowerTank Litio','Astronomía'],['Visor red dot táctico','Ópticas'],['Cosa rara','Astronomía']];
+      L.forEach(([p,c],i)=>items.push({...b,id:'as'+i,product:p,category:c,brand:i===3?'Baader Planetarium':''}));const n=await astroRecat(),n2=await astroRecat();const g=L.map((_,i)=>{const x=items.find(y=>y.id==='as'+i);return x.category+'|'+(x.sub||'');});
+      const bad=ASTRO_RULES.filter(([,c,s])=>!TAXONOMY[c]||(s&&!TAXONOMY[c].includes(s))).map(x=>x[1]+'|'+x[2]);
+      return {n,n2,g,bad,sec:secOf('Telescopios'),lee:catFromRead({product:'Filtro UV/IR 1,25',brand:'ZWO',category:'Ópticas'}).category};}""")
+    comprobar(r['n'] == 9 and r['n2'] == 0 and not r['bad'], f'cuenta mal o reglas a subcategorías que no existen: {r}')
+    ac = 'Accesorios de telescopio|'
+    comprobar(r['g'] == ['Telescopios|Altazimutales GoTo (siguen solos)', ac + 'Oculares y portaoculares', 'Astrofotografía|Cámaras planetarias', ac + 'Filtros de 1,25" (31,8 mm)', ac + 'Filtros solares', ac + 'Módulos wifi', 'Monturas de telescopio|Cuñas ecuatoriales', ac + 'Baterías y alimentación', 'Ópticas|', ac + 'Otros accesorios'], f'mal ordenado: {r}')
+    comprobar(r['sec'] == 'Astronomía y óptica' and r['lee'] == 'Accesorios de telescopio', f'sección o lectura mal: {r}')
+
+
+async def p_cesta_notas(a):
+    """«Cesta: nombre | mes» en las notas (conector): crea la cesta una vez, mete los artículos y quita la línea."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{baskets={};const b={status:'pending',images:[],price:9,store:'T'};items.push({...b,id:'cn1',product:'Ocular de prueba',notes:'Hola\\nCesta: Mañana <b> | 2026-12'},{...b,id:'cn2',product:'Filtro de prueba',notes:'Cesta: mañana <b>'},{...b,id:'cn3',product:'Otro',notes:'No es la cesta: nada de nada | x | y'});
+      const n=await csImport(),n2=await csImport();const l=csList();return {n,n2,l:l.map(x=>[x.name,x.month,x.lines.map(y=>y.i).sort().join()]),notes:['cn1','cn2','cn3'].map(i=>items.find(x=>x.id===i).notes)};}""")
+    comprobar(r == {'n': 2, 'n2': 0, 'l': [['Mañana <b>', '2026-12', 'cn1,cn2']], 'notes': ['Hola', '', 'No es la cesta: nada de nada | x | y']}, f'cesta por notas mal: {r}')
+
+
 async def p_mi_ficha_notas(a):
     """Enlaces «Mi ficha: título | https://…» escritos en las notas (conector): pasan a Mi ficha de todas las ofertas, sin repetir, y salen de la nota."""
     await a.abrir(extra=EXTRA)
@@ -2050,11 +2072,11 @@ async def p_categorias_propias(a):
     # Grandes almacenes: buscador por subcategoría, departamentos y sección de las nuevas sin mover las de siempre
     await a.pg.evaluate("openCatAsk({id:'q2'})"); await a.pg.wait_for_timeout(200)
     comprobar(await a.n('#mcGen h4') >= 8, 'faltan departamentos'); await a.foto('categoria-departamentos')
-    await a.pg.fill('#mcFind', 'telescopio'); await a.foto('categoria-buscar'); await a.pg.click('[data-mcboth="Telescopios y prismáticos|Telescopios"]'); await a.pg.wait_for_timeout(300)
+    await a.pg.fill('#mcFind', 'guiado'); await a.foto('categoria-buscar'); await a.pg.click('[data-mcboth="Astrofotografía|Guiado"]'); await a.pg.wait_for_timeout(300)
     r = await a.pg.evaluate("""()=>{const i=items.find(i=>i.id==='q2');const h=q=>{const d=document.createElement('div');d.innerHTML=mcGen(q);return d.textContent;};const rep=Object.entries(TAXONOMY).filter(([c,v])=>new Set(v).size!==v.length).map(x=>x[0]);
       return {q:[i.category,i.sub],cam:h('camiseta').includes('Ropa › Camisetas'),wal:h('walkie').includes('Radio › Walkies'),beb:h('bebes').includes('Bebés'),afi:['numismática','aeromodelismo','filatelia','monedas','astronomía','radioafición','minerales','supervivencia','domótica','zigbee','electricidad','química','kayak','náutica','pegatinas','regalos personalizados','broma','minigolf','superthings','maquetas','oficina','pijamas','cuello','fundas de mandos','piezas','decoración','tablets','filtros solares','barlow','oculares','dardos','vóley','voleibol','esgrima','balonmano','fútbol sala','baloncesto','gimnasia rítmica','gimnasia deportiva','baile','ganchillo','amigurumi','diamond','marquetería','hama','fofuchas','manga','funko','camping','acampada','sony','xbox','steam','nintendo','flores','guitarra','martillo','sierra','dremel','taladro','perfumería','perfumes','cremas','cosmética','binoculares','microscopio','compex','electrodos','arte','pintura','ferretería','tornillos','fontanería','nutrición','proteínas','cuchillos','chef','vinos','electrodomésticos','boda','comunión','bautizo','porteo','gatos','conejos','reptiles','exóticas'].filter(q=>/Ninguna/.test(h(q))),sec:[secOf('Fotografía'),secOf('Golf'),secOf('LEGO'),secOf('Pistolas')],rep,sinDep:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c)),mal:[...DEPT_OF.keys()].filter(c=>!TAXONOMY[c])};}""")
-    comprobar(r['q'] == ['Telescopios y prismáticos', 'Telescopios'] and r['cam'] and r['wal'] and r['beb'] and not r['afi'], f'buscar en subcategorías mal: {r}')
-    comprobar(r['sec'] == ['Imagen y óptica', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
+    comprobar(r['q'] == ['Astrofotografía', 'Guiado'] and r['cam'] and r['wal'] and r['beb'] and not r['afi'], f'buscar en subcategorías mal: {r}')
+    comprobar(r['sec'] == ['Foto, imagen y sonido', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
     await a.pg.evaluate("items.find(i=>i.id==='q2').category=''")
     # Escrita en Editar = propia; renombrar y borrar; pasar una inventada a propias; nube privada
     await a.pg.evaluate("openForm(items.find(i=>i.id==='q2'))"); await a.pg.fill('#fCategory', 'Camping'); await a.pg.evaluate("$('#form').requestSubmit()"); await a.pg.wait_for_timeout(500)
