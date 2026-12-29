@@ -50,3 +50,4 @@
 .cs-form input:focus,.cs-form select:focus,.cs-it select:focus{outline:2px solid var(--accent)}
 body.nav-cestas #quick,body.nav-cestas #filters,body.nav-cestas #activeFlt,body.nav-cestas .homesearch{display:none!important}
 .cs-it .ct{margin-right:-36px;gap:6px}.cs-q button{width:32px}
+.cs-who{display:block;color:var(--accent)!important;font-size:.8rem;font-weight:650}.cs-pick .dot{color:#fff;font-weight:800}

@@ -1,9 +1,9 @@
 // Comparador · 40-cestas.js
-// Cestas de la compra: agrupar cosas pendientes por meses (2 por mes) o en cestas sueltas, con el total real por tienda.
+// Cestas de la compra: agrupar cosas pendientes por meses o en cestas sueltas, solas o compartidas (41-cestas-compartidas.js), con el total real por tienda.
 // Una cesta = {id,name,month:'2027-01'|'',lines:[{i:id de la oferta,q}],at,del}. Se guarda en localStorage 'baskets' y, con sesión, en
 // users/{uid}/private/baskets (solo la ve su dueño: el perfil lo leen las personas con las que compartes y aquí puede haber regalos).
 // Los portes se cuentan UNA vez por tienda; lo comprado se tacha y sale del total. No cambia el estado de ningún artículo.
-  const CS_MONTH=2,CS_MAX=100;
+  const CS_MAX=300;// tope de seguridad: todas van en un solo documento de la nube (máx. 1 MB)
   const CS_M=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const CS_E=['❄️','💜','🌱','🌧️','🌸','☀️','🏖️','🌊','🍂','🎃','🍁','🎄'];
   let baskets={};try{baskets=JSON.parse(localStorage.getItem('baskets')||'{}')||{};}catch(e){baskets={};}
@@ -12,8 +12,8 @@
   const csMonthTxt=m=>csOk(m)?`${CS_M[+m.slice(5)-1]} ${m.slice(0,4)}`:'Sin mes';
   const csNow=()=>dayStr(Date.now()).slice(0,7);
   const csPlus=(m,n)=>{const t=+m.slice(0,4)*12+ +m.slice(5)-1+n;return `${Math.floor(t/12)}-${String(t%12+1).padStart(2,'0')}`;};
-  const csList=()=>Object.values(baskets).filter(b=>b&&!b.del&&b.id);
-  const csGet=id=>{const b=baskets[id];return b&&!b.del?b:null;};
+  const csList=()=>[...Object.values(baskets).filter(b=>b&&!b.del&&b.id&&!b.guest),...csGuests()];
+  const csGet=id=>csList().find(b=>b.id===id)||null;
   const csIn=m=>csList().filter(b=>csOk(b.month)===m);
   const csHue=b=>csOk(b.month)?[210,265,130,190,320,38,18,195,28,280,350,150][+b.month.slice(5)-1]:255;
   const csEmo=b=>csOk(b.month)?CS_E[+b.month.slice(5)-1]:'🧺';
@@ -22,32 +22,34 @@
 
   function csSaveLocal(){try{localStorage.setItem('baskets',JSON.stringify(baskets));}catch(e){setStatus('No queda sitio en el móvil para guardar la cesta.','err');}}
   const csDoc=()=>{try{return fs&&me?fs.doc(`users/${me.uid}/private/baskets`):null;}catch(e){return null;}};
-  function csPut(b){b.at=Math.max(Date.now(),(b.at||0)+1);baskets[b.id]=b;csSaveLocal();const d=csDoc();
-    if(d)Promise.resolve(d.set({b:{[b.id]:JSON.parse(JSON.stringify(b))}},{merge:true})).catch(e=>{console.warn('cestas',e);setStatus('Cesta guardada en este aparato, pero no en tu cuenta. Se reintentará al abrir la app.','err');});}
+  function csPut(b){if(b.guest&&!b.del)csJoin(b);b.at=Math.max(Date.now(),(b.at||0)+1);baskets[b.id]=b;csSaveLocal();const d=csDoc();
+    if(d)Promise.resolve(d.set({b:{[b.id]:JSON.parse(JSON.stringify(b))}},{merge:true})).catch(e=>{console.warn('cestas',e);setStatus('Cesta guardada en este aparato, pero no en tu cuenta. Se reintentará al abrir la app.','err');});
+    csPubSoon(300);}
   function csMerge(remote){let ch=false;for(const [k,r] of Object.entries(remote||{})){if(!r||r.id!==k)continue;if(!baskets[k]||(r.at||0)>(baskets[k].at||0)){baskets[k]=r;ch=true;}}if(ch)csSaveLocal();return ch;}
   // Al entrar: mezcla (gana lo más reciente de cada cesta), sube lo que solo estaba aquí y escucha los cambios de tus otros aparatos.
   async function csCloudSync(){const d=csDoc();if(!d)return;
+    for(const i of items.filter(i=>csIsDoc(i.id,i)))await delLocal('items',i.id);items=items.filter(i=>!csIsDoc(i.id,i));// los guardó como artículo una versión antigua
     try{const s=await d.get();const rem=(s.exists&&(s.data()||{}).b)||{};csMerge(rem);
       const up={};for(const [k,b] of Object.entries(baskets))if(!rem[k]||(b.at||0)>(rem[k].at||0))up[k]=b;
       if(Object.keys(up).length)await d.set({b:up},{merge:true});
-      if(csUnsub)csUnsub();csUnsub=d.onSnapshot(x=>{if(csMerge((x.exists&&(x.data()||{}).b)||{}))render();},()=>{});render();
+      if(csUnsub)csUnsub();csUnsub=d.onSnapshot(x=>{if(csMerge((x.exists&&(x.data()||{}).b)||{}))render();},()=>{});csReady=true;render();
     }catch(e){console.warn('cestas',e);if(csList().length&&/permission/i.test(String(e&&(e.code||e.message)||'')))setStatus('Tus cestas solo están en este aparato: falta publicar en Firebase la regla de users/{uid}/private.','err');}}
-  function csForget(){if(csUnsub){try{csUnsub();}catch(e){}csUnsub=null;}baskets={};csCur=null;csSaveLocal();}
+  function csForget(){if(csUnsub){try{csUnsub();}catch(e){}csUnsub=null;}baskets={};csCur=null;csShForget();csSaveLocal();}
 
   // Devuelve la cesta nueva o un texto con el motivo por el que no se puede.
   function csCreate(month,name){month=csOk(month);const l=csIn(month);
     if(csList().length>=CS_MAX)return `Ya tienes ${CS_MAX} cestas: borra alguna antigua.`;
-    if(month&&l.length>=CS_MONTH)return `${csMonthTxt(month)} ya tiene ${CS_MONTH} cestas, que es el máximo por mes.`;
     let nm=clean(name).slice(0,60);if(!nm){const base=month?csMonthTxt(month):'Cesta';let n=month?1:l.length+1;nm=month?base:`${base} ${n}`;while(l.some(b=>b.name===nm))nm=`${base}${month?' ·':''} ${++n}`;}
     const b={id:'cs'+uid(),name:nm,month,lines:[],c:Math.max(Date.now(),...csList().map(x=>(x.c||0)+1))};csPut(b);return b;}
 
   // ---------- cuentas ----------
   // Si la oferta se fusionó con otra, se sigue a la que quedó.
   function csItem(id){let it=items.find(i=>i.id===id),n=0;while(it&&it.mergedInto&&n++<5){const x=items.find(i=>i.id===it.mergedInto);if(!x)break;it=x;}return it||null;}
-  const csLines=b=>(b.lines||[]).map(l=>({l,it:csItem(l.i),q:Math.max(1,Math.round(num(l.q))||1)})).filter(x=>x.it);
+  // Líneas propias y, si es compartida, las de los demás (x.ext = quién la puso). x.st = estado; x.got = quién dice que ya lo ha comprado.
+  const csLines=b=>[...(b.lines||[]).map(l=>({l,it:csItem(l.i),q:Math.max(1,Math.round(num(l.q))||1),k:csKey(csMyMail(),l.i)})).filter(x=>x.it),...csExtLines(b)].map(x=>{const st=csState(x.it);x.got=csGotBy(b,x.k);x.st=st==='buy'&&x.got?'done':st;return x;});
   // 'buy' por comprar · 'done' comprado (aquí o en otra tienda) · 'off' descartado
   const csState=it=>it.status==='bought'||(it.status==='alt'&&it.altOf)?'done':it.status==='discarded'?'off':'buy';
-  function csCalc(b){const L=csLines(b),M=new Map();L.filter(x=>csState(x.it)==='buy').forEach(x=>{const k=shopKey(x.it)||'?';if(!M.has(k))M.set(k,{k,name:(shopRecK(k)||{}).name||shopOf(x.it),list:[]});M.get(k).list.push(x);});
+  function csCalc(b){const L=csLines(b),M=new Map();L.filter(x=>x.st==='buy').forEach(x=>{const k=shopKey(x.it)||'?';if(!M.has(k))M.set(k,{k,name:(shopRecK(k)||{}).name||shopOf(x.it),list:[]});M.get(k).list.push(x);});
     const c=impCfg();const shopsL=[...M.values()].map(s=>{
       const its=s.list.map(x=>x.it),goods=s.list.reduce((a,x)=>a+calc(x.it).after*x.q,0);
       const w=orderShip(s.list.flatMap(x=>Array(Math.min(x.q,200)).fill(x.it)));
@@ -57,35 +59,35 @@
       if(out&&goods>0)tax=(goods+ship)*c.vat/100+c.fee+(fx?(goods+ship)*c.bank/100:0);
       else tax=s.list.reduce((a,x)=>a+calc(x.it).after*x.q*((vatExclOf(x.it)?c.vat:0)+(foreignCur(x.it)?c.bank:0))/100,0)+(its.some(vatExclOf)?ship*c.vat/100:0);
       return {...s,goods,ship,free,waived,known,out,tax,falta:free>0&&!waived?free-goods:0,total:goods+ship+tax};}).sort((a,z)=>z.total-a.total);
-    const S=f=>shopsL.reduce((a,s)=>a+s[f],0);const done=L.filter(x=>csState(x.it)==='done');
-    return {L,shops:shopsL,done,off:L.filter(x=>csState(x.it)==='off'),n:L.length,goods:S('goods'),ship:S('ship'),tax:S('tax'),total:S('total'),pct:L.length?Math.round(done.length/L.length*100):0,sin:shopsL.filter(s=>!s.known).length,sinPrecio:shopsL.reduce((a,s)=>a+s.list.filter(x=>isUnread(x.it)).length,0)};}
+    const S=f=>shopsL.reduce((a,s)=>a+s[f],0);const done=L.filter(x=>x.st==='done');
+    return {L,shops:shopsL,done,off:L.filter(x=>x.st==='off'),n:L.length,goods:S('goods'),ship:S('ship'),tax:S('tax'),total:S('total'),pct:L.length?Math.round(done.length/L.length*100):0,sin:shopsL.filter(s=>!s.known).length,sinPrecio:shopsL.reduce((a,s)=>a+s.list.filter(x=>isUnread(x.it)).length,0)};}
 
   // ---------- vistas ----------
   const csThing=n=>`${n} ${n===1?'cosa':'cosas'}`;
   const csPic=it=>{const im=(it.images||[])[0];try{return im?src(im):'';}catch(e){return '';}};
   function csCard(b){const c=csCalc(b);const ph=c.L.map(x=>csPic(x.it)).filter(Boolean).slice(0,4);
     return `<button type="button" class="cs-card" data-csopen="${esc(b.id)}" style="--cs:${csHue(b)}"><span class="cs-cov n${ph.length}">${ph.length?ph.map(p=>`<img src="${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join(''):`<span class="em">${csEmo(b)}</span>`}</span>
-      <span class="cs-tx"><b>${esc(b.name)}</b><small>${c.n?`${csThing(c.n)} · ${c.shops.length} ${c.shops.length===1?'tienda':'tiendas'}`:'Vacía'}</small><span class="cs-tot">${c.n&&c.done.length+c.off.length===c.n?'✓ Hecha':eur(c.total)}</span>${c.done.length?`<span class="cs-bar" style="display:block"><i style="width:${c.pct}%"></i></span>`:''}</span></button>`;}
+      <span class="cs-tx"><b>${esc(b.name)}</b><small>${c.n?`${csThing(c.n)} · ${c.shops.length} ${c.shops.length===1?'tienda':'tiendas'}`:'Vacía'}</small>${csWho(b)?`<small class="cs-who">👥 ${esc(csWho(b))}</small>`:''}<span class="cs-tot">${c.n&&c.done.length+c.off.length===c.n?'✓ Hecha':eur(c.total)}</span>${c.done.length?`<span class="cs-bar" style="display:block"><i style="width:${c.pct}%"></i></span>`:''}</span></button>`;}
   const csAddCard=(m,t)=>`<button type="button" class="cs-card add" data-csnew="${m}"><span>＋</span>${t}</button>`;
   function renderBaskets(){const cur=csCur&&csGet(csCur);if(cur)return csView(cur);csCur=null;
     const all=csList(),{next,past}=csMonths(),free=csIn('');const cs=all.map(csCalc),tot=cs.reduce((a,c)=>a+c.total,0);
-    const sec=(m)=>{const l=csIn(m).sort((a,b)=>(a.c||0)-(b.c||0));return `<div class="cs-month"><h3>${csEmo({month:m})} ${csMonthTxt(m)}</h3><span>${l.length} de ${CS_MONTH}${m===csNow()?' · este mes':''}</span></div><div class="cs-grid">${l.map(csCard).join('')}${l.length<CS_MONTH&&m>=csNow()?csAddCard(m,'Nueva cesta'):''}</div>`;};
+    const sec=(m)=>{const l=csIn(m).sort((a,b)=>(a.c||0)-(b.c||0));return `<div class="cs-month"><h3>${csEmo({month:m})} ${csMonthTxt(m)}</h3><span>${[m===csNow()?'este mes':'',l.length?`${l.length} ${l.length===1?'cesta':'cestas'} · ${eur(l.reduce((a,b)=>a+csCalc(b).total,0))}`:''].filter(Boolean).join(' · ')}</span></div><div class="cs-grid">${l.map(csCard).join('')}${m>=csNow()?csAddCard(m,'Nueva cesta'):''}</div>`;};
     return `<div class="cs-hero"><h2>🧺 Mis cestas</h2><p>Reparte lo que quieres comprar por meses y mira lo que costará de verdad, con portes.</p>${all.length?`<div class="cs-nums"><span><b>${all.length}</b><small>${all.length===1?'cesta':'cestas'}</small></span><span><b>${cs.reduce((a,c)=>a+c.n-c.done.length-c.off.length,0)}</b><small>por comprar</small></span><span><b>${eur(tot)}</b><small>en total</small></span></div>`:''}<button type="button" class="cs-new" data-csnew="pick">＋ Nueva cesta</button></div>
       ${next.map(sec).join('')}
       <div class="cs-month"><h3>🧺 Sin mes</h3><span>${free.length?`${free.length} ${free.length===1?'guardada':'guardadas'}`:'para ir agrupando ideas'}</span></div><div class="cs-grid">${free.sort((a,b)=>(a.c||0)-(b.c||0)).map(csCard).join('')}${csAddCard('','Cesta suelta')}</div>
       ${past.length?`<details class="acc" style="margin-top:22px"><summary><span class="tx"><b>Meses anteriores</b><small>${past.reduce((a,m)=>a+csIn(m).length,0)} guardadas</small></span></summary><div class="in">${past.map(sec).join('')}</div></details>`:''}`;}
-  function csRow(b,x){const it=x.it,st=csState(it),p=csPic(it),k=key(groupName(it));
+  function csRow(b,x){if(x.ext)return csExtRow(b,x);const it=x.it,st=x.st,p=csPic(it),k=key(groupName(it));
     const alts=st==='buy'?items.filter(i=>key(groupName(i))===k&&csState(i)==='buy'&&!isUnread(i)&&canBuy(i)):[];if(alts.length&&!alts.includes(it))alts.unshift(it);
     return `<div class="cs-it ${st==='buy'?'':'done'}">${p?`<img class="ph" src="${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:'<span class="ph">📦</span>'}
-      <div style="min-width:0"><div class="nm" data-open="${esc(k)}">${esc(fullName(it))}</div>${isOut(it)&&st==='buy'?'<span class="chip err">Agotado</span>':''}${st!=='buy'?`<small class="hint">${st==='off'?'Descartado':it.status==='alt'?'Comprado en otra tienda':`Comprado en ${esc(shopOf(it))}`}</small>`:''}</div>
+      <div style="min-width:0"><div class="nm" data-open="${esc(k)}">${esc(fullName(it))}</div>${isOut(it)&&st==='buy'?'<span class="chip err">Agotado</span>':''}${st!=='buy'?`<small class="hint">${st==='off'?'Descartado':x.got&&csState(it)==='buy'?`Lo ha comprado ${esc(x.got)}`:it.status==='alt'?'Comprado en otra tienda':`Comprado en ${esc(shopOf(it))}`}</small>`:''}${csSecret(b,it)?'<small class="hint">🎁 Es un regalo para alguien de la cesta: solo lo ves tú</small>':''}</div>
       <div class="pr">${st==='done'?'✓':st==='off'?'—':isUnread(it)?'Sin precio':eur(calc(it).after*x.q)}</div>
-      <div class="ct">${st==='buy'?`<span class="cs-q"><button type="button" data-csq="-1" data-l="${esc(x.l.i)}" aria-label="Quitar una unidad">−</button><b>${x.q}</b><button type="button" data-csq="1" data-l="${esc(x.l.i)}" aria-label="Añadir una unidad">+</button></span>${alts.length>1?`<select data-csswap="${esc(x.l.i)}" aria-label="Tienda">${alts.map(o=>`<option value="${esc(o.id)}"${o===it?' selected':''}>${esc(shopOf(o))} · ${eur(calc(o).after)}</option>`).join('')}</select>`:''}${safeUrl(it.url)?`<a class="btn small primary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Ir ↗</a>`:''}<button class="btn small" type="button" data-act="bought" data-id="${esc(it.id)}">Comprado</button>`:''}<button class="btn small" type="button" data-csto="${esc(it.id)}">Mover</button></div><button class="cs-x" type="button" data-csrm="${esc(x.l.i)}" aria-label="Quitar de la cesta">✕</button></div>`;}
-  const csMonthOpts=(sel,own)=>{const now=csNow();const ms=[];for(let i=0;i<18;i++)ms.push(csPlus(now,i));if(csOk(sel)&&!ms.includes(sel))ms.unshift(sel);
-    return `<option value="">Sin mes</option>${ms.map(m=>{const full=csIn(m).filter(b=>b.id!==own).length>=CS_MONTH;return `<option value="${m}"${m===sel?' selected':''}${full?' disabled':''}>${csMonthTxt(m)}${full?' (llena)':''}</option>`;}).join('')}`;};
+      <div class="ct">${st==='buy'?`<span class="cs-q"><button type="button" data-csq="-1" data-l="${esc(x.l.i)}" aria-label="Quitar una unidad">−</button><b>${x.q}</b><button type="button" data-csq="1" data-l="${esc(x.l.i)}" aria-label="Añadir una unidad">+</button></span>${alts.length>1?`<select data-csswap="${esc(x.l.i)}" aria-label="Tienda">${alts.map(o=>`<option value="${esc(o.id)}"${o===it?' selected':''}>${esc(shopOf(o))} · ${eur(calc(o).after)}</option>`).join('')}</select>`:''}${safeUrl(it.url)?`<a class="btn small primary" href="${esc(safeUrl(it.url))}" target="_blank" rel="noopener">Ir ↗</a>`:''}`:''}${csState(it)==='buy'?`<button class="btn small" type="button" data-act="bought" data-id="${esc(it.id)}">${st==='buy'?'Comprado':'Marcar también en mi lista'}</button>`:''}<button class="btn small" type="button" data-csto="${esc(it.id)}">Mover</button></div><button class="cs-x" type="button" data-csrm="${esc(x.l.i)}" aria-label="Quitar de la cesta">✕</button></div>`;}
+  const csMonthOpts=sel=>{const now=csNow();const ms=[];for(let i=0;i<18;i++)ms.push(csPlus(now,i));if(csOk(sel)&&!ms.includes(sel))ms.unshift(sel);
+    return `<option value="">Sin mes</option>${ms.map(m=>`<option value="${m}"${m===sel?' selected':''}>${csMonthTxt(m)}</option>`).join('')}`;};
   function csView(b){const c=csCalc(b);const parts=[`Artículos ${eur(c.goods)}`,`portes ${eur(c.ship)}`];if(c.tax>0.005)parts.push(`${c.shops.some(s=>s.out)?'importación e IVA':'IVA y cambio'} ${eur(c.tax)}`);
-    return `<div class="cs-top" style="--cs:${csHue(b)}"><button type="button" class="cs-back" data-csback>‹ Mis cestas</button><h2>${csEmo(b)} ${esc(b.name)}</h2><div class="mt">${csMonthTxt(b.month)} · ${csThing(c.n)}</div><span class="big">${eur(c.total)}</span><div class="br">${parts.join(' · ')}${c.sin?` · faltan portes de ${c.sin} ${c.sin===1?'tienda':'tiendas'}`:''}${c.sinPrecio?` · ${c.sinPrecio} sin precio`:''}</div>${c.n?`<div class="cs-bar"><i style="width:${c.pct}%"></i></div><div class="br">${c.done.length} de ${c.n} comprado</div>`:''}</div>
-      <div class="actions" style="margin-top:12px"><button class="btn small primary" type="button" data-csfind>＋ Añadir cosas</button>${c.n?'<button class="btn small" type="button" data-csshare>Compartir</button>':''}<button class="btn small" type="button" data-csedit>Nombre y mes</button><button class="btn small danger" type="button" data-csdel>Borrar cesta</button></div>
-      ${csEdit?`<div class="cs-form"><label>Nombre<input id="csName" maxlength="60" value="${esc(b.name)}"></label><label>Mes<select id="csMon">${csMonthOpts(csOk(b.month),b.id)}</select></label><button class="btn small primary" type="button" data-cssave>Guardar</button></div>`:''}
+    return `<div class="cs-top" style="--cs:${csHue(b)}"><button type="button" class="cs-back" data-csback>‹ Mis cestas</button><h2>${csEmo(b)} ${esc(b.name)}</h2><div class="mt">${csMonthTxt(b.month)} · ${csThing(c.n)}${csWho(b)?`<br>👥 ${esc(csWho(b))}`:''}</div><span class="big">${eur(c.total)}</span><div class="br">${parts.join(' · ')}${c.sin?` · faltan portes de ${c.sin} ${c.sin===1?'tienda':'tiendas'}`:''}${c.sinPrecio?` · ${c.sinPrecio} sin precio`:''}</div>${c.n?`<div class="cs-bar"><i style="width:${c.pct}%"></i></div><div class="br">${c.done.length} de ${c.n} comprado</div>`:''}</div>
+      <div class="actions" style="margin-top:12px"><button class="btn small primary" type="button" data-csfind>＋ Añadir cosas</button>${b.guest?'':`<button class="btn small" type="button" data-cspeople>👥 ${(b.shared||[]).length?'Personas':'Compartir con…'}</button>`}${c.n?'<button class="btn small" type="button" data-csshare>Enviar lista</button>':''}${b.guest?'':'<button class="btn small" type="button" data-csedit>Nombre y mes</button>'}<button class="btn small danger" type="button" data-csdel>${b.guest?'Salir de la cesta':'Borrar cesta'}</button></div>
+      ${csEdit?`<div class="cs-form"><label>Nombre<input id="csName" maxlength="60" value="${esc(b.name)}"></label><label>Mes<select id="csMon">${csMonthOpts(csOk(b.month))}</select></label><button class="btn small primary" type="button" data-cssave>Guardar</button></div>`:''}
       ${c.n?'':`<div class="empty" style="margin-top:14px">Esta cesta está vacía. Abre cualquier producto y pulsa <b>🧺 A una cesta</b>, o selecciona varios a la vez en Explorar.</div>`}
       ${c.shops.map(s=>`<section class="cs-shop"><header><h3>${esc(s.name)}</h3><b>${eur(s.total)}</b></header><div class="cost">${s.waived?'Envío gratis ✓':s.ship>0?`Portes ${eur(s.ship)}, una sola vez`:s.known?'Envío gratis':'Portes sin dato'}${s.falta>0?` · faltan ${eur(s.falta)} para envío gratis`:''}${s.tax>0.005?` · ${s.out?'importación':'IVA y cambio'} ${eur(s.tax)}`:''}</div>${s.list.map(x=>csRow(b,x)).join('')}</section>`).join('')}
       ${c.done.length+c.off.length?`<section class="cs-shop"><header><h3>Ya está</h3></header>${[...c.done,...c.off].map(x=>csRow(b,x)).join('')}</section>`:''}`;}
@@ -102,11 +104,11 @@
   const csHas=(b,id)=>{const g=csGid(id);return !!g&&(b.lines||[]).some(l=>csGid(l.i)===g);};
   function openCs(ids,from,month){csAdd={ids,from:from||null,month:month==null?csNow():month};csDraw();$('#csBg').hidden=$('#csSheet').hidden=false;setTimeout(navEnsure,0);}
   function closeCs(){$('#csBg').hidden=$('#csSheet').hidden=true;csAdd=null;}
-  function csDraw(){const a=csAdd;if(!a)return;const now=csNow();const l=csList().filter(b=>b.id!==a.from&&(!csOk(b.month)||b.month>=now)).sort((x,y)=>(x.month||'9')<(y.month||'9')?-1:(x.month||'9')>(y.month||'9')?1:(x.c||0)-(y.c||0));
+  function csDraw(){const a=csAdd;if(!a)return;if(a.people){csPeopleDraw(a.people);return;}const now=csNow();const l=csList().filter(b=>b.id!==a.from&&(!csOk(b.month)||b.month>=now)).sort((x,y)=>(x.month||'9')<(y.month||'9')?-1:(x.month||'9')>(y.month||'9')?1:(x.c||0)-(y.c||0));
     $('#csTitle').textContent=!a.ids.length?'Nueva cesta':a.from?'Mover a otra cesta':a.ids.length>1?`A una cesta: ${a.ids.length} productos`:'A una cesta';
-    let mo=csOk(a.month);if(mo&&csIn(mo).length>=CS_MONTH){for(let i=1;i<18&&csIn(mo).length>=CS_MONTH;i++)mo=csPlus(mo,1);if(csIn(mo).length>=CS_MONTH)mo='';}
-    $('#csBody').innerHTML=`${a.ids.length?l.map(b=>{const on=a.ids.every(i=>csHas(b,i));return `<button type="button" class="cs-pick${on?' on':''}" data-cspick="${esc(b.id)}" aria-pressed="${on}" style="--cs:${csHue(b)}"><span class="dot">${csEmo(b)}</span><span class="tx"><b>${esc(b.name)}</b><small>${csMonthTxt(b.month)} · ${csThing(csLines(b).length)} · ${eur(csCalc(b).total)}</small></span><span class="ok">${on?'✓ Está':'＋'}</span></button>`;}).join(''):''}
-      ${a.ids.length?'<h3 style="margin:18px 0 0">O en una cesta nueva</h3>':''}<div class="cs-form"><label>Mes<select id="csNMon">${csMonthOpts(mo)}</select></label><label>Nombre (opcional)<input id="csNName" maxlength="60" placeholder="Airsoft, golf…"></label></div><p class="hint">Hasta ${CS_MONTH} cestas por mes; sin mes, las que quieras (${CS_MAX} en total).</p>
+    const mo=csOk(a.month);
+    $('#csBody').innerHTML=`${a.ids.length?l.map(b=>{const on=a.ids.every(i=>csHas(b,i));return `<button type="button" class="cs-pick${on?' on':''}" data-cspick="${esc(b.id)}" aria-pressed="${on}" style="--cs:${csHue(b)}"><span class="dot">${csEmo(b)}</span><span class="tx"><b>${esc(b.name)}</b><small>${csMonthTxt(b.month)} · ${csThing(csLines(b).length)} · ${eur(csCalc(b).total)}${csWho(b)?` · 👥 ${esc(csWho(b))}`:''}</small></span><span class="ok">${on?'✓ Está':'＋'}</span></button>`;}).join(''):''}
+      ${a.ids.length?'<h3 style="margin:18px 0 0">O en una cesta nueva</h3>':''}<div class="cs-form"><label>Mes<select id="csNMon">${csMonthOpts(mo)}</select></label><label>Nombre (opcional)<input id="csNName" maxlength="60" placeholder="Airsoft, golf…"></label></div><p class="hint">Puedes tener varias en el mismo mes o dejarla sin mes.</p>
       <button class="btn primary" type="button" data-cscreate>${a.ids.length?'Crear y añadir':'Crear cesta'}</button>`;}
   function csAddTo(b,ids){let n=0;b.lines=b.lines||[];for(const id of ids)if(!csHas(b,id)){b.lines.push({i:id,q:1});n++;}return n;}
   // Al mover, se conserva la cantidad y sale de la cesta de origen.
@@ -139,9 +141,9 @@
     if(x=q('[data-csrm]')){b.lines=b.lines.filter(l=>l.i!==x.dataset.csrm);csPut(b);render();setStatus('Quitado de la cesta (sigue en tu lista).');return;}
     if(q('[data-csfind]')){setNav('explore');tab='compare';render();setStatus('Abre un producto y pulsa «🧺 A una cesta», o mantén pulsados varios para meterlos a la vez.');return;}
     if(q('[data-csedit]')){csEdit=!csEdit;render();return;}
-    if(q('[data-cssave]')){const m=csOk($('#csMon').value);if(m&&csIn(m).filter(o=>o.id!==b.id).length>=CS_MONTH){setStatus(`${csMonthTxt(m)} ya tiene ${CS_MONTH} cestas.`,'err');return;}b.name=clean($('#csName').value).slice(0,60)||b.name;b.month=m;csEdit=false;csPut(b);render();setStatus('Cesta guardada.');return;}
-    if(x=q('[data-csdel]')){if(!x.classList.contains('armed')){x.classList.add('armed');x.textContent='¿Borrar? Pulsa otra vez';setTimeout(()=>{x.classList.remove('armed');x.textContent='Borrar cesta';},4000);return;}
-      csPut({id:b.id,del:true,at:b.at});csCur=null;render();setStatus('Cesta borrada. Sus artículos siguen en tu lista.');return;}
+    if(q('[data-cssave]')){const m=csOk($('#csMon').value);b.name=clean($('#csName').value).slice(0,60)||b.name;b.month=m;csEdit=false;csPut(b);render();setStatus('Cesta guardada.');return;}
+    if(x=q('[data-csdel]')){if(!x.classList.contains('armed')){x.classList.add('armed');x.textContent=b.guest?'¿Salir? Pulsa otra vez':'¿Borrar? Pulsa otra vez';setTimeout(()=>{x.classList.remove('armed');x.textContent=b.guest?'Salir de la cesta':'Borrar cesta';},4000);return;}
+      csPut({id:b.id,del:true,at:b.at,...(b.guest?{guest:true}:{}),...(b.guest||(b.shared||[]).length||b.pub?{pub:true}:{})});csCur=null;render();setStatus(b.guest?'Has salido de la cesta. Tus artículos siguen en tu lista.':'Cesta borrada. Sus artículos siguen en tu lista.');return;}
     if(q('[data-csshare]')){const text=csText(b);try{if(navigator.share){await navigator.share({title:b.name,text});return;}}catch(err){if(err&&err.name==='AbortError')return;}
       try{await navigator.clipboard.writeText(text);setStatus('Cesta copiada: pégala donde quieras.');}catch(err){setStatus('No se ha podido compartir la cesta.','err');}}});
   document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-csswap]');const b=csCur&&csGet(csCur);if(!s||!b)return;const l=b.lines.find(l=>l.i===s.dataset.csswap);if(l){l.i=s.value;csPut(b);render();}});

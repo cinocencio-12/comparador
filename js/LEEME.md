@@ -52,3 +52,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `38-mi-ficha.js`: pestaña «Mi ficha» (notas y enlaces propios del producto) y sembrado de la del REC7.
 - `39-envios-y-promos.js`: varias agencias de envío y promociones con fechas en la ficha de la tienda.
 - `40-cestas.js`: cestas de la compra por meses o sueltas (Listas › Cestas, módulo de Inicio); estilos en `css/05-cestas.css`.
+- `41-cestas-compartidas.js`: cestas entre varias personas (cada una publica sus líneas en su cuenta y lee las de las demás).

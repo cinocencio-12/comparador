@@ -90,6 +90,7 @@
     render();setStatus(msgs.length===1?msgs[0]:`${mode==='stock'?'Stock comprobado en':'Precio comprobado en'} ${list.length} ofertas${fail?` (${fail} no se pudieron leer)`:''}: `+msgs.join(' · '),fail&&fail===list.length?'err':'');});
   function render(){
     renderSpaces();
+    csPubSoon();
     setTimeout(navEnsure,0);
     $('#selTop').setAttribute('aria-pressed',String(!!selMode));
     const pend=groups('pending');

@@ -1922,7 +1922,7 @@ async def p_envios_promos(a):
 
 
 async def p_cestas(a):
-    """Cestas por meses (2 por mes) y sueltas: portes una vez por tienda, mover, comprado, nube privada y copia."""
+    """Cestas por meses y sueltas: portes una vez por tienda, mover, comprado, nube privada y copia."""
     img = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Crect width='200' height='200' fill='white'/%3E%3Ccircle cx='100' cy='100' r='60' fill='%23COL'/%3E%3C/svg%3E"
     b = {"status": "pending", "discount": 0, "discountType": "eur", "category": "Accesorios", "country": "ES", "freeFrom": 0}
     its = [{**b, "id": "ce1", "product": "Linterna", "store": "Tienda Uno", "url": "https://uno.test/1", "price": 20, "shipping": 5, "images": [img.replace('COL', 'f59e0b')]},
@@ -1931,10 +1931,10 @@ async def p_cestas(a):
         {**b, "id": "ce4", "product": "Linterna", "store": "Tienda Dos", "url": "https://dos.test/4", "price": 22, "shipping": 4, "images": []}]
     await a.abrir(extra=its)
     comprobar(await a.n('.hmod .cs-card.add') >= 1, 'Inicio no enseña Mis cestas')
-    r = await a.pg.evaluate("""()=>{const m=csNow();const x=csCreate(m,'Airsoft <img src=x onerror=window.__x=1>'),y=csCreate(m,''),z=csCreate(m,'');const f=[1,2,3].map(()=>csCreate('',''));
+    r = await a.pg.evaluate("""()=>{const m=csNow();const x=csCreate(m,'Airsoft <img src=x onerror=window.__x=1>'),y=csCreate(m,''),z=csCreate(m,'');delete baskets[z.id];const f=[1,2,3].map(()=>csCreate('',''));
       csAddTo(x,csBestIds(['ce1','ce4','ce2','ce3']));csPut(x);window.cx=x.id;window.cy=y.id;const c=csCalc(x);
       return {z:typeof z,f:f.every(o=>o.id)&&new Set(f.map(o=>o.name)).size,n:c.n,tot:c.total,ship:c.ship,dif:x.name!==y.name};}""")
-    comprobar(r['z'] == 'string' and r['f'] == 3, f'el máximo es 2 por mes y las sueltas no tienen ese límite: {r}')
+    comprobar(r['z'] == 'object' and r['f'] == 3, f'no deja más de 2 por mes: {r}')
     comprobar(r['n'] == 3 and abs(r['ship'] - 9) < 0.01 and abs(r['tot'] - 69) < 0.01, f'portes una vez por tienda mal: {r}')
     await a.pg.evaluate("setNav('lists')"); await a.pg.click('[data-list=baskets]'); await a.pg.wait_for_timeout(300)
     await a.foto('cestas', True)
@@ -1964,15 +1964,63 @@ async def p_cestas(a):
     # Nube (simulada): solo en la parte privada, gana lo más reciente y el borrado viaja
     r = await a.pg.evaluate("""async()=>{const S={};const d=p=>({get:async()=>({exists:!!S[p],data:()=>S[p]}),set:async v=>{S[p]={b:{...((S[p]||{}).b||{}),...v.b}}},onSnapshot:()=>()=>{}});
       const f0=fs,m0=me;fs={doc:d};me={uid:'u1',email:'a@ejemplo.es'};const n=csList().length;await csCloudSync();const rutas=Object.keys(S);
-      const viejo=JSON.parse(JSON.stringify(csGet(cy)));csPut({id:cy,del:true,at:viejo.at});await new Promise(r=>setTimeout(r,20));csMerge({[cy]:viejo});
-      const out={rutas,n,subidas:Object.keys(S[rutas[0]].b).length,borrada:!csGet(cy),nube:S[rutas[0]].b[cy].del,art:!!items.find(i=>i.id==='ce3')};csForget();out.vacio=csList().length;await csCloudSync();out.vuelve=csList().length;fs=f0;me=m0;return out;}""")
+      const viejo=JSON.parse(JSON.stringify(csGet(cy)));csPut({id:cy,del:true,at:viejo.at});await new Promise(r=>setTimeout(r,20));csMerge({[cy]:viejo});items.push({id:'cesta_v',kind:'basket',status:'basket',product:'x',images:[]});
+      const out={rutas,n,subidas:Object.keys(S[rutas[0]].b).length,borrada:!csGet(cy),nube:S[rutas[0]].b[cy].del,art:!!items.find(i=>i.id==='ce3')};csForget();out.vacio=csList().length;await csCloudSync();out.vuelve=csList().length;out.limpia=!items.some(i=>i.id==='cesta_v');fs=f0;me=m0;return out;}""")
     comprobar(r['rutas'] == ['users/u1/private/baskets'] and r['subidas'] == r['n'] and r['borrada'] and r['nube'] and r['art'], f'nube de cestas mal: {r}')
-    comprobar(r['vacio'] == 0 and r['vuelve'] == r['n'] - 1, f'no se recuperan de la nube: {r}')
+    comprobar(r['limpia'] and r['vacio'] == 0 and r['vuelve'] == r['n'] - 1, f'no se recuperan de la nube: {r}')
     await a.pg.reload(); await a.pg.wait_for_timeout(1200)
     comprobar(await a.pg.evaluate("csList().length") == r['n'] - 1, 'no se guardan al recargar')
     comprobar(not await a.pg.evaluate("window.__x||0"), 'el nombre de una cesta ejecuta código')
     await a.pg.evaluate("setPref('theme','light');setNav('home')"); await a.pg.wait_for_timeout(300)
     await a.pg.locator('.cs-row').scroll_into_view_if_needed(); await a.foto('cestas-inicio-claro')
+
+
+async def p_cestas_compartidas(a):
+    """Dos cuentas (nube simulada con las reglas de visibleTo): cada una mete cosas en la misma cesta, regalos ocultos, comprado, salir y dejar de compartir."""
+    b = {"status": "pending", "discount": 0, "discountType": "eur", "category": "Accesorios", "country": "ES", "freeFrom": 0, "images": []}
+    await a.abrir(extra=[{**b, "id": "sc1", "product": "Linterna", "store": "Tienda Uno", "url": "https://uno.test/1", "price": 20, "shipping": 5},
+        {**b, "id": "sc2", "product": "Collar sorpresa", "store": "Tienda Uno", "url": "https://uno.test/2", "price": 40, "shipping": 5, "people": "Bea"},
+        {**b, "id": "sc3", "product": "Bolso <img src=x onerror=window.__x=1>", "store": "Tienda Uno", "url": "https://uno.test/3", "price": 30, "shipping": 5}])
+    r = await a.pg.evaluate("""async()=>{const S={};const w=ms=>new Promise(r=>setTimeout(r,ms));
+      const ref=p=>({get:async()=>({exists:!!S[p],data:()=>S[p]}),set:async(v,o)=>{if(v===undefined||JSON.stringify(v)===undefined)throw 1;S[p]=o&&o.merge?{...(S[p]||{}),...v,...(v.b?{b:{...((S[p]||{}).b||{}),...v.b}}:{})}:v;},delete:async()=>{delete S[p];},onSnapshot:()=>()=>{},collection:c=>col(p+'/'+c)});
+      const col=p=>({doc:i=>ref(p+'/'+i)});fs={doc:ref,collection:col};
+      const ana={uid:'uA',email:'ana@ejemplo.es',displayName:'Ana López'},bea={uid:'uB',email:'bea@ejemplo.es',displayName:'Bea Ruiz'};
+      const sesiones={};const guarda=()=>{sesiones[me.uid]={baskets:JSON.parse(JSON.stringify(baskets)),profile};};
+      // Entra como u: recibe los documentos de los demás solo si el perfil del otro lo permite y está en visibleTo
+      const entra=u=>{if(me)guarda();me=u;csShForget();const s=sesiones[u.uid]||{baskets:{},profile:{contacts:[],defShare:[]}};baskets=s.baskets;profile=s.profile;csReady=csMineReady=true;recibe();};
+      const recibe=()=>{csSh.clear();for(const o of [ana,bea])if(o.uid!==me.uid&&((S['profiles/'+o.uid]||{}).sharedWith||[]).includes(me.email))for(const [p,d] of Object.entries(S))if(p.startsWith('users/'+o.uid+'/items/')&&(d.visibleTo||[]).includes(me.email))csShSet(o.uid,o.email,p.split('/').pop(),JSON.parse(JSON.stringify(d)));};
+      const out={};
+      entra(ana);profile={contacts:[{name:'Bea',email:'bea@ejemplo.es'}],defShare:[]};await saveProfile();
+      const c=csCreate('2027-03','Marzo juntos');csAddTo(c,['sc1','sc2']);csPut(c);csSwapNav(c.id);
+      document.querySelector('[data-cspeople]').click();document.querySelector('[data-csper="bea@ejemplo.es"]').click();document.querySelector('[data-cspsave]').click();await w(30);await csPublish();
+      const docA=S['users/uA/items/cesta_'+c.id];out.ve=docA.visibleTo;out.regaloOculto=!JSON.stringify(docA).includes('Collar');out.anaVe=csCalc(csGet(c.id)).n;out.avisa=/solo lo ves tú/.test(document.querySelector('#view').textContent);
+      // Bea la recibe, mete algo (se ve en su contacto) y compra lo de Ana
+      entra(bea);out.aviso=document.querySelector('#status').textContent;const g=csGet(c.id);out.beaVe=[g.name,g.month,csCalc(g).n,csCalc(g).total];
+      csAddTo(g,['sc3']);csPut(g);await w(30);out.contacto=(S['profiles/uB'].sharedWith||[]).join();
+      csSwapNav(c.id);out.portes=[csCalc(csGet(c.id)).ship,csCalc(csGet(c.id)).total];out.sinEditar=!document.querySelector('[data-csedit],[data-cspeople]');window.__foto=1;
+      document.querySelector('[data-csgot]').click();await csPublish();out.enItems=items.some(i=>i.kind==='basket'||i._ext);
+      // Ana ve lo de Bea y que ha comprado la linterna; no puede quitar lo de Bea
+      entra(ana);csSwapNav(c.id);out.ana=[csCalc(csGet(c.id)).n,csCalc(csGet(c.id)).done.length];out.txt=document.querySelector('#view').textContent;out.quitar=document.querySelectorAll('[data-csrm]').length;out.linternaPend=items.find(i=>i.id==='sc1').status;
+      // Un tercero que no está en la cesta no cuela líneas
+      csShSet('uX','malo@ejemplo.es','cesta_'+c.id,{kind:'basket',bid:c.id,ownerE:'malo@ejemplo.es',members:[{e:'ana@ejemplo.es'}],lines:[{i:'z',name:'Intruso',price:1}],got:[]});out.intruso=csCalc(csGet(c.id)).n;out.sigueMia=!csGet(c.id).guest;
+      window.__ana=()=>{};guarda();
+      // Bea sale; Ana deja de compartir
+      entra(bea);csPut({id:c.id,del:true,guest:true,pub:true,at:csGet(c.id).at});await csPublish();out.beaFuera=[csList().length,!S['users/uB/items/cesta_'+c.id]];
+      entra(ana);const m=csGet(c.id);m.shared=[];csPut(m);await csPublish();out.anaDeja=[!S['users/uA/items/cesta_'+c.id],csCalc(csGet(c.id)).n];
+      m.shared=[{e:'bea@ejemplo.es',n:'Bea'}];csPubLast.clear();csPut(m);await csPublish();out.vuelve=!!S['users/uA/items/cesta_'+c.id];
+      csSwapNav(c.id);return out;}""")
+    comprobar(r['ve'] == ['bea@ejemplo.es'] and r['regaloOculto'] and r['anaVe'] == 2 and r['avisa'], f'compartir o regalo oculto mal: {r}')
+    comprobar(r['beaVe'][:3] == ['Marzo juntos', '2027-03', 1] and abs(r['beaVe'][3] - 25) < 0.01 and 'Ana ha compartido contigo' in r['aviso'], f'Bea no la recibe bien: {r}')
+    comprobar(r['contacto'] == 'ana@ejemplo.es' and r['portes'][0] == 5 and abs(r['portes'][1] - 55) < 0.01, f'portes una vez entre los dos, o contacto, mal: {r}')
+    comprobar(r['sinEditar'] and not r['enItems'], f'el invitado edita lo que no debe o la cesta entra en los artículos: {r}')
+    comprobar(r['ana'] == [3, 1] and 'Lo ha comprado Bea' in r['txt'] and 'De Bea' in r['txt'] and r['quitar'] == 2 and r['linternaPend'] == 'pending', f'Ana no ve lo de Bea: {r}')
+    comprobar(r['intruso'] == 3 and r['sigueMia'], f'un tercero cuela cosas: {r}')
+    comprobar(r['beaFuera'] == [0, True] and r['anaDeja'][0] and r['vuelve'], f'salir o dejar de compartir mal: {r}')
+    comprobar(not await a.pg.evaluate("window.__x||0"), 'una línea compartida ejecuta código')
+    await a.pg.evaluate("""()=>{const id=csCur;csShSet('uB','bea@ejemplo.es','cesta_'+id,{kind:'basket',bid:id,byN:'Bea Ruiz',ownerE:'ana@ejemplo.es',members:[{e:'bea@ejemplo.es',n:'Bea'}],lines:[{i:'q1',q:1,name:'Bolso de cuero',store:'Tienda Dos',price:45,ship:4,cur:'EUR'}],got:[csKey('ana@ejemplo.es','sc1')]});$('#status').hidden=true;render();window.scrollTo(0,0);}""")
+    await a.pg.wait_for_timeout(200); await a.foto('cesta-compartida', True)
+    await a.pg.evaluate("openCsPeople(csCur)"); await a.pg.wait_for_timeout(200); await a.foto('cesta-personas')
+    await a.pg.evaluate("me=null;fs=null")
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

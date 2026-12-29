@@ -96,7 +96,7 @@
     unsubs.push(fs.collection('users').doc(me.uid).collection('items').onSnapshot(async snap=>{
       for(const ch of snap.docChanges()){
         if(ch.doc.metadata.hasPendingWrites)continue;
-        const d=ch.doc.data();d.id=ch.doc.id;
+        const d=ch.doc.data();d.id=ch.doc.id;if(csIsDoc(d.id,d))continue;// cesta compartida: no es un artículo
         if(ch.type==='removed'){items=items.filter(i=>i.id!==d.id);await delLocal('items',d.id);continue;}
         const loc=items.find(i=>i.id===d.id);
         if(loc&&(loc.updatedAt||0)>(d.updatedAt||0)){cloudApi.put(loc);continue;}
@@ -106,6 +106,7 @@
         await putLocal('items',loc||it);fetchImages(loc||it,me.uid,true);
       }
       reRender();
+      csMineReady=true;csPubSoon();
       if(typeof myImportSoon==='function')myImportSoon();// enlaces «Mi ficha: …» que deja el conector en las notas
     },e=>setSync('☁ Error de sincronización: '+e.message)));
   }
@@ -120,14 +121,14 @@
     if(!me.email)return;
     unsubs.push(fs.collection('profiles').where('sharedWith','array-contains',lc(me.email)).onSnapshot(snap=>{
       const owners=new Set();
-      snap.forEach(p=>{const uidO=p.id;owners.add(uidO);if(sharedOwners.has(uidO)){sharedOwners.get(uidO).name=p.data().name||p.data().email;return;}
-        const o={name:p.data().name||p.data().email,items:new Map(),unsub:null,resv:new Map(),runsub:null};sharedOwners.set(uidO,o);
+      snap.forEach(p=>{const uidO=p.id;owners.add(uidO);if(sharedOwners.has(uidO)){sharedOwners.get(uidO).name=p.data().name||p.data().email;sharedOwners.get(uidO).email=p.data().email;return;}
+        const o={name:p.data().name||p.data().email,email:p.data().email,items:new Map(),unsub:null,resv:new Map(),runsub:null};sharedOwners.set(uidO,o);
         o.runsub=fs.collection('reservations').doc(uidO).collection('items').where('viewers','array-contains',lc(me.email)).onSnapshot(r=>{o.resv.clear();r.forEach(d=>o.resv.set(d.id,d.data()));reRender();},()=>{});
         o.unsub=fs.collection('users').doc(uidO).collection('items').where('visibleTo','array-contains',lc(me.email)).onSnapshot(async s2=>{
-          for(const ch of s2.docChanges()){const d=ch.doc.data();d.id=ch.doc.id;if(ch.type==='removed'){o.items.delete(d.id);continue;}
+          for(const ch of s2.docChanges()){const d=ch.doc.data();d.id=ch.doc.id;if(csIsDoc(d.id,d)){csShSet(uidO,o.email,d.id,ch.type==='removed'?null:d);continue;}if(ch.type==='removed'){o.items.delete(d.id);continue;}
             const it=await fromCloud(d,uidO);o.items.set(d.id,it);fetchImages(it,uidO,false);}
           $('#tab-shared').hidden=![...sharedOwners.values()].some(x=>x.items.size);reRender();},()=>{});});
-      for(const [k,o] of sharedOwners)if(!owners.has(k)){o.unsub&&o.unsub();o.runsub&&o.runsub();sharedOwners.delete(k);}
+      for(const [k,o] of sharedOwners)if(!owners.has(k)){o.unsub&&o.unsub();o.runsub&&o.runsub();sharedOwners.delete(k);csShDrop(k);}
       $('#tab-shared').hidden=![...sharedOwners.values()].some(x=>x.items.size);reRender();
     },()=>{}));
   }
