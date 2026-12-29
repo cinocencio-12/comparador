@@ -50,3 +50,4 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `36-carrito.js`: «Pegar carrito» (leer un carrito copiado de la web sin Claude, emparejar con la lista, total con portes e importación, actualizar precios o marcar comprado).
 - `37-grafica.js`: gráfica comparativa del Histórico (una línea por tienda, años, con portes, tocar un punto).
 - `38-mi-ficha.js`: pestaña «Mi ficha» (notas y enlaces propios del producto) y sembrado de la del REC7.
+- `39-envios-y-promos.js`: varias agencias de envío y promociones con fechas en la ficha de la tienda.

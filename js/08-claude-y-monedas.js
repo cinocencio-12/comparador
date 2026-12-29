@@ -158,7 +158,7 @@ Si dos productos tienen el nombre igual o cortado ("…"), NO los juntes: son di
     return d;
   }
   // ¿Algún importe en moneda distinta del euro?
-  const foreignCur=it=>!!(it.orig&&((it.orig.currency&&it.orig.currency!=='EUR')||(it.orig.shipCurrency&&it.orig.shipCurrency!=='EUR')));
+  const foreignCur=it=>!!(it.orig&&((it.orig.currency&&it.orig.currency!=='EUR')||(num(it.orig.shipping)>0&&it.orig.shipCurrency&&it.orig.shipCurrency!=='EUR')));
   // Detecta productos antiguos guardados en otra moneda como si fueran euros.
   function guessCur(it){
     if(it.orig||it.curChecked)return '';

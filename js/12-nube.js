@@ -277,11 +277,11 @@
     try{const p=await fs.collection('profiles').doc(me.uid).get();profile=p.exists?{contacts:[],defShare:[],...p.data()}:{contacts:[],defShare:[]};
       if(!p.exists)await saveProfile();
       // Fichas de tiendas: se mezclan (gana lo más reciente) y se sube lo que solo estaba en este dispositivo.
-      shopsMerge(profile.shops);const up={};for(const [k,r] of Object.entries(shops)){const c=(profile.shops||{})[k];if(!c||(r.updatedAt||0)>(c.updatedAt||0))up[k]=r;}
+      shopsMerge(profile.shops);if(typeof shopImportSoon==='function')shopImportSoon();const up={};for(const [k,r] of Object.entries(shops)){const c=(profile.shops||{})[k];if(!c||(r.updatedAt||0)>(c.updatedAt||0))up[k]=r;}
       if(Object.keys(up).length)await fs.collection('profiles').doc(me.uid).set({shops:up},{merge:true});
       if(secMerge(profile.catSec)|| Object.keys(catSec).length)await fs.collection('profiles').doc(me.uid).set({catSec},{merge:true});
       {notSameMerge(profile.notSame);const S=[...notSame()],R=new Set(profile.notSame||[]);if(S.some(k=>!R.has(k)))await fs.collection('profiles').doc(me.uid).set({notSame:S},{merge:true});}
-      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{const dd=d.exists?d.data()||{}:{};const a=shopsMerge(dd.shops),b=secMerge(dd.catSec),c=notSameMerge(dd.notSame);if(a||b||c)render();}));}catch(e){}
+      unsubs.push(fs.collection('profiles').doc(me.uid).onSnapshot(d=>{const dd=d.exists?d.data()||{}:{};const a=shopsMerge(dd.shops),b=secMerge(dd.catSec),c=notSameMerge(dd.notSame);if(a&&typeof shopImportSoon==='function')shopImportSoon();if(a||b||c)render();}));}catch(e){}
     drawContacts();listenMine();listenShared();listenMyResv();render();
   }
   async function onLogout(){

@@ -193,7 +193,7 @@
       ${tagList(it).length?`<div class="store">${tagList(it).map(t=>`<span class="chip tag">${esc(t)}</span>`).join('')}</div>`:''}
       ${peopleList(it).length?`<div class="store">${peopleList(it).map(p=>`<span class="chip gift">🎁 ${esc(p)}</span>`).join('')}</div>`:''}
       ${trendHtml(it)}
-      <div class="break"><span>${eur(c.price)}</span><span>${discTxt}</span><span>${shipTxt}</span>${c.imp?`<span>+${eur(c.imp)} importación</span>`:''}${c.vatAdd?`<span>+${eur(c.vatAdd)} IVA</span>`:''}</div>
+      <div class="break"><span>${eur(c.price)}</span><span>${discTxt}</span><span>${shipTxt}</span>${c.imp?`<span>+${eur(c.imp)} ${impName(c)}</span>`:''}${c.vatAdd?`<span>+${eur(c.vatAdd)} IVA</span>`:''}</div>
       ${impLine(c)}
       ${it.orig?`<div class="compat">Precio original: <b>${fmtCur(it.orig.price,it.orig.currency)}</b>${it.orig.shipping?` + ${fmtCur(it.orig.shipping,it.orig.shipCurrency||it.orig.currency)} envío`:''} · cambio 1 € = ${fmtNum(it.orig.rate,it.orig.rate>=100?0:3)} ${it.orig.currency}${it.orig.shipCurrency&&it.orig.shipCurrency!==it.orig.currency?` · 1 € = ${fmtNum(it.orig.shipRate,it.orig.shipRate>=100?0:3)} ${it.orig.shipCurrency}`:''}</div>`:''}
       ${gal}
@@ -242,6 +242,7 @@
       const out=sh.list.some(outsideEU);let imp=0,impTxt='';
       if(out){const c=impCfg();const base=sub+shipNow;const fx=sh.list.some(foreignCur);
         const v=base*c.vat/100,b=fx?base*c.bank/100:0;imp=v+c.fee+b;impTxt=`⚠ Fuera de la UE · importación estimada: ${eur(v)} IVA + ${eur(c.fee)} aduana${b?` + ${eur(b)} banco`:''} = ${eur(imp)}`;}
+      else if(sh.list.some(foreignCur)){imp=sh.list.filter(foreignCur).reduce((a,i)=>a+calc(i).after,0)*impCfg().bank/100;impTxt=`Cobra en otra moneda · cambio del banco estimado: ${eur(imp)}`;}
       return{...sh,sub,ship,free,shipNow,imp,impTxt,total:sub+shipNow+imp};
     }).sort((a,b)=>b.list.length-a.list.length||a.name.localeCompare(b.name,'es'));
     const nSug=sugCount();
@@ -258,7 +259,7 @@
             ${missingList(i).length?`<div class="meta" style="color:var(--danger);font-weight:700">Falta: ${missingList(i).map(x=>x[0]).join(', ')}</div>`:''}
             <div class="meta">${isUnread(i)?'<b style="color:var(--danger)">Sin datos</b>':`${esc(catOf(i))}${(cnt.get(key(groupName(i)))||0)<2?' · solo guardado en esta tienda':isBest?' · <b style="color:var(--accent)">aquí es lo más barato</b>':' · más barato en otra tienda ('+eur(best.get(key(groupName(i))))+')'}${/agotad/.test(norm(i.availability))?' · <b style="color:var(--danger)">agotado</b>':''}`}</div></div></div><div class="total">${eur(calc(i).after)}</div>
             <div class="row-actions"><button class="btn small" data-act="edit" data-id="${i.id}">Editar</button><button class="btn small" data-act="bought" data-id="${i.id}">Comprado</button><button class="btn small" data-act="discard" data-id="${i.id}">Descartar</button><button class="btn small danger" data-act="del" data-id="${i.id}">Borrar</button></div></div>`;}).join('')}</details>
-        <div class="grand" style="border-width:0;border-top:2px solid var(--accent);border-radius:0"><span>Subtotal ${eur(sh.sub)} · ${shipTxt}${sh.imp?` · importación ${eur(sh.imp)}`:''}${url?`<br><a class="btn small primary" style="margin-top:6px" href="${esc(url)}" target="_blank" rel="noopener">Abrir tienda</a>`:''}</span><b>${eur(sh.total)}</b></div>
+        <div class="grand" style="border-width:0;border-top:2px solid var(--accent);border-radius:0"><span>Subtotal ${eur(sh.sub)} · ${shipTxt}${sh.imp?` · ${sh.list.some(outsideEU)?'importación':'cambio'} ${eur(sh.imp)}`:''}${url?`<br><a class="btn small primary" style="margin-top:6px" href="${esc(url)}" target="_blank" rel="noopener">Abrir tienda</a>`:''}</span><b>${eur(sh.total)}</b></div>
         ${sh.impTxt?`<div style="padding:0 14px 12px"><div class="notes" style="color:var(--fg)"><b>${esc(sh.impTxt)}</b> · incluido en el total.</div></div>`:''}
         ${left?`<div style="padding:0 14px 12px">${left}</div>`:''}</article>`;}).join('')}</div>${shopsOthers(new Set(shops.map(s=>s.k)))}`;
   }

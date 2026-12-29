@@ -1873,6 +1873,54 @@ async def p_mi_ficha(a):
     comprobar(r['sem'] >= 20 and r['semN'] and r['noRepite'], f'sembrado del REC7 mal: {r}')
 
 
+async def p_aduana_por_pais(a):
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const o=(c,sc,sh)=>({currency:c,shipCurrency:sc,shipping:sh,price:10,rate:1,shipRate:1});
+      const b={price:10,shipping:0,status:'pending',product:'x',url:'https://x.test/a'};
+      shops.checa={name:'Checa',country:'CZ'};shops.suiza={name:'Suiza',country:'CH'};
+      const f=i=>{const c=calc({...b,...i});return [c.out,Math.round(c.imp*100)/100];};
+      return {cero:f({store:'Checa',orig:o('EUR','CZK',0),outsideEU:true}),czk:f({store:'Checa',orig:o('CZK','CZK',0)}),
+        sinficha:f({store:'Otra',country:'PL',orig:o('PLN','PLN',0),outsideEU:true}),sek:f({store:'Otra',orig:o('SEK','SEK',0)}),
+        usd:f({store:'Otra',orig:o('USD','USD',0)})[0],chf:f({store:'Suiza'})[0],no:f({store:'Otra',country:'NO'})[0],mano:f({store:'Otra',outsideEU:true})[0]};}""")
+    comprobar(r['cero'] == [False, 0], f'tienda checa en euros con importación: {r}')
+    comprobar(r['czk'] == [False, 0.2] and r['sinficha'] == [False, 0.2] and r['sek'] == [False, 0.2], f'UE en otra moneda: solo el banco: {r}')
+    comprobar(r['usd'] and r['chf'] and r['no'] and r['mano'], f'fuera de la UE sin importación: {r}')
+
+
+async def p_envios_promos(a):
+    b = {"status": "pending", "images": [], "store": "Tienda Envios", "country": "CZ", "discount": 0, "discountType": "eur", "category": "Accesorios"}
+    await a.abrir(extra=[{**b, "id": "ev1", "product": "Tapones de prueba", "url": "https://envios.test/1", "price": 20, "shipping": 0},
+        {**b, "id": "ev2", "product": "Correa de prueba", "url": "https://envios.test/2", "price": 30, "shipping": 5},
+        {**b, "id": "ev3", "product": "Gorra de prueba", "url": "https://envios.test/3", "price": 30, "shipping": 5, "status": "bought"}])
+    await a.pg.evaluate("openShop('tiendaenvios',false)")
+    for i, (n, t, p) in enumerate((('GLS', 'casa', '19,17'), ('GLS Punto', 'punto', '9,77'), ('Local', 'tienda', '0'))):
+        await a.pg.click('#soAdd'); f = a.pg.locator('#so_list .so-row').nth(i)
+        await f.locator('.so-name').fill(n); await f.locator('.so-type').select_option(t); await f.locator('.so-price').fill(p)
+    await a.pg.click('#prAdd')
+    await a.pg.fill('.pr-name', 'Navidad'); await a.pg.fill('.pr-code', '<img src=x onerror=window.__x=1>'); await a.pg.fill('.pr-disc', '10 %')
+    await a.pg.locator('#td_opts').scroll_into_view_if_needed(); await a.foto('envios-promos')
+    await a.pg.click('#tdSave'); await a.pg.wait_for_timeout(300)
+    r = await a.pg.evaluate("""()=>{const g=i=>items.find(x=>x.id===i);return {t:['ev1','ev2'].map(i=>calc(g(i)).total),br:costBreak(g('ev1')),p:promoFor(g('ev1')).total,s:shops.tiendaenvios,chips:enviosChips('tiendaenvios')};}""")
+    comprobar([round(x, 2) for x in r['t']] == [29.77, 35], f'portes de la agencia más barata mal (el propio del artículo manda): {r["t"]}')
+    comprobar('GLS Punto' in r['br'] and abs(r['p'] - 27.77) < 0.01, f'desglose o promo mal: {r["br"]} {r["p"]}')
+    comprobar('<img' not in r['br'] + r['chips'] and '19,17' in r['chips'], 'promo sin escapar o faltan agencias en el resumen')
+    # Otra agencia y portes iguales para todos
+    await a.pg.evaluate("openShop('tiendaenvios',false)")
+    await a.pg.locator('.so-use').nth(0).check()
+    comprobar(await a.pg.input_value('#td_shipping') == '19,17', 'el campo Portes no sigue a la agencia marcada')
+    await a.pg.check('#td_shipAll'); await a.pg.click('#tdSave'); await a.pg.wait_for_timeout(400)
+    r = await a.pg.evaluate("['ev1','ev2','ev3'].map(i=>calc(items.find(x=>x.id===i)).ship)")
+    comprobar(r == [19.17, 19.17, 5], f'portes para todos mal (lo comprado no se toca): {r}')
+    # Caducada y futura no cuentan; notas del conector
+    r = await a.pg.evaluate("""async()=>{const g=items.find(x=>x.id==='ev1');const T=p=>{shops.tiendaenvios.promos=[p];return !!promoFor(g);};
+      const v=[T({name:'a',disc:'10',to:'2020-01-01'}),T({name:'a',disc:'10',from:'2999-01-01'}),T({name:'a',disc:'5 €',min:50}),T({name:'a',disc:'5 €'})];
+      await shopSave('notas',{name:'Notas',notes:'Hola\\nEnvío: GLS | casa | 19,17\\nEnvío: GLS Punto | punto | 9,77\\nPromo: Navidad | XMAS10 | 10 % | 2026-12-01 | 2026-12-31'});
+      const n=await shopImport(),n2=await shopImport();return {v,n,n2,s:shops.notas};}""")
+    comprobar(r['v'] == [False, False, False, True], f'vigencia de promos mal: {r["v"]}')
+    comprobar(r['n'] == 3 and r['n2'] == 0 and r['s']['notes'] == 'Hola' and r['s']['shipping'] == '9,77' and r['s']['promos'][0]['to'] == '2026-12-31', f'notas del conector mal: {r}')
+    comprobar(not await a.pg.evaluate("window.__x||0"), 'una promo ejecuta código')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

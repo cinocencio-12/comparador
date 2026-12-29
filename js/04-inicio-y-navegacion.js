@@ -113,7 +113,7 @@
   // Precio del artículo, portes y total por separado: el total solo engaña (los portes cambian si juntas más cosas) y el precio solo también.
   function priceTrio(it,c){const fr=freeOf(it);const sh=c.shipWaived?'gratis':c.ship>0?eur(c.ship):hasShipInfo(it)?'gratis':'sin dato';
     const extra=c.imp+c.vatAdd;
-    return `<span class="ptrio"><span><small>Artículo</small><b>${eur(c.after)}</b></span><span><small>Portes</small><b class="${sh==='sin dato'?'est':''}">${sh}</b>${fr>0&&!c.shipWaived&&c.ship>0?`<small class="fr">gratis desde ${eur(fr)}</small>`:''}</span>${extra>0.005?`<span><small>${c.imp>0.005?'Importación':'IVA'}</small><b>${eur(extra)}</b></span>`:''}<span class="tt"><small>Total</small><b>${eur(c.total)}</b></span></span>`;}
+    return `<span class="ptrio"><span><small>Artículo</small><b>${eur(c.after)}</b></span><span><small>Portes</small><b class="${sh==='sin dato'?'est':''}">${sh}</b>${fr>0&&!c.shipWaived&&c.ship>0?`<small class="fr">gratis desde ${eur(fr)}</small>`:''}</span>${extra>0.005?`<span><small>${c.imp>0.005?(c.out?'Importación':c.vatAdd?'IVA y cambio':'Cambio'):'IVA'}</small><b>${eur(extra)}</b></span>`:''}<span class="tt"><small>Total</small><b>${eur(c.total)}</b></span></span>`;}
   function compactCard(g){const valid=g.offers.filter(canBuy);const lt=valid.length?valid.reduce((a,b)=>calc(b).total<calc(a).total?b:a):g.offers[0];
     const img=(g.offers.slice().sort((a,b)=>String(b.coverAt||'').localeCompare(String(a.coverAt||''))).find(o=>(o.images||[])[0])||{}).images;const c=calc(lt);const shops=new Set(g.offers.map(shopOf)).size;
     const noShip=!(num(lt.shipping)>0)&&!(num(lt.freeFrom)>0)&&!/gratis|free/i.test(lt.notes||'');

@@ -92,7 +92,7 @@
   function ctRead(){const txt=$('#ctText').value;const cart=parseCart(txt);
     if(!cart.lines.length){$('#ctRes').innerHTML=`<p class="miss">No he encontrado líneas con precio. Copia toda la página del carrito (con los precios) y vuelve a probar.</p>`;return;}
     CT.cart=cart;if(!CT.sk)CT.sk=ctGuessShop(txt);ctMatch(cart,CT.sk);
-    const ref=items.find(i=>shopKey(i)===CT.sk);CT.out=cart.cur!=='EUR'||(ref?outsideEU(ref):false);
+    const ref=items.find(i=>shopKey(i)===CT.sk);{const sr=shopRecK(CT.sk),sc=sr?clean(sr.country).toUpperCase():'';CT.out=sc&&sc!=='XX'?!EU.has(sc):!EU_CUR.has(cart.cur)||(ref?outsideEU(ref):false);}
     if(cart.ship.length){CT.shipV=numIn(cart.ship[0].v);CT.shipCur=cart.ship[0].cur;}else CT.shipCur=cart.cur;
     ctDraw();}
   function ctDraw(){const c=CT.cart;const r=ctCalc();const curs=[...new Set(['EUR',c.cur,...Object.keys(FX)])].filter(Boolean);

@@ -52,8 +52,9 @@
     const parts=[];if(p&&c!=='EUR')parts.push(`precio ≈ ${eur(toEur(p,c))} (1 € = ${fmtNum(FX[c]||0,FX[c]>=100?0:3)} ${c})`);
     if(sh&&sc!=='EUR')parts.push(`envío ≈ ${eur(toEur(sh,sc))}${sc!==c?` (1 € = ${fmtNum(FX[sc]||0,FX[sc]>=100?0:3)} ${sc})`:''}`);
     $('#curPrev').textContent=parts.join(' · ');
-    // Moneda distinta del euro → fuera de la UE, con costes de importación.
-    if(c!=='EUR'||sc!=='EUR'){F('fOutEU').checked=true;F('fOutEU').disabled=true;F('fOutEU').title='Marcado porque la moneda no es el euro';}else F('fOutEU').disabled=false;}
+    // Moneda de fuera de la UE → con costes de importación, salvo que el país de la tienda sea de la UE. Coronas o eslotis no cuentan.
+    const sr=shopRecK(shopKeyName(F('fStore').value)),sEU=!!sr&&EU.has(clean(sr.country).toUpperCase());
+    if(!sEU&&(!EU_CUR.has(c)||(sh&&!EU_CUR.has(sc)))){F('fOutEU').checked=true;F('fOutEU').disabled=true;F('fOutEU').title='Marcado porque la moneda es de fuera de la UE';}else F('fOutEU').disabled=false;}
   let lastCur='EUR';
   F('fCur').addEventListener('focus',()=>{lastCur=F('fCur').value;});
   // Al cambiar la moneda del precio, el envío la sigue si estaba en la misma.

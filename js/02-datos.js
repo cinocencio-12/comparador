@@ -6,14 +6,15 @@
   const EU_CUR=new Set(['EUR','SEK','DKK','PLN','CZK','HUF','RON','BGN']);
   function impCfg(){const g=(k,d)=>{try{const v=localStorage.getItem(k);return v===null||v===''?d:num(v);}catch(e){return d;}};
     return{vat:g('impVat',21),fee:g('impFee',10),bank:g('impBank',2)};}
-  // ¿Se envía desde fuera de la UE? Lo marcado a mano manda; si no, se deduce de país, moneda o dominio.
+  // ¿Se envía desde fuera de la UE? Manda el PAÍS, no la moneda: Chequia, Polonia, Suecia o Dinamarca cobran en su moneda y no hay aduana.
+  // Orden: país de la ficha de la tienda → país del artículo si el precio va en otra moneda → lo marcado a mano → país → moneda → dominio.
   function outsideEU(it){
-    // Regla: si el precio o el envío están en una moneda que no es el euro, se considera fuera de la UE.
-    if(it.orig&&((it.orig.currency&&it.orig.currency!=='EUR')||(it.orig.shipCurrency&&it.orig.shipCurrency!=='EUR')))return true;
-    // País de la ficha de la tienda: si es de fuera de la UE, manda.
-    {const s=typeof shopRec==='function'&&shopRec(it);const c=s&&clean(s.country).toUpperCase();if(c&&c!=='XX'&&!EU.has(c))return true;if(c&&c!=='XX'&&typeof it.outsideEU!=='boolean')return false;}
+    const s=typeof shopRec==='function'&&shopRec(it),sc=s?clean(s.country).toUpperCase():'';if(sc&&sc!=='XX')return !EU.has(sc);
+    const c=clean(it.country).toUpperCase(),fx=foreignCur(it);
+    if(fx&&c)return !EU.has(c);// las marcas antiguas se ponían solas por la moneda: no valen
+    if(fx){const cs=[it.orig.currency,num(it.orig.shipping)>0?it.orig.shipCurrency:''].filter(Boolean);if(cs.some(x=>!EU_CUR.has(x)))return true;return false;}
     if(typeof it.outsideEU==='boolean')return it.outsideEU;
-    const c=clean(it.country).toUpperCase();if(c)return !EU.has(c);
+    if(c)return !EU.has(c);
     let h='';try{h=new URL(it.url).hostname;}catch(e){}
     return /\.(tw|jp|hk|cn|us|uk|ch|no|au|ca|kr|sg|com\.tw|co\.jp|co\.uk|com\.hk|com\.cn|com\.au)$/.test(h);
   }
@@ -22,11 +23,13 @@
     const isCoupon=disc0>0&&!!clean(it.code)&&it.status!=='bought';const disc=isCoupon?0:disc0;const after=price-disc;const free=freeOf(it);const ship=(free>0&&after>=free)?0:shipOf(it);
     const base=after+ship;let imp=0,impVat=0,impFee=0,impBank=0;const out=outsideEU(it);
     if(out&&after>0){const c=impCfg();impVat=base*c.vat/100;impFee=c.fee;impBank=foreignCur(it)?base*c.bank/100:0;imp=impVat+impFee+impBank;}
+    else if(after>0&&foreignCur(it)){impBank=base*impCfg().bank/100;imp=impBank;}// UE en otra moneda: sin aduana, solo el cambio del banco
     // Precio sin IVA en tienda de la UE: se paga el IVA de destino (España, el de Ajustes). Fuera de la UE ya lo suma la importación.
     const vatAdd=vatExclOf(it)&&!out&&after>0?base*impCfg().vat/100:0;
     const total=base+imp+vatAdd;
-    let coupon=null;if(isCoupon){const a2=price-disc0;const ship2=(free>0&&a2>=free)?0:shipOf(it);const b2=a2+ship2;let imp2=0;if(out&&a2>0){const c=impCfg();imp2=b2*c.vat/100+c.fee+(foreignCur(it)?b2*c.bank/100:0);}const v2=vatExclOf(it)&&!out&&a2>0?b2*impCfg().vat/100:0;coupon={code:clean(it.code),disc:disc0,total:b2+imp2+v2};}
+    let coupon=null;if(isCoupon){const a2=price-disc0;const ship2=(free>0&&a2>=free)?0:shipOf(it);const b2=a2+ship2;let imp2=0;if(out&&a2>0){const c=impCfg();imp2=b2*c.vat/100+c.fee+(foreignCur(it)?b2*c.bank/100:0);}else if(a2>0&&foreignCur(it))imp2=b2*impCfg().bank/100;const v2=vatExclOf(it)&&!out&&a2>0?b2*impCfg().vat/100:0;coupon={code:clean(it.code),disc:disc0,total:b2+imp2+v2};}
     return{price,disc,after,ship,shipWaived:free>0&&after>=free&&shipOf(it)>0,base,imp,impVat,impFee,impBank,out,vatAdd,total,coupon};}
+  const impName=c=>c.out?'importación':'cambio de moneda';
   const impLine=(c)=>(c.vatAdd?`<div class="miss" style="border-color:var(--tag);color:var(--fg)">Precio sin IVA · se suma el IVA (${fmtNum(impCfg().vat,0)} %): +${eur(c.vatAdd)} · ya incluido en el total</div>`:'')+(c.out&&c.imp?`<div class="miss" style="border-color:var(--tag);color:var(--fg)">⚠ Fuera de la UE · posible importación (estimado): +${eur(c.impVat)} IVA${c.impFee?` + ${eur(c.impFee)} aduana`:''}${c.impBank?` + ${eur(c.impBank)} banco`:''} = <b>${eur(c.imp)}</b> · ya incluido en el total</div>`:'');
   const fullName=it=>[clean(it.product),clean(it.variant)].filter(Boolean).join(' · ');
   const groupName=it=>clean(it.group)||fullName(it)||'Sin nombre';
