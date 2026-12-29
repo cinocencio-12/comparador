@@ -210,6 +210,6 @@
 - Deportes ampliada a 34 y «Baile y danza» como categoría propia dentro de Salud y deporte (29 dic 2026).
 
 ## Astronomía (30 dic 2026)
-- Departamento «Astronomía y óptica» con categorías propias, como airsoft (pedido por Carlos): Telescopios (por tipo de montura y óptica, no por marca), Monturas de telescopio, Accesorios de telescopio, Astrofotografía, Prismáticos y Microscopios. La antigua «Telescopios y prismáticos» ya no existe.
+- Departamento «Astronomía y óptica» con categorías propias, como airsoft (pedido por Carlos): Telescopios (por tipo de montura y óptica, no por marca), Monturas de telescopio, Accesorios de telescopio, Astrofotografía, Observación solar, Prismáticos y monoculares, Microscopía, Mantenimiento de telescopio, Espectrografía y fotometría, Observatorios, Regalos y libros de astronomía (basadas en capturas de una tienda que mandó Carlos), cada una con su icono. Outlet/liquidación no es categoría: es una etiqueta (#outlet). Comprados vacío por un filtro lo explica y lleva a lo pendiente (`doneEmpty`, prueba `comprados_filtro`). La antigua «Telescopios y prismáticos» ya no existe.
 - `js/43-astronomia.js` (`astroRecat`, al abrir y al llegar cambios de la nube): lo guardado como «Astronomía» o «Telescopios y prismáticos», y lo de telescopio en «Ópticas» (airsoft), pasa a su sitio por el nombre. Prueba `astronomia`.
 - Cestas desde el conector: línea «Cesta: nombre | 2026-12» (mes opcional) en las notas de un artículo → la app crea la cesta si no existe, lo mete y quita la línea (`csImport`). Prueba `cesta_notas`.

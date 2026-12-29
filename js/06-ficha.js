@@ -309,10 +309,15 @@
     return `<div class="list">${list.map(i=>`<div class="buyrow"><div class="who">${thumb(i)}<div style="min-width:0"><div class="name">${esc(fullName(i))}</div><div class="meta">${esc(shopOf(i))} · ${esc(catOf(i))}${i.discardedAt?' · '+new Date(i.discardedAt).toLocaleDateString('es-ES'):''}${i.discardReason?' · '+esc(i.discardReason):''}</div></div></div><div class="total">${eur(calc(i).total)}</div>
       <div class="row-actions"><button class="btn small primary" data-act="unbuy" data-id="${i.id}">Recuperar</button><button class="btn small" data-act="edit" data-id="${i.id}">Editar</button><button class="btn small danger" data-act="del" data-id="${i.id}">Borrar</button></div></div>`).join('')}</div>`;
   }
+  // Comprados vacío: si es por los filtros, lo dice y lleva a lo que sí hay en la lista (antes parecía que no había nada guardado).
+  function doneEmpty(){const on=flt.q||flt.cat||flt.plat||flt.shop||flt.tag||flt.person||flt.sub;if(!on)return `<div class="empty">Lo que marques como comprado aparecerá aquí.</div>`;
+    const cnt=()=>items.filter(i=>(i.status||'pending')==='pending'&&matches(i)).length;const a=cnt();let b=0;if(!a&&flt.q){const k={...flt};Object.assign(flt,{cat:'',sub:'',sec:'',fac:'',plat:'',shop:'',tag:'',state:'',person:''});b=cnt();Object.assign(flt,k);}
+    const n=a||b;return `<div class="empty">No has comprado nada con ese filtro.${n?`<br><br><button type="button" class="btn primary" data-doneexp="${a?'':'q'}">Ver ${n} sin comprar${a?'':` con «${esc(flt.q)}»`}</button>`:''}</div>`;}
+  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-doneexp]');if(!t)return;if(t.dataset.doneexp)Object.assign(flt,{cat:'',sub:'',sec:'',fac:'',plat:'',shop:'',tag:'',state:'',person:''});setNav('explore');});
   function renderDone(){
     const done=items.filter(i=>i.status==='bought'&&matches(i)).sort((a,b)=>(b.boughtAt||'').localeCompare(a.boughtAt||''));
     const cb=typeof cartBtn==='function'?cartBtn():'';
-    if(!done.length)return cb+`<div class="empty">Lo que marques como comprado aparecerá aquí.</div>`;
+    if(!done.length)return cb+doneEmpty();
     const sum=done.reduce((s,i)=>s+(num(i.paid)||calc(i).total),0);
     return cb+renderRebuy()+`<div class="list">${done.map(i=>{const paid=num(i.paid)||calc(i).total;const now=calc(i).total;const ch=i.checkedAt&&i.checkedAt>(i.boughtAt||'')&&Math.abs(now-paid)>0.005;
       return `<div class="buyrow"><div class="who">${thumb(i)}<div style="min-width:0"><div class="name">${esc(fullName(i))}</div><div class="meta">${esc(shopOf(i))} · ${esc(catOf(i))}${i.boughtAt?' · '+new Date(i.boughtAt).toLocaleDateString('es-ES'):''}${ch?` · <b style="color:${now<paid?'var(--accent)':'var(--danger)'}">ahora ${eur(now)}</b>`:''} ${availChip(i)}</div></div></div><div class="total">${eur(paid)}</div>
