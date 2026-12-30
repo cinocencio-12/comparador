@@ -825,6 +825,55 @@ async def p_revision_fila(a):
     comprobar(await a.pg.evaluate("prodKey===key('Fila de prueba')"), 'tocar el nombre no abre la ficha')
 
 
+async def p_borrar_a_la_vista(a):
+    """«Borrar» en rojo y dentro de la pantalla en Revisión (también con error de lectura) y en la ficha; al borrar se vuelve a Revisión."""
+    await a.pg.set_viewport_size({'width': 380, 'height': 860})
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pruebas',store:'Tienda V',price:'10'};
+      items.push({...b,id:'bv1',product:'Con error V',group:'Con error V',url:'https://v.example/1',checkErr:'blocked'},{...b,id:'bv2',product:'Dos V',group:'Dos V',url:'https://v.example/2'},{...b,id:'bv3',product:'Dos V',group:'Dos V',store:'Tienda W',url:'https://w.example/2'});
+      revOpen=true;revKind='err';render();}""")
+    await a.pg.wait_for_timeout(300)
+    b = a.pg.locator('.rvrow[data-lp="bv1"] [data-act="del"]')
+    caja = await b.bounding_box()
+    comprobar(caja and caja['x'] >= 0 and caja['x'] + caja['width'] <= 380, f'«Borrar» se sale de la pantalla: {caja}')
+    comprobar(await b.evaluate("e=>getComputedStyle(e).backgroundColor") == 'rgb(198, 40, 40)', '«Borrar» no está en rojo')
+    await a.foto('revision-borrar')
+    await a.pg.locator('.rvrow[data-lp="bv1"] .rvname').click(); await a.pg.wait_for_timeout(300)
+    f = a.pg.locator('#view .pacts [data-act="del"][data-id="bv1"]')
+    comprobar(await f.count() == 1 and await f.is_visible(), 'la ficha no enseña «Borrar»')
+    await a.foto('ficha-borrar')
+    await f.click(); comprobar(await a.pg.evaluate("items.some(i=>i.id==='bv1')"), 'se borra al primer toque')
+    await f.click(); await a.pg.wait_for_timeout(400)
+    r = await a.pg.evaluate("[items.some(i=>i.id==='bv1'),prodKey,revOpen,!!document.querySelector('#rvBack')]")
+    comprobar(r == [False, None, True, True], f'no borra o no vuelve a Revisión: {r}')
+    await a.pg.evaluate("()=>{prodKey=key('Dos V');render();}"); await a.pg.wait_for_timeout(200)
+    comprobar(await a.pg.locator('#view .pacts .delred').count() == 0, 'con dos tiendas no debe salir un «Borrar» ambiguo arriba')
+
+
+async def p_cestas_por_tienda(a):
+    """Cestas: chips por tienda en la lista y dentro de la cesta; el filtro se conserva y se quita solo si la tienda ya no está."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{const b={status:'pending',images:[],category:'Pruebas',shipping:'0',currency:'EUR'};
+      items.push({...b,id:'ct1',product:'Uno',group:'Uno',store:'Astro A',price:'10'},{...b,id:'ct2',product:'Dos',group:'Dos',store:'Astro B',price:'20'},{...b,id:'ct3',product:'Tres',group:'Tres',store:'Astro B',price:'5'});
+      baskets={k1:{id:'k1',name:'Cesta uno',month:'',lines:[{i:'ct1',q:1},{i:'ct2',q:1}],at:1,c:1},k2:{id:'k2',name:'Cesta dos',month:'',lines:[{i:'ct3',q:1}],at:1,c:2}};csSwapNav();}""")
+    await a.pg.wait_for_timeout(300)
+    v = a.pg.locator('#view')
+    comprobar(await v.locator('.cs-fchip').count() == 3, 'faltan chips de tienda en Mis cestas')
+    await v.locator('.cs-fchip', has_text='Astro A').click(); await a.pg.wait_for_timeout(200)
+    t = [x.strip() for x in await v.locator('.cs-card .cs-tx>b').all_inner_texts()]
+    comprobar(t == ['Cesta uno'], f'la lista no filtra por tienda: {t}')
+    await a.foto('cestas-por-tienda')
+    await v.locator('[data-csopen="k1"]').click(); await a.pg.wait_for_timeout(200)
+    t = await v.locator('.cs-shop h3').all_inner_texts()
+    comprobar(t == ['Astro A'], f'la cesta no conserva el filtro: {t}')
+    await a.foto('cesta-por-tienda')
+    await v.locator('.cs-fchip', has_text='Todas').click(); await a.pg.wait_for_timeout(200)
+    comprobar(await v.locator('.cs-shop').count() == 2, '«Todas» no quita el filtro')
+    await v.locator('.cs-fchip', has_text='Astro A').click()
+    r = await a.pg.evaluate("()=>{items.find(i=>i.id==='ct1').status='bought';render();return [csShopF,document.querySelectorAll('#view .cs-shop').length];}")
+    comprobar(r == ['', 2], f'al comprar lo último de la tienda, el filtro deja la cesta vacía: {r}')
+
+
 async def p_incompleto_viejo(a):
     """Un artículo con la marca «incompleto» antigua pero sin nada que falte no sale en «Datos incompletos»."""
     await a.abrir(extra=EXTRA)

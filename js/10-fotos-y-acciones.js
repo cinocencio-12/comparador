@@ -133,7 +133,10 @@
       if(armed!==b){if(armed){armed.classList.remove('armed');armed.textContent='Borrar';}armed=b;b.classList.add('armed');b.textContent='¿Seguro? Pulsa otra vez';clearTimeout(armTimer);armTimer=setTimeout(()=>{b.classList.remove('armed');b.textContent='Borrar';armed=null;},4000);return;}
       armed=null;
       for(const a of items.filter(a=>a.status==='alt'&&a.altOf===it.id)){a.status='discarded';a.discardedAt=new Date().toISOString();a.discardReason='alternativa de una compra borrada';await put('items',a);}
-      await del('items',it.id);items=items.filter(i=>i.id!==it.id);render();return;
+      const nm=fullName(it)||'artículo';await del('items',it.id);items=items.filter(i=>i.id!==it.id);
+      // Si era lo único de la ficha abierta, se vuelve a donde estabas (Revisión, Explorar…).
+      if(prodKey&&!prodItems().length)closeProd();else render();
+      setStatus(`Borrado: ${nm}`);return;
     }
     if(act==='split'){it.group=fullName(it)+' · '+shopOf(it);await put('items',it);render();setStatus(`Desunido: ${fullName(it)} (${shopOf(it)}) ya va en su propia ficha.`);return;}
     if(act==='check'){b.disabled=true;b.classList.add('working');b.textContent='Comprobando…';setStatus(`Leyendo precio, portes y stock en ${shopOf(it)}…`,'busy');const r=await checkItem(it);render();setStatus(r.msg,r.ok?'':'err');return;}

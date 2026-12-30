@@ -243,3 +243,8 @@ body.nav-home .hello{display:block}
 .mylink{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .mylink a{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--fg)}
 .mylink a b{overflow-wrap:anywhere}.mylink small{color:var(--muted)}
+
+/* Borrar a la vista (Revisión y ficha): rojo macizo; las filas de botones saltan de línea y nunca se salen */
+.rvrow .a{flex-wrap:wrap}
+.btn.danger.delred{background:#C62828;color:#fff;border-color:transparent;box-shadow:none}
+.btn.danger.delred.armed{background:#8E1616;color:#fff;box-shadow:0 0 0 2px #FF8A80}

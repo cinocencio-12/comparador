@@ -51,3 +51,8 @@
 body.nav-cestas #quick,body.nav-cestas #filters,body.nav-cestas #activeFlt,body.nav-cestas .homesearch{display:none!important}
 .cs-it .ct{margin-right:-36px;gap:6px}.cs-q button{width:32px}
 .cs-who{display:block;color:var(--accent)!important;font-size:.8rem;font-weight:650}.cs-pick .dot{color:#fff;font-weight:800}
+/* Filtro por tienda */
+.cs-fbar{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}.cs-fbar::-webkit-scrollbar{display:none}
+.cs-fchip{flex:none;border:0;border-radius:16px;padding:9px 14px;text-align:left;background:var(--surface);color:var(--fg);box-shadow:0 0 0 1px var(--line);cursor:pointer;font:inherit;line-height:1.25}
+.cs-fchip b{display:block;font-size:.9rem}.cs-fchip small{color:var(--muted);font-size:.76rem}
+.cs-fchip.on{background:#6d28d9;color:#fff;box-shadow:none}.cs-fchip.on small{color:#ede9fe}
