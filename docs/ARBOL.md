@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-27 departamentos · 213 categorías · 2005 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+27 departamentos · 213 categorías · 2006 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -5156,6 +5156,11 @@ Maquetas
 ├─► Calcas, fotograbados y mejoras
 │   ├─► Pieza ★
 │   ├─► Escala ★
+│   ├─► Material
+│   ├─► Se monta
+│   ├─► Piezas
+├─► Libros y revistas de modelismo
+│   ├─► Escala
 │   ├─► Material
 │   ├─► Se monta
 │   ├─► Piezas
