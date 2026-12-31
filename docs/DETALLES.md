@@ -19,6 +19,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Prismas y diagonales:** Tipo de diagonal, Ángulo
 - **Baterías y alimentación:** Capacidad, Salida
 
+## Accesorios de viaje
+- **Adaptadores de enchufe:** Destino, Puertos USB, Potencia
+- **Candados y básculas:** Artículo, Candado TSA
+- **Cojines de cuello:** Relleno
+- **Organizadores de maleta:** Piezas, De compresión
+
 ## Ametralladoras
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
@@ -39,6 +45,8 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Etapa, Para
 - **Sillas de coche:** Grupo, Isofix, A contramarcha, Gira 360°
 - **Carritos y paseo:** Tipo, Peso, Apto cabina de avión
+- **Cambiadores:** Tipo de cambiador, Medidas, Peso máximo, Impermeable / se limpia fácil, Colchoneta incluida, Bolsillos (pañales, toallitas), Bordes antivuelco
+- **Bolsos de bebé:** Forma, Cambiador incluido, Bolsillo térmico (biberón), Se engancha al carro, Capacidad
 - **Pañales e higiene:** Talla del pañal, Unidades
 - **Biberones y lactancia:** Material, Contenido, Anticólicos
 - **Vigilabebés:** Con cámara, Wifi, Visión nocturna
@@ -47,11 +55,15 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Para
 - **Pelo:** Producto, Tipo de pelo, Contenido
 - **Secadores y planchas:** Aparato, Potencia, Iónico
-- **Afeitado y barba / Depilación:** Aparato, En mojado, Sin cable
+- **Depilación:** Aparato, En mojado, Sin cable
 
 ## Bodas y celebraciones
 - **Todas:** Celebración, Para, Personalizable, Unidades
 - **Alianzas y joyas:** Metal, Quilates, Con diamante
+
+## Bolsas y mochilas de viaje
+- **Todas:** Capacidad, Peso, Vale como equipaje de, Compartimento para portátil, Impermeable, Para, Material, Ruedas
+- **Neceseres:** Se cuelga, Transparente (avión), Para
 
 ## Bonsái
 - **Todas:** Especie, Dónde, Edad, Material, Herramienta
@@ -119,6 +131,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Cosmética y cremas
 - **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
+
+## Cuidado masculino
+- **Todas:** Contenido, Tipo de piel, Aroma, Natural / vegano
+- **Cuidado de la barba:** Producto, Tipo de barba, Barba canosa
+- **Afeitado:** Producto, Tipo de afeitadora, En mojado, Se limpia sola
+- **Aftershave:** Formato, Alcohol, Efecto
+- **Cabello de hombre:** Producto, Problema, Fijación, Acabado
+- **Depilación masculina:** Método, Zona, Apta para la ducha
+- **Facial de hombre:** Producto, Factor de protección
+- **Cuerpo y desodorante:** Producto, Formato, Sin aluminio
 
 ## Deportes
 - **Todas:** Para, Tipo de artículo, Nivel
@@ -260,6 +282,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Granadas
 - **Todas:** Tipo, Funciona con, Bolas, Material, Reutilizable
 
+## Guías y mapas
+- **Todas:** Destino, Idioma, Edición (año)
+
 ## Herramientas y bricolaje
 - **Todas:** Alimentación, Voltaje, Sistema de batería, Viene con, Sin escobillas, Maletín
 - **Taladros y atornilladores / Martillos percutores:** Tipo, Par, Energía de impacto
@@ -347,8 +372,8 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Libros y cómics
 - **Todas:** Formato, Idioma, Estado, Edición especial / integral, Tomo
 
-## Maletas y viaje
-- **Todas:** Material, Tamaño, Capacidad, Peso, Ruedas, Candado TSA, Cabe debajo del asiento
+## Maletas
+- **Todas:** Material, Altura, Capacidad, Peso, Vale como equipaje de, Compartimento para portátil, Impermeable, Ruedas, Candado TSA, Ampliable, Piezas del juego
 
 ## Mantenimiento de telescopio
 - **Todas:** Para, Tipo de colimador, Barrilete
@@ -358,6 +383,22 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Diamond painting / Pintar por números:** Tamaño, Diamante, Con bastidor
 - **Resina epoxi:** Tipo de resina, Cantidad
 - **Miniaturas y casitas / Marquetería:** Escala, Con luz
+
+## Maquillaje
+- **Todas:** Resistente al agua, Larga duración, Vegano, Sin perfume, Contenido, Peso neto
+- **Prebases:** Para qué, Zona, Tipo de piel
+- **Bases:** Formato, Cobertura, Tono, Subtono, Acabado, Tipo de piel, Factor de protección
+- **Correctores:** Formato, Para qué, Cobertura, Tono, Subtono
+- **Polvos:** Tipo de polvo, Formato, Tono, Subtono, Acabado
+- **Coloretes, bronceadores e iluminadores:** Producto, Formato, Familia de color, Acabado
+- **Sombras de ojos / Paletas y estuches:** Presentación, Número de tonos, Familia de color, Acabado
+- **Eyeliners y lápices de ojos:** Formato, Punta, Retráctil, Familia de color, Acabado
+- **Máscaras de pestañas:** Efecto, Color
+- **Cejas:** Formato, Tono de ceja
+- **Labios:** Producto, Familia de color, Acabado
+- **Brumas fijadoras:** Efecto, Con alcohol, Tipo de piel
+- **Pestañas postizas:** Tipo, Pegamento incluido
+- **Brochas y esponjas:** Artículo, Para, Cerdas
 
 ## Mascotas
 - **Todas:** Para, Tamaño del animal
@@ -477,7 +518,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Tema, Para regalar a, Personalizable, Material
 
 ## Perfumes
-- **Todas:** Para, Concentración, Contenido, Familia, Tester, Estuche, Recargable
+- **Todas:** Para, Concentración, Contenido, Momento, Familia, Color del frasco, Estación, Duración, Tester, Estuche, Recargable
 
 ## Pesca
 - **Todas:** Modalidad, Peso máximo de lance
@@ -568,8 +609,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Para, Material, Temporada, Estampado
 - **Vestidos / Faldas / Monos:** Largo, Ocasión, Manga
 - **Camisetas / Polos / Camisas / Blusas / Tops / Jerséis y sudaderas:** Manga, Cuello, Corte
-- **Pantalones / Vaqueros / Shorts / Leggings:** Corte, Tiro
-- **Abrigos / Chaquetas / Chalecos:** Tipo, Capucha, Impermeable
+- **Pantalones / Vaqueros / Shorts / Leggings:** Corte, Tiro (cintura), Largo
+- **Pantalones:** Estilo, Corte, Tiro (cintura), Largo, Pinzas, Impermeable, Forro / abrigo, Desmontable (se hace corto), Elástico (stretch)
+- **Abrigos:** Tipo de abrigo, Abriga para, Largo, Cierre, Capucha, Impermeable
+- **Chaquetas / Chalecos:** Tipo de chaqueta, Abriga para, Capucha, Impermeable
+- **Trajes / Americanas:** Tipo de prenda, Cierre, Corte, Solapa, Ocasión
 - **Ropa de baño:** Tipo
 - **Ropa interior / Sujetadores / Calcetines y medias / Pijamas / Batas:** Unidades del pack, Aro
 

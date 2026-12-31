@@ -1,11 +1,11 @@
 # Árbol de categorías del Comparador
 
-15 departamentos · 104 categorías · 951 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+16 departamentos · 109 categorías · 984 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
 
-## 👕 Moda y viaje
+## 👕 Moda
 
 ```text
 Ropa
@@ -53,28 +53,48 @@ Ropa
 │   ├─► Ocasión
 │   ├─► Manga
 ├─► Pantalones
-│   ├─► Corte
-│   ├─► Tiro
+│   ├─► Estilo ★
+│   │    └─ si es De vestir / De pinzas ──► Pinzas ★
+│   │    └─ si es Montaña / Trekking / Nieve / esquí / Moto ──► Impermeable ★
+│   │    └─ si es Montaña / Nieve / esquí ──► Forro / abrigo ★
+│   │    └─ si es Trekking ──► Desmontable (se hace corto) ★
+│   ├─► Corte ★
+│   ├─► Tiro (cintura) ★
+│   ├─► Largo
+│   ├─► Elástico (stretch)
 ├─► Vaqueros
-│   ├─► Corte
-│   ├─► Tiro
+│   ├─► Corte ★
+│   ├─► Tiro (cintura) ★
+│   ├─► Largo
 ├─► Shorts
 │   ├─► Corte
-│   ├─► Tiro
+│   ├─► Tiro (cintura)
+│   ├─► Largo
 ├─► Leggings
 │   ├─► Corte
-│   ├─► Tiro
+│   ├─► Tiro (cintura)
+│   ├─► Largo
 ├─► Abrigos
-│   ├─► Tipo
+│   ├─► Tipo de abrigo ★
+│   ├─► Abriga para ★
+│   ├─► Largo
+│   ├─► Cierre
 │   ├─► Capucha
 │   ├─► Impermeable
 ├─► Chaquetas
-│   ├─► Tipo
+│   ├─► Tipo de chaqueta ★
+│   │    └─ si es Cortavientos / chubasquero / Softshell / Técnica de montaña o nieve ──► Impermeable ★
+│   ├─► Abriga para
 │   ├─► Capucha
-│   ├─► Impermeable
 ├─► Americanas
+│   ├─► Tipo de prenda ★
+│   ├─► Cierre
+│   ├─► Corte ★
+│   ├─► Solapa
+│   ├─► Ocasión
 ├─► Chalecos
-│   ├─► Tipo
+│   ├─► Tipo de chaqueta
+│   ├─► Abriga para
 │   ├─► Capucha
 │   ├─► Impermeable
 ├─► Ropa interior
@@ -96,6 +116,11 @@ Ropa
 │   ├─► Tipo
 ├─► Ropa deportiva
 ├─► Trajes
+│   ├─► Tipo de prenda ★
+│   ├─► Cierre
+│   ├─► Corte ★
+│   ├─► Solapa
+│   ├─► Ocasión
 ├─► Ropa infantil
 ├─► Ropa de trabajo
 ├─► Uniformes
@@ -185,44 +210,177 @@ Complementos
 │   ├─► Tipo
 │   ├─► Tema
 
-Maletas y viaje
+```
+
+## 🧳 Viaje
+
+```text
+Maletas
 │  [en todas]
+│   ├─► Material ★
+│   ├─► Altura ★
+│   ├─► Capacidad ★
+│   ├─► Peso ★
+│   ├─► Vale como equipaje de
+│   ├─► Compartimento para portátil
+│   ├─► Impermeable
+│   ├─► Ruedas ★
+│   ├─► Candado TSA
+│   ├─► Ampliable
+│   ├─► Piezas del juego
+├─► Maletas de cabina
+├─► Maletas medianas
+├─► Maletas grandes
+├─► Juegos de maletas
+│   ├─► Piezas del juego ★
+├─► Maletas infantiles
+├─► Portatrajes
 │   ├─► Material
-│   ├─► Tamaño
+│   ├─► Altura
 │   ├─► Capacidad
 │   ├─► Peso
 │   ├─► Ruedas
-│   ├─► Candado TSA
-│   ├─► Cabe debajo del asiento
-├─► Maletas de cabina
-│   ├─► Material ★
+
+Bolsas y mochilas de viaje
+│  [en todas]
 │   ├─► Capacidad ★
-│   ├─► Peso ★
-│   ├─► Ruedas ★
-├─► Maletas grandes
-│   ├─► Material ★
-│   ├─► Capacidad ★
-│   ├─► Peso ★
-│   ├─► Ruedas ★
+│   ├─► Peso
+│   ├─► Vale como equipaje de
+│   ├─► Compartimento para portátil
+│   ├─► Impermeable
+│   ├─► Para
+│   ├─► Material
+│   ├─► Ruedas
 ├─► Bolsas de viaje
+├─► Mochilas de cabina
+│   ├─► Vale como equipaje de ★
+├─► Mochilas de viaje
 ├─► Neceseres
+│   ├─► Se cuelga
+│   ├─► Transparente (avión)
+│   ├─► Capacidad
+├─► Riñoneras y portadocumentos
+│   ├─► Capacidad
+
+Accesorios de viaje
 ├─► Organizadores de maleta
+│   ├─► Piezas
+│   ├─► De compresión
 ├─► Cojines de cuello
-├─► Libros y guías de viaje
+│   ├─► Relleno
 ├─► Adaptadores de enchufe
-├─► Accesorios de viaje
+│   ├─► Destino ★
+│   ├─► Puertos USB
+│   ├─► Potencia
+├─► Candados y básculas
+│   ├─► Artículo ★
+│   │    └─ si es Candado ──► Candado TSA ★
+├─► Etiquetas y fundas de maleta
+├─► Antifaces, tapones y mantas
+├─► Botes para líquidos
+├─► Otros accesorios
+
+Guías y mapas
+│  [en todas]
+│   ├─► Destino ★
+│   ├─► Idioma ★
+│   ├─► Edición (año)
+├─► Guías de viaje
+├─► Mapas
+├─► Diarios y cuadernos de viaje
 
 ```
 
 ## 💄 Belleza y perfumería
 
 ```text
+Maquillaje
+│  [en todas]
+│   ├─► Resistente al agua
+│   ├─► Larga duración
+│   ├─► Vegano
+│   ├─► Sin perfume
+│   ├─► Contenido
+│   ├─► Peso neto
+├─► Prebases
+│   ├─► Para qué ★
+│   ├─► Zona ★
+│   │    └─ si es Rostro ──► Tipo de piel ★
+├─► Bases
+│   ├─► Formato ★
+│   ├─► Cobertura ★
+│   ├─► Tono ★
+│   ├─► Subtono ★
+│   ├─► Acabado ★
+│   ├─► Tipo de piel ★
+│   ├─► Factor de protección
+├─► Correctores
+│   ├─► Formato
+│   ├─► Para qué ★
+│   │    └─ si es Ojeras / Imperfecciones ──► Tono ★
+│   ├─► Cobertura ★
+│   ├─► Subtono
+├─► Polvos
+│   ├─► Tipo de polvo ★
+│   │    └─ si es Compactos con color / Sueltos con color ──► Tono ★
+│   ├─► Formato ★
+│   ├─► Subtono
+│   ├─► Acabado ★
+├─► Coloretes, bronceadores e iluminadores
+│   ├─► Producto ★
+│   ├─► Formato ★
+│   ├─► Familia de color ★
+│   ├─► Acabado
+├─► Sombras de ojos
+│   ├─► Presentación ★
+│   │    └─ si es Paleta ──► Número de tonos ★
+│   ├─► Familia de color ★
+│   ├─► Acabado ★
+├─► Eyeliners y lápices de ojos
+│   ├─► Formato ★
+│   │    └─ si es Rotulador / Líquido con pincel ──► Punta ★
+│   ├─► Retráctil
+│   ├─► Familia de color ★
+│   ├─► Acabado
+│   ├─► Resistente al agua ★
+├─► Máscaras de pestañas
+│   ├─► Efecto ★
+│   ├─► Color ★
+│   ├─► Resistente al agua ★
+├─► Cejas
+│   ├─► Formato ★
+│   ├─► Tono de ceja ★
+├─► Labios
+│   ├─► Producto ★
+│   ├─► Familia de color ★
+│   ├─► Acabado ★
+├─► Brumas fijadoras
+│   ├─► Efecto ★
+│   ├─► Con alcohol ★
+│   ├─► Tipo de piel ★
+├─► Pestañas postizas
+│   ├─► Tipo ★
+│   ├─► Pegamento incluido
+├─► Brochas y esponjas
+│   ├─► Artículo ★
+│   ├─► Para
+│   ├─► Cerdas
+├─► Paletas y estuches
+│   ├─► Presentación ★
+│   │    └─ si es Paleta ──► Número de tonos ★
+│   ├─► Familia de color ★
+│   ├─► Acabado ★
+
 Perfumes
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Concentración ★
 │   ├─► Contenido ★
-│   ├─► Familia
+│   ├─► Momento ★
+│   ├─► Familia ★
+│   ├─► Color del frasco
+│   ├─► Estación
+│   ├─► Duración
 │   ├─► Tester
 │   ├─► Estuche
 │   ├─► Recargable
@@ -233,6 +391,9 @@ Perfumes
 ├─► Nicho y autor
 ├─► Estuches
 ├─► Muestras y miniaturas
+│   ├─► Concentración
+│   ├─► Momento
+│   ├─► Familia
 ├─► Colonias y brumas
 
 Cosmética y cremas
@@ -252,9 +413,49 @@ Cosmética y cremas
 ├─► Manos y pies
 ├─► Protección solar
 │   ├─► Factor de protección ★
-├─► Maquillaje
-├─► Labios
-├─► Cosmética de hombre
+├─► Desmaquillantes
+
+Cuidado masculino
+│  [en todas]
+│   ├─► Contenido
+│   ├─► Tipo de piel
+│   ├─► Aroma
+│   ├─► Natural / vegano
+├─► Cuidado de la barba
+│   ├─► Producto ★
+│   │    └─ si es Aceite / Bálsamo / Champú ──► Contenido ★
+│   ├─► Tipo de barba
+│   ├─► Barba canosa
+├─► Afeitado
+│   ├─► Producto ★
+│   │    └─ si es Afeitadora eléctrica ──► Tipo de afeitadora ★
+│   │    └─ si es Afeitadora eléctrica ──► En mojado ★
+│   │    └─ si es Espuma / Gel / Crema / Jabón ──► Tipo de piel ★
+│   ├─► Se limpia sola
+├─► Aftershave
+│   ├─► Formato ★
+│   ├─► Alcohol ★
+│   ├─► Efecto
+│   ├─► Contenido ★
+│   ├─► Tipo de piel ★
+├─► Cabello de hombre
+│   ├─► Producto ★
+│   │    └─ si es Champú / Loción anticaída ──► Problema ★
+│   │    └─ si es Cera / pomada / Gomina / gel ──► Fijación ★
+│   │    └─ si es Cera / pomada ──► Acabado ★
+├─► Depilación masculina
+│   ├─► Método ★
+│   ├─► Zona ★
+│   ├─► Apta para la ducha
+├─► Facial de hombre
+│   ├─► Producto ★
+│   ├─► Factor de protección
+│   ├─► Tipo de piel ★
+├─► Cuerpo y desodorante
+│   ├─► Producto ★
+│   │    └─ si es Desodorante ──► Formato ★
+│   ├─► Sin aluminio
+├─► Kits y estuches
 
 Belleza
 │  [en todas]
@@ -264,10 +465,6 @@ Belleza
 │   ├─► Tipo de pelo
 │   ├─► Contenido
 ├─► Uñas
-├─► Afeitado y barba
-│   ├─► Aparato ★
-│   ├─► En mojado
-│   ├─► Sin cable
 ├─► Depilación
 │   ├─► Aparato ★
 │   ├─► En mojado
@@ -276,7 +473,6 @@ Belleza
 │   ├─► Aparato ★
 │   ├─► Potencia ★
 │   ├─► Iónico
-├─► Brochas y herramientas
 ├─► Espejos y neceseres
 
 ```
@@ -292,6 +488,20 @@ Bebés
 ├─► Pañales e higiene
 │   ├─► Talla del pañal ★
 │   ├─► Unidades ★
+├─► Cambiadores
+│   ├─► Tipo de cambiador ★
+│   │    └─ si es Mueble / cómoda (fijo) / Con bañera / De pared (abatible) / Sobre la cuna o cómoda / Con patas plegable ──► Peso máximo ★
+│   │    └─ si es Mueble / cómoda (fijo) / Con bañera / De pared (abatible) / Con patas plegable ──► Colchoneta incluida ★
+│   │    └─ si es Portátil (para el bolso) ──► Bolsillos (pañales, toallitas) ★
+│   ├─► Medidas ★
+│   ├─► Impermeable / se limpia fácil ★
+│   ├─► Bordes antivuelco
+├─► Bolsos de bebé
+│   ├─► Forma ★
+│   ├─► Cambiador incluido ★
+│   ├─► Bolsillo térmico (biberón)
+│   ├─► Se engancha al carro
+│   ├─► Capacidad
 ├─► Carritos y paseo
 │   ├─► Tipo ★
 │   ├─► Peso ★

@@ -51,6 +51,12 @@
       if(!o.length&&/muelle|\bspring\b|cerrojo|bolt[- ]action|striker as/.test(a))o.push('Muelle');return o;},
     blow(i,t){const sp=i.specs||{},s=norm(sp.blowback),y=xTxt(sp.system);if(/^(desconocido|no aplica)$/.test(s))return [];if(/^n/.test(s)||/sin blowback|nbb/.test(y))return ['Sin blowback'];if(/^s/.test(s)||/con blowback|gbb/.test(y))return ['Con blowback'];
       if(/sin blowback|non[- ]?blowback|no blowback|\bnbb\b/.test(t))return ['Sin blowback'];return /blowback|\bgbbr?\b|\bebb\b/.test(t)?['Con blowback']:[];},
+    // Perfumes: lo que diga el nombre (noche, nuit, noir…); si no, orienta la familia y, por último, el color del frasco. Es una pista: lo escrito en la ficha manda.
+    momento(i,t){const sp=i.specs||{},a=t+' '+xTxt([sp.x_familia,i.description].join(' ').slice(0,1500)),c=xTxt(sp.x_color_del_frasco||'')||t;
+      if(/\b(noche|night|nuit|noir|midnight)\b/.test(t))return ['Noche'];if(/\b(de dia|day|jour|morning)\b/.test(t))return ['Día'];
+      const d=/citric|bergamota|limon|aqua|acqua|marin|acuatic|fresc|fresh|\bsport|herbal|te verde|mentol/.test(a),n=/madera|amaderad|wood|\boud|especia|spic|whisk|\bron\b|cognac|conac|bourbon|licor|cuero|leather|tabac|tobacc|ambar|amber|oriental|incienso|vainilla|vanilla/.test(a);
+      if(d!==n)return [d?'Día':'Noche'];if(d&&n)return ['Día y noche'];
+      if(/azul|\bblue\b|\bbleu\b|verde|transparente/.test(c))return ['Día'];return /oscuro|negro|\bblack\b|ambar|marron/.test(c)?['Noche']:[];},
     magprop(i,t){if(/\bco2\b/.test(t))return ['CO₂'];if(/\bgas\b|\bgbb/.test(t))return ['Gas'];if(/striker|sniper|\bspring\b|muelle/.test(t))return ['Muelle (sin gas)'];return /\baeg\b|hi-?cap\b(?!a)|mid-?cap/.test(t)?['Eléctrico']:[];}};
   // ---------- valor de un detalle ----------
   const xU=(n,u)=>fmtNum(n,Number.isInteger(n)?0:(String(n).split('.')[1]||'').length).replace(/^(-?\d)\.(\d{3})$/,'$1$2')+(u?(/^[°"%€²]/.test(u)?u:' '+u):'');

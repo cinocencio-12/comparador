@@ -2168,6 +2168,21 @@ async def p_detalles_catalogo(a):
     comprobar(v[4].get('Mano') == 'Zurdo' and v[4].get('Flex') == 'Stiff (S)' and v[4].get('Juego') == '5-PW' and v[4].get('Fabricación') == 'Forjado', f'hierros mal: {v[4]}')
     comprobar(v[5].get('Flex') == 'Senior (A)' and v[5].get('Loft') == '12°', f'lo de la ficha debe mandar sobre el nombre: {v[5]}')
     comprobar(v[6].get('Estado') == 'Recuperadas' and v[6].get('Capas') == '3 capas' and v[6].get('Bolas por caja') == '24', f'bolas mal: {v[6]}')
+    r = await a.pg.evaluate("""()=>{const f=(p,s)=>{const i={category:'Ropa',sub:s,product:p,specs:{}};return [Object.fromEntries([...facetsOf(i)].map(([g,x])=>[g,[...x].join('+')])),fiMissing([i]).map(fiLbl)];};
+      return [f('Pantalón super skinny tiro alto mujer','Pantalones'),f('Pantalón de esquí hombre recto','Pantalones'),f('Vaquero campana cintura baja','Vaqueros'),f('Pantalón chino Dockers de pinzas','Pantalones'),f('Sobretodo cruzado de lana hombre','Abrigos'),f('Cazadora bomber','Chaquetas'),f('Levita novio','Trajes')];}""")
+    comprobar(r[0][0].get('Corte') == 'Súper skinny' and r[0][0].get('Tiro (cintura)') == 'Alto' and r[2][0].get('Corte') == 'Campana' and r[2][0].get('Tiro (cintura)') == 'Bajo', f'pantalones mal: {r[0]} {r[2]}')
+    comprobar({'Impermeable', 'Forro / abrigo'} <= set(r[1][1]) and 'Impermeable' not in r[3][1] and 'Pinzas' in r[3][1] and 'Chino / Docker' in r[3][0].get('Estilo'), f'dependencias de pantalón mal: {r[1]} {r[3]}')
+    comprobar(r[4][0].get('Tipo de abrigo') == 'Sobretodo' and r[5][0].get('Tipo de chaqueta') == 'Cazadora bomber' and r[6][0].get('Tipo de prenda') == 'Levita', f'abrigos mal: {r[4:]}')
+    r = await a.pg.evaluate("""()=>[['Polvos traslúcidos sueltos mate','Polvos'],['Polvos compactos tono medio','Polvos'],['Eyeliner rotulador negro waterproof','Eyeliners y lápices de ojos'],['Barra de labios roja mate','Labios']].map(([p,s])=>{const i={category:'Maquillaje',sub:s,product:p,specs:{}};return [Object.fromEntries([...facetsOf(i)].map(([g,x])=>[g,[...x].join('+')])),fiMissing([i]).map(fiLbl)];})""")
+    comprobar(r[0][0].get('Tipo de polvo') == 'Traslúcidos' and not r[0][1] and r[1][0].get('Tono') == 'Medio', f'polvos mal: {r[:2]}')
+    comprobar(r[2][0].get('Formato') == 'Rotulador' and r[2][1] == ['Punta'] and not r[3][1], f'ojos o labios mal: {r[2:]}')
+    r = await a.pg.evaluate("""()=>{const f=(category,sub,product,specs)=>{const i={category,sub,product,specs:specs||{}};return [Object.fromEntries([...facetsOf(i)].map(([g,x])=>[g,[...x].join('+')])),fiMissing([i]).map(fiLbl)];};
+      return [f('Perfumes','Hombre','Colonia hombre whisky y madera 100 ml'),f('Perfumes','Hombre','Eau de toilette cítrica marina 50 ml'),f('Perfumes','Hombre','Colonia X',{x_color_del_frasco:'Azul'}),f('Perfumes','Hombre','Colonia X',{x_color_del_frasco:'Azul',x_momento:'Noche'}),
+        f('Cuidado masculino','Afeitado','Afeitadora eléctrica'),f('Cuidado masculino','Afeitado','Espuma de afeitar'),f('Cuidado masculino','Aftershave','Bálsamo aftershave piel sensible 100 ml')];}""")
+    comprobar([x[0].get('Momento') for x in r[:4]] == ['Noche', 'Día', 'Día', 'Noche'] and 'Licorosa' in r[0][0].get('Familia', ''), f'perfumes mal: {r[:4]}')
+    comprobar('Tipo de afeitadora' in r[4][1] and 'Tipo de afeitadora' not in r[5][1] and 'Tipo de piel' in r[5][1] and not r[6][1], f'cuidado masculino mal: {r[4:]}')
+    r = await a.pg.evaluate("()=>['Cambiador portátil de viaje','Mueble cambiador con cajones'].map(p=>{const i={category:'Bebés',sub:'Cambiadores',product:p,specs:{}};return fiMissing([i]).map(fiLbl);})")
+    comprobar('Bolsillos (pañales, toallitas)' in r[0] and 'Peso máximo' not in r[0] and 'Peso máximo' in r[1] and 'Colchoneta incluida' in r[1], f'cambiadores mal: {r}')
     comprobar('Color' not in v[7] and v[8].get('Diseño') == 'Plössl' and v[8].get('Focal') == '25 mm', f'red u ocular mal: {v[7]} {v[8]}')
 
 

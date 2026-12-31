@@ -7,6 +7,10 @@
   const D_TEJ=String.raw`
     Material | Algodón=algodon|cotton · Lino=lino|linen · Lana / merino=\blana|merino|wool · Seda=seda|silk · Piel=\bpiel\b|leather|cuero · Vaquero=vaquer|denim · Sintético=poliester|polyester|nailon|nylon|sintetic · Punto=\bpunto`;
   const D_TEMP='\n    Temporada | Verano=verano|summer · Invierno=invierno|winter|termic|polar · Entretiempo=entretiempo';
+  const D_CORTE=String.raw`
+    Corte | Súper skinny=super ?-?skinny · Skinny / pitillo=skinny|pitillo · Slim=\bslim · Tapered (estrecho abajo)=tapered|conic · Campana=campana|flare|acampanad · Bootcut (media campana)=boot ?cut · Palazzo=palazzo · Balloon=balloon|barrel · Mom / dad=\bmom\b|\bdad\b · Ancho / holgado=\bancho|wide|baggy|oversize|relaxed|loose · Recto / regular=\brect[oa]\b|straight|regular
+    Tiro (cintura) | Alto=tiro alto|cintura alta|high[ -](waist|rise) · Medio=tiro medio|cintura media|mid[ -](waist|rise) · Bajo=tiro bajo|cintura baja|low[ -](waist|rise)
+    Largo | Largo=- · Tobillero=tobiller|ankle|cropped · Pirata / capri=pirata|capri · Bermuda / corto=bermuda|short|corto`;
   DETAILS['Ropa']={'*':D_GEN+D_TEJ+D_TEMP+String.raw`
     Estampado | Liso=\bliso · Rayas=rayas|stripe · Flores=flores|floral · Cuadros=cuadros · Animal print=leopard|animal`,
     'Vestidos;Faldas;Monos':String.raw`
@@ -17,13 +21,32 @@
     Manga | Sin mangas=sin manga|tirante · Corta=manga corta · Larga=manga larga
     Cuello | Redondo=cuello redondo · Pico=pico · Alto=cuello alto · Capucha=capucha|hoodie
     Corte | Ajustado=slim|ajustad · Normal=regular · Holgado=oversize|holgad`,
-    'Pantalones;Vaqueros;Shorts;Leggings':String.raw`
-    Corte | Pitillo=skinny|pitillo · Slim=\bslim · Recto=recto|straight|regular · Ancho=ancho|wide|cargo|baggy
-    Tiro | Alto=tiro alto|high · Medio=tiro medio|mid · Bajo=tiro bajo`,
-    'Abrigos;Chaquetas;Chalecos':String.raw`
-    Tipo | Plumífero=plumifer|plumas|down · Abrigo de paño=pano|lana · Cazadora=cazadora|bomber · Impermeable=chubasquero|impermeable|gore · Softshell=softshell · Polar=polar
+    'Pantalones;Vaqueros;Shorts;Leggings':D_CORTE,
+    'Pantalones':String.raw`
+    Estilo + | De vestir=de vestir|\btraje|dress pants · De pinzas=pinzas|pleat · Chino / Docker=chino|docker · Cargo=cargo · Jogger / chándal=jogger|chandal|sweatpant · Montaña=montana|alpin|escalada|mountain · Trekking=trekking|senderismo|hiking · Nieve / esquí=nieve|\bski\b|esqui|snow · Moto=\bmoto · Trabajo=trabajo|workwear · Informal=casual|informal${D_CORTE}
+    Pinzas | Sin pinzas=sin pinzas|flat front · 1 pinza=1 pinza|una pinza · Doble pinza=doble pinza|2 pinzas
+    Impermeable ? | impermeable|waterproof|gore|\d{4,5} ?mm
+    Forro / abrigo | Sin forro=sin forro · Polar=polar|fleece · Acolchado=acolchad|padded|primaloft · Softshell=softshell
+    Desmontable (se hace corto) ? | desmontable|zip-?off|convertible
+    Elástico (stretch) ? | stretch|elastic|elastan`,
+    'Abrigos':String.raw`
+    Tipo de abrigo | Sobretodo=sobretodo|overcoat|topcoat · Gabardina / trench=gabardina|trench · Tres cuartos / chaquetón=tres cuartos|3/4|chaqueton|peacoat|marinero · Trenca=trenca|duffle · Parka=parka · Plumífero largo=plumifer|plumas|down · Capa / poncho=\bcapa\b|poncho|\bcape\b · Abrigo de paño=\bpano\b|\blana\b|wool|cashmere
+    Abriga para | Pleno invierno=invierno|plumas|down|termic · Entretiempo=entretiempo|ligero|light · Solo vestir=-
+    Largo | Corto=corto · Medio (rodilla)=rodilla|midi|3/4 · Largo=largo|maxi|long
+    Cierre | Una fila de botones=una fila|single breasted · Cruzado (doble fila)=cruzad|double breasted|doble fila · Cremallera=cremallera|zip · Cinturón=cinturon|belted
     Capucha ? | capucha|hood
     Impermeable ? | impermeable|waterproof|gore`,
+    'Chaquetas;Chalecos':String.raw`
+    Tipo de chaqueta | Cazadora bomber=bomber|aviador · Cazadora biker / motera=biker|motera|perfecto · Cazadora vaquera=vaquer|denim · Cazadora=cazadora · Sahariana / field=sahariana|field jacket|m-?65 · Plumífero corto=plumifer|plumas|down|acolchad · Cortavientos / chubasquero=cortavientos|chubasquero|windbreaker · Softshell=softshell · Polar=polar|fleece · Técnica de montaña o nieve=montana|esqui|\bski\b|snow|hardshell
+    Abriga para | Pleno invierno=invierno|plumas|down|termic · Entretiempo=entretiempo|ligera|light
+    Capucha ? | capucha|hood
+    Impermeable ? | impermeable|waterproof|gore`,
+    'Trajes;Americanas':String.raw`
+    Tipo de prenda | Traje de 2 piezas=2 piezas|dos piezas · Traje con chaleco (3 piezas)=3 piezas|tres piezas|con chaleco · Americana / blazer=americana|blazer · Levita=levita|frock · Chaqué=chaque\b|morning coat · Frac=\bfrac\b|tailcoat · Esmoquin=esmoquin|smoking|tuxedo
+    Cierre | Una fila de botones=una fila|single breasted · Cruzado (doble fila)=cruzad|double breasted|doble fila
+    Corte | Slim=\bslim · Regular=regular|clasic · Holgado=oversize|holgad
+    Solapa | Muesca=muesca|notch · Pico=solapa de pico|peak · Chal=\bchal\b|shawl
+    Ocasión | Diario / oficina=oficina|diario · Ceremonia=boda|ceremonia|novio|fiesta`,
     'Ropa de baño':String.raw`
     Tipo | Bikini=bikini · Bañador=banador · Bermuda=bermuda|short · Trikini=trikini`,
     'Ropa interior;Sujetadores;Calcetines y medias;Pijamas;Batas':String.raw`
@@ -65,15 +88,53 @@
     Aparato | Secador=secador|dryer · Plancha=plancha|straight · Rizador=rizador|tenacilla · Cepillo=cepillo
     Potencia #W! | 1200 · 1800 · 2200
     Iónico ? | ionic`,
-    'Afeitado y barba;Depilación':String.raw`
+    'Depilación':String.raw`
     Aparato | Afeitadora=afeitadora|shaver · Recortadora=recortador|barber|trimmer · Maquinilla=maquinilla|razor · Depiladora=depiladora · Luz pulsada (IPL)=\bipl\b|luz pulsada|laser
     En mojado ? | wet|agua|mojado
     Sin cable ? | sin cable|recargable|inalambric`};
+  DETAILS['Cuidado masculino']={'*':String.raw`
+    Contenido #ml! | 50 · 100 · 200
+    Tipo de piel | Seca=\bseca · Grasa=grasa · Mixta=mixta · Sensible=sensible · Todas=toda
+    Aroma | Sin perfume=sin perfume|fragrance free|unscented · Madera=madera|wood|sandalo|cedro · Cítrico=citric|limon|bergamota · Mentol / fresco=mentol|menta|\bfresh · Tabaco / cuero=tabaco|cuero|bourbon · Otro=-
+    Natural / vegano ? | natural|vegan|organic`,
+    'Cuidado de la barba':String.raw`
+    Producto | Aceite=aceite|\boil · Bálsamo=balsamo|balm · Champú=champu|shampoo|\bwash · Cera de bigote=bigote|mustache|\bcera · Crecimiento=crecimiento|growth|minoxidil · Tinte=tinte|color · Cepillo / peine=cepillo|peine|brush|comb · Recortadora=recortador|barbero|trimmer · Tijeras=tijera
+    Tipo de barba | Corta=corta · Media=media · Larga=larga
+    Barba canosa ? | canas|canosa|grey`,
+    'Afeitado':String.raw`
+    Producto | Espuma=espuma|foam · Gel=\bgel · Crema=\bcrema|cream · Jabón=jabon|soap · Aceite preafeitado=pre-?afeitad|pre-?shave|aceite · Maquinilla manual=maquinilla|razor|mach ?3|fusion · Maquinilla clásica (hoja doble)=clasica|safety|doble filo|merkur|muhle · Navaja=navaja|shavette · Afeitadora eléctrica=afeitadora|shaver · Recambios / cuchillas=recambio|cuchillas|hojas|blades · Brocha=brocha|tejon
+    Tipo de afeitadora | Láminas=lamina|foil|braun · Rotativa=rotativ|philips
+    En mojado ? | wet|mojado|ducha|agua
+    Se limpia sola ? | clean ?(&|and) ?|base de limpieza|limpieza automatica`,
+    'Aftershave':String.raw`
+    Formato | Loción=locion|lotion|splash · Bálsamo=balsamo|balm · Gel=\bgel · Crema=\bcrema|cream · Piedra de alumbre=alumbre|alum
+    Alcohol | Con alcohol=locion|splash · Sin alcohol=sin alcohol|alcohol ?free|balsamo|balm
+    Efecto + | Calmante=calm|sooth|aloe · Hidratante=hidrat|hydrat · Refrescante=refresc|mentol|cool`,
+    'Cabello de hombre':String.raw`
+    Producto | Champú=champu|shampoo · Acondicionador=acondicionador · Cera / pomada=\bcera|pomada|clay|arcilla|\bwax · Gomina / gel=gomina|\bgel · Fibras capilares=fibras|toppik · Loción anticaída=minoxidil|locion · Tinte=tinte|canas · Cortapelos=cortapelo|clipper|maquina de cortar
+    Problema + | Caída=caida|minoxidil|hair loss · Caspa=caspa|dandruff · Graso=graso · Canas=canas|grey · Seco=seco
+    Fijación | Suave=fijacion suave|light hold · Media=fijacion media · Fuerte=fuerte|strong
+    Acabado | Mate=\bmate\b|matte · Brillo=brillo|shine · Natural=natural`,
+    'Depilación masculina':String.raw`
+    Método | Recortadora corporal=recortador|body ?groom|trimmer · Cuchilla=cuchilla|maquinilla · Crema depilatoria=\bcrema|veet|nair · Cera=\bcera · Luz pulsada (IPL)=\bipl\b|luz pulsada|laser · Depiladora=depiladora
+    Zona + | Cuerpo=cuerpo|corporal|body · Zona íntima=intim|ball|groin · Espalda=espalda|\bback\b · Nariz y orejas=nariz|orejas|nose
+    Apta para la ducha ? | ducha|wet|waterproof|ipx?7`,
+    'Facial de hombre':String.raw`
+    Producto | Hidratante=hidratante|moistur · Antiedad=antiedad|anti-?arrugas|anti-?age · Limpiador=limpiador|cleanser · Exfoliante=exfoliant|scrub · Contorno de ojos=contorno|\beye · Sérum=serum · Labial=labial|\blip
+    Factor de protección # | 15 · 30 · 50 ~ (?:spf|fps) ?(\d{2})`,
+    'Cuerpo y desodorante':String.raw`
+    Producto | Desodorante=desodorante|deo\b|antitranspir · Gel de ducha=gel de (ducha|bano)|shower · Crema corporal=corporal|body lotion · Manos y pies=manos|pies
+    Formato | Roll-on=roll-?on · Barra=stick|barra · Espray=spray|aerosol
+    Sin aluminio ? | sin aluminio|aluminium free`};
   DETAILS['Perfumes']={'*':String.raw`
     Para | Mujer=mujer|femme|women|her\b · Hombre=hombre|homme|\bmen\b|him\b · Unisex · Niño/a=nin[oa]s|infantil
     Concentración | Parfum / extracto=extrait|extracto|(?<!eau de )\bparfum$ · Eau de parfum=eau de parfum|\bedp\b · Eau de toilette=eau de toilette|\bedt\b · Colonia=colonia|cologne|\bedc\b
     Contenido #ml! | 30 · 50 · 75 · 100 · 200
-    Familia | Floral=floral|rosa|jazmin · Cítrica=citric|bergamota|limon · Amaderada=madera|wood|oud|cedro · Oriental / dulce=vainilla|ambar|oriental|dulce · Fresca / acuática=fresc|aqua|marina · Cuero=cuero|leather
+Momento &momento | Día · Noche · Día y noche
+    Familia + | Cítrica=citric|bergamota|limon|pomelo|mandarina|neroli|\bcitrus · Acuática / marina=aqua|acqua|marin|ocean|\bmar\b|\bsea\b|\bsport · Verde / herbal=\bverde|green|vetiver|vetyver|menta|salvia|te verde · Aromática / fougère=fougere|lavanda|aromatic|romero · Floral=floral|flower|\brosa\b|jazmin|iris|azahar|violeta · Frutal=frutal|manzana|\bpina\b|melocoton · Amaderada=madera|amaderad|wood|\boud|cedro|sandalo|pachuli|patchouli · Especiada=especia|spice|spicy|pimienta|canela|cardamomo|azafran · Ambarada / oriental=ambar|amber|oriental|incienso|resina · Dulce / gourmand=vainilla|vanilla|dulce|\btonka|caramelo|chocolate|cafe\b|coffee · Licorosa (whisky, ron, coñac)=whisk|\bron\b|\brum\b|conac|cognac|bourbon|licor · Cuero / tabaco=cuero|leather|tabaco|tobacco
+    Color del frasco | Azul=frasco azul|\bbleu\b|\bblue\b|\bazul · Verde=frasco verde · Transparente=frasco transparente · Oscuro / negro=frasco (oscuro|negro)|\bnoir|\bblack\b · Ámbar / marrón=frasco (ambar|marron) · Dorado=frasco dorado|\bgold\b|million · Rojo=frasco rojo|\bred\b|rouge · Otro=-
+    Estación + | Primavera / verano=verano|summer|primavera · Otoño / invierno=invierno|winter|otono
+    Duración | Ligera (hasta 4 h)=- · Media (4–8 h)=- · Larga (más de 8 h)=larga duracion|long lasting|intense|elixir
     Tester ? | tester|sin caja
     Estuche ? | estuche|\bset\b|cofre
     Recargable ? | recargable|refill`};
@@ -84,14 +145,106 @@
     Factor de protección # | 15 · 30 · 50 ~ (?:spf|fps) ?(\d{2})
     Vegano ? | vegan
     Sin perfume ? | sin perfume|fragrance free`};
-  DETAILS['Maletas y viaje']={'*':String.raw`
-    Material | Rígida (ABS/PC)=rigid|abs|policarbonato|polycarbonate · Blanda=bland|textil|nylon
-    Tamaño | Cabina=cabina|cabin|55 ?cm · Mediana=median|6\d ?cm · Grande=grande|7\d ?cm
+  // Maquillaje: en el orden en que se aplica
+  const D_TONO=String.raw`
+    Tono | Muy claro=porcelain|porcelana|\bfair\b|muy claro · Claro=\bclaro|\blight\b|ivory|marfil · Medio=\bmedio|medium|beige|natural · Bronceado=bronceado|\btan\b|dorado|honey · Oscuro=oscuro|\bdeep\b|\bdark\b
+    Subtono | Frío (rosado)=\bfrio|\bcool · Neutro=\bneutr · Cálido (amarillo)=calido|\bwarm · Oliva=oliva|olive`;
+  const D_ACAB=String.raw`
+    Acabado | Mate=\bmate\b|matte · Satinado=satinad|satin · Luminoso / glow=luminos|glow|radian|dewy · Natural=natural · Brillo=\bbrillo|gloss|shin · Metalizado / purpurina=metaliz|glitter|purpurina|shimmer`;
+  const D_COLOR=String.raw`
+    Familia de color | Nude / marrón=nude|marron|brown · Rosa=\brosa|pink · Rojo=\broj[oa]|\bred\b · Melocotón / coral=melocoton|peach|coral · Burdeos / ciruela=burdeos|ciruela|berry|plum · Dorado / bronce=dorad|bronce|gold · Negro=negr[oa]|black · Azul / verde=azul|blue|verde|green · Multicolor=multicolor|paleta`;
+  DETAILS['Maquillaje']={'*':String.raw`
+    Resistente al agua ? | waterproof|resistente al agua|water ?resist
+    Larga duración ? | larga duracion|24 ?h|long ?(lasting|wear)|fij
+    Vegano ? | vegan
+    Sin perfume ? | sin perfume|fragrance free
+    Contenido #ml! | 10 · 30 · 60
+    Peso neto #g! | 3 · 8 · 15`,
+    'Prebases':String.raw`
+    Para qué | Alisar poros=poros?|pore|alis|blur · Matificar=matific|mattif|oil ?free · Hidratar=hidrat|hydrat · Iluminar=ilumin|glow|radian · Corregir color=corrector de color|color correct|antirroj|verde
+    Zona | Rostro=rostro|face · Ojos=\bojos|eye · Labios=labio|\blip
+    Tipo de piel | Seca=\bseca · Grasa=grasa · Mixta=mixta · Sensible=sensible · Todas=toda`,
+    'Bases':String.raw`
+    Formato | Fluida=fluid|liquid|serum · Crema=\bcrema|cream|mousse · Barra=stick|barra · Cushion=cushion · Polvo=polvo|powder · BB / CC cream=\b(bb|cc) ?cream|\b(bb|cc)\b
+    Cobertura | Ligera=ligera|sheer|light coverage · Media=media · Alta=alta cobertura|full cover|cobertura total${D_TONO}${D_ACAB}
+    Tipo de piel | Seca=\bseca · Grasa=grasa · Mixta=mixta · Sensible=sensible · Todas=toda
+    Factor de protección # | 15 · 30 · 50 ~ (?:spf|fps) ?(\d{2})`,
+    'Correctores':String.raw`
+    Formato | Líquido=liquid|fluid · Crema=\bcrema|cream · Barra=stick|barra · Paleta=paleta|palette
+    Para qué | Ojeras=ojeras|under ?eye · Imperfecciones=imperfecc|granos|spot · Corregir color=color correct|verde|naranja
+    Cobertura | Media=media · Alta=alta|full cover${D_TONO}`,
+    'Polvos':String.raw`
+    Tipo de polvo | Traslúcidos=trasl?ucid|translucent · Compactos con color=compact|pressed · Sueltos con color=suelto|loose · De sellado / baking=baking|sellad|setting powder|banana
+    Formato | Suelto=suelto|loose · Compacto=compact|pressed${D_TONO}${D_ACAB}`,
+    'Coloretes, bronceadores e iluminadores':String.raw`
+    Producto | Colorete=colorete|blush|rubor · Bronceador=bronce|bronzer · Contorno=contorno|contour|sculpt · Iluminador=iluminador|highlight
+    Formato | Polvo=polvo|powder · Crema=\bcrema|cream · Líquido=liquid · Barra=stick|barra${D_COLOR}${D_ACAB}`,
+    'Sombras de ojos;Paletas y estuches':String.raw`
+    Presentación | Individual=individual|\bmono · Dúo / cuarteto=\bduo|quad|cuarteto · Paleta=paleta|palette · Barra / crema=stick|crema|liquid
+    Número de tonos # | 1 · 4 · 9 · 18 ~ (\d{1,2}) ?(?:tonos|colores|sombras|shades)${D_COLOR}${D_ACAB}`,
+    'Eyeliners y lápices de ojos':String.raw`
+    Formato | Rotulador=rotulador|\bpen\b|\bmarker|felt · Líquido con pincel=liquid|pincel · Gel=\bgel · Lápiz / kohl=lapiz|pencil|kohl|khol
+    Punta | Fina=fina|micro|precision · Biselada=bisel · Estándar=-
+    Retráctil ? | retractil|automatic${D_COLOR}${D_ACAB}`,
+    'Máscaras de pestañas':String.raw`
+    Efecto + | Volumen=volum · Longitud=longitud|alarga|length · Curva=curv|curl · Definición=defin · Tubing (sale con agua)=tubing
+    Color | Negro=negr[oa]|black · Marrón=marron|brown · Transparente=transparent|clear · Otro=-`,
+    'Cejas':String.raw`
+    Formato | Lápiz=lapiz|pencil · Gel=\bgel|soap|jabon · Pomada=pomada · Polvo=polvo|powder · Rotulador=rotulador|\bpen\b
+    Tono de ceja | Rubio=rubi[oa]|blond|taupe · Castaño=castan|brown|brunette · Negro=negr[oa]|black · Gris=gris|grey · Transparente=transparent|clear`,
+    'Labios':String.raw`
+    Producto | Barra de labios=barra de labios|pintalabios|lipstick · Labial líquido=labial liquid|liquid lip|tinta · Perfilador=perfilador|lip ?liner · Brillo / gloss=gloss|brillo de labios · Bálsamo con color=balsamo|balm|\btint · Voluminizador=volumin|plump${D_COLOR}${D_ACAB}`,
+    'Brumas fijadoras':String.raw`
+    Efecto | Fijar=fij|setting|\bfix · Hidratar / refrescar=hidrat|refresc · Matificar=matific|matte|\bmate\b · Iluminar=glow|dewy|ilumin
+    Con alcohol | Sin alcohol=sin alcohol|alcohol ?free · Con alcohol=-
+    Tipo de piel | Seca=\bseca · Grasa=grasa · Mixta=mixta · Sensible=sensible · Todas=toda`,
+    'Pestañas postizas':String.raw`
+    Tipo | Tira completa=tira|strip · Individuales / grupos=individual|cluster|grupo · Magnéticas=magnet
+    Pegamento incluido ? | pegamento|glue|adhesiv`,
+    'Brochas y esponjas':String.raw`
+    Artículo | Brocha=brocha|brush|pincel · Esponja=esponja|blender|sponge · Borla=borla|puff · Rizador de pestañas=rizador|curler · Limpiador de brochas=limpiador|cleaner · Juego=\bset\b|juego|\bkit
+    Para | Rostro=base|polvo|rostro|face · Ojos=\bojo|eye|sombra · Labios y cejas=labio|ceja|brow|\blip
+    Cerdas | Sintéticas=sintetic|vegan · Naturales=natural`};
+
+  // ==================== VIAJE ====================
+  const D_EQUIPAJE=String.raw`
     Capacidad #L! | 25 · 40 · 70 · 100
-    Peso #kg! | 2 · 3 · 4
-    Ruedas | 2 ruedas=\b2 ruedas · 4 ruedas=4 ruedas|spinner
+    Peso #kg! | 1 · 2 · 3 · 4
+    Vale como equipaje de | Bajo el asiento=40 ?x ?(20|30) ?x|underseat|bajo (el )?asiento · Cabina=cabina|cabin|55 ?x · Facturar=facturar|grande|median
+    Compartimento para portátil ? | portatil|laptop
+    Impermeable ? | impermeable|waterproof|repelente`;
+  DETAILS['Maletas']={'*':String.raw`
+    Material | Rígida: policarbonato=policarbonato|polycarbonate|\bpc\b · Rígida: ABS=\babs\b · Rígida: aluminio=alumin · Blanda=bland|textil|nylon|poliester
+    Altura #cm! | 55 · 67 · 80${D_EQUIPAJE}
+    Ruedas | 2 ruedas=\b2 ruedas · 4 ruedas=4 ruedas|spinner|8 ruedas · Sin ruedas=sin ruedas
     Candado TSA ? | \btsa
-    Cabe debajo del asiento ? | 40 ?x ?(20|30) ?x|underseat|bajo asiento`};
+    Ampliable ? | ampliable|extensible|expand
+    Piezas del juego # | 1 · 2 · 3 ~ (?:set|juego) (?:de )?(\d)`};
+  DETAILS['Bolsas y mochilas de viaje']={'*':D_EQUIPAJE+String.raw`
+    ${D_GEN}
+    Material | Lona=lona|canvas · Piel=\bpiel\b|cuero|leather · Nailon / poliéster=nylon|nailon|poliester
+    Ruedas | Con ruedas=con ruedas|trolley · Sin ruedas=-`,
+    'Neceseres':String.raw`
+    Se cuelga ? | gancho|colgar|colgante
+    Transparente (avión) ? | transparent
+    ${D_GEN}`};
+  DETAILS['Accesorios de viaje']={'*':'',
+    'Adaptadores de enchufe':String.raw`
+    Destino + | Reino Unido=reino unido|\buk\b|ingles · EE. UU.=ee\.? ?uu|\busa?\b|american · Japón=japon · Australia=australia · Universal=universal
+    Puertos USB # | 1 · 2 · 4 ~ (\d) ?(?:puertos|usb)
+    Potencia #W! | 20 · 65 · 100`,
+    'Candados y básculas':String.raw`
+    Artículo | Candado=candado · Báscula=bascula|balanza
+    Candado TSA ? | \btsa`,
+    'Cojines de cuello':String.raw`
+    Relleno | Viscoelástica=visco|memory · Hinchable=hinchable|inflable · Fibra=fibra|microperl`,
+    'Organizadores de maleta':String.raw`
+    Piezas # | 3 · 6 · 8 ~ (\d+) ?(?:piezas|pcs|uds)
+    De compresión ? | compres`};
+  DETAILS['Guías y mapas']={'*':String.raw`
+    Destino | España=espana|spain · Italia=italia · Francia=francia|paris · Portugal=portugal|lisboa · Reino Unido=londres|reino unido · Grecia=grecia · Resto de Europa=europa|alemania|suiza|austria|noruega|islandia · Asia=japon|asia|tailandia|china · América=nueva york|estados unidos|mexico|argentina · Otro=-
+    Idioma | Español=espanol|castellano · Inglés=ingles|english · Italiano=italiano
+    Edición (año) # | 2018 · 2022 · 2024 ~ \b(20\d{2})\b`};
 
   // ==================== NIÑOS Y JUEGOS ====================
   const D_EDAD=String.raw`
@@ -128,6 +281,20 @@
     Tipo | Silla ligera=ligera|compact · Dúo=\bduo\b · Trío=\btrio\b · Gemelar=gemelar|doble
     Peso #kg! | 6 · 9 · 13
     Apto cabina de avión ? | cabina|avion`,
+    'Cambiadores':String.raw`
+    Tipo de cambiador | Portátil (para el bolso)=portatil|viaje|travel|plegable de paseo|para el bolso · Desechable=desechable|un solo uso · Mueble / cómoda (fijo)=mueble|comoda · Con bañera=banera · De pared (abatible)=pared|abatible · Sobre la cuna o cómoda=sobre (la )?(cuna|comoda)|adaptable|encimera · Con patas plegable=patas|tijera · Solo colchoneta=colchoneta|\bfunda
+    Medidas #cm | 50 · 70 · 80 ~ (\d{2,3}) ?x ?\d{2,3}
+    Peso máximo #kg! | 11 · 15 · 25
+    Impermeable / se limpia fácil ? | impermeable|lavable|waterproof|limpi
+    Colchoneta incluida ? | con colchoneta|colchoneta incluida
+    Bolsillos (pañales, toallitas) ? | bolsillo|organizador|porta ?panales
+    Bordes antivuelco ? | antivuelco|bordes|elevad`,
+    'Bolsos de bebé':String.raw`
+    Forma | Mochila=mochila|backpack · Bolso=bolso|tote · Bandolera=bandolera · Organizador de carro=organizador
+    Cambiador incluido ? | con cambiador|cambiador incluido|\+ ?cambiador
+    Bolsillo térmico (biberón) ? | termic|isoterm|biberon
+    Se engancha al carro ? | engancha|carrito|correas|ganchos
+    Capacidad #L! | 10 · 18 · 25`,
     'Pañales e higiene':String.raw`
     Talla del pañal | 1=talla 1|t1\b · 2=talla 2|t2\b · 3=talla 3|t3\b · 4=talla 4|t4\b · 5=talla 5|t5\b · 6=talla 6|t6\b
     Unidades # | 50 · 100 · 200 ~ (\d{2,3}) ?(?:panales|uds|unidades)`,
