@@ -258,7 +258,7 @@
     Autonomía #h | 8 · 20 · 40 ~ (\d{1,3}) ?h(?:oras)?\b
     Deportes para los que vale + | Correr=correr|running · Bici=bici|cicl · Nadar=nadar|natacion|swim · Montaña=montana|trail · Golf=golf`};
   DETAILS['Recuperación y sujeciones']={'*':String.raw`
-    Artículo | Pistola de masaje=pistola · Rodillo (foam roller)=rodillo|foam ?roller · Rodillera=rodillera · Tobillera=tobillera · Muñequera=munequera · Codera=codera · Faja lumbar=faja|lumbar · Vendaje y kinesio=kinesio|venda|\btape · Medias de compresión=compresion|media · Frío y calor=frio|calor|\bgel\b · Botas de presoterapia=presoterapia
+    Artículo | Rodillo o pelota=rodillo|foam ?roller|pelota · Rodillera=rodillera · Tobillera=tobillera · Muñequera=munequera · Codera=codera · Faja lumbar=faja|lumbar · Vendaje y kinesio=kinesio|venda|\btape · Medias de compresión=compresion|media · Frío y calor=frio|calor|\bgel\b
     Zona | Rodilla=rodill · Tobillo=tobill · Muñeca=munec · Codo=\bcod · Espalda=espalda|lumbar · Hombro=hombro · Pierna=pierna|gemelo|pantorrilla
     Lado | Derecho=derech · Izquierdo=izquierd · Los dos=bilateral|ambos|reversible
     Sujeción | Ligera=ligera|leve · Media=media · Fuerte=fuerte|ligament|varilla`};

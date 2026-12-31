@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-27 departamentos · 213 categorías · 2006 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+29 departamentos · 232 categorías · 2305 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -718,6 +718,58 @@ Belleza
 │   ├─► Iónico
 ├─► Tatuajes y henna
 ├─► Espejos y neceseres
+
+Aparatos de belleza
+│  [en todas]
+│   ├─► Tecnología ★
+│   ├─► Zona ★
+│   ├─► Sin cable
+│   ├─► Marcado médico (CE sanitario / FDA)
+├─► Máscaras y paneles LED
+│   ├─► Formato ★
+│   ├─► Luz ★
+│   ├─► Para
+│   ├─► Número de LED ★
+│   ├─► Irradiancia ★
+│   ├─► Minutos por sesión
+│   ├─► Protección para los ojos
+│   ├─► Zona
+│   ├─► Tecnología
+├─► Luz pulsada (IPL)
+│   ├─► Disparos ★ (basta una)
+│   ├─► Disparos ilimitados ★ (basta una)
+│   ├─► Niveles de intensidad
+│   ├─► Energía máxima
+│   ├─► Sensor de tono de piel ★
+│   ├─► Refrigeración ★
+│   ├─► Zonas
+│   ├─► Para
+│   ├─► Con cable
+│   ├─► Tecnología
+│   ├─► Zona
+├─► Microcorrientes
+├─► Radiofrecuencia
+├─► Limpieza facial y ultrasonidos
+├─► Vapor facial
+├─► Rodillos y gua sha
+│   ├─► Tecnología
+│   ├─► Zona
+├─► Cavitación y corporal
+├─► Cascos y peines capilares (LED)
+│   ├─► Formato
+│   ├─► Luz
+│   ├─► Para
+│   ├─► Número de LED
+│   ├─► Irradiancia
+│   ├─► Minutos por sesión
+│   ├─► Protección para los ojos
+├─► Efecto frío
+├─► Geles y sérums conductores
+│   ├─► Tecnología
+│   ├─► Zona
+├─► Recambios y fundas
+│   ├─► Tecnología
+│   ├─► Zona
 
 Baño, jabones y spa
 │  [en todas]
@@ -1555,12 +1607,6 @@ Informática
 ├─► Almacenamiento
 │   ├─► Tipo ★
 │   ├─► Capacidad ★
-├─► Redes y wifi
-│   ├─► Aparato ★
-│   ├─► Wifi
-│   ├─► Puertos
-│   ├─► PoE
-│   ├─► Gestionable
 ├─► Impresoras
 │   ├─► Tecnología ★
 │   ├─► Color ★
@@ -1589,18 +1635,8 @@ Electrónica
 │   ├─► Capacidad ★
 │   ├─► Potencia ★
 │   ├─► Magnética
-├─► Componentes electrónicos
-├─► Arduino, ESP32 y Raspberry Pi
-│   ├─► Placa ★
-│   ├─► Con pantalla
-│   ├─► Wifi / Bluetooth
-├─► Sensores y módulos
-│   ├─► Mide ★
 ├─► Receptores y mandos
 ├─► Fundas de mandos a distancia
-├─► Soldadura y herramientas
-│   ├─► Herramienta
-│   ├─► Potencia
 ├─► Drones
 │   ├─► Peso
 │   ├─► Cámara
@@ -1613,6 +1649,81 @@ Electrónica
 │   ├─► Pago NFC
 │   ├─► Con SIM
 ├─► Accesorios
+
+Componentes electrónicos
+│  [en todas]
+│   ├─► Voltaje
+│   ├─► Montaje
+│   ├─► Unidades
+├─► Arduino
+│   ├─► Placa ★
+│   ├─► Ethernet o PoE
+│   ├─► Antena externa
+│   ├─► Memoria
+├─► ESP32 y ESP8266
+│   ├─► Placa ★
+│   ├─► Ethernet o PoE
+│   ├─► Antena externa
+│   ├─► Memoria
+├─► Raspberry Pi
+│   ├─► Placa ★
+│   ├─► Ethernet o PoE
+│   ├─► Antena externa
+│   ├─► Memoria
+├─► Sensores y módulos
+├─► Pantallas y displays
+├─► Relés y drivers
+├─► Resistencias y potenciómetros
+├─► Condensadores
+├─► Diodos y LED
+├─► Transistores y reguladores
+├─► Circuitos integrados
+├─► Conectores y cables
+├─► Pulsadores e interruptores
+├─► Fusibles
+├─► Motores y servos
+├─► Fuentes y convertidores
+├─► Placas y cajas
+├─► Kits para montar
+├─► Soldadura y herramientas
+
+Redes y wifi
+│  [en todas]
+│   ├─► Wifi
+│   ├─► Puertos
+│   ├─► Velocidad de los puertos
+│   ├─► PoE
+│   ├─► Potencia PoE total
+│   ├─► Gestionable
+│   ├─► Marca
+├─► Routers
+│   ├─► Wifi ★
+├─► Routers 4G y 5G
+├─► Puntos de acceso
+│   ├─► Wifi ★
+├─► Sistemas mesh
+│   ├─► Wifi ★
+├─► Switches
+│   ├─► Puertos ★
+│   ├─► Velocidad de los puertos ★
+├─► Switches PoE
+│   ├─► Puertos ★
+│   ├─► Velocidad de los puertos ★
+├─► Inyectores PoE
+├─► SFP y fibra
+│   ├─► Velocidad
+│   ├─► Fibra
+│   ├─► Conector
+├─► Enlaces inalámbricos
+├─► Cable de red
+│   ├─► Categoría ★
+│   ├─► Apantallado
+│   ├─► Metros ★
+│   ├─► Exterior
+│   ├─► Cobre puro
+├─► Racks y paneles
+├─► Adaptadores wifi
+├─► Antenas
 
 Radio
 │  [en todas]
@@ -1653,65 +1764,1072 @@ Radio
 ├─► Receptores
 ├─► Fundas y accesorios de radio
 
-Domótica
+```
+
+## 🏡 Domótica
+
+```text
+Domótica Zigbee
 │  [en todas]
-│   ├─► Protocolo ★
-│   ├─► Funciona sin nube (local)
-│   ├─► Compatible con
-│   ├─► Alimentación ★
-├─► Home Assistant y servidores
-├─► Centralitas y pasarelas (Zigbee, Z-Wave, Matter)
-├─► Sensores de movimiento y presencia
 │   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
 │   ├─► Mide luz
-├─► Sensores de puerta y ventana
-├─► Sensores de temperatura y humedad
-│   ├─► Con pantalla
+│   ├─► Zonas o conteo de personas
 │   ├─► Exterior
-├─► Sensores de agua, humo y gas
-├─► Sensores
-├─► Enchufes e interruptores
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
 │   ├─► Canales ★
 │   ├─► Corriente máxima ★
-│   ├─► Mide consumo
-│   ├─► Necesita neutro
+│   ├─► Mide el consumo
 │   ├─► Contacto seco
-├─► Relés y módulos (Shelly, Sonoff)
-│   ├─► Canales ★
-│   ├─► Corriente máxima ★
-│   ├─► Mide consumo
-│   ├─► Necesita neutro
-│   ├─► Contacto seco
-├─► Medidores de consumo
-│   ├─► Fases ★
-│   ├─► Instalación
-├─► Bombillas inteligentes
-│   ├─► Casquillo
-│   ├─► Color
-│   ├─► Direccionable (WLED)
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
 ├─► Tiras LED y controladores
-│   ├─► Casquillo
-│   ├─► Color
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
 │   ├─► Direccionable (WLED)
-├─► Termostatos y válvulas
-│   ├─► Para
-├─► Mandos infrarrojos y botones
-├─► Cámaras
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica Z-Wave
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica Matter y Thread
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Cámaras Matter
+
+Domótica wifi
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Cámaras wifi
+├─► Timbres y videoporteros
+
+Domótica LoRaWAN
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica Bluetooth, RF y EnOcean
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica cableada (KNX, DALI, Modbus…)
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Actuadores de carril DIN
+├─► Fuentes y acopladores de bus
+├─► Pantallas y teclados de bus
+
+Centralitas y servidores domóticos
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Tecnología
+│   ├─► Compatible con
+│   ├─► Sin cuota ni nube
+│   ├─► Memoria RAM
+│   ├─► Disco
+│   ├─► Pantalla
+├─► Home Assistant
+├─► Homey, Jeedom y otras centralitas
+├─► Mini PC y servidores
+├─► Pasarelas multiprotocolo
+├─► Dongles y coordinadores USB
+├─► Pantallas y paneles de control
+├─► Cajas, fuentes y accesorios
+│   ├─► Artículo
+
+Altavoces y pantallas inteligentes
+│  [en todas]
+│   ├─► Asistente ★
+│   ├─► Pantalla
+│   ├─► Hace de centralita
+│   ├─► A batería
+│   ├─► Compatible con
+├─► Alexa (Echo)
+├─► Google Nest
+├─► Apple HomePod
+├─► Otros altavoces
+├─► Pantallas inteligentes
+├─► Soportes y fuentes
+│   ├─► Asistente
+
+```
+
+## 🚨 Seguridad y videovigilancia
+
+```text
+Videovigilancia
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Compatible con
+│   ├─► Sin cuota mensual
+│   ├─► Resolución ★
+│   ├─► Dónde ★
+│   ├─► Forma
+│   ├─► Visión nocturna
+│   ├─► Alimentación ★
+│   ├─► Guarda en
+│   ├─► RTSP / ONVIF
+│   ├─► Detecta personas y coches (IA)
+│   ├─► Audio bidireccional
+├─► Cámaras IP
+├─► Cámaras wifi
+├─► Cámaras con batería o solares
+├─► Cámaras 4G
+├─► Cámaras PTZ
+├─► Cámaras térmicas
+├─► Kits de cámaras
+│   ├─► Cámaras
+│   ├─► Resolución ★
+│   ├─► Disco incluido
+├─► Grabadores (NVR y DVR)
+│   ├─► Tipo de grabador ★
+│   ├─► Canales ★
+│   ├─► Puertos PoE
+│   ├─► Disco incluido
+│   ├─► Conexión
 │   ├─► Resolución
 │   ├─► Dónde
-│   ├─► RTSP / ONVIF
-│   ├─► Sin cables
-├─► Timbres y cerraduras inteligentes
-│   ├─► Tipo
-│   ├─► Abre con
-├─► Persianas y motores
-├─► Riego inteligente
-├─► Altavoces inteligentes
-├─► Pantallas y paneles
-├─► Estaciones meteorológicas
-├─► Baterías y recambios
-│   ├─► Protocolo
 │   ├─► Alimentación
+├─► Discos y tarjetas de grabación
+│   ├─► Conexión
+│   ├─► Resolución
+│   ├─► Dónde
+│   ├─► Alimentación
+├─► Soportes, cables y alimentación
+│   ├─► Conexión
+│   ├─► Resolución
+│   ├─► Dónde
+│   ├─► Alimentación
+├─► Minicámaras
+├─► Detectores de cámaras y micrófonos ocultos
+│   ├─► Conexión
+│   ├─► Resolución
+│   ├─► Dónde
+│   ├─► Alimentación
+
+Alarmas
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Compatible con
+│   ├─► Aparato ★
+│   ├─► Sin cuota mensual
+│   ├─► Grado de seguridad
+│   ├─► Inmune a mascotas
+│   ├─► Con cámara o foto
+│   ├─► Dónde
+├─► Kits de alarma
+├─► Centrales de alarma
+├─► Contactos magnéticos
+├─► Detectores de movimiento
+├─► Barreras de infrarrojos
+├─► Detectores de rotura de cristal
+├─► Sirenas
+├─► Teclados, mandos y llaveros
+├─► Comunicadores GSM e IP
+├─► Repetidores
+├─► Baterías y accesorios
+│   ├─► Conexión
+│   ├─► Aparato
+
+Detección de incendios y gas
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Detecta ★
+│   ├─► Norma
+│   ├─► Batería de 10 años
+│   ├─► Interconectables
+├─► Detectores de humo
+├─► Detectores de calor
+├─► Detectores de CO
+├─► Detectores de gas
+├─► Centrales de incendio
+│   ├─► Detecta
+├─► Sirenas y pulsadores
+│   ├─► Detecta
+├─► Extintores y mantas
+│   ├─► Detecta
+
+Videoporteros y timbres
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Compatible con
+│   ├─► Instalación ★
+│   ├─► Pantalla interior
+│   ├─► Resolución
+│   ├─► Abre la puerta
+│   ├─► Sin cuota mensual
+│   ├─► Viviendas
+├─► Videoporteros wifi
+├─► Videoporteros IP
+├─► Videoporteros de 2 hilos
+├─► Timbres con vídeo
+├─► Timbres
+│   ├─► Conexión
+│   ├─► Instalación
+├─► Monitores interiores
+├─► Placas de calle
+├─► Cables y accesorios
+│   ├─► Conexión
+│   ├─► Instalación
+
+Cerraduras y control de acceso
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Abre con
+├─► Cerraduras inteligentes
+│   ├─► Conexión ★
+│   ├─► Abre con ★
+│   ├─► Instalación ★
+├─► Bombines y cilindros
+│   ├─► Medida del bombín ★
+│   ├─► Seguridad ★
+│   ├─► Grado
+│   ├─► Llaves
+├─► Cerraduras mecánicas
+│   ├─► Medida del bombín
+│   ├─► Seguridad
+│   ├─► Grado
+│   ├─► Llaves
+├─► Cerraduras eléctricas y magnéticas
+├─► Lectores y teclados
+│   ├─► Frecuencia
+│   ├─► Unidades
+│   ├─► Exterior
+├─► Tarjetas y llaveros
+│   ├─► Frecuencia
+│   ├─► Unidades
+│   ├─► Exterior
+├─► Controladoras
+├─► Mandos de garaje y receptores
+│   ├─► Frecuencia
+│   ├─► Código
+│   ├─► Canales
+├─► Cierrapuertas
+├─► Control de presencia
+├─► Buzones de llaves
+
+Localizadores GPS
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Red ★
+│   ├─► Sin cuota
+│   ├─► Autonomía
+│   ├─► Resistente al agua
+├─► Para coche
+├─► Para moto y bici
+├─► Para personas
+├─► Para objetos (tags)
+├─► Para flotas
+├─► Tarjetas SIM y accesorios
+│   ├─► Para
+│   ├─► Red
+
+Cajas fuertes
+│  [en todas]
+│   ├─► Apertura ★
+│   ├─► Volumen ★
+│   ├─► Colocación
+│   ├─► Grado (EN 1143-1)
+│   ├─► Ignífuga
+│   ├─► Armero homologado
+├─► Electrónicas
+├─► De llave
+├─► Con huella
+├─► Armeros
+├─► Empotrables
+├─► Ignífugas
+├─► Camufladas
 
 ```
 
@@ -1911,31 +3029,6 @@ Iluminación
 ├─► Tiras LED
 ├─► Exterior
 ├─► Linternas de hogar
-
-Seguridad del hogar
-│  [en todas]
-│   ├─► Sin cuota mensual
-│   ├─► Conexión
-├─► Cámaras de vigilancia
-│   ├─► Resolución ★
-│   ├─► Dónde ★
-│   ├─► Se mueve (PTZ)
-│   ├─► Alimentación ★
-│   ├─► Guarda en
-├─► Alarmas
-├─► Cerraduras
-│   ├─► Nivel de seguridad
-│   ├─► Medida del bombín
-│   ├─► Inteligente
-├─► Videoporteros
-├─► Cajas fuertes
-│   ├─► Apertura ★
-│   ├─► Volumen ★
-│   ├─► Anclable
-│   ├─► Armero
-├─► Detectores de humo y gas
-│   ├─► Detecta
-│   ├─► Interconectable
 
 Navidad
 │  [en todas]
@@ -2724,9 +3817,6 @@ Electricidad
 │   ├─► Salida ★
 │   ├─► Potencia ★
 ├─► Relés y contactores
-├─► Medidores y polímetros
-│   ├─► Aparato
-│   ├─► True RMS
 ├─► Energía solar
 │   ├─► Artículo
 │   ├─► Potencia
@@ -2734,6 +3824,33 @@ Electricidad
 │   ├─► Potencia ★
 │   ├─► Onda senoidal pura
 │   ├─► Tipo
+
+Instrumentos de medida
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► Verdadero valor eficaz (True RMS)
+│   ├─► Categoría de seguridad
+│   ├─► Bluetooth
+│   ├─► Marca
+├─► Multímetros
+├─► Pinzas amperimétricas
+├─► Osciloscopios
+│   ├─► Ancho de banda
+│   ├─► Canales
+│   ├─► Portátil
+├─► Cámaras termográficas
+│   ├─► Resolución térmica
+│   ├─► Para el móvil
+├─► Termómetros
+├─► Sonómetros y luxómetros
+├─► Manómetros
+├─► pH y calidad del agua
+├─► Medidores de humedad
+├─► Comprobadores de red y cable
+├─► Analizadores de consumo
+├─► Balanzas de precisión
+├─► Sondas y accesorios
+│   ├─► Aparato
 
 Fontanería
 │  [en todas]
@@ -3117,8 +4234,6 @@ Salud y bienestar
 ├─► Básculas
 │   ├─► Mide composición corporal
 │   ├─► Conexión
-├─► Masaje
-│   ├─► Aparato ★
 ├─► Higiene dental
 │   ├─► Artículo ★
 │   ├─► Tecnología
@@ -3135,8 +4250,7 @@ Recuperación y sujeciones
 │   ├─► Zona
 │   ├─► Lado
 │   ├─► Sujeción
-├─► Pistolas de masaje
-├─► Rodillos y masaje
+├─► Rodillos y pelotas de masaje
 ├─► Rodilleras
 ├─► Tobilleras
 ├─► Muñequeras y coderas
@@ -3145,16 +4259,80 @@ Recuperación y sujeciones
 ├─► Compresión
 ├─► Frío y calor
 
+Masajeadores
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► Tipo de masaje ★
+│   ├─► Zona
+│   ├─► Calor
+│   ├─► Sin cable
+│   ├─► Autonomía
+│   ├─► App
+├─► Pistolas de masaje
+│   ├─► Amplitud ★
+│   ├─► Fuerza de parada ★
+│   ├─► Velocidad máxima
+│   ├─► Velocidades ★
+│   ├─► Cabezales
+│   ├─► Ruido
+│   ├─► Peso ★
+│   ├─► Tamaño mini
+│   ├─► Aparato
+│   ├─► Tipo de masaje
+├─► Cuello y cervicales
+├─► Espalda y cojines shiatsu
+├─► Pies y piernas
+├─► Ojos y cabeza
+├─► Botas de presoterapia
+│   ├─► Cámaras
+│   ├─► Presión máxima
+│   ├─► Talla
+│   ├─► También brazos o cintura
+├─► Sillones de masaje
+│   ├─► Mecanismo
+│   ├─► Gravedad cero
+│   ├─► Altura máxima del usuario
+├─► Anticelulíticos
+├─► Térmicos
+├─► Hidromasaje
+├─► Camillas y aceites
+│   ├─► Aparato
+│   ├─► Tipo de masaje
+├─► Cabezales y recambios
+│   ├─► Aparato
+│   ├─► Tipo de masaje
+
 Electroestimulación (Compex)
 │  [en todas]
 │   ├─► Artículo ★
-│   ├─► Conexión del electrodo
-│   ├─► Tamaño del electrodo
+│   ├─► Corriente
+│   ├─► Uso
+│   ├─► Modelo Compex
 │   ├─► Inalámbrico
 │   ├─► Canales
 │   ├─► Programas
-├─► Aparatos
+│   ├─► Tecnología Mi (adapta el impulso)
+│   ├─► Intensidad máxima
+│   ├─► Marca
+├─► Electroestimuladores deportivos
+│   ├─► Artículo
+│   ├─► Corriente ★
+│   ├─► Inalámbrico ★
+│   ├─► Canales ★
+│   ├─► Programas ★
+├─► TENS para el dolor
+│   ├─► Artículo
+│   ├─► Corriente ★
+│   ├─► Inalámbrico ★
+│   ├─► Canales ★
+│   ├─► Programas ★
+├─► Suelo pélvico
+├─► Cinturones y parches abdominales
 ├─► Electrodos
+│   ├─► Conexión del electrodo ★
+│   ├─► Tamaño del electrodo ★
+│   ├─► Unidades ★
+│   ├─► Artículo
 ├─► Cables y pinzas
 ├─► Baterías y cargadores
 ├─► Geles y cremas

@@ -2452,6 +2452,37 @@ async def p_deporte_completo(a):
     tiene('p', 'carpfishing'); tiene('t', 'tiro al plato', 'Artículo=Platos'); comprobar(not r['subs'] and not r['rep'] and r['sec'] == ['Deporte', 'Deporte'], f"{r['subs']} {r['rep']} {r['sec']}")
 
 
+async def p_belleza_masaje_compex(a):
+    """Máscaras LED, luz pulsada, masajeadores y Compex: cada uno en su categoría, con subcategoría y filtros."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {m:f('Aparatos de belleza','Máscara LED facial silicona luz roja 633 nm e infrarroja 830 nm 132 LEDs 30 mW/cm2'),i:f('Aparatos de belleza','Depiladora luz pulsada IPL 500000 disparos refrigeración zafiro'),
+        p:f('Masajeadores','Pistola de masaje 12 mm 3200 rpm 6 cabezales'),b:f('Masajeadores','Botas de presoterapia 6 cámaras'),c:f('Electroestimulación (Compex)','Compex SP 8.0 inalámbrico 40 programas 4 canales'),e:f('Electroestimulación (Compex)','Electrodos snap 5x5 cm 4 unidades'),
+        sec:['Aparatos de belleza','Masajeadores','Electroestimulación (Compex)'].map(secOf)};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('m', 'mascaras y paneles led', 'Tecnología=LED (luz roja, azul…)', 'Formato=Máscara flexible (silicona)', 'Luz=Roja (≈630 nm)+Infrarroja (≈830 nm)', 'Zona=Cara')
+    tiene('i', 'luz pulsada (ipl)', 'Refrigeración=Sí'); tiene('p', 'pistolas de masaje', 'Aparato=Pistola', 'Tipo de masaje=Percusión'); tiene('b', 'botas de presoterapia', 'Aparato=Botas de presoterapia')
+    tiene('c', 'electroestimuladores deportivos', 'Modelo Compex=SP 8.0', 'Inalámbrico=Sí', 'Marca=Compex'); tiene('e', 'electrodos', 'Tamaño del electrodo=5×5 cm', 'Artículo=Electrodos')
+    comprobar(r['sec'] == ['Belleza y perfumería', 'Salud', 'Salud'], str(r['sec']))
+
+
+async def p_domotica_por_tecnologia(a):
+    """Domótica: primero la tecnología (categoría) y luego el tipo (subcategoría), con compatibilidades; seguridad y redes aparte."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      const T=['Domótica Zigbee','Domótica Z-Wave','Domótica Matter y Thread','Domótica wifi','Domótica LoRaWAN','Domótica Bluetooth, RF y EnOcean','Domótica cableada (KNX, DALI, Modbus…)'];
+      return {c:T.slice(0,5).map(c=>f(c,'Contacto de puerta y ventana')),s:f('Domótica Zigbee','Interruptor de pared SwitchMan 1 módulo compatible con Alexa, Google Home y Home Assistant'),m:f('Domótica Matter y Thread','Sensor de presencia mmWave Matter over Thread Apple Home'),
+        w:f('Domótica wifi','Relé Shelly 1PM Mini 16 A'),e:f('Domótica Zigbee','Contador de consumo trifásico carril DIN Tuya'),v:f('Videovigilancia','Cámara IP PoE 4K exterior domo ONVIF'),n:f('Redes y wifi','Switch PoE 8 puertos gigabit gestionable'),b:f('Componentes electrónicos','Placa ESP32-C6 USB-C'),
+        sec:[...T,'Centralitas y servidores domóticos','Alarmas','Redes y wifi','Instrumentos de medida'].map(secOf),bases:T.filter(c=>isBase({category:c,product:'Sensor'})),viejas:['Domótica','Seguridad del hogar'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    comprobar(all('contactos de puerta y ventana' in x and 'Tipo de aparato=Contactos de puerta y ventana' in x for x in r['c']), f"contactos: {r['c']}")
+    comprobar([next((y for y in x if y.startswith('Tecnología=')), '') for x in r['c']] == ['Tecnología=Zigbee', 'Tecnología=Z-Wave', '', 'Tecnología=Wifi', 'Tecnología=LoRaWAN'], f"tecnología: {r['c']}")
+    tiene('s', 'interruptores de pared', 'Compatible con=Home Assistant+Alexa+Google Home', 'Canales=1'); tiene('m', 'movimiento y presencia', 'Tecnología=Matter+Thread', 'Detección=Radar mmWave (presencia)')
+    comprobar(any(x.startswith('Compatible con=Apple Home') for x in r['m']), str(r['m'])); tiene('w', 'reles y micromodulos', 'Corriente máxima=16 A'); tiene('e', 'contadores de luz, agua y gas', 'Fases=Trifásico', 'Compatible con=Tuya / Smart Life')
+    tiene('v', 'Resolución=4K (8 MP)', 'Dónde=Exterior', 'RTSP / ONVIF=Sí'); tiene('n', 'switches poe', 'Puertos=8', 'Gestionable=Sí'); tiene('b', 'esp32 y esp8266', 'Placa=ESP32-C6 (Zigbee/Thread)')
+    comprobar(r['sec'] == ['Domótica'] * 8 + ['Seguridad y videovigilancia', 'Tecnología', 'Ferretería y bricolaje'] and not (r['bases'] or r['viejas'] or r['dup'] or r['fuera']), f"{r['sec']} {r['bases']} {r['viejas']} {r['dup']} {r['fuera']}")
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

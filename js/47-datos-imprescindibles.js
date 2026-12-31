@@ -8,6 +8,8 @@
 //   @clave                          dato de la ficha técnica de siempre (SPECS)
   const R_ARMA='Propulsión · Blowback <Propulsión=Gas|CO₂|Eléctrica> · Calibre · Gas compatible <Propulsión=Gas> · Batería: tipo <Propulsión=Eléctrica> · Batería: voltaje <Batería: tipo=LiPo|Li-ion|LiFe|NiMH> · Batería: conector <Batería: tipo=LiPo|Li-ion|LiFe|NiMH> · @cellType <Batería: tipo=Pilas> · Potencia máxima (J) || Velocidad (FPS) || @ms · Hop-up <Calibre=6 mm BB|8 mm BB> · Modo de disparo';
   const R_PALO='Mano · Material de la varilla · Flex · Estado';
+  // Domótica: lo mismo para todas las tecnologías (la tecnología ya la da la categoría)
+  const H_REQ={'*':'Compatible con · Alimentación','Contactos de puerta y ventana':'Montaje','Movimiento y presencia':'Detección','Interruptores de pared':'Canales · Necesita neutro · Caja','Enchufes y regletas':'Corriente máxima · Mide el consumo','Relés y micromódulos':'Canales · Corriente máxima · Necesita neutro','Contadores de luz, agua y gas':'Mide · Fases <Mide=Electricidad> · Instalación','Bombillas':'=Compatible con · Casquillo · Color','Tiras LED y controladores':'=Compatible con · Artículo · Voltaje · Color','Termostatos y cabezales':'Para','Persianas y motores':'Artículo','Pasarelas y coordinadores':'=Compatible con · Se conecta por','Repetidores;Antenas y accesorios':'='};
   const REQ={
     // Airsoft
     'Pistolas;Réplicas;Rifles;Fusiles de asalto;Subfusiles;Ametralladoras;Rifles de francotirador':{'*':R_ARMA,'Réplica decorativa (no dispara)':'='},
@@ -64,14 +66,22 @@
     // Tecnología
     'Imagen y sonido':{'*':'','Televisores':'Pulgadas · Panel · Resolución · Refresco','Proyectores':'Resolución nativa · Luz','Auriculares':'Forma · Inalámbricos · Cancelación de ruido','Altavoces;Barras de sonido':'Potencia'},
     'Móviles y tablets':{'*':'','Móviles;Tablets':'Sistema · Almacenamiento · RAM · Pulgadas · Estado','Cargadores':'Potencia · Conexión'},
-    'Informática':{'*':'','Portátiles;Sobremesa':'Procesador · RAM · Disco · Estado','Monitores':'Pulgadas · Resolución · Panel','Almacenamiento':'Tipo · Capacidad','Impresoras':'Tecnología · Color','Impresión 3D':'Artículo','Redes y wifi':'Aparato','Componentes de PC':'Componente'},
-    'Electrónica':{'*':'','Cables y adaptadores':'Conector · Longitud','Pilas y cargadores':'Tamaño · Recargable','Baterías externas':'Capacidad · Potencia','Arduino, ESP32 y Raspberry Pi':'Placa','Sensores y módulos':'Mide'},
-    'Domótica':{'*':'Protocolo · Alimentación','Relés y módulos (Shelly, Sonoff);Enchufes e interruptores':'Canales · Corriente máxima','Medidores de consumo':'Fases','Baterías y recambios':'='},
+    'Informática':{'*':'','Portátiles;Sobremesa':'Procesador · RAM · Disco · Estado','Monitores':'Pulgadas · Resolución · Panel','Almacenamiento':'Tipo · Capacidad','Impresoras':'Tecnología · Color','Impresión 3D':'Artículo','Componentes de PC':'Componente'},
+    'Electrónica':{'*':'','Cables y adaptadores':'Conector · Longitud','Pilas y cargadores':'Tamaño · Recargable','Baterías externas':'Capacidad · Potencia'},
+    
+    'Domótica Zigbee':H_REQ,
+    'Domótica Z-Wave':H_REQ,
+    'Domótica Matter y Thread':H_REQ,
+    'Domótica wifi':H_REQ,
+    'Domótica LoRaWAN':H_REQ,
+    'Domótica Bluetooth, RF y EnOcean':H_REQ,
+    'Domótica cableada (KNX, DALI, Modbus…)':H_REQ,
+    'Centralitas y servidores domóticos':{'*':'Artículo','Cajas, fuentes y accesorios':'='},'Altavoces y pantallas inteligentes':{'*':'Asistente','Soportes y fuentes':'='},'Redes y wifi':{'*':'','Routers;Puntos de acceso;Sistemas mesh':'Wifi','Switches;Switches PoE':'Puertos · Velocidad de los puertos','Cable de red':'Categoría · Metros'},'Componentes electrónicos':{'*':'','ESP32 y ESP8266;Arduino;Raspberry Pi':'Placa'},'Instrumentos de medida':{'*':'Aparato','Sondas y accesorios':'='},
     // Casa
     'Hogar':{'*':'','Colchones y descanso':'Medida · Núcleo','Ropa de cama':'Medida · Material'},
     'Electrodomésticos':{'*':'','Lavado y secado':'Aparato · Carga · Clase energética','Frigoríficos y congeladores':'Tipo · Capacidad · No Frost · Clase energética','Lavavajillas':'Ancho · Cubiertos · Clase energética','Aspiradores y robots':'Tipo','Cafeteras':'Tipo','Freidoras de aire':'Capacidad','Climatización':'Aparato','Hornos y microondas':'Aparato'},
     'Iluminación':{'*':'','Bombillas':'Casquillo · Tono de luz · Lúmenes','Lámparas de techo;Lámparas de mesa y pie':'Casquillo'},
-    'Seguridad del hogar':{'*':'','Cámaras de vigilancia':'Resolución · Dónde · Alimentación','Cajas fuertes':'Apertura · Volumen'},
+    'Videovigilancia':{'*':'Resolución · Dónde · Conexión · Alimentación','Grabadores (NVR y DVR)':'=Tipo de grabador · Canales','Discos y tarjetas de grabación;Soportes, cables y alimentación;Detectores de cámaras y micrófonos ocultos':'='},'Alarmas':{'*':'Aparato · Conexión','Baterías y accesorios':'='},'Detección de incendios y gas':{'*':'Detecta','Extintores y mantas;Centrales de incendio;Sirenas y pulsadores':'='},'Videoporteros y timbres':{'*':'Conexión · Instalación','Timbres;Cables y accesorios':'='},'Cerraduras y control de acceso':{'*':'','Cerraduras inteligentes':'Conexión · Abre con · Instalación','Bombines y cilindros':'Medida del bombín · Seguridad'},'Localizadores GPS':{'*':'Para · Red','Tarjetas SIM y accesorios':'='},'Cajas fuertes':{'*':'Apertura · Volumen'},
     'Jardín y terraza':{'*':'','Barbacoas':'Combustible','Cortacéspedes y maquinaria':'Máquina · Motor'},
     'Cocina':{'*':'','Cuchillos y afiladores':'Tipo','Ollas y cacerolas;Sartenes y planchas':'Material · Diámetro · Inducción'},
     // Bodega
@@ -109,7 +119,7 @@
     'Carga del coche eléctrico':{'*':'Artículo · Conector · Potencia'},'Recambios y accesorios de movilidad':{'*':'Artículo · Para'},'Montaña y senderismo':{'*':'','Mochilas de montaña':'Capacidad','Botas de montaña':'Para · Impermeable · Caña','Frontales':'Lúmenes · Alimentación'},
     'Camping y acampada':{'*':'','Tiendas de campaña':'Plazas · Estaciones · Columna de agua · Peso','Sacos de dormir':'Temperatura de confort · Relleno','Neveras portátiles':'Tipo de nevera · Capacidad','Energía y baterías':'Capacidad · Potencia'},
     'Náutica y kayak':{'*':'','Kayaks y canoas':'Plazas · Construcción · Bañera · Carga máxima','Palas y remos':'Material · Longitud'},'Pesca':{'*':'','Cañas':'Modalidad · Longitud','Carretes':'Tipo de carrete · Tamaño','Señuelos y anzuelos':'Señuelo','Hilos y sedales':'Hilo · Grosor · Metros'},
-    'Nutrición deportiva':{'*':'Producto · Formato · Cantidad'},'Electroestimulación (Compex)':{'*':'Artículo'},
+    'Nutrición deportiva':{'*':'Producto · Formato · Cantidad'},'Electroestimulación (Compex)':{'*':'Artículo','Electroestimuladores deportivos;TENS para el dolor':'=Corriente · Canales · Programas · Inalámbrico','Electrodos':'=Conexión del electrodo · Tamaño del electrodo · Unidades'},'Masajeadores':{'*':'Aparato · Tipo de masaje','Pistolas de masaje':'=Amplitud · Fuerza de parada · Velocidades · Peso','Camillas y aceites;Cabezales y recambios':'='},'Aparatos de belleza':{'*':'Tecnología · Zona','Máscaras y paneles LED':'=Formato · Luz · Número de LED · Irradiancia','Luz pulsada (IPL)':'=Disparos || Disparos ilimitados · Sensor de tono de piel · Refrigeración','Rodillos y gua sha;Geles y sérums conductores;Recambios y fundas':'='},
     // Cultura, coleccionismo y motor
     'Libros de ficción':{'*':'Autor · Formato · Idioma · Editorial','Sagas y estuches':'Trilogía o pack completo'},'Libros de no ficción':{'*':'Autor · Formato · Idioma · Editorial','Guías de viaje y mapas':'=Destino · Año de edición · Idioma'},
     'Libros infantiles y juveniles':{'*':'Edad · Formato · Idioma','Actividades, pegatinas y colorear;Aprender a leer':'=Edad'},
@@ -145,4 +155,4 @@
     'Manualidades':{'*':'','Diamond painting;Pintar por números':'Tamaño','Resina epoxi':'Tipo de resina · Cantidad'},'Labores y costura':{'*':'','Lanas y algodones':'Fibra · Grosor · Peso del ovillo','Agujas y ganchillos':'Tipo · Grosor','Máquinas de coser':'Tipo','Telas':'Tejido'},
     'Fiestas y disfraces':{'*':'','Disfraces':'Para · Ocasión'},'Mantenimiento de telescopio':{'*':'','Colimadores':'Tipo de colimador · Barrilete'},'Espectrografía y fotometría':{'*':'Conexión'},'Observatorios':{'*':'','Cúpulas;Casetas':'Diámetro'},'Regalos y libros de astronomía':{'*':'','Libros y atlas':'Idioma'},
     'Química y laboratorio':{'*':'','Reactivos y compuestos;Disolventes;Ácidos y bases':'Pureza · Estado'},'Protección laboral':{'*':'','Mascarillas;Calzado de seguridad':'Nivel / norma','Protección auditiva':'Tipo · Reducción'},'Navidad':{'*':'Artículo'},
-    'Salud y bienestar':{'*':'','Tensiómetros y termómetros;Masaje':'Aparato','Higiene dental':'Artículo','Ortopedia y sujeción':'Zona · Lado'},'Baile y danza':{'*':'Para'},'Tarjetas regalo':{'*':'Importe · Formato'}};
+    'Salud y bienestar':{'*':'','Tensiómetros y termómetros':'Aparato','Higiene dental':'Artículo','Ortopedia y sujeción':'Zona · Lado'},'Baile y danza':{'*':'Para'},'Tarjetas regalo':{'*':'Importe · Formato'}};

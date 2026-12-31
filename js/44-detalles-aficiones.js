@@ -681,10 +681,3 @@
     Cantidad #g! | 300 · 500 · 1000 · 2000
     Sin lactosa / isolate ? | isolate|sin lactosa|iso\b
     Vegano ? | vegan`};
-  DETAILS['Electroestimulación (Compex)']={'*':String.raw`
-    Artículo | Aparato=\bsp ?\d|fit ?\d|edge|electroestimulador · Electrodos=electrodo · Cables=cable · Batería=bateria · Gel=\bgel
-    Conexión del electrodo | Snap (broche)=snap|broche · Cable=pin|2 ?mm
-    Tamaño del electrodo | 5×5 cm=5 ?x ?5 · 5×10 cm=5 ?x ?10
-    Inalámbrico ? | wireless|inalambric
-    Canales # | 2 · 4 ~ (\d) ?canales
-    Programas # | 10 · 20 · 30 ~ (\d+) ?programas`};

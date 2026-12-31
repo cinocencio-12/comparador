@@ -57,6 +57,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Accesorios para balines
 - **Todas:** Artículo, Vale para, Presión máxima, Aumentos del visor, Preparado para retroceso de muelle
 
+## Alarmas
+- **Todas:** Conexión, Compatible con, Aparato, Sin cuota mensual, Grado de seguridad, Inmune a mascotas, Con cámara o foto, Dónde
+
+## Altavoces y pantallas inteligentes
+- **Todas:** Asistente, Pantalla, Hace de centralita, A batería, Compatible con
+
 ## Ametralladoras
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
@@ -65,6 +71,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Antigüedades
 - **Todas:** Autenticidad, Conservación, Objeto, Siglo
+
+## Aparatos de belleza
+- **Todas:** Tecnología, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
+- **Máscaras y paneles LED / Cascos y peines capilares (LED):** Formato, Luz, Para, Número de LED, Irradiancia, Minutos por sesión, Protección para los ojos, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
+- **Luz pulsada (IPL):** Disparos, Disparos ilimitados, Niveles de intensidad, Energía máxima, Sensor de tono de piel, Refrigeración, Zonas, Para, Con cable
 
 ## Arte
 - **Todas:** Técnica, Calidad, Piezas del set
@@ -190,6 +201,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Cables y conectores de audio
 - **Todas:** Tipo, Extremos, Longitud, Conector acodado, Marca del conector
 
+## Cajas fuertes
+- **Todas:** Apertura, Volumen, Colocación, Grado (EN 1143-1), Ignífuga, Armero homologado
+
 ## Calzado
 - **Todas:** Para, Material, Altura del tacón, Cierre, Ancho, Impermeable, Plantilla extraíble
 - **Zapatos de salón / Tacones / Zapatos de novia y fiesta:** Forma del tacón, Puntera, Talón
@@ -224,6 +238,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Caza
 - **Todas:** Para, Nivel, Artículo, Modalidad, Color de seguridad, Impermeable, Silencioso
+
+## Centralitas y servidores domóticos
+- **Todas:** Artículo, Tecnología, Compatible con, Sin cuota ni nube, Memoria RAM, Disco, Pantalla
+
+## Cerraduras y control de acceso
+- **Todas:** Conexión, Compatible con, Abre con
+- **Bombines y cilindros / Cerraduras mecánicas:** Medida del bombín, Seguridad, Grado, Llaves
+- **Cerraduras inteligentes:** Conexión, Compatible con, Abre con, Instalación
+- **Tarjetas y llaveros / Lectores y teclados:** Frecuencia, Unidades, Exterior
+- **Mandos de garaje y receptores:** Frecuencia, Código, Canales
 
 ## Cerveza artesana
 - **Todas:** Estilo, Graduación, Formato, Unidades, Envejecida en barrica, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
@@ -282,6 +306,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Manillares, potencias y puños:** Pieza, Ancho, Material
 - **Horquillas y amortiguadores:** Pieza, Recorrido, Rueda, Muelle, Eje
 
+## Componentes electrónicos
+- **Todas:** Voltaje, Montaje, Unidades
+- **ESP32 y ESP8266 / Arduino / Raspberry Pi:** Placa, Ethernet o PoE, Antena externa, Memoria
+
 ## Cosmética y cremas
 - **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
 
@@ -313,19 +341,200 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Para, Artículo, Talla del balón, Uso, Homologado
 - **Baloncesto:** Para, Artículo, Talla del balón, Uso, Homologado, Canasta, Altura regulable, Material del balón
 
+## Detección de incendios y gas
+- **Todas:** Conexión, Compatible con, Detecta, Norma, Batería de 10 años, Interconectables
+
 ## DJ
 - **Todas:** Conexión, Artículo, Canales, Software, Nivel
 
-## Domótica
-- **Todas:** Protocolo, Funciona sin nube (local), Compatible con, Alimentación
-- **Relés y módulos (Shelly, Sonoff) / Enchufes e interruptores:** Canales, Corriente máxima, Mide consumo, Necesita neutro, Contacto seco
-- **Medidores de consumo:** Fases, Instalación
-- **Sensores de movimiento y presencia:** Tecnología, Mide luz
-- **Sensores de temperatura y humedad:** Con pantalla, Exterior
-- **Bombillas inteligentes / Tiras LED y controladores:** Casquillo, Color, Direccionable (WLED)
-- **Cámaras:** Resolución, Dónde, RTSP / ONVIF, Sin cables
-- **Termostatos y válvulas:** Para
-- **Timbres y cerraduras inteligentes:** Tipo, Abre con
+## Domótica Bluetooth, RF y EnOcean
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica cableada (KNX, DALI, Modbus…)
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica LoRaWAN
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica Matter y Thread
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica wifi
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica Z-Wave
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
+
+## Domótica Zigbee
+- **Todas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación
+- **Contactos de puerta y ventana:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Montaje, Detecta también, Entrada para contacto externo
+- **Movimiento y presencia:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Detección, Alcance, Mide luz, Zonas o conteo de personas, Exterior
+- **Temperatura y humedad:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Pantalla, Sonda externa, Uso especial
+- **Calidad del aire y gases:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Agua e inundación:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Formato, Sirena incorporada
+- **Humo y fuego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Certificado EN 14604, Batería de 10 años, Sirve de sirena
+- **Suelo, lluvia y viento:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Vibración, nivel, luz y otros sensores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide
+- **Interruptores de pared:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Necesita neutro, Caja, Pulsación
+- **Enchufes y regletas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Formato, Tipo de enchufe
+- **Relés y micromódulos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Contacto seco, Necesita neutro, Montaje, Entradas para sensores
+- **Reguladores (dimmers):** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Canales, Corriente máxima, Mide el consumo, Regula, Potencia máxima
+- **Persianas y motores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Guarda la posición (%), Fuerza del motor
+- **Contadores de luz, agua y gas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Mide, Fases, Instalación, Corriente máxima, Mide lo que viertes (solar)
+- **Bombillas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Casquillo, Color, Lúmenes
+- **Tiras LED y controladores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Voltaje, Color, Direccionable (WLED), Longitud
+- **Termostatos y cabezales:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Para, Rosca, Con pantalla
+- **Climatización e hilo piloto:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Controla
+- **Cerraduras y acceso:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Abre con, Instalación
+- **Mandos, botones y teclados:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Botones, Formato
+- **Mandos infrarrojos:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, También radio (RF), Con sensor de temperatura
+- **Sirenas:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Dónde, Volumen, Con luz
+- **Electroválvulas y riego:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Artículo, Medida, Mide el caudal
+- **Pasarelas y coordinadores:** Tecnología, Compatible con, Tipo de aparato, Funciona sin nube (local), Necesita pasarela, Alimentación, Se conecta por, Chip, Canales LoRaWAN
 
 ## Efectos militares
 - **Todas:** Autenticidad, Conservación, Época, País, Cuerpo
@@ -341,7 +550,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cables y mangueras:** Sección, Hilos, Metros, Libre de halógenos
 - **Cuadros y protecciones:** Aparato, Intensidad, Polos, Curva / clase
 - **Fuentes de alimentación / Transformadores:** Salida, Potencia
-- **Medidores y polímetros:** Aparato, True RMS
 - **Energía solar:** Artículo, Potencia
 - **SAI y baterías:** Potencia, Onda senoidal pura, Tipo
 
@@ -358,18 +566,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Climatización:** Aparato, Frigorías, Potencia, Inverter
 
 ## Electroestimulación (Compex)
-- **Todas:** Artículo, Conexión del electrodo, Tamaño del electrodo, Inalámbrico, Canales, Programas
+- **Todas:** Artículo, Corriente, Uso, Modelo Compex, Inalámbrico, Canales, Programas, Tecnología Mi (adapta el impulso), Intensidad máxima, Marca
+- **Electrodos:** Conexión del electrodo, Tamaño del electrodo, Unidades
 
 ## Electrónica
 - **Todas:** Alimentación
 - **Cables y adaptadores:** Conector, Longitud, Potencia
 - **Pilas y cargadores:** Tamaño, Recargable, Unidades
 - **Baterías externas:** Capacidad, Potencia, Magnética
-- **Arduino, ESP32 y Raspberry Pi:** Placa, Con pantalla, Wifi / Bluetooth
-- **Sensores y módulos:** Mide
 - **Relojes inteligentes:** Compatible, GPS propio, Pago NFC, Con SIM
 - **Drones:** Peso, Cámara, GPS, Autonomía
-- **Soldadura y herramientas:** Herramienta, Potencia
 
 ## Electrónica de ciclismo
 - **Todas:** Aparato, Conexión, Mapas, Pantalla táctil, Autonomía
@@ -613,13 +819,17 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Monitores:** Pulgadas, Resolución, Panel, USB-C con carga
 - **Almacenamiento:** Tipo, Capacidad
 - **Componentes de PC:** Componente, Zócalo, Memoria
-- **Redes y wifi:** Aparato, Wifi, Puertos, PoE, Gestionable
 - **Impresoras:** Tecnología, Color, Multifunción, A3, Doble cara automática
 - **Teclados y ratones:** Tipo, Mecánico, Inalámbrico, Distribución
 - **Impresión 3D:** Artículo, Filamento, Diámetro, Multicolor
 
 ## Instrumentos de arco y tradicionales
 - **Todas:** Nivel, Estado, Para zurdos, Instrumento, Tamaño, Material, Conjunto con arco y estuche, Eléctrico
+
+## Instrumentos de medida
+- **Todas:** Aparato, Verdadero valor eficaz (True RMS), Categoría de seguridad, Bluetooth, Marca
+- **Osciloscopios:** Ancho de banda, Canales, Portátil
+- **Cámaras termográficas:** Resolución térmica, Para el móvil
 
 ## Instrumentos de viento
 - **Todas:** Nivel, Estado, Para zurdos, Instrumento, Afinación, Saxofón, Acabado, Artículo
@@ -689,6 +899,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Licores, vermut y aperitivos
 - **Todas:** Tipo, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
+## Localizadores GPS
+- **Todas:** Para, Red, Sin cuota, Autonomía, Resistente al agua
+
 ## Maletas
 - **Todas:** Material, Altura, Capacidad, Peso, Vale como equipaje de, Compartimento para portátil, Impermeable, Ruedas, Candado TSA, Ampliable, Piezas del juego
 
@@ -725,6 +938,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Brumas fijadoras:** Efecto, Con alcohol, Tipo de piel
 - **Pestañas postizas:** Tipo, Pegamento incluido
 - **Brochas y esponjas:** Artículo, Para, Cerdas
+
+## Masajeadores
+- **Todas:** Aparato, Tipo de masaje, Zona, Calor, Sin cable, Autonomía, App
+- **Pistolas de masaje:** Amplitud, Fuerza de parada, Velocidad máxima, Velocidades, Cabezales, Ruido, Peso, Tamaño mini
+- **Botas de presoterapia:** Cámaras, Presión máxima, Talla, También brazos o cintura
+- **Sillones de masaje:** Mecanismo, Gravedad cero, Altura máxima del usuario
 
 ## Medallas e insignias
 - **Todas:** Pieza, Tema, Distintivo, Metal, Con estuche o diploma, Autenticidad, Conservación, Época, País
@@ -1040,6 +1259,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Recuperación y sujeciones
 - **Todas:** Artículo, Zona, Lado, Sujeción
 
+## Redes y wifi
+- **Todas:** Wifi, Puertos, Velocidad de los puertos, PoE, Potencia PoE total, Gestionable, Marca
+- **Cable de red:** Categoría, Apantallado, Metros, Exterior, Cobre puro
+- **SFP y fibra:** Velocidad, Fibra, Conector
+
 ## Regalos
 - **Todas:** Para, Ocasión, Tipo, Se puede personalizar, Listo para regalar (envuelto)
 
@@ -1151,15 +1375,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Tensiómetros y termómetros:** Aparato, Bluetooth / app, Validado clínicamente
 - **Básculas:** Mide composición corporal, Conexión
 - **Higiene dental:** Artículo, Tecnología
-- **Masaje:** Aparato
 - **Ortopedia y sujeción:** Zona, Lado
-
-## Seguridad del hogar
-- **Todas:** Sin cuota mensual, Conexión
-- **Cámaras de vigilancia:** Resolución, Dónde, Se mueve (PTZ), Alimentación, Guarda en
-- **Cerraduras:** Nivel de seguridad, Medida del bombín, Inteligente
-- **Cajas fuertes:** Apertura, Volumen, Anclable, Armero
-- **Detectores de humo y gas:** Detecta, Interconectable
 
 ## Semillas
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Formato
@@ -1249,6 +1465,14 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Volantes y simulación:** Force feedback, Pedales, Compatible
 - **Monitores gaming:** Pulgadas, Resolución, Refresco
 - **Tarjetas gráficas:** Chip, Memoria
+
+## Videoporteros y timbres
+- **Todas:** Conexión, Compatible con, Instalación, Pantalla interior, Resolución, Abre la puerta, Sin cuota mensual, Viviendas
+
+## Videovigilancia
+- **Todas:** Conexión, Compatible con, Sin cuota mensual, Resolución, Dónde, Forma, Visión nocturna, Alimentación, Guarda en, RTSP / ONVIF, Detecta personas y coches (IA), Audio bidireccional
+- **Grabadores (NVR y DVR):** Tipo de grabador, Canales, Puertos PoE, Disco incluido
+- **Kits de cámaras:** Conexión, Compatible con, Cámaras, Resolución, Disco incluido
 
 ## Vinos
 - **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Bodega de referencia, Ecológico, Botellas de la caja, Puntuación más alta, Puntos Parker, Puntos Peñín, Puntos Tim Atkin, Puntos James Suckling, Puntos Wine Spectator, Puntos Wine Enthusiast, Puntos Decanter, Puntos Vinous, Puntos Falstaff, Puntos Revue du Vin de France, Puntos otra guía, Vivino (sobre 5), Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo, País, Graduación, Agricultura, Meses en barrica, Tipo de barrica, Edad del viñedo, Consumo óptimo, Temperatura de servicio, Maridaje, Producción (botellas), Enólogo

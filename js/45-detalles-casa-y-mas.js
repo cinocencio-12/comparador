@@ -458,12 +458,6 @@ Momento &momento | Día · Noche · Día y noche
     Componente | Procesador=procesador|ryzen|core i · Placa base=placa base|motherboard · RAM=\bram\b|ddr[45] · Gráfica=rtx|radeon|grafica · Fuente=fuente|psu · Caja=caja|torre · Refrigeración=disipador|refriger|ventilador|\baio\b
     Zócalo | AM4 · AM5 · LGA1700=1700 · LGA1851=1851
     Memoria | DDR4 · DDR5`,
-    'Redes y wifi':String.raw`
-    Aparato | Router=router · Punto de acceso=punto de acceso|access point|\bap\b · Switch=\bswitch · Mesh=mesh · Repetidor=repetidor|extender · Cable de red=cat ?\d|rj45 · Módulo SFP=\bsfp
-    Wifi | Wifi 5=wi-?fi 5|\bac\d{3,4} · Wifi 6=wi-?fi 6(?!e)|\bax\d · Wifi 6E=wi-?fi 6e · Wifi 7=wi-?fi 7|\bbe\d
-    Puertos # | 5 · 8 · 16 · 24 · 48 ~ (\d{1,2}) ?(?:puertos|port)
-    PoE ? | \bpoe
-    Gestionable ? | gestionable|managed`,
     'Impresoras':String.raw`
     Tecnología | Láser=laser · Tinta=tinta|inkjet|ecotank
     Color ? | \bcolor
@@ -494,12 +488,6 @@ Momento &momento | Día · Noche · Día y noche
     Capacidad #mAh! | 5000 · 10000 · 20000 · 30000
     Potencia #W! | 20 · 65 · 140
     Magnética ? | magsafe|magnet`,
-    'Arduino, ESP32 y Raspberry Pi':String.raw`
-    Placa | Arduino=arduino · ESP32=esp-?32 · ESP8266=8266|d1 mini|nodemcu · Raspberry Pi=raspberry|\bpi [45]\b · Pico=pico
-    Con pantalla ? | pantalla|display|oled
-    Wifi / Bluetooth ? | wi-?fi|bluetooth|esp`,
-    'Sensores y módulos':String.raw`
-    Mide | Temperatura=temperatura|ds18|dht|bme · Movimiento=movimiento|pir|radar|mmwave · Distancia=distancia|ultrason|tof · Luz=\bluz|ldr · Gas / aire=\bgas|mq-|co2 · Humedad=humedad · Corriente=corriente|ina2`,
     'Relojes inteligentes':String.raw`
     Compatible + | Android=android|samsung|wear os · iPhone=iphone|apple
     GPS propio ? | \bgps
@@ -509,44 +497,7 @@ Momento &momento | Día · Noche · Día y noche
     Peso | Menos de 250 g=mini|249|sub ?250 · Más de 250 g=-
     Cámara | 4K=\b4k · 2,7K=2[.,]7k · Full HD=1080
     GPS ? | \bgps
-    Autonomía #min! | 15 · 30 · 45`,
-    'Soldadura y herramientas':String.raw`
-    Herramienta | Soldador=soldador|solder(?!ing wire) · Estación=estacion · Estaño=estano · Polímetro=polimetro|multimetr · Aire caliente=aire caliente|hot air
-    Potencia #W! | 30 · 65 · 100`};
-  DETAILS['Domótica']={'*':String.raw`
-    Protocolo + | Zigbee=zigbee · Z-Wave=z-?wave · Matter=matter · Thread=thread · Wifi=wi-?fi|shelly|sonoff · Bluetooth=bluetooth|\bble\b · 433 MHz=433 · KNX=\bknx · Modbus=modbus
-    Funciona sin nube (local) ? | local|esphome|tasmota|zigbee|shelly
-    Compatible con + | Home Assistant=home assistant|esphome|zigbee2mqtt · Alexa=alexa · Google Home=google · HomeKit=homekit
-    Alimentación | Pilas=\bpilas?\b|cr2\d{3}|\baaa?\b · Red 230 V=2[23]0 ?v|empotr|enchufe · USB=\busb · PoE=\bpoe · Batería / solar=solar|recargable`,
-    'Relés y módulos (Shelly, Sonoff);Enchufes e interruptores':String.raw`
-    Canales # | 1 · 2 · 4 ~ (\d) ?(?:canales|ch|gang|vias)
-    Corriente máxima #A! | 10 · 16 · 20
-    Mide consumo ? | medidor|consumo|\bpm\b|power
-    Necesita neutro ? | con neutro
-    Contacto seco ? | contacto seco|dry contact`,
-    'Medidores de consumo':String.raw`
-    Fases | Monofásico=monofasic|single · Trifásico=trifasic|3em|three
-    Instalación | Pinza=pinza|clamp|\bct\b · Carril DIN=\bdin\b`,
-    'Sensores de movimiento y presencia':String.raw`
-    Tecnología | PIR=\bpir\b|movimiento · Radar mmWave=mmwave|radar|presencia
-    Mide luz ? | lux|luminos`,
-    'Sensores de temperatura y humedad':String.raw`
-    Con pantalla ? | pantalla|display|lcd|e-?ink
-    Exterior ? | exterior|ip6\d`,
-    'Bombillas inteligentes;Tiras LED y controladores':String.raw`
-    Casquillo | E27 · E14 · GU10 · Tira=tira|strip
-    Color | RGB=\brgb · Blanco regulable=cct|regulable|blanco
-    Direccionable (WLED) ? | wled|ws28|direccionable|addressable`,
-    'Cámaras':String.raw`
-    Resolución | Full HD=1080|2 ?mp · 2K / 4 MP=\b2k|4 ?mp|3 ?mp · 4K=\b4k|8 ?mp
-    Dónde | Interior=interior|indoor · Exterior=exterior|outdoor|ip6\d
-    RTSP / ONVIF ? | rtsp|onvif
-    Sin cables ? | bateria|solar|sin cables`,
-    'Termostatos y válvulas':String.raw`
-    Para | Caldera=caldera · Radiador=radiador|trv|valvula · Suelo radiante=suelo · Aire acondicionado=aire acond|\bac\b`,
-    'Timbres y cerraduras inteligentes':String.raw`
-    Tipo | Cerradura=cerradura|lock · Timbre=timbre|doorbell
-    Abre con + | Huella=huella|finger · Código=codigo|teclado|keypad · App=\bapp · Tarjeta=tarjeta|nfc|rfid`};
+    Autonomía #min! | 15 · 30 · 45`};
 
   // ==================== CASA ====================
   const D_COL_MAT=String.raw`
@@ -626,27 +577,6 @@ Momento &momento | Día · Noche · Día y noche
     Exterior ? | exterior|ip[456]\d
     Solar ? | solar
     Sensor de movimiento ? | movimiento|sensor`};
-  DETAILS['Seguridad del hogar']={'*':String.raw`
-    Sin cuota mensual ? | sin cuota
-    Conexión + | Wifi=wi-?fi · PoE=\bpoe · 4G=\b4g · Zigbee=zigbee`,
-    'Cámaras de vigilancia':String.raw`
-    Resolución | Full HD=1080|2 ?mp · 2K / 4 MP=\b2k|4 ?mp|5 ?mp · 4K=\b4k|8 ?mp
-    Dónde | Interior=interior · Exterior=exterior|ip6\d
-    Se mueve (PTZ) ? | \bptz|360|pan
-    Alimentación | Cable=- · Batería / solar=bateria|solar · PoE=\bpoe
-    Guarda en | Tarjeta SD=\bsd · Grabador (NVR)=\bnvr|grabador · Nube=nube|cloud`,
-    'Cerraduras':String.raw`
-    Nivel de seguridad | Grado 6=grado 6 · Antibumping=antibumping
-    Medida del bombín | 30×30=30 ?x ?30 · 30×40=30 ?x ?40 · 35×35=35 ?x ?35 · 40×40=40 ?x ?40
-    Inteligente ? | smart|inteligente|bluetooth`,
-    'Cajas fuertes':String.raw`
-    Apertura | Electrónica=electronic|digital · Llave=llave · Huella=huella
-    Volumen #L! | 10 · 25 · 60
-    Anclable ? | anclaj|empotr
-    Armero ? | armero|armas`,
-    'Detectores de humo y gas':String.raw`
-    Detecta + | Humo=humo · CO=monoxido|\bco\b · Gas=\bgas
-    Interconectable ? | interconect`};
   DETAILS['Navidad']={'*':String.raw`
     Artículo | Árbol=arbol · Belén=belen|figura · Luces=\bluces|led · Adorno=bola|adorno|guirnalda · Calendario de adviento=adviento · Cesta=cesta
     Altura #cm! | 60 · 120 · 180 · 210
@@ -974,9 +904,6 @@ Momento &momento | Día · Noche · Día y noche
     'Fuentes de alimentación;Transformadores':String.raw`
     Salida | 5 V=\b5 ?v · 12 V=\b12 ?v · 24 V=\b24 ?v · 48 V=\b48 ?v · Regulable=regulable|ajustable
     Potencia #W! | 30 · 60 · 150 · 350`,
-    'Medidores y polímetros':String.raw`
-    Aparato | Polímetro=polimetro|multimetr · Pinza=pinza · Buscapolos=buscapolos · Medidor de energía=energia|consumo
-    True RMS ? | true ?rms|trms`,
     'Energía solar':String.raw`
     Artículo | Panel=\bpanel|placa · Inversor=inversor · Batería=bateria · Regulador=regulador|mppt · Kit=\bkit
     Potencia #W! | 100 · 450 · 1000 · 5000`,
@@ -1038,8 +965,6 @@ Momento &momento | Día · Noche · Día y noche
     'Higiene dental':String.raw`
     Artículo | Cepillo eléctrico=cepillo.*electric|oral-?b|sonicare · Irrigador=irrigador|waterpik · Recambios=recambio|cabezal · Pasta=pasta
     Tecnología | Sónico=sonic · Rotatorio=rotat|oral-?b`,
-    'Masaje':String.raw`
-    Aparato | Pistola=pistola|theragun|hypervolt · Manta / cojín=manta|cojin · Rodillo=rodillo|foam · Sillón=sillon`,
     'Ortopedia y sujeción':String.raw`
     Zona | Rodilla=rodill · Tobillo=tobill · Muñeca=munec · Codo=\bcodo · Espalda / faja=espalda|lumbar|faja · Hombro=hombro
     Lado | Derecho=derech · Izquierdo=izquierd · Ambos=ambidiest|ambos`};
