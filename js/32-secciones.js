@@ -15,6 +15,7 @@
     if(c===NOCAT){secCache.set(c,NOCAT);return NOCAT;}// sin categoría: aparte, para que se vea y se arregle
     if(isOwnCat(c)){secCache.set(c,OWN_SEC);return OWN_SEC;}// las propias, aparte de las generales
     if(DEPT_OF.has(c)&&!SEC_KEEP.has(c)){const s=DEPT_OF.get(c);secCache.set(c,s);return s;}
+    if(CAT_SPLIT[c]&&!DEPT_OF.has(c))return secAuto(CAT_SPLIT[c][0]);// nombre antiguo, hasta que se mueva solo
     let r=null;for(const [s,re] of SEC_WORDS)if(re.test(c||'')){r=s;break;}
     if(!r){const its=items.filter(i=>catOf(i)===c);const cnt=new Map();
       its.forEach(i=>{const t=String(((typeof shopRecK==='function'&&shopRecK(shopKey(i)))||{}).topics||'').split(',').map(x=>clean(x)).filter(Boolean)[0];if(t)cnt.set(t,(cnt.get(t)||0)+1);});

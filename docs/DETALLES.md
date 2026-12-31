@@ -77,6 +77,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Máscaras y paneles LED / Cascos y peines capilares (LED):** Formato, Luz, Para, Número de LED, Irradiancia, Minutos por sesión, Protección para los ojos, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
 - **Luz pulsada (IPL):** Disparos, Disparos ilimitados, Niveles de intensidad, Energía máxima, Sensor de tono de piel, Refrigeración, Zonas, Para, Con cable
 
+## Armas blancas
+- **Todas:** Tipo, Longitud de la hoja, Acero, Cierre, Mango, Afilada, Funda incluida
+
+## Armas de fuego
+- **Todas:** Calibre real, Uso, Sistema de armas, Longitud del cañón, Peso, Culata, Capacidad, Para zurdos, Categoría de la guía, Estado
+
 ## Arte
 - **Todas:** Técnica, Calidad, Piezas del set
 - **Lienzos y caballetes / Papel y blocs / Marcos:** Tamaño, Gramaje
@@ -148,6 +154,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Bicicletas eléctricas
 - **Todas:** Disciplina, Rueda, Talla, Cuadro, Suspensión, Recorrido, Frenos, Grupo, Cambio electrónico, Velocidades, Peso, Estado, Motor, Marca del motor, Par, Batería, Batería extraíble, Autonomía, Legalmente
+
+## Biología
+- **Todas:** Nivel, Edad desde, Artículo, Escala
 
 ## Bodas y celebraciones
 - **Todas:** Celebración, Para, Personalizable, Unidades
@@ -642,6 +651,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Monitores de estudio:** Conexión, Potencia, Woofer, Activo, Se vende por
 - **Auriculares:** Conexión, Diseño, Impedancia
 
+## Experimentos
+- **Todas:** Nivel, Edad desde, Tema, Experimentos, Pilas necesarias
+
 ## Explosivos
 - **Todas:** Artefacto, Alimentación, Se activa con, Lanza bolas, Sonido y luz, Reutilizable
 
@@ -663,6 +675,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Filatelia
 - **Todas:** País, Estado del sello, Periodo, Formato, Año, Número de catálogo Edifil, Con certificado
+
+## Física
+- **Todas:** Nivel, Edad desde, Tema
 
 ## Fitness, cardio y musculación
 - **Todas:** Para, Nivel
@@ -732,6 +747,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
 - **Terrarios:** Largo, Ambiente, Apertura frontal
 - **Heno y lecho:** Artículo, Peso
+
+## Geología
+- **Todas:** Artículo, Procedencia, Tamaño, Con certificado
 
 ## Ginebra
 - **Todas:** Estilo, Perfil, Origen, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
@@ -948,6 +966,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Medallas e insignias
 - **Todas:** Pieza, Tema, Distintivo, Metal, Con estuche o diploma, Autenticidad, Conservación, Época, País
 
+## Meteorología
+- **Todas:** Aparato, Mide, Conexión, Se integra con Home Assistant, Alimentación
+
 ## Micrófonos
 - **Todas:** Conexión, Cápsula, Patrón, Uso, Membrana, Con soporte antivibración, Phantom 48 V necesario
 
@@ -1014,6 +1035,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Calibre, Presentación, Precisión, Bolas por bolsa
 - **Balines 4,5 mm:** Forma, Material
 - **Granadas y cartuchos:** Carga, Bolas
+
+## Munición real
+- **Todas:** Calibre real, Tipo de munición, Gramos de plomo, Número de perdigón, Peso de la bala, Unidades
 
 ## Música (CD y vinilo)
 - **Todas:** Soporte, Género, Artista, Discos, Año, Edición, Estado

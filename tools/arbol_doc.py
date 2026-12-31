@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Árbol de categorías con flechas y dependencias: docs/ARBOL.md (texto) y docs/arbol.html (plegable, para el móvil).
 Sale de la propia app (TAXONOMY, DETAILS y REQ), así que siempre cuadra con ella. Uso: python3 tools/arbol_doc.py"""
-import asyncio, html, os, subprocess, sys, time
+import asyncio, html, os, re, subprocess, sys, time
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(R, 'tests'))
 import run as T
 from playwright.async_api import async_playwright
 
-JS = """()=>{const extra={Airsoft:[...X_IDX.keys()].filter(k=>!Object.keys(TAXONOMY).some(c=>norm(c)===k)&&!['replicas','subfusiles','rifles de francotirador'].includes(k))};
+JS = """()=>{const viejas=new Set(Object.keys(CAT_SPLIT).map(norm));const extra={Airsoft:[...X_IDX.keys()].filter(k=>!viejas.has(k)&&!Object.keys(TAXONOMY).some(c=>norm(c)===k)&&!['replicas','subfusiles','rifles de francotirador'].includes(k))};
   const real={};Object.keys(DETAILS).forEach(k=>k.split(';').forEach(c=>real[norm(c)]=c));
   const val=f=>f.bool?['Sí','No']:f.opts?f.opts.map(o=>o.o):f.calc==='magprop'?fiOpts(f):f.num?[(f.cuts&&f.cuts.length?f.cuts.map(n=>fmtNum(n,Number.isInteger(n)?0:1).replace('.','')).join(' · ')+(f.unit?' '+f.unit:''):'número'+(f.unit?' en '+f.unit:''))]:['texto libre'];
   const flds=(c,s,only)=>{const fs=detailsFor(c,s),rq=reqFor(c,s);const key=l=>rq.find(r=>r.alts.some(a=>a.label===l));const have=new Set(fs.map(f=>f.label));
     const all=[...fs,...rq.flatMap(r=>r.alts).filter(f=>!have.has(f.label))].filter((f,i,a)=>a.findIndex(g=>g.label===f.label)===i);
     const deps={};rq.forEach(r=>{if(r.cond){(deps[r.cond.label]=deps[r.cond.label]||[]).push({si:r.cond.vals,f:r.alts.map(a=>a.label)});}});
     return all.map(f=>{const r=key(f.label);return {l:f.label,v:val(f),req:!!r,alt:!!(r&&r.alts.length>1),cond:!!(r&&r.cond),deps:deps[f.label]||[]};});};
-  return DEPTS.map(([e,d,cs])=>({e,d,cats:[...cs,...(extra[d]||[]).map(k=>real[k])].map(c=>{const base=flds(c,'');const bl=new Set(base.map(f=>JSON.stringify(f)));
+  return DEPTS.map(([e,d,cs])=>({e,d,up:DEPT_UP[d]||'',also:Object.keys(DEPT_ALSO).filter(c=>DEPT_ALSO[c]===d).map(c=>[c,DEPT_OF.get(c)]),cats:[...cs,...(extra[d]||[]).map(k=>real[k])].map(c=>{const base=flds(c,'');const bl=new Set(base.map(f=>JSON.stringify(f)));
     return {c,tuya:!TAXONOMY[c],base,subs:(TAXONOMY[c]||[]).map(s=>({s,f:flds(c,s).filter(f=>!bl.has(JSON.stringify(f)))}))};})}));}"""
 
 
@@ -79,7 +79,7 @@ def main():
     m = [f'# Árbol de categorías del Comparador\n\n{len(D)} departamentos · {nc} categorías · {ns} subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.\n\n`├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.\n']
     h = []
     for d in D:
-        m.append(f"\n## {d['e']} {d['d']}\n\n```text"); hc = []
+        m.append(f"\n## {(d['up'] + ' › ') if d['up'] else ''}{d['e']} {d['d']}\n\n```text"); hc = []
         for c in d['cats']:
             base = c['base'] + ([{'l': x, 'v': ['la que tenga'], 'req': False, 'cond': False, 'deps': []} for x in ('Talla', 'Color')] if c['c'] in MODA else [])
             idx = {f['l']: f for f in base}
@@ -92,8 +92,14 @@ def main():
                 hs += f'<li><details class="sub"><summary>{html.escape(s["s"])}</summary><ul>' + ''.join(hfield(f, ix) for f in s['f'] if not f['cond']) + '</ul></details></li>' if s['f'] else f'<li>{html.escape(s["s"])}</li>'
             m.append('')
             hc.append(f'<li><details class="cat"><summary>{html.escape(c["c"])} <span class="n">{len(c["subs"]) or ""}{" · la usas tú" if c["tuya"] else ""}</span></summary><ul>{hs}</ul></details></li>')
+        for c, en in d['also']:
+            m.append(f'{c}  (enlazada: está en {en})'); hc.append(f'<li>{html.escape(c)} <span class="n">enlazada · está en {html.escape(en)}</span></li>')
         m.append('```')
-        h.append(f'<details class="dept"><summary>{d["e"]} {html.escape(d["d"])} <span class="n">{len(d["cats"])} categorías</span></summary><ul>{"".join(hc)}</ul></details>')
+        h.append((d['up'], d['d'], f'<details class="dept"><summary>{d["e"]} {html.escape(d["d"])} <span class="n">{len(d["cats"])} categorías</span></summary><ul>{"".join(hc)}@@{d["d"]}@@</ul></details>'))
+    kids = {}
+    for up, n, t in h: kids.setdefault(up, []).append((n, t))
+    def arma(up): return ''.join(re.sub('@@.*?@@', lambda _: ''.join(f'<li>{x}</li>' for x in [arma(n)] if x), t) for n, t in kids.get(up, []))
+    h = [arma('')]
     open(os.path.join(R, 'docs/ARBOL.md'), 'w', encoding='utf-8').write('\n'.join(m) + '\n')
     open(os.path.join(R, 'docs/arbol.html'), 'w', encoding='utf-8').write(f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Árbol de categorías</title><style>{CSS}</style></head><body><h1>Árbol de categorías</h1><p>{nc} categorías y {ns} subcategorías. Toca para abrir cada rama. <b class="st">★</b> imprescindible · <b class="ar">→</b> depende de.</p><div class="top"><input type="search" placeholder="Buscar: blowback, montura, hierros…" aria-label="Buscar"><button id="x" type="button">Abrir categorías</button></div>{"".join(h)}<script>{JSX}</script></body></html>')
     print(len(D), nc, ns)

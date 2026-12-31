@@ -4,6 +4,7 @@
 // Se carga como script normal: comparte el ámbito global con el resto (ver js/LEEME.md).
   const UNK='Desconocido',NAP='No aplica';
   const R_IDX=new Map();Object.entries(REQ).forEach(([cs,d])=>cs.split(';').forEach(c=>{const subs=new Map();Object.entries(d).forEach(([ss,t])=>{if(ss!=='*')ss.split(';').forEach(s=>subs.set(norm(s),t));});R_IDX.set(norm(c),{base:d['*']||'',subs});}));
+  catInherit(R_IDX);
   const rMemo=new Map();
   // [{alts:[campo…], cond:{label,vals}}]
   function reqFor(cat,sub){const k=norm(cat)+'|'+norm(sub);if(rMemo.has(k))return rMemo.get(k);const d=R_IDX.get(norm(cat));let out=[];

@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-29 departamentos · 232 categorías · 2305 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+46 departamentos · 407 categorías · 2759 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -264,7 +264,7 @@ Calzado
 │   ├─► Para
 │   ├─► Material
 
-Bolsos y carteras
+Bolsos
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Forma ★
@@ -279,16 +279,7 @@ Bolsos y carteras
 ├─► Bandoleras y messenger
 ├─► Tote y shopper
 ├─► Bolsos de fiesta
-├─► Mochilas
 ├─► Riñoneras
-├─► Carteras
-├─► Tarjeteros
-├─► Monederos
-├─► Neceseres y bolsas de aseo
-│   ├─► Tipo de neceser ★
-│   ├─► Forma
-│   ├─► Tamaño
-│   ├─► Material
 ├─► Bolsas de la compra
 │   ├─► Para
 │   ├─► Forma
@@ -302,10 +293,45 @@ Bolsos y carteras
 │   ├─► Tamaño
 │   ├─► Material
 ├─► Bolsas de gimnasio y playa
-├─► Fundas para portátil
-├─► Maletines
 ├─► Correas y organizadores
 │   ├─► Para
+│   ├─► Forma
+│   ├─► Tamaño
+│   ├─► Material
+
+Mochilas
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Forma ★
+│   ├─► Tamaño ★
+│   ├─► Material ★
+│   ├─► Cierre
+│   ├─► Cabe
+│   ├─► Asa o correa ajustable
+│   ├─► Impermeable
+│   ├─► Bloqueo RFID
+├─► Fundas para portátil
+├─► Antirrobo
+├─► Escolares
+├─► Para portátil
+
+Carteras
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Tipo de neceser
+│   ├─► Impermeable
+│   ├─► Forma ★
+│   ├─► Tamaño ★
+│   ├─► Material ★
+│   ├─► Cierre
+│   ├─► Cabe
+│   ├─► Asa o correa ajustable
+│   ├─► Bloqueo RFID
+├─► Tarjeteros
+├─► Monederos
+├─► Maletines
+├─► Neceseres y bolsas de aseo
+│   ├─► Tipo de neceser ★
 │   ├─► Forma
 │   ├─► Tamaño
 │   ├─► Material
@@ -353,10 +379,10 @@ Complementos
 
 ```
 
-## 💎 Joyería y relojes
+## 💎 Joyería
 
 ```text
-Joyería y bisutería
+Joyería
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Metal ★
@@ -395,8 +421,6 @@ Joyería y bisutería
 ├─► Conjuntos
 ├─► Broches y pines
 ├─► Gemelos y pisacorbatas
-├─► Piercings y joyería corporal
-│   ├─► Grosor
 ├─► Joyería infantil y de comunión
 ├─► Joyería de recuerdo
 ├─► Joyería personalizada
@@ -409,6 +433,65 @@ Joyería y bisutería
 │   ├─► Piedra
 │   ├─► Quilates de la piedra
 
+Bisutería
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Metal ★
+│   │    └─ si es Oro amarillo / Oro blanco / Oro rosa ──► Ley del oro ★
+│   ├─► Piedra ★
+│   │    └─ si es Diamante / Moissanita ──► Quilates de la piedra ★
+│   ├─► Diamante de laboratorio
+│   ├─► Peso
+│   ├─► Tema
+│   ├─► Estilo
+│   ├─► Se puede personalizar (grabado)
+│   ├─► Hecho a mano
+│   ├─► Hipoalergénico
+│   ├─► Certificado o contraste
+├─► Anillos
+│   ├─► Tipo de anillo ★
+│   ├─► Talla del anillo ★
+│   ├─► Talla de la piedra
+│   ├─► Confort (interior redondeado)
+├─► Collares y colgantes
+│   ├─► Tipo de collar ★
+│   ├─► Longitud ★
+│   ├─► Eslabón
+├─► Pendientes
+│   ├─► Tipo de pendiente ★
+│   ├─► Cierre ★
+│   ├─► Unidades
+├─► Pulseras y tobilleras
+│   ├─► Tipo de pulsera ★
+│   ├─► Longitud ★
+├─► Conjuntos
+├─► Broches y pines
+
+Piercings
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Metal ★
+│   │    └─ si es Oro amarillo / Oro blanco / Oro rosa ──► Ley del oro ★
+│   ├─► Piedra ★
+│   │    └─ si es Diamante / Moissanita ──► Quilates de la piedra ★
+│   ├─► Diamante de laboratorio
+│   ├─► Peso
+│   ├─► Tema
+│   ├─► Estilo
+│   ├─► Se puede personalizar (grabado)
+│   ├─► Hecho a mano
+│   ├─► Hipoalergénico
+│   ├─► Certificado o contraste
+│   ├─► Grosor
+├─► Piercings y joyería corporal
+├─► Dilataciones
+├─► Recambios de piercing
+
+```
+
+## ⌚ Relojes
+
+```text
 Relojes
 │  [en todas]
 │   ├─► Para ★
@@ -483,7 +566,24 @@ Maletas
 │   ├─► Peso
 │   ├─► Ruedas
 
-Bolsas y mochilas de viaje
+Bolsas de viaje
+│  [en todas]
+│   ├─► Se cuelga
+│   ├─► Transparente (avión)
+│   ├─► Para
+│   ├─► Capacidad ★
+│   ├─► Peso
+│   ├─► Vale como equipaje de
+│   ├─► Compartimento para portátil
+│   ├─► Impermeable
+│   ├─► Material
+│   ├─► Ruedas
+├─► Neceseres
+│   ├─► Capacidad
+├─► Riñoneras y portadocumentos
+│   ├─► Capacidad
+
+Mochilas de viaje
 │  [en todas]
 │   ├─► Capacidad ★
 │   ├─► Peso
@@ -493,16 +593,8 @@ Bolsas y mochilas de viaje
 │   ├─► Para
 │   ├─► Material
 │   ├─► Ruedas
-├─► Bolsas de viaje
 ├─► Mochilas de cabina
 │   ├─► Vale como equipaje de ★
-├─► Mochilas de viaje
-├─► Neceseres
-│   ├─► Se cuelga
-│   ├─► Transparente (avión)
-│   ├─► Capacidad
-├─► Riñoneras y portadocumentos
-│   ├─► Capacidad
 
 Accesorios de viaje
 ├─► Organizadores de maleta
@@ -522,18 +614,25 @@ Accesorios de viaje
 ├─► Botes para líquidos
 ├─► Otros accesorios
 
-Guías y mapas
+Guías de viaje
 │  [en todas]
 │   ├─► Destino ★
 │   ├─► Idioma ★
 │   ├─► Edición (año)
-├─► Guías de viaje
-├─► Mapas
 ├─► Diarios y cuadernos de viaje
+
+Mapas
+│  [en todas]
+│   ├─► Destino ★
+│   ├─► Idioma ★
+│   ├─► Edición (año)
+├─► De carreteras
+├─► Topográficos
+├─► De pared
 
 ```
 
-## 💄 Belleza y perfumería
+## 💄 Belleza
 
 ```text
 Maquillaje
@@ -613,32 +712,7 @@ Maquillaje
 │   ├─► Familia de color ★
 │   ├─► Acabado ★
 
-Perfumes
-│  [en todas]
-│   ├─► Para ★
-│   ├─► Concentración ★
-│   ├─► Contenido ★
-│   ├─► Momento ★
-│   ├─► Familia ★
-│   ├─► Color del frasco
-│   ├─► Estación
-│   ├─► Duración
-│   ├─► Tester
-│   ├─► Estuche
-│   ├─► Recargable
-├─► Mujer
-├─► Hombre
-├─► Unisex
-├─► Infantil
-├─► Nicho y autor
-├─► Estuches
-├─► Muestras y miniaturas
-│   ├─► Concentración
-│   ├─► Momento
-│   ├─► Familia
-├─► Colonias y brumas
-
-Cosmética y cremas
+Cremas
 │  [en todas]
 │   ├─► Para
 │   ├─► Tipo de piel
@@ -648,14 +722,40 @@ Cosmética y cremas
 │   ├─► Vegano
 │   ├─► Sin perfume
 ├─► Cremas faciales
-├─► Sérums y tratamientos
-├─► Limpieza facial
-├─► Contorno de ojos
 ├─► Cremas corporales
 ├─► Manos y pies
-├─► Protección solar
-│   ├─► Factor de protección ★
+├─► Contorno de ojos
+
+Cosmética
+│  [en todas]
+│   ├─► Para
+│   ├─► Tipo de piel
+│   ├─► Activo
+│   ├─► Contenido ★
+│   ├─► Factor de protección
+│   ├─► Vegano
+│   ├─► Sin perfume
+├─► Sérums y tratamientos
+├─► Limpieza facial
 ├─► Desmaquillantes
+
+Protección solar
+│  [en todas]
+│   ├─► Para
+│   ├─► Tipo de piel
+│   ├─► Activo
+│   ├─► Contenido ★
+│   ├─► Factor de protección ★
+│   ├─► Vegano
+│   ├─► Sin perfume
+├─► Facial
+│   ├─► Factor de protección
+├─► Corporal
+│   ├─► Factor de protección
+├─► Infantil
+│   ├─► Factor de protección
+├─► Aftersun
+│   ├─► Factor de protección
 
 Cuidado masculino
 │  [en todas]
@@ -771,7 +871,7 @@ Aparatos de belleza
 │   ├─► Tecnología
 │   ├─► Zona
 
-Baño, jabones y spa
+Baño
 │  [en todas]
 │   ├─► Para
 │   ├─► Artículo ★
@@ -780,23 +880,88 @@ Baño, jabones y spa
 │   ├─► Natural o vegano
 │   ├─► Peso
 │   ├─► Contenido
-├─► Jabones
 ├─► Geles de baño
 ├─► Sales y bombas de baño
 ├─► Exfoliantes y esponjas
-├─► Aceites esenciales y aromaterapia
-│   ├─► Aceite ★
+├─► Estuches de baño
+
+Jabones
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Tipo de piel
+│   ├─► Ingrediente
+│   ├─► Natural o vegano
+│   ├─► Peso
+│   ├─► Contenido
+├─► De manos
+├─► Artesanos
+├─► Dermatológicos
+
+Spa
+│  [en todas]
+│   ├─► Aceite
 │   ├─► 100 % puro
 │   ├─► Ecológico
+│   ├─► Contenido
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Tipo de piel
+│   ├─► Ingrediente
+│   ├─► Natural o vegano
+│   ├─► Peso
+├─► Spa y relajación
+├─► Aceites esenciales y aromaterapia
+│   ├─► Aceite ★
 │   ├─► Contenido ★
 │   ├─► Artículo
+
+Higiene
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Tipo de piel
+│   ├─► Ingrediente
+│   ├─► Natural o vegano
+│   ├─► Peso
+│   ├─► Contenido
 ├─► Desodorantes e higiene
-├─► Spa y relajación
-├─► Estuches de baño
+├─► Higiene íntima
+├─► Papel y toallitas
 
 ```
 
-## 🧸 Niños y juegos
+## 🌸 Perfumería
+
+```text
+Perfumes
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Concentración ★
+│   ├─► Contenido ★
+│   ├─► Momento ★
+│   ├─► Familia ★
+│   ├─► Color del frasco
+│   ├─► Estación
+│   ├─► Duración
+│   ├─► Tester
+│   ├─► Estuche
+│   ├─► Recargable
+├─► Mujer
+├─► Hombre
+├─► Unisex
+├─► Infantil
+├─► Nicho y autor
+├─► Estuches
+├─► Muestras y miniaturas
+│   ├─► Concentración
+│   ├─► Momento
+│   ├─► Familia
+├─► Colonias y brumas
+
+```
+
+## 🧸 Niños
 
 ```text
 Bebés
@@ -923,7 +1088,7 @@ Peluches
 ├─► Cojines de peluche
 ├─► Peluches de colección
 
-Squishies y antiestrés
+Squishies
 │  [en todas]
 │   ├─► Edad desde ★
 │   ├─► Personaje / marca
@@ -937,35 +1102,38 @@ Squishies y antiestrés
 ├─► Squishies de espuma (subida lenta)
 ├─► De gel y estirables
 ├─► Mochis
-├─► Bolas antiestrés
-├─► Slime y masas
-├─► Pop it y burbujas
-├─► Fidgets y spinners
 ├─► Kits para hacer squishies
 ├─► Sorpresas y sobres
 
-Juegos
+Antiestrés
 │  [en todas]
-│   ├─► Edad desde
-│   ├─► Jugadores
-│   ├─► Idioma
-│   ├─► Duración
-├─► Juegos de mesa
 │   ├─► Edad desde ★
-│   ├─► Jugadores ★
-│   ├─► Idioma ★
-├─► Puzles
-│   ├─► Piezas ★
-│   ├─► Tipo
-├─► Rol y miniaturas
-├─► Wargames (Warhammer)
-├─► Escape room y party games
-├─► Ajedrez y clásicos
-│   ├─► Material
-│   ├─► Electrónico
-├─► Magia
-├─► Futbolín y mesas de juego
-│   ├─► Mesa
+│   ├─► Personaje / marca
+│   ├─► Tipo ★
+│   ├─► Subida lenta
+│   ├─► Con olor
+│   ├─► Relleno
+│   ├─► Tamaño
+│   ├─► Unidades
+│   ├─► Marcado CE
+├─► Bolas antiestrés
+├─► Pop it y burbujas
+├─► Fidgets y spinners
+
+Slime
+│  [en todas]
+│   ├─► Edad desde ★
+│   ├─► Personaje / marca
+│   ├─► Tipo ★
+│   ├─► Subida lenta
+│   ├─► Con olor
+│   ├─► Relleno
+│   ├─► Tamaño
+│   ├─► Unidades
+│   ├─► Marcado CE
+├─► Slime y masas
+├─► Kits de slime
+├─► Arena mágica
 
 LEGO
 │  [en todas]
@@ -991,6 +1159,34 @@ LEGO
 ├─► Piezas sueltas
 ├─► Expositores y vitrinas
 ├─► Iluminación LED
+
+```
+
+## 🎲 Juegos
+
+```text
+Juegos
+│  [en todas]
+│   ├─► Edad desde
+│   ├─► Jugadores
+│   ├─► Idioma
+│   ├─► Duración
+├─► Juegos de mesa
+│   ├─► Edad desde ★
+│   ├─► Jugadores ★
+│   ├─► Idioma ★
+├─► Puzles
+│   ├─► Piezas ★
+│   ├─► Tipo
+├─► Rol y miniaturas
+├─► Wargames (Warhammer)
+├─► Escape room y party games
+├─► Ajedrez y clásicos
+│   ├─► Material
+│   ├─► Electrónico
+├─► Magia
+├─► Futbolín y mesas de juego
+│   ├─► Mesa
 
 ```
 
@@ -1143,7 +1339,7 @@ Videojuegos
 
 ```
 
-## 📷 Foto, imagen y sonido
+## 📷 Fotografía
 
 ```text
 Fotografía
@@ -1214,8 +1410,19 @@ Fotografía
 ├─► Fondos y estudio
 ├─► Álbumes y marcos
 
-Imagen y sonido
+```
+
+## 📺 Audiovisual
+
+```text
+Televisión
 │  [en todas]
+│   ├─► Pulgadas
+│   ├─► Panel
+│   ├─► Resolución
+│   ├─► Refresco
+│   ├─► Sistema
+│   ├─► HDMI 2.1
 │   ├─► Conexión
 │   ├─► Estado
 ├─► Televisores
@@ -1223,13 +1430,28 @@ Imagen y sonido
 │   ├─► Panel ★
 │   ├─► Resolución ★
 │   ├─► Refresco ★
-│   ├─► Sistema
-│   ├─► HDMI 2.1
-├─► Proyectores
+├─► Reproductores y TV Box
+├─► Soportes de TV
+
+Proyectores
+│  [en todas]
 │   ├─► Resolución nativa ★
 │   ├─► Luz ★
 │   ├─► Portátil
 │   ├─► Tiro corto
+│   ├─► Conexión
+│   ├─► Estado
+├─► Pantallas de proyección
+│   ├─► Resolución nativa
+│   ├─► Luz
+├─► Lámparas y soportes
+│   ├─► Resolución nativa
+│   ├─► Luz
+
+Sonido
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Estado
 ├─► Barras de sonido
 │   ├─► Potencia ★
 │   ├─► Portátil
@@ -1253,12 +1475,10 @@ Imagen y sonido
 │   ├─► Resistente al agua
 │   ├─► Dolby Atmos
 │   ├─► Subwoofer
-├─► Reproductores y TV Box
-├─► Soportes de TV
 
 ```
 
-## 🔭 Astronomía y óptica
+## 🔭 Astronomía
 
 ```text
 Telescopios
@@ -1421,7 +1641,73 @@ Observación solar
 │   ├─► Certificado ISO 12312-2 ★
 ├─► Accesorios solares
 
-Prismáticos y monoculares
+Mantenimiento de telescopio
+│  [en todas]
+│   ├─► Para
+│   ├─► Tipo de colimador
+│   ├─► Barrilete
+├─► Colimadores
+│   ├─► Tipo de colimador ★
+│   ├─► Barrilete ★
+├─► Limpieza
+├─► Herramientas
+├─► Recambios
+├─► Servicio de taller
+
+Espectrografía
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Automatizable
+│   ├─► Diámetro
+├─► Espectrógrafos
+├─► Accesorios
+
+Fotometría
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Automatizable
+│   ├─► Diámetro
+├─► Fotómetros
+├─► Medidores de cielo (SQM)
+├─► Accesorios
+
+Observatorios
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Automatizable
+│   ├─► Diámetro
+├─► Cúpulas
+│   ├─► Diámetro ★
+├─► Casetas
+│   ├─► Diámetro ★
+├─► Pilares
+├─► Automatización y meteo
+
+Regalos de astronomía
+│  [en todas]
+│   ├─► Formato
+│   ├─► Edad
+│   ├─► Idioma
+├─► Regalos con estilo
+├─► Para los más pequeños
+├─► Material didáctico
+├─► Decoración
+
+Libros de astronomía
+│  [en todas]
+│   ├─► Formato
+│   ├─► Edad
+│   ├─► Idioma
+├─► Libros y atlas
+│   ├─► Idioma ★
+├─► Planisferios y mapas
+
+```
+
+## 👓 Óptica
+
+```text
+Prismáticos
 │  [en todas]
 │   ├─► Aumentos ★
 │   ├─► Objetivo ★
@@ -1434,20 +1720,6 @@ Prismáticos y monoculares
 ├─► Prismáticos de naturaleza
 ├─► Compactos
 ├─► Estabilizados
-├─► Monoculares y catalejos
-├─► Telescopios terrestres
-├─► Telémetros
-│   ├─► Alcance ★
-│   ├─► Ángulo / pendiente
-│   ├─► Objetivo
-│   ├─► Prisma
-├─► Visión nocturna y térmica
-│   ├─► Tecnología ★
-│   ├─► Resolución térmica
-│   ├─► Graba vídeo
-│   ├─► Aumentos
-│   ├─► Objetivo
-│   ├─► Prisma
 ├─► Trípodes y soportes
 │   ├─► Aumentos
 │   ├─► Objetivo
@@ -1460,6 +1732,148 @@ Prismáticos y monoculares
 │   ├─► Aumentos
 │   ├─► Objetivo
 │   ├─► Prisma
+
+Monoculares
+│  [en todas]
+│   ├─► Aumentos ★
+│   ├─► Objetivo ★
+│   ├─► Prisma ★
+│   ├─► Cristal
+│   ├─► Impermeable
+│   ├─► Estabilizado
+│   ├─► Rosca para trípode
+├─► Monoculares y catalejos
+├─► Telescopios terrestres
+
+Visión nocturna
+│  [en todas]
+│   ├─► Aumentos ★
+│   ├─► Objetivo ★
+│   ├─► Prisma ★
+│   ├─► Cristal
+│   ├─► Impermeable
+│   ├─► Estabilizado
+│   ├─► Rosca para trípode
+├─► Monoculares nocturnos
+├─► Prismáticos nocturnos
+├─► Térmicos
+├─► Visores nocturnos
+├─► Iluminadores IR
+
+Telémetros
+│  [en todas]
+│   ├─► Alcance ★
+│   ├─► Ángulo / pendiente
+│   ├─► Aumentos ★
+│   ├─► Objetivo
+│   ├─► Prisma
+│   ├─► Cristal
+│   ├─► Impermeable
+│   ├─► Estabilizado
+│   ├─► Rosca para trípode
+├─► De caza
+│   ├─► Alcance
+│   ├─► Objetivo ★
+│   ├─► Prisma ★
+├─► De golf
+│   ├─► Alcance
+│   ├─► Objetivo ★
+│   ├─► Prisma ★
+
+Microscopía  (enlazada: está en Ciencias)
+```
+
+## 🔬 Ciencias
+
+```text
+Química
+│  [en todas]
+│   ├─► Pureza
+│   ├─► Estado
+│   ├─► Cantidad
+│   ├─► Volumen
+├─► Reactivos y compuestos
+│   ├─► Pureza ★
+│   ├─► Estado ★
+├─► Disolventes
+│   ├─► Pureza ★
+│   ├─► Estado ★
+├─► Ácidos y bases
+│   ├─► Pureza ★
+│   ├─► Estado ★
+├─► Indicadores
+├─► Tabla periódica y didáctico
+
+Laboratorio
+│  [en todas]
+│   ├─► Pureza
+│   ├─► Estado
+│   ├─► Cantidad
+│   ├─► Volumen
+├─► Material de vidrio
+│   ├─► Pieza
+│   ├─► Borosilicato
+├─► Balanzas y medición
+│   ├─► Precisión
+│   ├─► Capacidad
+├─► Protección y guantes
+├─► Envases y etiquetas
+├─► Calentar y agitar
+├─► Pipetas y dosificación
+├─► Centrífugas
+├─► Soportes y pinzas
+
+Física
+│  [en todas]
+│   ├─► Nivel ★
+│   ├─► Edad desde
+│   ├─► Tema ★
+├─► Mecánica
+├─► Electricidad y magnetismo
+├─► Óptica y láser
+├─► Termodinámica
+├─► Astronomía didáctica
+├─► Kits de experimentos
+
+Biología
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Edad desde
+│   ├─► Artículo ★
+│   ├─► Escala
+├─► Modelos anatómicos
+├─► Preparaciones y portaobjetos
+├─► Cultivo y placas Petri
+├─► Disección
+├─► Botánica
+├─► Entomología
+
+Geología
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Procedencia
+│   ├─► Tamaño
+│   ├─► Con certificado
+├─► Minerales
+├─► Fósiles
+├─► Meteoritos
+├─► Martillos y herramientas
+├─► Cajas y expositores
+├─► Lupas
+
+Meteorología
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► Mide
+│   ├─► Conexión ★
+│   ├─► Se integra con Home Assistant
+│   ├─► Alimentación
+├─► Estaciones meteorológicas
+├─► Barómetros
+├─► Pluviómetros
+├─► Anemómetros
+├─► Termohigrómetros
+├─► Detectores de rayos
 
 Microscopía
 │  [en todas]
@@ -1486,72 +1900,27 @@ Microscopía
 ├─► Material de laboratorio
 ├─► Accesorios de microscopía
 
-Mantenimiento de telescopio
+Experimentos
 │  [en todas]
-│   ├─► Para
-│   ├─► Tipo de colimador
-│   ├─► Barrilete
-├─► Colimadores
-│   ├─► Tipo de colimador ★
-│   ├─► Barrilete ★
-├─► Limpieza
-├─► Herramientas
-├─► Recambios
-├─► Servicio de taller
-
-Espectrografía y fotometría
-│  [en todas]
-│   ├─► Conexión ★
-│   ├─► Automatizable
-│   ├─► Diámetro
-├─► Espectrógrafos
-├─► Fotómetros
-├─► Medidores de cielo (SQM)
-├─► Accesorios
-
-Observatorios
-│  [en todas]
-│   ├─► Conexión
-│   ├─► Automatizable
-│   ├─► Diámetro
-├─► Cúpulas
-│   ├─► Diámetro ★
-├─► Casetas
-│   ├─► Diámetro ★
-├─► Pilares
-├─► Automatización y meteo
-
-Regalos y libros de astronomía
-│  [en todas]
-│   ├─► Formato
-│   ├─► Edad
-│   ├─► Idioma
-├─► Regalos con estilo
-├─► Para los más pequeños
-├─► Material didáctico
-├─► Decoración
-├─► Libros y atlas
-│   ├─► Idioma ★
-├─► Planisferios y mapas
+│   ├─► Nivel
+│   ├─► Edad desde ★
+│   ├─► Tema ★
+│   ├─► Experimentos
+│   ├─► Pilas necesarias
+├─► Química para niños
+├─► Electrónica educativa
+├─► Robótica educativa
+├─► Energías renovables
+├─► Cristales y volcanes
+├─► Kits STEM
 
 ```
 
 ## 💻 Tecnología
 
 ```text
-Móviles y tablets
+Móviles
 │  [en todas]
-│   ├─► Sistema
-│   ├─► Estado
-├─► Móviles
-│   ├─► Almacenamiento ★
-│   ├─► RAM ★
-│   ├─► Pulgadas ★
-│   ├─► Batería
-│   ├─► 5G
-│   ├─► Sistema ★
-│   ├─► Estado ★
-├─► Tablets
 │   ├─► Almacenamiento ★
 │   ├─► RAM ★
 │   ├─► Pulgadas ★
@@ -1563,13 +1932,74 @@ Móviles y tablets
 │   ├─► Tipo
 │   ├─► MagSafe
 │   ├─► Resistente (rugged)
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
 ├─► Cargadores
 │   ├─► Potencia ★
 │   ├─► Conexión ★
 │   ├─► Puertos
 │   ├─► Tecnología GaN
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
 ├─► Soportes
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
 ├─► Recambios
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
+
+Tablets
+│  [en todas]
+│   ├─► Almacenamiento ★
+│   ├─► RAM ★
+│   ├─► Pulgadas ★
+│   ├─► Batería
+│   ├─► 5G
+│   ├─► Sistema ★
+│   ├─► Estado ★
+├─► Fundas y protectores
+│   ├─► Tipo
+│   ├─► MagSafe
+│   ├─► Resistente (rugged)
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
+├─► Cargadores
+│   ├─► Potencia ★
+│   ├─► Conexión ★
+│   ├─► Puertos
+│   ├─► Tecnología GaN
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
+├─► Soportes
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
+├─► Recambios
+│   ├─► Almacenamiento
+│   ├─► RAM
+│   ├─► Pulgadas
+│   ├─► Sistema
+│   ├─► Estado
 
 Informática
 │  [en todas]
@@ -1687,7 +2117,7 @@ Componentes electrónicos
 ├─► Kits para montar
 ├─► Soldadura y herramientas
 
-Redes y wifi
+Redes
 │  [en todas]
 │   ├─► Wifi
 │   ├─► Puertos
@@ -2007,7 +2437,7 @@ Domótica Z-Wave
 │   ├─► Compatible con
 │   ├─► Alimentación
 
-Domótica Matter y Thread
+Domótica Matter
 │  [en todas]
 │   ├─► Tecnología
 │   ├─► Compatible con ★
@@ -2126,6 +2556,125 @@ Domótica Matter y Thread
 │   ├─► Compatible con
 │   ├─► Alimentación
 ├─► Cámaras Matter
+
+Domótica Thread
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
 
 Domótica wifi
 │  [en todas]
@@ -2367,7 +2916,7 @@ Domótica LoRaWAN
 │   ├─► Compatible con
 │   ├─► Alimentación
 
-Domótica Bluetooth, RF y EnOcean
+Domótica Bluetooth
 │  [en todas]
 │   ├─► Tecnología
 │   ├─► Compatible con ★
@@ -2486,7 +3035,245 @@ Domótica Bluetooth, RF y EnOcean
 │   ├─► Compatible con
 │   ├─► Alimentación
 
-Domótica cableada (KNX, DALI, Modbus…)
+Domótica RF (433/868 MHz)
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica EnOcean
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+
+Domótica KNX
 │  [en todas]
 │   ├─► Tecnología
 │   ├─► Compatible con ★
@@ -2608,7 +3395,373 @@ Domótica cableada (KNX, DALI, Modbus…)
 ├─► Fuentes y acopladores de bus
 ├─► Pantallas y teclados de bus
 
-Centralitas y servidores domóticos
+Domótica DALI
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Actuadores de carril DIN
+├─► Fuentes y acopladores de bus
+├─► Pantallas y teclados de bus
+
+Domótica Modbus
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Actuadores de carril DIN
+├─► Fuentes y acopladores de bus
+├─► Pantallas y teclados de bus
+
+Domótica BACnet
+│  [en todas]
+│   ├─► Tecnología
+│   ├─► Compatible con ★
+│   ├─► Tipo de aparato
+│   ├─► Funciona sin nube (local)
+│   ├─► Necesita pasarela
+│   ├─► Alimentación ★
+├─► Contactos de puerta y ventana
+│   ├─► Montaje ★
+│   ├─► Detecta también
+│   ├─► Entrada para contacto externo
+├─► Movimiento y presencia
+│   ├─► Detección ★
+│   ├─► Alcance
+│   ├─► Mide luz
+│   ├─► Zonas o conteo de personas
+│   ├─► Exterior
+├─► Temperatura y humedad
+│   ├─► Pantalla
+│   ├─► Sonda externa
+│   ├─► Uso especial
+├─► Calidad del aire y gases
+│   ├─► Mide
+├─► Agua e inundación
+│   ├─► Formato
+│   ├─► Sirena incorporada
+├─► Humo y fuego
+│   ├─► Certificado EN 14604
+│   ├─► Batería de 10 años
+│   ├─► Sirve de sirena
+├─► Suelo, lluvia y viento
+│   ├─► Mide
+├─► Vibración, nivel, luz y otros sensores
+│   ├─► Mide
+├─► Interruptores de pared
+│   ├─► Canales ★
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Necesita neutro ★
+│   ├─► Caja ★
+│   ├─► Pulsación
+├─► Enchufes y regletas
+│   ├─► Canales
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo ★
+│   ├─► Formato
+│   ├─► Tipo de enchufe
+├─► Relés y micromódulos
+│   ├─► Canales ★
+│   ├─► Corriente máxima ★
+│   ├─► Mide el consumo
+│   ├─► Contacto seco
+│   ├─► Necesita neutro ★
+│   ├─► Montaje
+│   ├─► Entradas para sensores
+├─► Reguladores (dimmers)
+│   ├─► Canales
+│   ├─► Corriente máxima
+│   ├─► Mide el consumo
+│   ├─► Regula
+│   ├─► Potencia máxima
+├─► Persianas y motores
+│   ├─► Artículo ★
+│   ├─► Guarda la posición (%)
+│   ├─► Fuerza del motor
+├─► Contadores de luz, agua y gas
+│   ├─► Mide ★
+│   │    └─ si es Electricidad ──► Fases ★
+│   ├─► Instalación ★
+│   ├─► Corriente máxima
+│   ├─► Mide lo que viertes (solar)
+├─► Bombillas
+│   ├─► Alimentación
+│   ├─► Casquillo ★
+│   ├─► Color ★
+│   ├─► Lúmenes
+├─► Tiras LED y controladores
+│   ├─► Alimentación
+│   ├─► Artículo ★
+│   ├─► Voltaje ★
+│   ├─► Color ★
+│   ├─► Direccionable (WLED)
+│   ├─► Longitud
+├─► Termostatos y cabezales
+│   ├─► Para ★
+│   ├─► Rosca
+│   ├─► Con pantalla
+├─► Climatización e hilo piloto
+│   ├─► Controla
+├─► Cerraduras y acceso
+│   ├─► Abre con
+│   ├─► Instalación
+├─► Mandos, botones y teclados
+│   ├─► Botones
+│   ├─► Formato
+├─► Mandos infrarrojos
+│   ├─► También radio (RF)
+│   ├─► Con sensor de temperatura
+├─► Sirenas
+│   ├─► Dónde
+│   ├─► Volumen
+│   ├─► Con luz
+├─► Electroválvulas y riego
+│   ├─► Artículo
+│   ├─► Medida
+│   ├─► Mide el caudal
+├─► Repetidores
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Pasarelas y coordinadores
+│   ├─► Alimentación
+│   ├─► Se conecta por ★
+│   ├─► Chip
+│   ├─► Canales LoRaWAN
+├─► Antenas y accesorios
+│   ├─► Compatible con
+│   ├─► Alimentación
+├─► Actuadores de carril DIN
+├─► Fuentes y acopladores de bus
+├─► Pantallas y teclados de bus
+
+Centralitas domóticas
 │  [en todas]
 │   ├─► Artículo ★
 │   ├─► Tecnología
@@ -2619,14 +3772,26 @@ Centralitas y servidores domóticos
 │   ├─► Pantalla
 ├─► Home Assistant
 ├─► Homey, Jeedom y otras centralitas
-├─► Mini PC y servidores
 ├─► Pasarelas multiprotocolo
 ├─► Dongles y coordinadores USB
 ├─► Pantallas y paneles de control
 ├─► Cajas, fuentes y accesorios
 │   ├─► Artículo
 
-Altavoces y pantallas inteligentes
+Servidores domóticos
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Tecnología
+│   ├─► Compatible con
+│   ├─► Sin cuota ni nube
+│   ├─► Memoria RAM
+│   ├─► Disco
+│   ├─► Pantalla
+├─► Mini PC y servidores
+├─► Cajas, fuentes y accesorios
+│   ├─► Artículo
+
+Altavoces inteligentes
 │  [en todas]
 │   ├─► Asistente ★
 │   ├─► Pantalla
@@ -2637,13 +3802,24 @@ Altavoces y pantallas inteligentes
 ├─► Google Nest
 ├─► Apple HomePod
 ├─► Otros altavoces
-├─► Pantallas inteligentes
+├─► Soportes y fuentes
+│   ├─► Asistente
+
+Pantallas inteligentes
+│  [en todas]
+│   ├─► Asistente ★
+│   ├─► Pantalla
+│   ├─► Hace de centralita
+│   ├─► A batería
+│   ├─► Compatible con
+├─► Alexa (Echo)
+├─► Google Nest
 ├─► Soportes y fuentes
 │   ├─► Asistente
 
 ```
 
-## 🚨 Seguridad y videovigilancia
+## 🚨 Seguridad
 
 ```text
 Videovigilancia
@@ -2720,7 +3896,7 @@ Alarmas
 │   ├─► Conexión
 │   ├─► Aparato
 
-Detección de incendios y gas
+Detección de incendios
 │  [en todas]
 │   ├─► Conexión
 │   ├─► Compatible con
@@ -2730,8 +3906,6 @@ Detección de incendios y gas
 │   ├─► Interconectables
 ├─► Detectores de humo
 ├─► Detectores de calor
-├─► Detectores de CO
-├─► Detectores de gas
 ├─► Centrales de incendio
 │   ├─► Detecta
 ├─► Sirenas y pulsadores
@@ -2739,7 +3913,18 @@ Detección de incendios y gas
 ├─► Extintores y mantas
 │   ├─► Detecta
 
-Videoporteros y timbres
+Detección de gas
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Detecta ★
+│   ├─► Norma
+│   ├─► Batería de 10 años
+│   ├─► Interconectables
+├─► Detectores de CO
+├─► Detectores de gas
+
+Videoporteros
 │  [en todas]
 │   ├─► Conexión ★
 │   ├─► Compatible con
@@ -2752,17 +3937,28 @@ Videoporteros y timbres
 ├─► Videoporteros wifi
 ├─► Videoporteros IP
 ├─► Videoporteros de 2 hilos
-├─► Timbres con vídeo
-├─► Timbres
-│   ├─► Conexión
-│   ├─► Instalación
 ├─► Monitores interiores
 ├─► Placas de calle
 ├─► Cables y accesorios
 │   ├─► Conexión
 │   ├─► Instalación
 
-Cerraduras y control de acceso
+Timbres
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Instalación
+│   ├─► Pantalla interior
+│   ├─► Resolución
+│   ├─► Abre la puerta
+│   ├─► Sin cuota mensual
+│   ├─► Viviendas
+├─► Timbres con vídeo
+│   ├─► Conexión ★
+│   ├─► Instalación ★
+├─► Cables y accesorios
+
+Cerraduras
 │  [en todas]
 │   ├─► Conexión
 │   ├─► Compatible con
@@ -2782,6 +3978,14 @@ Cerraduras y control de acceso
 │   ├─► Grado
 │   ├─► Llaves
 ├─► Cerraduras eléctricas y magnéticas
+├─► Cierrapuertas
+├─► Buzones de llaves
+
+Control de acceso
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Abre con
 ├─► Lectores y teclados
 │   ├─► Frecuencia
 │   ├─► Unidades
@@ -2791,13 +3995,19 @@ Cerraduras y control de acceso
 │   ├─► Unidades
 │   ├─► Exterior
 ├─► Controladoras
-├─► Mandos de garaje y receptores
+├─► Control de presencia
+
+Mandos de garaje
+│  [en todas]
 │   ├─► Frecuencia
 │   ├─► Código
 │   ├─► Canales
-├─► Cierrapuertas
-├─► Control de presencia
-├─► Buzones de llaves
+│   ├─► Conexión
+│   ├─► Compatible con
+│   ├─► Abre con
+├─► Mandos de garaje y receptores
+├─► Copiadores
+├─► Receptores
 
 Localizadores GPS
 │  [en todas]
@@ -2933,24 +4143,6 @@ Decoración
 │   ├─► Época
 ├─► Pared (papel, vinilos y tapices)
 
-Espiritualidad y religión
-│  [en todas]
-│   ├─► Para ★
-│   ├─► Artículo ★
-│   ├─► Material
-│   ├─► Tamaño
-│   ├─► Bendecido o con certificado
-├─► Imágenes y estatuas
-├─► Rosarios y medallas
-├─► Cuadros e iconos
-├─► Velas e inciensos
-├─► Tarot y adivinación
-├─► Minerales y amuletos
-├─► Meditación y reiki
-├─► Altares
-├─► Belenes
-├─► Libros y textos
-
 Electrodomésticos
 │  [en todas]
 │   ├─► Clase energética
@@ -3041,6 +4233,37 @@ Navidad
 ├─► Adornos
 ├─► Calendarios de adviento
 ├─► Cestas y regalos
+
+```
+
+## 🕯️ Creencias
+
+```text
+Religión
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Artículo ★
+│   ├─► Material
+│   ├─► Tamaño
+│   ├─► Bendecido o con certificado
+├─► Imágenes y estatuas
+├─► Rosarios y medallas
+├─► Cuadros e iconos
+├─► Altares
+├─► Belenes
+├─► Libros y textos
+
+Espiritualidad
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Artículo ★
+│   ├─► Material
+│   ├─► Tamaño
+│   ├─► Bendecido o con certificado
+├─► Velas e inciensos
+├─► Tarot y adivinación
+├─► Minerales y amuletos
+├─► Meditación y reiki
 
 ```
 
@@ -3199,7 +4422,7 @@ Aves
 │   ├─► Artículo
 │   ├─► Tipo de pelo
 
-Peces y acuarios
+Acuariofilia
 ├─► Acuarios y peceras
 │   ├─► Volumen ★
 │   ├─► Agua ★
@@ -3234,7 +4457,7 @@ Peces y acuarios
 │   ├─► Kit completo
 │   ├─► Con mueble
 
-Roedores, conejos y hurones
+Roedores
 ├─► Pienso y comida
 │   ├─► Tipo de comida ★
 │   ├─► Etapa
@@ -3275,12 +4498,93 @@ Roedores, conejos y hurones
 │   ├─► Artículo
 │   ├─► Tipo de pelo
 
-Reptiles y exóticas
+Conejos
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Heno y lecho
+│   ├─► Artículo ★
+│   ├─► Peso ★
+├─► Jaulas y parques
+│   ├─► Largo ★
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Exterior
+├─► Comederos y fuentes
+│   ├─► Tipo
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Casitas y túneles
+├─► Transportines y viaje
+│   ├─► Tipo
+│   ├─► Homologado para avión (IATA)
+│   ├─► Peso máximo del animal
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Higiene y peluquería
+│   ├─► Artículo
+│   ├─► Tipo de pelo
+
+Hurones
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Heno y lecho
+│   ├─► Artículo ★
+│   ├─► Peso ★
+├─► Jaulas y parques
+│   ├─► Largo ★
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Exterior
+├─► Comederos y fuentes
+│   ├─► Tipo
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Casitas y túneles
+├─► Transportines y viaje
+│   ├─► Tipo
+│   ├─► Homologado para avión (IATA)
+│   ├─► Peso máximo del animal
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Higiene y peluquería
+│   ├─► Artículo
+│   ├─► Tipo de pelo
+
+Reptiles
 ├─► Terrarios
 │   ├─► Largo ★
 │   ├─► Ambiente ★
 │   ├─► Apertura frontal
-├─► Erizos, petauros y otras exóticas
 ├─► Iluminación y calor
 │   ├─► Potencia ★
 │   ├─► Tipo ★
@@ -3303,7 +4607,35 @@ Reptiles y exóticas
 │   ├─► Peso del animal
 │   ├─► Necesita receta
 
-Caballos y granja
+Exóticas
+├─► Erizos, petauros y otras exóticas
+├─► Terrarios
+│   ├─► Largo ★
+│   ├─► Ambiente ★
+│   ├─► Apertura frontal
+├─► Iluminación y calor
+│   ├─► Potencia ★
+│   ├─► Tipo ★
+│   ├─► Termostato
+├─► Pienso y comida
+│   ├─► Tipo de comida
+│   ├─► Etapa
+│   ├─► Peso
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Sustrato y decoración
+├─► Humedad y control
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+
+Caballos
 ├─► Pienso y comida
 │   ├─► Tipo de comida ★
 │   ├─► Etapa
@@ -3323,13 +4655,31 @@ Caballos y granja
 │   ├─► Protege de
 │   ├─► Peso del animal
 │   ├─► Necesita receta
+├─► Cercados
+
+Granja
 ├─► Gallineros y corrales
 │   ├─► Largo ★
 │   ├─► Tipo ★
 │   ├─► Material
 │   ├─► Exterior
-├─► Cercados
 ├─► Apicultura
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Cercados
 
 ```
 
@@ -3464,7 +4814,108 @@ Vinos
 │   ├─► Puntos James Suckling
 │   ├─► Puntos otra guía
 
-Champagne y espumosos
+Champagne
+│  [en todas]
+│   ├─► Tipo de champagne ★
+│   ├─► Clasificación
+│   ├─► Productor
+│   ├─► Tipo
+│   ├─► Denominación ★
+│   ├─► Crianza
+│   ├─► Uva
+│   ├─► Añada
+│   ├─► Botella ★
+│   ├─► Bodega de referencia
+│   ├─► Ecológico
+│   ├─► Botellas de la caja
+│   ├─► Puntuación más alta
+│   ├─► Puntos Parker ★ (basta una)
+│   ├─► Puntos Peñín ★ (basta una)
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling ★ (basta una)
+│   ├─► Puntos Wine Spectator
+│   ├─► Puntos Wine Enthusiast
+│   ├─► Puntos Decanter ★ (basta una)
+│   ├─► Puntos Vinous
+│   ├─► Puntos Falstaff
+│   ├─► Puntos Revue du Vin de France
+│   ├─► Puntos otra guía ★ (basta una)
+│   ├─► Vivino (sobre 5)
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+│   ├─► País
+│   ├─► Graduación
+│   ├─► Agricultura
+│   ├─► Meses en barrica
+│   ├─► Tipo de barrica
+│   ├─► Edad del viñedo
+│   ├─► Consumo óptimo
+│   ├─► Temperatura de servicio
+│   ├─► Maridaje
+│   ├─► Producción (botellas)
+│   ├─► Enólogo
+│   ├─► Color ★
+│   ├─► Dulzor ★
+│   ├─► Método
+│   ├─► Meses en rima
+├─► Brut
+│   ├─► Tipo de champagne
+├─► Brut nature
+│   ├─► Tipo de champagne
+├─► Rosado
+│   ├─► Tipo de champagne
+├─► Blanc de blancs
+│   ├─► Tipo de champagne
+├─► Añada
+│   ├─► Tipo de champagne
+
+Cava
+│  [en todas]
+│   ├─► Categoría del cava
+│   ├─► Tipo
+│   ├─► Denominación ★
+│   ├─► Crianza
+│   ├─► Uva
+│   ├─► Añada
+│   ├─► Botella ★
+│   ├─► Bodega de referencia
+│   ├─► Ecológico
+│   ├─► Botellas de la caja
+│   ├─► Puntuación más alta
+│   ├─► Puntos Parker ★ (basta una)
+│   ├─► Puntos Peñín ★ (basta una)
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling ★ (basta una)
+│   ├─► Puntos Wine Spectator
+│   ├─► Puntos Wine Enthusiast
+│   ├─► Puntos Decanter ★ (basta una)
+│   ├─► Puntos Vinous
+│   ├─► Puntos Falstaff
+│   ├─► Puntos Revue du Vin de France
+│   ├─► Puntos otra guía ★ (basta una)
+│   ├─► Vivino (sobre 5)
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+│   ├─► País
+│   ├─► Graduación
+│   ├─► Agricultura
+│   ├─► Meses en barrica
+│   ├─► Tipo de barrica
+│   ├─► Edad del viñedo
+│   ├─► Consumo óptimo
+│   ├─► Temperatura de servicio
+│   ├─► Maridaje
+│   ├─► Producción (botellas)
+│   ├─► Enólogo
+│   ├─► Color ★
+│   ├─► Dulzor ★
+│   ├─► Método
+│   ├─► Meses en rima
+├─► Corpinnat
+
+Espumosos
 │  [en todas]
 │   ├─► Tipo
 │   ├─► Denominación ★
@@ -3506,13 +4957,6 @@ Champagne y espumosos
 │   ├─► Dulzor ★
 │   ├─► Método
 │   ├─► Meses en rima
-├─► Champagne
-│   ├─► Tipo de champagne ★
-│   ├─► Clasificación
-│   ├─► Productor
-├─► Cava
-│   ├─► Categoría del cava
-├─► Corpinnat
 ├─► Prosecco
 ├─► Otros espumosos
 
@@ -3591,7 +5035,7 @@ Vodka
 ├─► Premium
 ├─► Aromatizado
 
-Tequila y mezcal
+Tequila
 │  [en todas]
 │   ├─► Destilado ★
 │   │    └─ si es Mezcal ──► Agave ★
@@ -3608,10 +5052,22 @@ Tequila y mezcal
 ├─► Tequila añejo
 ├─► Tequila extra añejo
 ├─► Tequila cristalino
-├─► Mezcal
+
+Mezcal
+│  [en todas]
+│   ├─► Destilado ★
+│   │    └─ si es Mezcal ──► Agave ★
+│   ├─► Reposo ★
+│   ├─► 100 % agave ★
+│   ├─► Región
+│   ├─► Graduación
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
 ├─► Sotol y raicilla
 
-Brandy, coñac y armañac
+Brandy
 │  [en todas]
 │   ├─► Edad
 │   ├─► Graduación ★
@@ -3623,12 +5079,53 @@ Brandy, coñac y armañac
 │   ├─► Edición limitada / numerada
 │   ├─► Estuche / caja de regalo
 ├─► Brandy de Jerez
-├─► Coñac
-├─► Armañac
+├─► Otros brandis
+
+Coñac
+│  [en todas]
+│   ├─► Edad
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Categoría ★
+│   ├─► Zona
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► VS
+├─► VSOP
+├─► XO
+
+Armañac
+│  [en todas]
+│   ├─► Edad
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Categoría ★
+│   ├─► Zona
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► VSOP
+├─► XO
+├─► Añada
+
+Aguardientes
+│  [en todas]
+│   ├─► Edad
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Categoría ★
+│   ├─► Zona
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
 ├─► Calvados
 ├─► Pisco, grappa y orujo
 
-Licores, vermut y aperitivos
+Vermut
 │  [en todas]
 │   ├─► Tipo ★
 │   ├─► Graduación ★
@@ -3636,13 +5133,34 @@ Licores, vermut y aperitivos
 │   ├─► Gama (por precio)
 │   ├─► Edición limitada / numerada
 │   ├─► Estuche / caja de regalo
-├─► Vermut
+├─► Rojo
+├─► Blanco
+├─► Dry
+
+Licores
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Graduación ★
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
 ├─► Licores de hierbas
 ├─► Cremas de licor
 ├─► Anís y pacharán
-├─► Aperitivos y amargos
 ├─► Absenta
 ├─► Sake y licores asiáticos
+
+Aperitivos
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Graduación ★
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Aperitivos y amargos
+├─► Bitter
 
 Cerveza artesana
 │  [en todas]
@@ -3690,7 +5208,7 @@ Accesorios de bodega
 
 ```
 
-## 🔧 Ferretería y bricolaje
+## 🔧 Ferretería
 
 ```text
 Ferretería
@@ -3719,8 +5237,10 @@ Ferretería
 ├─► Abrazaderas y bridas
 ├─► Buzones y señalización
 
-Herramientas y bricolaje
+Herramientas manuales
 │  [en todas]
+│   ├─► Sierra
+│   ├─► Disco
 │   ├─► Alimentación
 │   ├─► Voltaje
 │   ├─► Sistema de batería
@@ -3731,8 +5251,17 @@ Herramientas y bricolaje
 ├─► Destornilladores y llaves
 ├─► Alicates y tenazas
 ├─► Sierras manuales
-│   ├─► Sierra
-│   ├─► Disco
+├─► Cúteres y corte
+├─► Sargentos y tornillos de banco
+
+Herramientas eléctricas
+│  [en todas]
+│   ├─► Alimentación
+│   ├─► Voltaje
+│   ├─► Sistema de batería
+│   ├─► Viene con
+│   ├─► Sin escobillas
+│   ├─► Maletín
 ├─► Sierras eléctricas
 │   ├─► Sierra
 │   ├─► Disco ★
@@ -3764,21 +5293,6 @@ Herramientas y bricolaje
 │   ├─► Alimentación ★
 ├─► Fresadoras y cepillos
 ├─► Pistolas de calor y clavadoras
-├─► Brocas, discos y puntas
-│   ├─► Para
-│   ├─► Piezas
-├─► Accesorios de Dremel
-│   ├─► Para
-│   ├─► Piezas
-├─► Medición y nivel láser
-│   ├─► Aparato
-│   ├─► Color del láser
-│   ├─► Alcance
-├─► Cúteres y corte
-├─► Sargentos y tornillos de banco
-├─► Soldadura
-│   ├─► Tipo
-│   ├─► Amperios
 ├─► Compresores y aire
 │   ├─► Depósito
 │   ├─► Silencioso / sin aceite
@@ -3786,6 +5300,60 @@ Herramientas y bricolaje
 ├─► Baterías de herramienta
 │   ├─► Capacidad ★
 │   ├─► Sistema de batería ★
+
+Brocas
+│  [en todas]
+│   ├─► Alimentación
+│   ├─► Voltaje
+│   ├─► Sistema de batería
+│   ├─► Viene con
+│   ├─► Sin escobillas
+│   ├─► Maletín
+├─► Brocas, discos y puntas
+│   ├─► Para
+│   ├─► Piezas
+├─► Accesorios de Dremel
+│   ├─► Para
+│   ├─► Piezas
+
+Medición
+│  [en todas]
+│   ├─► Aparato
+│   ├─► Color del láser
+│   ├─► Alcance
+│   ├─► Alimentación
+│   ├─► Voltaje
+│   ├─► Sistema de batería
+│   ├─► Viene con
+│   ├─► Sin escobillas
+│   ├─► Maletín
+├─► Medición y nivel láser
+├─► Flexómetros
+├─► Niveles
+
+Soldadura
+│  [en todas]
+│   ├─► Tipo
+│   ├─► Amperios
+│   ├─► Alimentación
+│   ├─► Voltaje
+│   ├─► Sistema de batería
+│   ├─► Viene con
+│   ├─► Sin escobillas
+│   ├─► Maletín
+├─► Inverter
+├─► Consumibles de soldadura
+
+Taller
+│  [en todas]
+│   ├─► Tipo
+│   ├─► Peldaños
+│   ├─► Alimentación
+│   ├─► Voltaje
+│   ├─► Sistema de batería
+│   ├─► Viene con
+│   ├─► Sin escobillas
+│   ├─► Maletín
 ├─► Escaleras
 │   ├─► Tipo ★
 │   ├─► Peldaños ★
@@ -3876,8 +5444,9 @@ Fontanería
 ├─► Juntas y teflón
 ├─► Herramientas de fontanero
 
-Pinturas y adhesivos
+Pinturas
 │  [en todas]
+│   ├─► Grano
 │   ├─► Acabado
 │   ├─► Dónde
 │   ├─► Superficie
@@ -3895,7 +5464,14 @@ Pinturas y adhesivos
 ├─► Brochas y rodillos
 ├─► Imprimaciones y masillas
 ├─► Lijas
-│   ├─► Grano
+
+Adhesivos
+│  [en todas]
+│   ├─► Acabado
+│   ├─► Dónde
+│   ├─► Superficie
+│   ├─► Contenido
+│   ├─► Al agua
 ├─► Colas y adhesivos
 │   ├─► Tipo
 │   ├─► Color
@@ -3924,53 +5500,9 @@ Protección laboral
 
 ```
 
-## 🌱 Huerto y jardín
+## 🌱 Huerto
 
 ```text
-Plantas y flores
-│  [en todas]
-│   ├─► Sol ★
-│   ├─► Riego ★
-│   ├─► Ciclo
-│   ├─► Dónde ★
-│   ├─► Dificultad
-│   ├─► Siembra (meses)
-│   ├─► Trasplante (meses)
-│   ├─► Resiste heladas
-│   ├─► Porte
-│   ├─► Uso
-│   ├─► Exótica
-│   ├─► Ecológico
-│   ├─► Variedad
-│   ├─► Altura adulta (cm)
-│   ├─► Segura para mascotas
-│   ├─► Maceta incluida
-│   ├─► Tamaño de maceta
-├─► Plantas de interior
-├─► Plantas de exterior
-├─► Cactus y suculentas
-├─► Orquídeas
-├─► Ramos y flor cortada
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Dónde
-├─► Flores secas y preservadas
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Dónde
-├─► Plantas artificiales
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Dónde
-├─► Macetas decorativas
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Dónde
-├─► Cuidado y abonos
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Dónde
-
 Huerto
 │  [en todas]
 │   ├─► Material
@@ -4110,7 +5642,110 @@ Bonsái
 ├─► Kits de bonsái
 ├─► Libros de bonsái
 
-Terrarios y ecosistemas cerrados
+```
+
+## 🌳 Jardín
+
+```text
+Plantas
+│  [en todas]
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Ciclo
+│   ├─► Dónde ★
+│   ├─► Dificultad
+│   ├─► Siembra (meses)
+│   ├─► Trasplante (meses)
+│   ├─► Resiste heladas
+│   ├─► Porte
+│   ├─► Uso
+│   ├─► Exótica
+│   ├─► Ecológico
+│   ├─► Variedad
+│   ├─► Altura adulta (cm)
+│   ├─► Segura para mascotas
+│   ├─► Maceta incluida
+│   ├─► Tamaño de maceta
+├─► Plantas de interior
+├─► Plantas de exterior
+├─► Cactus y suculentas
+├─► Orquídeas
+├─► Plantas artificiales
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Dónde
+├─► Macetas decorativas
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Dónde
+├─► Cuidado y abonos
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Dónde
+
+Flores
+│  [en todas]
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Ciclo
+│   ├─► Dónde ★
+│   ├─► Dificultad
+│   ├─► Siembra (meses)
+│   ├─► Trasplante (meses)
+│   ├─► Resiste heladas
+│   ├─► Porte
+│   ├─► Uso
+│   ├─► Exótica
+│   ├─► Ecológico
+│   ├─► Variedad
+│   ├─► Altura adulta (cm)
+│   ├─► Segura para mascotas
+│   ├─► Maceta incluida
+│   ├─► Tamaño de maceta
+├─► Ramos y flor cortada
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Dónde
+├─► Flores secas y preservadas
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Dónde
+├─► Flor artificial
+
+Kokedamas
+│  [en todas]
+│   ├─► Planta
+│   ├─► Dónde
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Se coloca
+│   ├─► Diámetro de la bola
+│   ├─► Musgo
+│   ├─► Incluye
+│   ├─► Segura para mascotas
+├─► Kokedamas de interior
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kokedamas de exterior
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kokedamas colgantes
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kits para hacerlas
+├─► Musgo, sustrato e hilo
+│   ├─► Material ★
+│   ├─► Cantidad
+├─► Platos y soportes
+├─► Preservadas y artificiales
+
+Terrarios cerrados
 │  [en todas]
 │   ├─► Tipo de terrario
 │   ├─► Recipiente
@@ -4163,68 +5798,62 @@ Terrarios y ecosistemas cerrados
 │   ├─► Capacidad ★ (basta una)
 │   ├─► Alto ★ (basta una)
 
-Kokedamas
+Jardín
 │  [en todas]
-│   ├─► Planta
-│   ├─► Dónde
-│   ├─► Sol
-│   ├─► Riego
-│   ├─► Se coloca
-│   ├─► Diámetro de la bola
-│   ├─► Musgo
-│   ├─► Incluye
-│   ├─► Segura para mascotas
-├─► Kokedamas de interior
-│   ├─► Planta ★
-│   ├─► Sol ★
-│   ├─► Riego ★
-│   ├─► Se coloca ★
-├─► Kokedamas de exterior
-│   ├─► Planta ★
-│   ├─► Sol ★
-│   ├─► Riego ★
-│   ├─► Se coloca ★
-├─► Kokedamas colgantes
-│   ├─► Planta ★
-│   ├─► Sol ★
-│   ├─► Riego ★
-│   ├─► Se coloca ★
-├─► Kits para hacerlas
-├─► Musgo, sustrato e hilo
-│   ├─► Material ★
-│   ├─► Cantidad
-├─► Platos y soportes
-├─► Preservadas y artificiales
-
-Jardín y terraza
-│  [en todas]
+│   ├─► Máquina
+│   ├─► Motor
+│   ├─► Ancho de corte
 │   ├─► Material
 │   ├─► A batería
-├─► Muebles de exterior
-├─► Barbacoas
-│   ├─► Combustible ★
-│   ├─► Quemadores
-│   ├─► Con tapa
-├─► Piscinas y spa
-│   ├─► Artículo
-│   ├─► Diámetro / largo
 ├─► Cortacéspedes y maquinaria
 │   ├─► Máquina ★
 │   ├─► Motor ★
-│   ├─► Ancho de corte
-├─► Sombrillas y toldos
-│   ├─► Medida
-│   ├─► Con manivela
 ├─► Iluminación solar
 ├─► Casetas y arcones
 ├─► Decoración de jardín
+
+Terraza
+│  [en todas]
+│   ├─► Medida
+│   ├─► Con manivela
+│   ├─► Material
+│   ├─► A batería
+├─► Muebles de exterior
+├─► Sombrillas y toldos
+
+Barbacoas
+│  [en todas]
+│   ├─► Combustible ★
+│   ├─► Quemadores
+│   ├─► Con tapa
+│   ├─► Material
+│   ├─► A batería
+├─► De gas
+│   ├─► Combustible
+├─► De carbón
+│   ├─► Combustible
+├─► Ahumadores
+│   ├─► Combustible
+├─► Accesorios de barbacoa
+│   ├─► Combustible
+
+Piscinas
+│  [en todas]
+│   ├─► Artículo
+│   ├─► Diámetro / largo
+│   ├─► Material
+│   ├─► A batería
+├─► Piscinas y spa
+├─► Desmontables
+├─► Mantenimiento y químicos
+├─► Limpiafondos
 
 ```
 
 ## 🩺 Salud
 
 ```text
-Salud y bienestar
+Aparatos de salud
 │  [en todas]
 │   ├─► Para
 ├─► Tensiómetros y termómetros
@@ -4234,30 +5863,70 @@ Salud y bienestar
 ├─► Básculas
 │   ├─► Mide composición corporal
 │   ├─► Conexión
-├─► Higiene dental
+
+Higiene dental
+│  [en todas]
 │   ├─► Artículo ★
 │   ├─► Tecnología
+│   ├─► Para
+├─► Cepillos eléctricos
+│   ├─► Artículo
+├─► Irrigadores
+│   ├─► Artículo
+├─► Recambios
+│   ├─► Artículo
+
+Ortopedia
+│  [en todas]
+│   ├─► Zona
+│   ├─► Lado
+│   ├─► Para
 ├─► Ortopedia y sujeción
 │   ├─► Zona ★
 │   ├─► Lado ★
-├─► Botiquín
-├─► Gafas y lentillas
-├─► Descanso
+├─► Ayudas para caminar
+├─► Baño adaptado
 
-Recuperación y sujeciones
+Botiquín
+│  [en todas]
+│   ├─► Para
+├─► Curas
+├─► Maletines
+
+Gafas graduadas
+│  [en todas]
+│   ├─► Para
+├─► Gafas y lentillas
+├─► Lentillas
+├─► Líquidos
+
+Descanso
+│  [en todas]
+│   ├─► Para
+├─► Almohadas cervicales
+├─► Antifaces y tapones
+
+Recuperación muscular
 │  [en todas]
 │   ├─► Artículo ★
 │   ├─► Zona
 │   ├─► Lado
 │   ├─► Sujeción
 ├─► Rodillos y pelotas de masaje
+├─► Compresión
+├─► Frío y calor
+├─► Vendajes y kinesio
+
+Sujeciones
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Zona
+│   ├─► Lado
+│   ├─► Sujeción
 ├─► Rodilleras
 ├─► Tobilleras
 ├─► Muñequeras y coderas
 ├─► Fajas y lumbares
-├─► Vendajes y kinesio
-├─► Compresión
-├─► Frío y calor
 
 Masajeadores
 │  [en todas]
@@ -4359,7 +6028,7 @@ Nutrición deportiva
 ## ⚽ Deporte
 
 ```text
-Montaña y senderismo
+Senderismo
 │  [en todas]
 │   ├─► Para
 │   ├─► Impermeable
@@ -4367,13 +6036,6 @@ Montaña y senderismo
 │   ├─► Capacidad ★
 │   ├─► Compatible con hidratación
 │   ├─► Funda de lluvia
-├─► Ropa de montaña
-│   ├─► Nivel
-│   ├─► Prenda
-│   ├─► Temporada
-│   ├─► Capa
-│   ├─► Impermeabilidad
-│   ├─► Relleno
 ├─► Botas de montaña
 │   ├─► Para ★
 │   ├─► Impermeable ★
@@ -4384,32 +6046,49 @@ Montaña y senderismo
 │   ├─► Material
 │   ├─► Plegado
 │   ├─► Unidades
-├─► Alpinismo
-│   ├─► Nivel
-│   ├─► Material
-│   ├─► Fijación del crampón
-│   ├─► Compatible con
-├─► Barranquismo
-├─► Vivac
-│   ├─► Material
-│   ├─► Peso
+├─► Hidratación
+│   ├─► Capacidad
+│   ├─► Con filtro
 ├─► GPS y brújulas
 │   ├─► Tipo
 │   ├─► Mapas
+├─► Comida de montaña
+├─► Marcha nórdica
+
+Montaña
+│  [en todas]
+│   ├─► Para
+│   ├─► Impermeable
+├─► Ropa de montaña
+│   ├─► Nivel
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Capa
+│   ├─► Impermeabilidad
+│   ├─► Relleno
+├─► Vivac
+│   ├─► Material
+│   ├─► Peso
 ├─► Frontales
 │   ├─► Lúmenes ★
 │   ├─► Alimentación ★
 │   ├─► Luz roja
-├─► Hidratación
-│   ├─► Capacidad
-│   ├─► Con filtro
-├─► Comida de montaña
-├─► Navajas y multiherramienta
-│   ├─► Tipo
-│   ├─► Hoja
-│   ├─► Acero
-├─► Supervivencia
-├─► Marcha nórdica
+
+Alpinismo
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Material
+│   ├─► Fijación del crampón
+│   ├─► Compatible con
+│   ├─► Impermeable
+├─► Piolets
+├─► Crampones
+├─► Botas de alpinismo
+├─► Cascos y arneses
+├─► Cuerdas y mosquetones
+├─► Mochilas y sacos
+├─► Ropa de alpinismo
 
 Escalada
 │  [en todas]
@@ -4449,7 +6128,26 @@ Escalada
 ├─► Ropa de escalada
 ├─► Mochilas y bolsas de cuerda
 
-Camping y acampada
+Barranquismo
+│  [en todas]
+│   ├─► Para
+│   ├─► Impermeable
+├─► Neoprenos
+├─► Cascos
+├─► Descensores
+├─► Cuerdas
+├─► Mochilas y bidones estancos
+
+Supervivencia
+│  [en todas]
+│   ├─► Tipo
+│   ├─► Hoja
+│   ├─► Acero
+│   ├─► Para
+│   ├─► Impermeable
+├─► Navajas y multiherramienta
+
+Camping
 │  [en todas]
 │   ├─► Plazas
 │   ├─► Peso
@@ -4486,9 +6184,18 @@ Camping y acampada
 │   ├─► Capacidad ★
 │   ├─► Potencia ★
 │   ├─► Entrada solar
-├─► Caravana y furgoneta
 
-Running y atletismo
+Caravanas
+│  [en todas]
+│   ├─► Plazas
+│   ├─► Peso
+├─► Avancés
+├─► Agua y gas
+├─► Electricidad y placas
+├─► Muebles y camas
+├─► Interior de furgoneta
+
+Running
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -4512,15 +6219,6 @@ Running y atletismo
 │   ├─► Peso
 │   ├─► Horma ancha
 │   ├─► Impermeable
-├─► Zapatillas de clavos
-│   ├─► Pisada
-│   ├─► Terreno
-│   ├─► Amortiguación
-│   ├─► Placa de carbono
-│   ├─► Drop
-│   ├─► Peso
-│   ├─► Horma ancha
-│   ├─► Impermeable
 ├─► Ropa de running
 │   ├─► Para ★
 │   ├─► Prenda ★
@@ -4534,10 +6232,32 @@ Running y atletismo
 ├─► Mochilas, cinturones e hidratación
 │   ├─► Pieza
 │   ├─► Capacidad
-├─► Material de atletismo
-├─► Marcha nórdica
 
-Fitness, cardio y musculación
+Atletismo
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Pisada
+│   ├─► Terreno
+│   ├─► Amortiguación
+│   ├─► Placa de carbono
+│   ├─► Drop
+│   ├─► Peso
+│   ├─► Horma ancha
+│   ├─► Impermeable
+├─► Zapatillas de clavos
+├─► Material de atletismo
+├─► Vallas y saltos
+├─► Lanzamientos
+
+Marcha nórdica
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+├─► Bastones
+├─► Zapatillas
+
+Musculación
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -4555,15 +6275,6 @@ Fitness, cardio y musculación
 │   ├─► Agujero
 │   ├─► Material ★
 │   ├─► Se vende por
-├─► Máquinas de cardio
-│   ├─► Máquina ★
-│   ├─► Plegable ★
-│   ├─► Resistencia
-│   ├─► Velocidad máxima
-│   ├─► Inclinación
-│   ├─► Peso máximo de usuario ★
-│   ├─► Con app / Bluetooth
-│   ├─► Uso
 ├─► Bancos, jaulas y multiestación
 │   ├─► Máquina ★
 │   ├─► Plegable ★
@@ -4573,6 +6284,31 @@ Fitness, cardio y musculación
 │   ├─► Peso máximo de usuario ★
 │   ├─► Con app / Bluetooth
 │   ├─► Uso
+├─► Halterofilia y powerlifting
+├─► Suelos y organización
+
+Cardio
+│  [en todas]
+│   ├─► Máquina
+│   ├─► Plegable
+│   ├─► Resistencia
+│   ├─► Velocidad máxima
+│   ├─► Inclinación
+│   ├─► Peso máximo de usuario
+│   ├─► Con app / Bluetooth
+│   ├─► Uso
+│   ├─► Para
+│   ├─► Nivel
+├─► Máquinas de cardio
+│   ├─► Máquina ★
+│   ├─► Plegable ★
+│   ├─► Peso máximo de usuario ★
+├─► Recambios de máquinas
+
+Fitness
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
 ├─► Gomas, combas y accesorios
 │   ├─► Pieza
 │   ├─► Resistencia
@@ -4581,31 +6317,47 @@ Fitness, cardio y musculación
 │   ├─► Prenda
 │   ├─► Temporada
 ├─► Zapatillas de gimnasio
-├─► Suelos y organización
-├─► Recambios de máquinas
-├─► Halterofilia y powerlifting
 ├─► Hyrox
 
-Yoga, pilates y gimnasia
+Yoga
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
 │   ├─► Artículo ★
 │   ├─► Grosor de la esterilla
 │   ├─► Material
-├─► Yoga
-├─► Pilates
+├─► Esterillas
+├─► Bloques y correas
+├─► Cojines de meditación
+├─► Ropa y maillots
+
+Pilates
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Grosor de la esterilla
+│   ├─► Material
+├─► Reformer
+├─► Aros y fitball
+├─► Esterillas
+
+Gimnasia
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Grosor de la esterilla
+│   ├─► Material
 ├─► Gimnasia rítmica
 ├─► Gimnasia deportiva (artística)
 ├─► Gimnasia escolar y psicomotricidad
 ├─► Ropa y maillots
 
-Pádel, tenis y raqueta
+Pádel
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
-│   ├─► Artículo ★
-├─► Pádel
 │   ├─► Artículo ★
 │   │    └─ si es Pala ──► Forma de la pala ★
 │   │    └─ si es Pala ──► Núcleo ★
@@ -4613,7 +6365,36 @@ Pádel, tenis y raqueta
 │   ├─► Cara
 │   ├─► Superficie
 │   ├─► Suela
-├─► Tenis
+├─► Palas y raquetas
+│   ├─► Artículo ★
+│   ├─► Forma de la pala
+│   ├─► Núcleo
+│   ├─► Peso
+├─► Pelotas
+│   ├─► Artículo ★
+│   ├─► Forma de la pala
+│   ├─► Núcleo
+│   ├─► Peso
+├─► Calzado de raqueta
+│   ├─► Artículo ★
+│   ├─► Forma de la pala
+│   ├─► Núcleo
+│   ├─► Peso
+├─► Paleteros y raqueteros
+│   ├─► Artículo ★
+│   ├─► Forma de la pala
+│   ├─► Núcleo
+│   ├─► Peso
+├─► Grips y accesorios
+│   ├─► Artículo ★
+│   ├─► Forma de la pala
+│   ├─► Núcleo
+│   ├─► Peso
+
+Tenis
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
 │   ├─► Artículo ★
 │   │    └─ si es Raqueta ──► Peso de la raqueta ★
 │   ├─► Tamaño de cabeza
@@ -4621,7 +6402,29 @@ Pádel, tenis y raqueta
 │   ├─► Grip
 │   ├─► Encordada
 │   ├─► Superficie de la pista
-├─► Bádminton
+├─► Palas y raquetas
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Pelotas
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Calzado de raqueta
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Paleteros y raqueteros
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Grips y accesorios
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Cordajes
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+
+Bádminton
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
 │   ├─► Artículo ★
 │   │    └─ si es Raqueta ──► Peso de la raqueta ★
 │   ├─► Tamaño de cabeza
@@ -4629,24 +6432,89 @@ Pádel, tenis y raqueta
 │   ├─► Grip
 │   ├─► Encordada
 │   ├─► Superficie de la pista
-├─► Tenis de mesa
+├─► Palas y raquetas
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Pelotas
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Calzado de raqueta
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Paleteros y raqueteros
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Grips y accesorios
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Volantes
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+├─► Redes
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
+
+Tenis de mesa
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
 │   ├─► Artículo ★
 │   │    └─ si es Mesa ──► Uso ★
 │   ├─► Plegable
-├─► Pickleball
-├─► Squash, frontón y otras
+├─► Mesas
 │   ├─► Artículo ★
-│   │    └─ si es Raqueta ──► Peso de la raqueta ★
+│   ├─► Uso
+├─► Palas de ping-pong
+│   ├─► Artículo ★
+│   ├─► Uso
+├─► Pelotas y redes
+│   ├─► Artículo ★
+│   ├─► Uso
+
+Pickleball
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+├─► Palas y raquetas
+├─► Pelotas
+├─► Calzado de raqueta
+├─► Paleteros y raqueteros
+├─► Grips y accesorios
+├─► Redes
+
+Squash
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Peso de la raqueta
 │   ├─► Tamaño de cabeza
 │   ├─► Patrón de cordaje
 │   ├─► Grip
 │   ├─► Encordada
 │   ├─► Superficie de la pista
-├─► Pelota vasca
+├─► Squash, frontón y otras
+│   ├─► Artículo ★
+│   │    └─ si es Raqueta ──► Peso de la raqueta ★
+├─► Palas y raquetas
+├─► Pelotas
 ├─► Calzado de raqueta
 ├─► Paleteros y raqueteros
-├─► Beach tennis
+├─► Grips y accesorios
+
+Pelota vasca
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
 ├─► Frontenis
+
+Beach tennis
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
 ├─► Roundnet
 
 Fútbol
@@ -4859,7 +6727,7 @@ Golf
 │   ├─► Diámetro ★
 │   ├─► Doble capa (antiviento)
 
-Esquí y nieve
+Esquí
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -4878,11 +6746,6 @@ Esquí y nieve
 │   ├─► Talla (mondopoint)
 │   ├─► Modalidad ★
 │   ├─► Artículo
-├─► Snowboard
-│   ├─► Pieza ★
-│   ├─► Longitud
-│   ├─► Perfil
-│   ├─► Artículo
 ├─► Esquí de travesía y fondo
 ├─► Ropa de esquí
 │   ├─► Para ★
@@ -4897,15 +6760,50 @@ Esquí y nieve
 │   ├─► Vale con gafas graduadas
 │   ├─► Artículo
 ├─► Bastones y protecciones
-├─► Seguridad en nieve
-├─► Raquetas de nieve
-├─► Trineos
 ├─► Fundas y portaesquís
-├─► Après-ski
 ├─► Rollerski
 ├─► Pieles, crampones y ceras
 
-Natación y piscina
+Snowboard
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Pieza ★
+│   ├─► Longitud
+│   ├─► Perfil
+│   ├─► Artículo
+├─► Tablas
+│   ├─► Pieza
+│   ├─► Artículo ★
+├─► Botas de snowboard
+│   ├─► Pieza
+│   ├─► Artículo ★
+├─► Fijaciones
+│   ├─► Pieza
+│   ├─► Artículo ★
+├─► Ropa de esquí
+│   ├─► Para ★
+│   ├─► Prenda ★
+│   ├─► Temporada
+│   ├─► Impermeabilidad ★
+│   ├─► Pieza
+├─► Cascos y gafas de nieve
+│   ├─► Pieza ★
+│   ├─► Categoría del cristal
+│   ├─► MIPS
+│   ├─► Vale con gafas graduadas
+
+Nieve
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+├─► Seguridad en nieve
+├─► Raquetas de nieve
+├─► Trineos
+├─► Après-ski
+
+Natación
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -4922,48 +6820,129 @@ Natación y piscina
 ├─► Aquagym
 ├─► Chanclas y escarpines
 ├─► Toallas y albornoces
-├─► Hinchables y piscina
-│   ├─► Artículo ★
-│   ├─► Medidas
 ├─► Salvamento y socorrismo
 ├─► Natación sincronizada
 
-Surf y deportes de agua
+Juegos de piscina
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Medidas
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Uso
+│   ├─► Resistente al cloro
+│   ├─► Graduadas
+├─► Hinchables y piscina
+├─► Flotadores
+├─► Colchonetas
+
+Surf
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
 │   ├─► Neopreno
-├─► Surf
 │   ├─► Artículo ★
+│   ├─► Tipo de tabla
+│   ├─► Volumen
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Neopreno ★
+│   ├─► Artículo
+├─► Ponchos y escarpines
+│   ├─► Artículo
+
+Bodyboard
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
+│   ├─► Artículo
 │   ├─► Tipo de tabla
 │   ├─► Volumen
 ├─► Bodyboard y skimboard
 │   ├─► Artículo ★
-│   ├─► Tipo de tabla
-│   ├─► Volumen
-├─► Paddle surf
+├─► Aletas de bodyboard
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Neopreno ★
+
+Paddle surf
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
 │   ├─► Construcción ★
 │   ├─► Longitud (pies)
 │   ├─► Volumen
 │   ├─► Peso máximo ★
 │   ├─► Kit completo
+│   ├─► Neopreno
+├─► Remos de SUP
+│   ├─► Construcción
+│   ├─► Peso máximo
+├─► Accesorios de SUP
+│   ├─► Construcción
+│   ├─► Peso máximo
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Construcción
+│   ├─► Peso máximo
+│   ├─► Neopreno ★
+
+Kitesurf
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo
+│   ├─► Superficie
+│   ├─► Neopreno
 ├─► Kitesurf y landkite
 │   ├─► Artículo ★
-│   ├─► Superficie
-├─► Windsurf
-│   ├─► Artículo ★
-│   ├─► Superficie
-├─► Wing foil
-│   ├─► Artículo ★
-│   ├─► Superficie
-├─► Wakeboard y esquí acuático
 ├─► Neoprenos y licras
 │   ├─► Para ★
 │   ├─► Neopreno ★
-├─► Ponchos y escarpines
-├─► Sombrillas y sillas de playa
 
-Buceo, snorkel y apnea
+Windsurf
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Superficie
+│   ├─► Neopreno
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Artículo
+│   ├─► Neopreno ★
+
+Wing foil
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Superficie
+│   ├─► Neopreno
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Artículo
+│   ├─► Neopreno ★
+
+Esquí acuático
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
+├─► Wakeboard y esquí acuático
+├─► Arrastrables
+
+Playa
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
+├─► Sombrillas y sillas de playa
+├─► Toallas de playa
+├─► Juegos de playa
+
+Buceo
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -4971,7 +6950,6 @@ Buceo, snorkel y apnea
 │   ├─► Artículo ★
 │   ├─► Graduada
 ├─► Máscaras y gafas de buceo
-├─► Snorkel y Easybreath
 ├─► Aletas
 │   ├─► Tipo de aleta
 ├─► Trajes de buceo
@@ -4988,43 +6966,44 @@ Buceo, snorkel y apnea
 ├─► Botellas
 │   ├─► Artículo
 ├─► Lastres y cinturones
-├─► Apnea
-├─► Pesca submarina
-│   ├─► Artículo ★
-│   ├─► Propulsión
-│   ├─► Longitud del fusil
 ├─► Boyas y señalización
 ├─► Bolsas y maletas de buceo
 
-Náutica y kayak
+Snorkel
 │  [en todas]
 │   ├─► Para
-├─► Kayaks y canoas
-│   ├─► Plazas ★
-│   ├─► Construcción ★
-│   ├─► Bañera ★
-│   ├─► Uso
-│   ├─► Eslora
-│   ├─► Carga máxima ★
-├─► Palas y remos
-│   ├─► Material ★
-│   ├─► Desmontable
-│   ├─► Longitud ★
-├─► Chalecos salvavidas
-│   ├─► Flotabilidad
-│   ├─► Autohinchable
-├─► Ropa y neopreno
-│   ├─► Grosor
-├─► Bolsas estancas
-│   ├─► Capacidad
-├─► Transporte y carros de kayak
-├─► Accesorios de kayak
-├─► Embarcaciones y motores
-│   ├─► Motor
-│   ├─► Potencia
-├─► Electrónica náutica
-├─► Cabos, anclas y amarre
-├─► Mantenimiento náutico
+│   ├─► Nivel
+│   ├─► Tipo de aleta
+│   ├─► Neopreno
+│   ├─► Artículo ★
+│   ├─► Graduada
+├─► Snorkel y Easybreath
+├─► Aletas
+
+Apnea
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Tipo de aleta
+│   ├─► Neopreno
+│   ├─► Artículo ★
+│   ├─► Graduada
+├─► Aletas
+├─► Lastres y cinturones
+├─► Trajes de buceo
+
+Pesca submarina
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
+│   ├─► Artículo ★
+│   ├─► Propulsión
+│   ├─► Longitud del fusil
+│   ├─► Graduada
+├─► Fusiles
+├─► Cuchillos y accesorios
+├─► Trajes de buceo
 
 Pesca
 │  [en todas]
@@ -5067,29 +7046,46 @@ Pesca
 ├─► Cajas y accesorios
 ├─► Ropa de pesca
 
-Caza
+Kayak
 │  [en todas]
 │   ├─► Para
-│   ├─► Nivel
-│   ├─► Artículo ★
-│   ├─► Modalidad
-│   ├─► Color de seguridad
-│   ├─► Impermeable
-│   ├─► Silencioso
-├─► Ropa de caza
-├─► Botas de caza
-├─► Óptica de caza
-├─► Fundas y cartucheras
-├─► Reclamos y señuelos
-├─► Puestos y camuflaje
-├─► Cuchillos
-├─► Perros de caza
-├─► Protección auditiva
-├─► Cartuchos y munición
-├─► Limpieza y accesorios del arma
-├─► Collares localizadores y beeper
+├─► Kayaks y canoas
+│   ├─► Plazas ★
+│   ├─► Construcción ★
+│   ├─► Bañera ★
+│   ├─► Uso
+│   ├─► Eslora
+│   ├─► Carga máxima ★
+├─► Palas y remos
+│   ├─► Material ★
+│   ├─► Desmontable
+│   ├─► Longitud ★
+├─► Bolsas estancas
+│   ├─► Capacidad
+├─► Transporte y carros de kayak
+├─► Accesorios de kayak
+├─► Ropa y neopreno
+│   ├─► Grosor
+├─► Chalecos salvavidas
+│   ├─► Flotabilidad
+│   ├─► Autohinchable
 
-Boxeo y artes marciales
+Náutica
+│  [en todas]
+│   ├─► Para
+├─► Embarcaciones y motores
+│   ├─► Motor
+│   ├─► Potencia
+├─► Electrónica náutica
+├─► Cabos, anclas y amarre
+├─► Mantenimiento náutico
+├─► Chalecos salvavidas
+│   ├─► Flotabilidad
+│   ├─► Autohinchable
+├─► Ropa y neopreno
+│   ├─► Grosor
+
+Boxeo
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -5098,19 +7094,120 @@ Boxeo y artes marciales
 │   │    └─ si es Guantes ──► Peso de los guantes ★
 │   ├─► Material
 │   ├─► Gramaje del kimono
-├─► Boxeo
-├─► Kickboxing y muay thai
-├─► MMA
-├─► Judo
-├─► Kárate
-├─► Taekwondo
-├─► Jiu jitsu
-├─► Aikido y kendo
-├─► Esgrima
 ├─► Sacos y protecciones
-├─► Defensa personal
+├─► Guantes
+├─► Vendas
 
-Patinaje, skate y scooter
+Kickboxing
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Kickboxing y muay thai
+├─► Sacos y protecciones
+
+MMA
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Sacos y protecciones
+
+Judo
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Kimonos
+├─► Cinturones
+
+Kárate
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Kimonos
+├─► Cinturones
+├─► Protecciones
+
+Taekwondo
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Doboks
+├─► Protecciones
+
+Jiu jitsu
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Kimonos
+
+Aikido
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Aikidogis
+├─► Hakamas
+├─► Armas de madera
+
+Esgrima
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Armas de esgrima
+├─► Caretas y trajes
+
+Defensa personal
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Alarmas personales
+├─► Espráis homologados
+├─► Material de entrenamiento
+
+Patinaje
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
@@ -5122,48 +7219,112 @@ Patinaje, skate y scooter
 ├─► Patines en línea
 ├─► Patines de cuatro ruedas
 ├─► Patinaje sobre hielo
-├─► Skate
-├─► Longboard y surfskate
-├─► Scooters y patinetes infantiles
-├─► Cascos y protecciones
-├─► Ruedas y recambios
 ├─► Patinaje artístico
 ├─► Hockey en línea
 ├─► Zapatillas con ruedas
-├─► Waveboards
+├─► Cascos y protecciones
+├─► Ruedas y recambios
 
-Tiro, dardos y juegos de precisión
+Skate
 │  [en todas]
+│   ├─► Para
 │   ├─► Nivel
-├─► Tiro con arco
+│   ├─► Tipo ★
+│   ├─► Artículo ★
+│   ├─► Ajustable
+│   ├─► Ruedas
+│   ├─► Rodamientos
+├─► Longboard y surfskate
+├─► Waveboards
+├─► Cascos y protecciones
+├─► Ruedas y recambios
+
+Scooter
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Tipo ★
+│   ├─► Artículo ★
+│   ├─► Ajustable
+│   ├─► Ruedas
+│   ├─► Rodamientos
+├─► Scooters y patinetes infantiles
+├─► Cascos y protecciones
+├─► Ruedas y recambios
+
+Tiro con arco
+│  [en todas]
 │   ├─► Artículo ★
 │   │    └─ si es Arco ──► Tipo de arco ★
 │   │    └─ si es Arco ──► Potencia ★
 │   │    └─ si es Arco ──► Mano ★
-├─► Tiro deportivo
-│   ├─► Propulsión
-│   ├─► Calibre
-│   ├─► Potencia máxima (J)
-├─► Dardos
+│   ├─► Nivel
+├─► Arcos
+│   ├─► Artículo
+│   ├─► Tipo de arco
+│   ├─► Potencia
+│   ├─► Mano
+├─► Flechas
+│   ├─► Artículo
+│   ├─► Tipo de arco
+│   ├─► Potencia
+│   ├─► Mano
+├─► Dianas de arco
+│   ├─► Artículo
+│   ├─► Tipo de arco
+│   ├─► Potencia
+│   ├─► Mano
+├─► Accesorios de arquero
+│   ├─► Artículo
+│   ├─► Tipo de arco
+│   ├─► Potencia
+│   ├─► Mano
+├─► Protecciones
+│   ├─► Artículo
+│   ├─► Tipo de arco
+│   ├─► Potencia
+│   ├─► Mano
+
+Dardos
+│  [en todas]
 │   ├─► Artículo ★
 │   │    └─ si es Dardos ──► Punta ★
 │   ├─► Tungsteno
 │   ├─► Peso
-├─► Billar
+│   ├─► Nivel
+├─► Dianas
+│   ├─► Artículo
+│   ├─► Punta
+├─► Accesorios de dardos
+│   ├─► Artículo
+│   ├─► Punta
+
+Billar
+│  [en todas]
 │   ├─► Artículo ★
 │   ├─► Modalidad
+│   ├─► Nivel
+├─► Mesas
+│   ├─► Artículo
+├─► Tacos
+│   ├─► Artículo
+├─► Bolas y accesorios
+│   ├─► Artículo
+
+Bolos
+│  [en todas]
+│   ├─► Nivel
 ├─► Bolos y petanca
 │   ├─► Artículo ★
 │   ├─► Uso
-├─► Cometas y juegos al aire libre
-├─► Tiro al plato
-│   ├─► Artículo
-│   ├─► Calibre
-│   ├─► Unidades
 ├─► Cornhole, tejos y mölkky
 │   ├─► Juego
 │   ├─► Material
-├─► Armeros
+
+Cometas
+│  [en todas]
+│   ├─► Nivel
+├─► Cometas y juegos al aire libre
 
 Equitación
 │  [en todas]
@@ -5183,23 +7344,45 @@ Equitación
 ├─► Cuidado del caballo
 ├─► Doma y salto
 
-Baile y danza
+Baile
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Suela
+│   ├─► Tacón
+│   ├─► Material
+├─► Flamenco y sevillanas
+├─► Baile de salón y latino
+├─► Hip hop y urbano
+├─► Pole dance
+├─► Zapatillas y zapatos de baile
+├─► Accesorios
+
+Danza
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Suela
 │   ├─► Tacón
 │   ├─► Material
 ├─► Ballet
-├─► Flamenco y sevillanas
-├─► Baile de salón y latino
 ├─► Danza moderna y contemporánea
-├─► Hip hop y urbano
-├─► Zapatillas y zapatos de baile
 ├─► Maillots, tutús y ropa
+├─► Zapatillas y zapatos de baile
 ├─► Accesorios
-├─► Pole dance
 
-Ropa y calzado deportivo
+Ropa deportiva
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Nivel
+│   ├─► Prenda
+│   ├─► Temporada
+├─► Camisetas y tops
+├─► Pantalones y mallas
+├─► Sudaderas y chaquetas
+├─► Ropa interior y térmica
+├─► Ropa deportiva infantil
+├─► Gorras y gafas deportivas
+
+Calzado deportivo
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Nivel
@@ -5215,13 +7398,14 @@ Ropa y calzado deportivo
 │   ├─► Horma ancha
 │   ├─► Material
 │   ├─► Impermeable
-├─► Camisetas y tops
-├─► Pantalones y mallas
-├─► Sudaderas y chaquetas
-├─► Ropa interior y térmica
-├─► Ropa deportiva infantil
+
+Bolsas de deporte
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Nivel
+│   ├─► Prenda
+│   ├─► Temporada
 ├─► Bolsas y mochilas de deporte
-├─► Gorras y gafas deportivas
 
 Electrónica deportiva
 │  [en todas]
@@ -5256,9 +7440,1001 @@ Deportes
 ├─► Boccia y fútbol 5 adaptado
 ├─► Sillas de ruedas deportivas
 
+Caza  (enlazada: está en Armas)
+Tiro deportivo  (enlazada: está en Armas)
+Tiro al plato  (enlazada: está en Armas)
 ```
 
-## 📚 Libros, música y cine
+## Deporte › 🚲 Ciclismo
+
+```text
+Bicicletas
+│  [en todas]
+│   ├─► Disciplina ★
+│   ├─► Rueda ★
+│   ├─► Talla ★
+│   ├─► Cuadro ★
+│   ├─► Suspensión
+│   ├─► Recorrido
+│   ├─► Frenos ★
+│   ├─► Grupo ★
+│   ├─► Cambio electrónico
+│   ├─► Velocidades
+│   ├─► Peso
+│   ├─► Estado ★
+├─► Carretera
+├─► Montaña (MTB)
+├─► Gravel
+├─► Urbanas y paseo
+├─► Trekking y viaje
+├─► Plegables
+├─► Infantiles y de equilibrio
+│   ├─► Disciplina
+│   ├─► Talla
+│   ├─► Cuadro
+│   ├─► Frenos
+│   ├─► Grupo
+├─► BMX
+├─► Fixie y pista
+├─► Triatlón y crono
+├─► Segunda mano
+
+Bicicletas eléctricas
+│  [en todas]
+│   ├─► Disciplina ★
+│   ├─► Rueda ★
+│   ├─► Talla ★
+│   ├─► Cuadro
+│   ├─► Suspensión
+│   ├─► Recorrido
+│   ├─► Frenos
+│   ├─► Grupo
+│   ├─► Cambio electrónico
+│   ├─► Velocidades
+│   ├─► Peso
+│   ├─► Estado ★
+│   ├─► Motor ★
+│   ├─► Marca del motor
+│   ├─► Par ★
+│   ├─► Batería ★
+│   ├─► Batería extraíble
+│   ├─► Autonomía
+│   ├─► Legalmente ★
+├─► Montaña eléctrica
+├─► Urbanas eléctricas
+├─► Carretera y gravel eléctricas
+├─► Plegables eléctricas
+├─► De carga (cargo)
+├─► Infantiles eléctricas
+├─► Kits de conversión
+│   ├─► Disciplina
+│   ├─► Rueda
+│   ├─► Talla
+│   ├─► Estado
+│   ├─► Motor
+│   ├─► Marca del motor ★
+│   ├─► Par
+│   ├─► Batería
+│   ├─► Legalmente
+├─► Baterías y cargadores de e-bike
+│   ├─► Disciplina
+│   ├─► Rueda
+│   ├─► Talla
+│   ├─► Estado
+│   ├─► Motor
+│   ├─► Marca del motor ★
+│   ├─► Par
+│   ├─► Batería
+│   ├─► Legalmente
+
+Componentes de bici
+│  [en todas]
+│   ├─► Disciplina
+│   ├─► Marca del grupo
+├─► Transmisión
+│   ├─► Pieza ★
+│   ├─► Velocidades ★
+│   ├─► Rango del cassette
+│   ├─► Cambio electrónico
+│   ├─► Marca del grupo ★
+├─► Frenos
+│   ├─► Pieza ★
+│   ├─► Diámetro del disco
+│   ├─► Fijación
+│   ├─► Compuesto
+├─► Pedales y calas
+│   ├─► Tipo ★
+│   ├─► Con potenciómetro
+├─► Sillines y tijas
+│   ├─► Pieza ★
+│   ├─► Anchura
+│   ├─► Diámetro de la tija
+│   ├─► Material de los raíles
+│   ├─► Para
+├─► Manillares, potencias y puños
+│   ├─► Pieza ★
+│   ├─► Ancho
+│   ├─► Material
+├─► Horquillas y amortiguadores
+│   ├─► Pieza ★
+│   ├─► Recorrido ★
+│   ├─► Rueda ★
+│   ├─► Muelle
+│   ├─► Eje
+├─► Cuadros
+├─► Cables y fundas
+├─► Patillas y pequeños recambios
+
+Ruedas de bici
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Medida ★
+│   ├─► Ancho
+│   ├─► Tubeless
+│   ├─► Uso
+│   ├─► Válvula
+│   ├─► Perfil
+│   ├─► Eléctrica (reforzada)
+├─► Juegos de ruedas
+├─► Llantas y bujes
+├─► Radios y herramientas
+│   ├─► Medida
+
+Cubiertas de bici
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Medida ★
+│   ├─► Ancho
+│   ├─► Tubeless
+│   ├─► Uso
+│   ├─► Válvula
+│   ├─► Perfil
+│   ├─► Eléctrica (reforzada)
+├─► Cubiertas
+│   ├─► Ancho ★
+│   ├─► Tubeless ★
+├─► Cámaras
+├─► Tubeless y reparación
+│   ├─► Medida
+
+Ropa de ciclismo
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Lente
+│   ├─► Categoría
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Tirantes
+│   ├─► Reflectante
+├─► Maillots
+│   ├─► Temporada ★
+├─► Culottes
+│   ├─► Temporada ★
+├─► Chaquetas y chalecos
+│   ├─► Temporada ★
+├─► Guantes
+│   ├─► Temporada ★
+├─► Manguitos, perneras y calcetines
+├─► Ropa de MTB
+├─► Ropa infantil
+├─► Gafas
+│   ├─► Lente ★
+
+Calzado de ciclismo
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Tirantes
+│   ├─► Reflectante
+├─► De carretera
+├─► De MTB y gravel
+├─► Urbanas
+├─► Cubrebotas
+├─► Calas
+
+Cascos de ciclismo
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Tipo de casco
+│   ├─► Protección
+│   ├─► Peso
+│   ├─► Luz incorporada
+│   ├─► Visera o pantalla
+│   ├─► Válido para e-bike rápida (NTA 8776)
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Tirantes
+│   ├─► Reflectante
+├─► Cascos
+│   ├─► Tipo de casco ★
+│   ├─► Protección ★
+├─► Protecciones
+
+Accesorios de bici
+│  [en todas]
+│   ├─► Artículo ★
+├─► Luces
+│   ├─► Posición ★
+│   ├─► Lúmenes ★
+│   ├─► Alimentación ★
+│   ├─► Con radar
+│   ├─► Artículo
+├─► Candados
+│   ├─► Tipo ★
+│   ├─► Nivel de seguridad ★
+│   ├─► Peso
+│   ├─► Alarma o GPS
+│   ├─► Artículo
+├─► Bolsas y bikepacking
+│   ├─► Se coloca en ★
+│   ├─► Capacidad ★
+│   ├─► Impermeable
+│   ├─► Artículo
+├─► Bidones y portabidones
+├─► Bombas
+├─► Guardabarros
+├─► Portabultos
+├─► Portabicis
+│   ├─► Se monta en ★
+│   ├─► Bicis ★
+│   ├─► Carga por bici
+│   ├─► Vale para e-bike
+│   ├─► Abatible (abre el maletero)
+│   ├─► Artículo
+├─► Remolques
+├─► Sillas infantiles
+├─► Timbres, espejos y soportes
+├─► Localizadores
+
+Electrónica de ciclismo
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► Conexión
+│   ├─► Mapas
+│   ├─► Pantalla táctil
+│   ├─► Autonomía
+├─► Ciclocomputadores GPS
+├─► Cuentakilómetros
+├─► Potenciómetros
+│   ├─► Se monta en ★
+│   ├─► Mide ★
+│   ├─► Precisión
+│   ├─► Aparato
+├─► Rodillos
+│   ├─► Tipo de rodillo ★
+│   ├─► Interactivo (Zwift…)
+│   ├─► Pendiente simulada
+│   ├─► Potencia máxima ★
+│   ├─► Precisión
+│   ├─► Cassette incluido
+│   ├─► Aparato
+├─► Sensores y pulsómetros
+├─► Radares y cámaras
+
+Taller de bici
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Lubricante
+│   ├─► Contenido
+│   ├─► Presión máxima
+├─► Herramientas
+├─► Multiherramientas
+├─► Lubricantes y grasas
+├─► Limpieza
+├─► Caballetes y soportes
+├─► Reparación de pinchazos
+├─► Almacenaje
+
+```
+
+## 🛡️ Armas
+
+```text
+Caza
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Modalidad
+│   ├─► Color de seguridad
+│   ├─► Impermeable
+│   ├─► Silencioso
+├─► Ropa de caza
+├─► Botas de caza
+├─► Óptica de caza
+├─► Fundas y cartucheras
+├─► Reclamos y señuelos
+├─► Puestos y camuflaje
+├─► Cuchillos
+├─► Perros de caza
+├─► Protección auditiva
+├─► Cartuchos y munición
+├─► Limpieza y accesorios del arma
+├─► Collares localizadores y beeper
+
+Tiro deportivo
+│  [en todas]
+│   ├─► Propulsión
+│   ├─► Calibre
+│   ├─► Potencia máxima (J)
+│   ├─► Nivel
+├─► Armeros
+├─► Dianas y portadianas
+├─► Miras y visores
+├─► Protección auditiva y ocular
+├─► Fundas y maletines
+├─► Accesorios del tirador
+
+Tiro al plato
+│  [en todas]
+│   ├─► Artículo
+│   ├─► Calibre
+│   ├─► Unidades
+│   ├─► Nivel
+├─► Platos
+├─► Cartuchos
+├─► Lanzaplatos
+├─► Chalecos y bolsas
+├─► Gafas y cascos
+├─► Fundas
+
+Armas de fuego
+│  [en todas]
+│   ├─► Calibre real ★
+│   ├─► Uso ★
+│   ├─► Sistema de armas ★
+│   ├─► Longitud del cañón
+│   ├─► Peso
+│   ├─► Culata
+│   ├─► Capacidad
+│   ├─► Para zurdos
+│   ├─► Categoría de la guía
+│   ├─► Estado ★
+├─► Escopetas
+├─► Rifles de cerrojo
+├─► Rifles semiautomáticos
+├─► Carabinas del .22
+├─► Pistolas
+├─► Revólveres
+├─► Avancarga
+├─► Segunda mano
+
+Munición real
+│  [en todas]
+│   ├─► Calibre real ★
+│   ├─► Tipo de munición ★
+│   ├─► Gramos de plomo
+│   ├─► Número de perdigón
+│   ├─► Peso de la bala
+│   ├─► Unidades ★
+├─► Cartuchos de escopeta
+├─► Bala de rifle
+├─► .22 LR
+├─► Arma corta
+├─► Recarga
+├─► Avancarga
+
+Armas blancas
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Longitud de la hoja ★
+│   ├─► Acero ★
+│   ├─► Cierre
+│   ├─► Mango
+│   ├─► Afilada
+│   ├─► Funda incluida
+├─► Cuchillos de caza
+├─► Cuchillos tácticos
+├─► Navajas
+├─► Machetes y hachas
+├─► Espadas y katanas
+├─► Afiladores
+│   ├─► Tipo
+│   ├─► Longitud de la hoja
+│   ├─► Acero
+├─► Fundas y expositores
+│   ├─► Tipo
+│   ├─► Longitud de la hoja
+│   ├─► Acero
+
+Armas históricas
+│  [en todas]
+│   ├─► Autenticidad ★
+│   ├─► Conservación ★
+│   ├─► Época ★
+│   ├─► País ★
+│   ├─► Cuerpo
+├─► Armas inutilizadas y réplicas decorativas
+│   ├─► Autenticidad
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País
+│   ├─► Situación ★
+│   ├─► Tipo ★
+├─► Armas blancas
+│   ├─► Pieza ★
+│   ├─► Con vaina ★
+│   ├─► Marcajes o punzones
+│   ├─► Longitud de la hoja
+├─► Vainas y munición inerte
+│   ├─► Autenticidad
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País
+│   ├─► Pieza ★
+│   ├─► Declarada inerte ★
+├─► Avancarga
+├─► Armaduras
+├─► Soportes y vitrinas
+
+Defensa personal  (enlazada: está en Deporte)
+Telémetros  (enlazada: está en Óptica)
+Visión nocturna  (enlazada: está en Óptica)
+```
+
+## Armas › 🎯 Airsoft
+
+```text
+Pistolas
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Tamaño
+│   ├─► Rosca para silenciador
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► Gas blowback
+├─► CO2
+├─► Muelle
+├─► Eléctricas
+
+Revólveres
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   ├─► Calibre ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Cañón ★
+│   ├─► Acción
+│   ├─► Casquillos
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► CO2
+├─► Gas
+├─► Muelle
+
+Rifles
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Eyecta casquillo
+│   ├─► Tipo
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+├─► Francotirador
+│   ├─► Mecanismo
+│   ├─► Plataforma
+│   ├─► Cañón estriado
+│   ├─► Visor incluido
+├─► Gas (GBBR)
+├─► Escopetas
+│   ├─► Bolas por disparo
+│   ├─► Funcionamiento
+├─► Subfusiles
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+
+Fusiles de asalto
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► Gas (GBBR)
+├─► Muelle
+
+Subfusiles
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► Gas (GBBR)
+├─► Eléctricos (AEP)
+
+Escopetas
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Eyecta casquillo
+│   ├─► Bolas por disparo
+│   ├─► Funcionamiento ★
+│   ├─► Culata
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► Muelle
+├─► Gas
+├─► CO2
+├─► Eléctricas
+├─► De palanca y doble cañón
+
+Ametralladoras
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► De tambor rotativo (Minigun)
+├─► Gas
+
+Lanzagranadas
+│  [en todas]
+│   ├─► Propulsión
+│   ├─► Calibre ★
+│   ├─► Modo de disparo
+│   ├─► Cuerpo
+│   ├─► Gas compatible
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Capacidad (granadas) ★
+│   ├─► Material del cuerpo ★
+├─► De un disparo
+├─► De tambor (revólver)
+├─► Bajo cañón (M203, GP)
+├─► Pistola lanzagranadas
+
+Lanzacohetes
+│  [en todas]
+│   ├─► Propulsión
+│   ├─► Calibre ★
+│   ├─► Modo de disparo
+│   ├─► Cuerpo
+│   ├─► Gas compatible
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Capacidad (granadas) ★
+│   ├─► Material del cuerpo ★
+├─► RPG
+├─► Desechables (M72, AT4)
+├─► Multitubo
+├─► Recargables (Carl Gustaf)
+├─► Cohetes y recambios
+
+Granadas
+│  [en todas]
+│   ├─► Tipo ★
+│   │    └─ si es Mina / Claymore / Humo ──► Bolas ★
+│   ├─► Funciona con ★
+│   ├─► Material
+│   ├─► Reutilizable
+├─► 40 mm de gas
+├─► De mano
+├─► Minas y Claymore
+├─► Humo y sonido
+├─► Recambios y tapones
+
+Explosivos
+│  [en todas]
+│   ├─► Artefacto ★
+│   ├─► Alimentación ★
+│   ├─► Se activa con
+│   ├─► Lanza bolas
+│   ├─► Sonido y luz
+│   ├─► Reutilizable
+├─► C4 y simuladores
+├─► Minas y Claymore
+├─► Detonadores y mandos
+├─► Dinamita y artefactos de atrezo
+├─► Pirotecnia y humo
+
+Cargadores
+│  [en todas]
+│   ├─► Para arma ★
+│   ├─► Tipo ★
+│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Funciona con ★
+│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Bolas ★
+│   │    └─ si es Depósito de gas / Válvula o recambio ──► Calibre ★
+│   ├─► Material
+│   ├─► Pack
+├─► Pistola
+├─► Rifle
+├─► Hi-cap
+├─► Mid-cap
+├─► Low-cap
+
+Vainas
+│  [en todas]
+│   ├─► Para arma ★
+│   ├─► Funciona con
+│   ├─► Tipo
+│   ├─► Bolas
+│   ├─► Calibre ★
+│   ├─► Material
+│   ├─► Pack
+│   ├─► Potencia ★
+├─► Revólver
+├─► Rifle
+├─► Escopeta
+├─► Reductoras o aceleradoras
+
+Munición
+│  [en todas]
+│   ├─► Calibre ★
+│   ├─► Presentación
+│   │    └─ si es Cartuchos / vainas ──► Peso de cada BB ★
+│   │    └─ si es Cartuchos / vainas ──► BBs biodegradables ★
+│   │    └─ si es Cartuchos / vainas ──► Bolas por bolsa ★
+│   ├─► Precisión
+├─► BBs 6 mm
+├─► Balines 4,5 mm
+│   ├─► Forma ★
+│   ├─► Material ★
+│   ├─► Calibre
+│   ├─► Presentación
+│   ├─► Bolas por bolsa
+├─► Granadas y cartuchos
+│   ├─► Carga
+│   ├─► Bolas
+│   ├─► Presentación
+│   ├─► Bolas por bolsa
+
+Trazadores
+│  [en todas]
+│   ├─► Rosca ★
+│   ├─► Alimentación ★
+│   ├─► Ilumina
+│   ├─► Formato
+│   ├─► Longitud
+│   ├─► Material
+├─► Rosca de pistola y rifle
+├─► Para escopeta
+├─► Para lanzagranadas
+├─► Con efecto fogonazo
+
+Gas
+│  [en todas]
+│   ├─► Tipo ★
+├─► Green gas
+│   ├─► Potencia del gas ★
+│   ├─► Contenido ★
+│   ├─► Con silicona
+├─► CO2
+│   ├─► Cápsula ★
+│   ├─► Con lubricante
+
+Baterías
+│  [en todas]
+│   ├─► Tipo ★
+├─► Baterías LiPo
+│   ├─► Batería: tipo ★
+│   ├─► Batería: voltaje ★
+│   ├─► Batería: capacidad ★
+│   ├─► Batería: descarga (C)
+│   ├─► Batería: conector ★
+│   ├─► Batería: formato ★
+├─► Cargadores de batería
+│   ├─► Química ★
+│   ├─► Pantalla
+│   ├─► Potencia
+
+Piezas internas
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Material ★
+│   ├─► Para gearbox
+│   ├─► Conversión a CO₂
+├─► Gearbox
+│   ├─► Rodamientos
+│   ├─► Montado completo
+├─► Hop-up
+│   ├─► Dureza ★
+│   ├─► Tipo de hop
+├─► Cañones
+│   ├─► Diámetro interior ★
+│   ├─► Longitud ★
+├─► Motores
+│   ├─► Eje ★
+│   ├─► Tipo de motor ★
+│   ├─► Imán
+├─► Muelles
+│   ├─► Potencia del muelle ★
+├─► Engranajes
+│   ├─► Relación ★
+├─► Pistón y cilindro
+
+Piezas externas
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Material ★
+│   ├─► Rosca
+│   ├─► Licencia oficial
+├─► Guardamanos
+│   ├─► Sistema de raíl
+├─► Culatas
+│   ├─► Tipo de culata
+├─► Empuñaduras
+├─► Silenciadores
+│   ├─► Longitud ★
+│   ├─► Con trazador
+│   ├─► Rosca ★
+├─► Raíles
+│   ├─► Sistema de raíl
+
+Ópticas
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Aumentos
+│   ├─► Montura ★
+│   ├─► Aguanta arma de fuego
+├─► Red dot
+│   ├─► Color del punto ★
+│   ├─► Tamaño del punto
+│   ├─► Solar
+├─► Visores
+│   ├─► Objetivo ★
+│   ├─► Retícula iluminada
+│   ├─► Plano focal
+│   ├─► Aumentos ★
+├─► Linternas
+│   ├─► Lúmenes ★
+│   ├─► Alimentación ★
+│   ├─► Interruptor remoto
+├─► Láser
+│   ├─► Color del láser ★
+│   ├─► Uso
+
+Equipamiento
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Camuflaje
+│   ├─► Sistema MOLLE
+│   ├─► Para
+├─► Chalecos y portaplacas
+│   ├─► Tipo de chaleco
+│   ├─► Portacargadores incluidos
+├─► Fundas y cartucheras
+│   ├─► Mano ★
+│   ├─► Colocación ★
+│   ├─► Material
+│   ├─► Retención
+│   ├─► Con linterna puesta
+├─► Protección ocular
+│   ├─► Tipo de protección ★
+│   ├─► Homologación ★
+│   ├─► Antivaho
+│   ├─► Vale con gafas graduadas
+├─► Máscaras
+│   ├─► Tipo de protección ★
+│   ├─► Homologación ★
+│   ├─► Antivaho
+│   ├─► Vale con gafas graduadas
+├─► Cascos
+│   ├─► Modelo de casco
+├─► Ropa táctica
+├─► Botas tácticas
+│   ├─► Caña
+│   ├─► Impermeable
+├─► Mochilas tácticas
+│   ├─► Capacidad ★
+
+Accesorios (la usas tú; fuera de la lista general)
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Material
+│   ├─► Rosca
+│   ├─► Licencia oficial
+
+```
+
+## Armas › 🔫 Balines
+
+```text
+Pistolas de balines
+│  [en todas]
+│   ├─► Calibre del balín ★
+│   ├─► Mecanismo ★
+│   │    └─ si es CO₂ ──► Blowback ★
+│   ├─► Dispara ★
+│   ├─► Energía ★ (basta una)
+│   ├─► Velocidad ★ (basta una)
+│   ├─► Disparos del cargador
+│   ├─► Peso
+│   ├─► Longitud
+│   ├─► Marca
+│   ├─► Estado
+│   ├─► Cuerpo
+│   ├─► Cañón estriado
+│   ├─► Raíl
+├─► CO2 con blowback
+├─► CO2 sin blowback
+├─► De muelle o aire precomprimido (competición)
+├─► PCP
+├─► Revólveres de balines
+├─► Réplicas de modelos reales
+├─► Kits y estuches
+
+Carabinas de balines
+│  [en todas]
+│   ├─► Calibre del balín ★
+│   ├─► Mecanismo ★
+│   │    └─ si es CO₂ / PCP ──► Carga ★
+│   ├─► Dispara
+│   ├─► Energía ★ (basta una)
+│   ├─► Velocidad ★ (basta una)
+│   ├─► Disparos del cargador
+│   ├─► Peso ★
+│   ├─► Longitud
+│   ├─► Marca
+│   ├─► Estado
+│   ├─► Culata
+│   ├─► Visor incluido
+│   ├─► Moderador integrado
+│   ├─► Presión máxima
+│   ├─► Autonomía (disparos por carga)
+│   ├─► Para zurdos
+├─► De muelle (cañón basculante)
+├─► Nitro piston (gas)
+├─► PCP
+├─► CO2
+├─► De palanca o cerrojo
+├─► De competición
+├─► Bullpup
+├─► Iniciación
+├─► Kits con visor
+
+Balines
+│  [en todas]
+│   ├─► Munición ★
+│   │    └─ si es Bombona de CO₂ ──► Calibre del balín ★
+│   │    └─ si es Balín ──► Punta ★
+│   ├─► Material
+│   ├─► Peso
+│   ├─► Unidades ★
+│   ├─► Marca
+├─► Balines 4,5 mm (.177)
+├─► Balines 5,5 mm (.22)
+├─► Balines 6,35 mm (.25)
+├─► Balines 7,62 mm o más
+├─► BBs de acero 4,5 mm
+├─► Slugs
+├─► Bombonas de CO2
+
+Accesorios para balines
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Vale para
+│   ├─► Presión máxima
+│   ├─► Aumentos del visor
+│   ├─► Preparado para retroceso de muelle
+├─► Visores y monturas
+├─► Bombas, compresores y botellas PCP
+├─► Cargadores
+├─► Dianas y parabalas
+├─► Fundas y maletines
+├─► Moderadores y cañones
+├─► Muelles, juntas y recambios
+├─► Limpieza y mantenimiento
+├─► Bípodes y correas
+
+```
+
+## 📚 Libros
 
 ```text
 Libros de ficción
@@ -5334,7 +8510,7 @@ Libros de no ficción
 ├─► Manualidades y aficiones
 ├─► Pasatiempos y acertijos
 
-Libros infantiles y juveniles
+Libros infantiles
 │  [en todas]
 │   ├─► Formato ★
 │   ├─► Idioma ★
@@ -5355,8 +8531,6 @@ Libros infantiles y juveniles
 ├─► 5 a 6 años
 ├─► 7 a 9 años
 ├─► 10 a 12 años
-├─► Juvenil
-├─► Romantasy y fantasía juvenil
 ├─► Cuentos clásicos
 ├─► Actividades, pegatinas y colorear
 │   ├─► Formato
@@ -5366,7 +8540,7 @@ Libros infantiles y juveniles
 │   ├─► Idioma
 ├─► En inglés y otros idiomas
 
-Cómic y manga
+Libros juveniles
 │  [en todas]
 │   ├─► Formato ★
 │   ├─► Idioma ★
@@ -5379,16 +8553,29 @@ Cómic y manga
 │   ├─► Estado
 │   ├─► Edición especial
 │   ├─► Trilogía o pack completo
+│   ├─► Edad ★
+│   ├─► Tipo de libro
+│   ├─► Personaje
+├─► Juvenil
+├─► Romantasy y fantasía juvenil
+
+Cómic
+│  [en todas]
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Universo
+│   ├─► Presentación
 │   ├─► Editorial de cómic ★
 │   ├─► Serie completa
-├─► Manga
-│   ├─► Formato
-│   ├─► Idioma
-│   ├─► Tomo ★
-│   ├─► Demografía ★
-│   ├─► Serie ★
-│   ├─► Edición ★
-│   ├─► Editorial de cómic
 ├─► Superhéroes
 │   ├─► Formato
 │   ├─► Universo ★
@@ -5401,7 +8588,58 @@ Cómic y manga
 ├─► Tebeos clásicos
 ├─► Libros de ilustración
 
-Libros de texto, idiomas y formación
+Manga
+│  [en todas]
+│   ├─► Formato
+│   ├─► Idioma
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo ★
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Demografía ★
+│   ├─► Serie ★
+│   ├─► Edición ★
+│   ├─► Editorial de cómic
+│   ├─► Serie completa
+├─► Shonen
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Tomo
+│   ├─► Demografía
+│   ├─► Serie
+│   ├─► Edición
+│   ├─► Editorial de cómic ★
+├─► Shojo
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Tomo
+│   ├─► Demografía
+│   ├─► Serie
+│   ├─► Edición
+│   ├─► Editorial de cómic ★
+├─► Seinen
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Tomo
+│   ├─► Demografía
+│   ├─► Serie
+│   ├─► Edición
+│   ├─► Editorial de cómic ★
+├─► Ediciones especiales
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Tomo
+│   ├─► Demografía
+│   ├─► Serie
+│   ├─► Edición
+│   ├─► Editorial de cómic ★
+
+Libros de texto
 │  [en todas]
 │   ├─► Formato
 │   ├─► Idioma
@@ -5417,15 +8655,56 @@ Libros de texto, idiomas y formación
 │   ├─► Etapa ★
 │   ├─► Nivel de idioma
 │   ├─► Con soluciones o audio
-├─► Libros de texto
+├─► Cuadernos y refuerzo
+├─► Universidad y FP
+
+Libros de idiomas
+│  [en todas]
+│   ├─► Formato
+│   ├─► Idioma
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Etapa ★
+│   ├─► Nivel de idioma
+│   ├─► Con soluciones o audio
 ├─► Idiomas
 │   ├─► Nivel de idioma ★
-├─► Oposiciones
-├─► Universidad y FP
-├─► Cuadernos y refuerzo
 ├─► Diccionarios
 
-Música (CD y vinilo)
+Oposiciones
+│  [en todas]
+│   ├─► Formato
+│   ├─► Idioma
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Etapa ★
+│   ├─► Nivel de idioma
+│   ├─► Con soluciones o audio
+├─► Guardia Civil y Policía
+├─► Administración
+├─► Sanidad
+├─► Educación
+
+```
+
+## 🎵 Música
+
+```text
+Vinilos de música
 │  [en todas]
 │   ├─► Soporte ★
 │   ├─► Género ★
@@ -5435,21 +8714,51 @@ Música (CD y vinilo)
 │   ├─► Edición
 │   ├─► Estado ★
 ├─► Vinilos
+├─► Ediciones de color
+├─► Singles
+
+CD de música
+│  [en todas]
+│   ├─► Soporte ★
+│   ├─► Género ★
+│   ├─► Artista ★
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Edición
+│   ├─► Estado ★
 ├─► CD
 ├─► Cajas y ediciones especiales
 ├─► DVD y Blu-ray musicales
 ├─► Casetes
-├─► Tocadiscos y accesorios
-│   ├─► Pieza ★
+
+Tocadiscos
+│  [en todas]
+│   ├─► Pieza
 │   ├─► Transmisión
 │   ├─► Bluetooth
 │   ├─► Previo de phono incluido
+│   ├─► Soporte ★
+│   ├─► Género ★
+│   ├─► Artista ★
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Edición
+│   ├─► Estado ★
+├─► Tocadiscos y accesorios
+│   ├─► Pieza ★
 │   ├─► Soporte
 │   ├─► Género
 │   ├─► Artista
 │   ├─► Estado
+├─► Agujas y cápsulas
+├─► Limpieza de vinilos
 
-Películas y series
+```
+
+## 🎬 Cine
+
+```text
+Películas
 │  [en todas]
 │   ├─► Formato ★
 │   ├─► Género ★
@@ -5460,29 +8769,57 @@ Películas y series
 │   ├─► Discos
 │   ├─► Año
 │   ├─► Estado
-├─► Películas
-├─► Series de TV
-│   ├─► Temporadas ★
-│   ├─► Origen
 ├─► Infantil y animación
-├─► Anime
 ├─► Cine clásico y de autor
 ├─► Steelbooks y coleccionista
 ├─► Packs y sagas
 ├─► Documentales
+
+Series
+│  [en todas]
+│   ├─► Temporadas
+│   ├─► Origen
+│   ├─► Formato ★
+│   ├─► Género ★
+│   ├─► Audio en español ★
+│   ├─► Subtítulos en español
+│   ├─► Zona
+│   ├─► Edición
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Estado
+├─► Series de TV
+│   ├─► Temporadas ★
+├─► Anime
+
+Merchandising de cine
+│  [en todas]
+│   ├─► Artículo
+│   ├─► Licencia
+│   ├─► Formato ★
+│   ├─► Género ★
+│   ├─► Audio en español ★
+│   ├─► Subtítulos en español
+│   ├─► Zona
+│   ├─► Edición
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Estado
 ├─► Merchandising y pósteres
 │   ├─► Artículo ★
 │   ├─► Licencia ★
 │   ├─► Formato
 │   ├─► Género
 │   ├─► Audio en español
+├─► Pósteres
+├─► Réplicas y atrezo
 
 ```
 
-## 🎸 Instrumentos y sonido
+## 🎸 Instrumentos
 
 ```text
-Guitarras y bajos
+Guitarras
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
@@ -5513,16 +8850,6 @@ Guitarras y bajos
 │   ├─► Tamaño ★
 │   ├─► Se enchufa (previo)
 │   ├─► Cutaway
-├─► Bajos
-│   ├─► Modelo
-│   ├─► Cuerdas ★
-│   ├─► Electrónica ★
-│   ├─► Escala
-│   ├─► Sin trastes (fretless)
-├─► Ukeleles
-│   ├─► Tipo ★
-├─► Banjos, mandolinas y otros
-│   ├─► Tipo ★
 ├─► Cuerdas
 │   ├─► Para ★
 │   ├─► Calibre ★
@@ -5532,7 +8859,67 @@ Guitarras y bajos
 │   ├─► Tipo de pastilla
 ├─► Sistemas inalámbricos
 
-Baterías y percusión
+Bajos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Modelo
+│   ├─► Cuerdas ★
+│   ├─► Electrónica ★
+│   ├─► Escala
+│   ├─► Sin trastes (fretless)
+│   ├─► Tipo
+│   ├─► Tamaño
+│   ├─► Zurdo o diestro
+├─► Cuerdas
+│   ├─► Para ★
+│   ├─► Calibre ★
+│   ├─► Material
+│   ├─► Cuerdas
+│   ├─► Electrónica
+├─► Pastillas y recambios
+│   ├─► Pieza ★
+│   ├─► Tipo de pastilla
+│   ├─► Cuerdas
+│   ├─► Electrónica
+
+Ukeleles
+│  [en todas]
+│   ├─► Para
+│   ├─► Calibre
+│   ├─► Material
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Tamaño
+│   ├─► Cuerdas
+│   ├─► Zurdo o diestro
+├─► Cuerdas
+│   ├─► Para ★
+│   ├─► Calibre ★
+│   ├─► Tipo
+
+Banjos
+│  [en todas]
+│   ├─► Para
+│   ├─► Calibre
+│   ├─► Material
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo
+│   ├─► Tamaño
+│   ├─► Cuerdas
+│   ├─► Zurdo o diestro
+├─► Banjos, mandolinas y otros
+│   ├─► Tipo ★
+├─► Cuerdas
+│   ├─► Para ★
+│   ├─► Calibre ★
+
+Baterías musicales
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
@@ -5561,12 +8948,19 @@ Baterías y percusión
 ├─► Baquetas y escobillas
 ├─► Parches
 ├─► Herrajes, pedales y soportes
+├─► Fundas y accesorios
+
+Percusión
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Artículo ★
 ├─► Cajones y percusión de mano
 ├─► Percusión de orquesta y Orff
 ├─► Marcha y banda
-├─► Fundas y accesorios
 
-Teclados y pianos
+Pianos
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
@@ -5585,21 +8979,85 @@ Teclados y pianos
 ├─► Pianos de escenario
 │   ├─► Teclas ★
 │   ├─► Mecánica ★
+├─► Pianos verticales
+├─► Pianos de cola
+├─► Accesorios de piano
+
+Teclados musicales
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Teclas
+│   ├─► Mecánica
+│   ├─► Polifonía
+│   ├─► Síntesis
+│   ├─► Altavoces incorporados
+│   ├─► Con mueble o soporte
+│   ├─► Bluetooth
 ├─► Teclados arreglistas
-│   ├─► Teclas ★
-│   ├─► Mecánica ★
-├─► Sintetizadores
 │   ├─► Teclas ★
 │   ├─► Mecánica ★
 ├─► Teclados maestros MIDI
 │   ├─► Teclas ★
 │   ├─► Mecánica ★
-├─► Pianos verticales
-├─► Pianos de cola
-├─► Órganos
-├─► Acordeones
 ├─► Amplificadores de teclado
-├─► Accesorios de piano
+
+Sintetizadores
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+│   ├─► Polifonía
+│   ├─► Síntesis
+│   ├─► Altavoces incorporados
+│   ├─► Con mueble o soporte
+│   ├─► Bluetooth
+├─► Analógicos
+│   ├─► Teclas
+│   ├─► Mecánica
+├─► Digitales
+│   ├─► Teclas
+│   ├─► Mecánica
+├─► Modulares
+│   ├─► Teclas
+│   ├─► Mecánica
+
+Órganos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Teclas
+│   ├─► Mecánica
+│   ├─► Polifonía
+│   ├─► Síntesis
+│   ├─► Altavoces incorporados
+│   ├─► Con mueble o soporte
+│   ├─► Bluetooth
+├─► Electrónicos
+├─► Litúrgicos
+
+Acordeones
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Teclas
+│   ├─► Mecánica
+│   ├─► Polifonía
+│   ├─► Síntesis
+│   ├─► Altavoces incorporados
+│   ├─► Con mueble o soporte
+│   ├─► Bluetooth
+├─► De botones
+├─► De teclas
 
 Instrumentos de viento
 │  [en todas]
@@ -5629,7 +9087,7 @@ Instrumentos de viento
 │   ├─► Afinación
 │   ├─► Artículo ★
 
-Instrumentos de arco y tradicionales
+Instrumentos de arco
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
@@ -5648,12 +9106,23 @@ Instrumentos de arco y tradicionales
 ├─► Contrabajos
 │   ├─► Tamaño ★
 ├─► Arcos y resinas
+
+Instrumentos tradicionales
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Instrumento ★
+│   ├─► Tamaño
+│   ├─► Material
+│   ├─► Conjunto con arco y estuche
+│   ├─► Eléctrico
 ├─► Bandurrias y laúdes
 ├─► Arpas
 ├─► Folclore
 ├─► Cuencos, gongs y musicoterapia
 
-Amplificadores y efectos
+Amplificadores
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
@@ -5674,14 +9143,27 @@ Amplificadores y efectos
 ├─► Amplificadores acústicos
 │   ├─► Potencia ★
 │   ├─► Tecnología ★
+├─► Pantallas
+
+Pedales de efectos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Potencia
+│   ├─► Artículo ★
+│   ├─► Para
+│   ├─► Tecnología
+│   ├─► Altavoz
+│   ├─► Efecto
+│   ├─► Batería integrada
 ├─► Pedales
 │   ├─► Artículo
 │   ├─► Efecto ★
 ├─► Multiefectos
 ├─► Pedaleras y alimentación
-├─► Pantallas
 
-Estudio y grabación
+Estudio de grabación
 │  [en todas]
 │   ├─► Conexión
 │   ├─► Artículo ★
@@ -5776,7 +9258,7 @@ Sonido en directo (PA)
 ├─► Soportes y trípodes
 ├─► Megafonía e instalación
 
-Iluminación y escenario
+Iluminación de escenario
 │  [en todas]
 │   ├─► Potencia
 │   ├─► Artículo ★
@@ -5790,9 +9272,19 @@ Iluminación y escenario
 ├─► Efectos y láser
 ├─► Humo y niebla
 ├─► Controladores DMX
+├─► Lámparas y recambios
+
+Escenarios
+│  [en todas]
+│   ├─► Potencia
+│   ├─► Artículo ★
+│   ├─► LED
+│   ├─► DMX
+│   ├─► Color
+│   ├─► A batería
+│   ├─► Exterior (IP65)
 ├─► Estructuras y truss
 ├─► Tarimas y telones
-├─► Lámparas y recambios
 
 DJ
 │  [en todas]
@@ -5812,19 +9304,25 @@ DJ
 ├─► Cápsulas y agujas
 ├─► Maletas y muebles
 
-Vídeo y podcast
+Podcast
 │  [en todas]
 │   ├─► Conexión
 │   ├─► Artículo ★
 │   ├─► Resolución
 ├─► Consolas de podcast
+├─► Packs de podcast
+
+Producción de vídeo
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Artículo ★
+│   ├─► Resolución
 ├─► Capturadoras y mezcladores
 ├─► Cámaras y streaming
 ├─► Iluminación de vídeo
-├─► Packs de podcast
 ├─► Accesorios de vídeo
 
-Partituras y métodos
+Partituras
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Tipo ★
@@ -5838,13 +9336,38 @@ Partituras y métodos
 ├─► Batería y percusión
 ├─► Canto y coro
 ├─► Conjuntos
+
+Métodos de música
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Tipo ★
+│   ├─► Nivel
+│   ├─► Idioma
+│   ├─► Con audio o vídeo
 ├─► Educación infantil
 ├─► Teoría y libros
-├─► Atriles
+├─► Piano y teclado
+├─► Guitarra y bajo
+├─► Cuerda
+├─► Viento
+├─► Batería y percusión
+├─► Canto y coro
+
+Atriles
+│  [en todas]
 │   ├─► Para
 │   ├─► Tipo
+│   ├─► Nivel
+│   ├─► Idioma
+│   ├─► Con audio o vídeo
+├─► De mesa
+│   ├─► Para ★
+│   ├─► Tipo ★
+├─► De pie
+│   ├─► Para ★
+│   ├─► Tipo ★
 
-Fundas, estuches y racks
+Fundas de instrumentos
 │  [en todas]
 │   ├─► Artículo ★
 │   ├─► Para ★
@@ -5852,12 +9375,18 @@ Fundas, estuches y racks
 │   ├─► Con ruedas
 ├─► Fundas
 ├─► Estuches rígidos
-├─► Flight cases
-├─► Racks
-├─► Muebles de estudio
 ├─► Transporte
 
-Cables y conectores de audio
+Racks
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Para ★
+│   ├─► Unidades de rack
+│   ├─► Con ruedas
+├─► Flight cases
+├─► Muebles de estudio
+
+Cables de audio
 │  [en todas]
 │   ├─► Tipo ★
 │   │    └─ si es Conector suelto ──► Longitud ★
@@ -5870,7 +9399,18 @@ Cables y conectores de audio
 ├─► De patch
 ├─► MIDI y digitales
 ├─► Mangueras y cajas de escenario
+
+Conectores de audio
+│  [en todas]
+│   ├─► Tipo ★
+│   │    └─ si es Conector suelto ──► Longitud ★
+│   ├─► Extremos ★
+│   ├─► Conector acodado
+│   ├─► Marca del conector
 ├─► Conectores y adaptadores
+├─► XLR
+├─► Jack
+├─► Speakon
 
 Accesorios de música
 │  [en todas]
@@ -5889,7 +9429,7 @@ Accesorios de música
 
 ```
 
-## 🎨 Arte, papelería y ocio
+## 🎨 Arte
 
 ```text
 Arte
@@ -5939,6 +9479,11 @@ Obras de arte
 ├─► Collage y técnica mixta
 ├─► Muñecas y figuras artísticas
 
+```
+
+## ✂️ Manualidades
+
+```text
 Manualidades
 │  [en todas]
 │   ├─► Edad desde
@@ -5987,7 +9532,7 @@ Manualidades
 ├─► Moldes y sellos
 ├─► Pegamentos y herramientas
 
-Labores y costura
+Labores
 │  [en todas]
 │   ├─► Fibra
 │   ├─► Kit
@@ -6005,6 +9550,14 @@ Labores y costura
 │   ├─► Material
 │   ├─► Tipo ★
 ├─► Punto de cruz y bordado
+├─► Telar e hilado
+├─► Patrones y libros
+
+Costura
+│  [en todas]
+│   ├─► Fibra
+│   ├─► Kit
+│   ├─► Nivel
 ├─► Telas
 │   ├─► Tejido ★
 │   ├─► Se vende por
@@ -6014,31 +9567,80 @@ Labores y costura
 │   ├─► Puntadas
 ├─► Patchwork
 ├─► Fieltro
-├─► Telar e hilado
 ├─► Tapizado
 ├─► Botones, cremalleras y parches
-├─► Patrones y libros
 ├─► Costureros y accesorios
 
-Papelería y oficina
+```
+
+## ✏️ Papelería
+
+```text
+Papelería
 │  [en todas]
-│   ├─► Tamaño
-│   ├─► Unidades
-├─► Bolígrafos y plumas
 │   ├─► Tipo
 │   ├─► Punto
 │   ├─► Recargable
+│   ├─► Tamaño
+│   ├─► Unidades
+├─► Bolígrafos y plumas
 ├─► Cuadernos y agendas
-├─► Material escolar
-├─► Mochilas escolares
+├─► Accesorios de escritorio
+├─► Papel
+├─► Rotuladores y subrayadores
+├─► Sobres y etiquetas
+
+Material escolar
+│  [en todas]
 │   ├─► Con ruedas
 │   ├─► Capacidad
+│   ├─► Tamaño
+│   ├─► Unidades
+├─► Mochilas escolares
+├─► Estuches
+├─► Calculadoras
+
+Pegatinas
+│  [en todas]
+│   ├─► Tema
+│   ├─► Para regalar a
+│   ├─► Personalizable
+│   ├─► Material
+├─► Parches
+├─► Etiquetas
+├─► Papel y material para hacerlas
+
+Vinilos decorativos
+│  [en todas]
+│   ├─► Tema
+│   ├─► Para regalar a
+│   ├─► Personalizable
+│   ├─► Material
+├─► Vinilos para coche
+
+Imanes
+│  [en todas]
+│   ├─► Tema
+│   ├─► Para regalar a
+│   ├─► Personalizable
+│   ├─► Material
+├─► De nevera
+├─► Personalizados
+
+```
+
+## 🗂️ Oficina
+
+```text
+Oficina
+│  [en todas]
+│   ├─► Tamaño
+│   ├─► Unidades
 ├─► Archivo y carpetas
 ├─► Sillas y mesas de oficina
 │   ├─► Mueble
 │   ├─► Regulable en altura
 │   ├─► Apoyo lumbar
-├─► Accesorios de escritorio
 ├─► Impresión y tinta
 │   ├─► Consumible ★
 │   ├─► Color del tóner / tinta
@@ -6047,49 +9649,21 @@ Papelería y oficina
 │   ├─► Alta capacidad
 │   ├─► Páginas
 ├─► Plastificar, encuadernar y destruir
+├─► Pizarras
+├─► Cajas de caudales
 
-Química y laboratorio
-│  [en todas]
-│   ├─► Pureza
-│   ├─► Estado
-│   ├─► Cantidad
-│   ├─► Volumen
-├─► Reactivos y compuestos
-│   ├─► Pureza ★
-│   ├─► Estado ★
-├─► Disolventes
-│   ├─► Pureza ★
-│   ├─► Estado ★
-├─► Ácidos y bases
-│   ├─► Pureza ★
-│   ├─► Estado ★
-├─► Material de vidrio
-│   ├─► Pieza
-│   ├─► Borosilicato
-├─► Balanzas y medición
-│   ├─► Precisión
-│   ├─► Capacidad
-├─► Protección y guantes
-├─► Envases y etiquetas
+```
 
-Fiestas y disfraces
+## 🎉 Fiestas
+
+```text
+Fiestas
 │  [en todas]
 │   ├─► Para
 │   ├─► Ocasión
 │   ├─► Tema
-├─► Disfraces
-│   ├─► Para ★
-│   ├─► Ocasión ★
-├─► Máscaras, pelucas y accesorios
-│   ├─► Pieza
-│   ├─► Material
-├─► Maquillaje de fiesta
-│   ├─► Producto
-│   ├─► Al agua
 ├─► Globos y decoración
 ├─► Cumpleaños
-├─► Halloween
-├─► Carnaval
 ├─► Vajilla de fiesta
 ├─► Tartas y repostería creativa
 ├─► Invitaciones y papelería de fiesta
@@ -6100,7 +9674,34 @@ Fiestas y disfraces
 │   ├─► Pieza
 ├─► Juegos y piñatas
 
-Bodas y celebraciones
+Disfraces
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Ocasión ★
+│   ├─► Tema
+├─► Máscaras, pelucas y accesorios
+│   ├─► Pieza
+│   ├─► Para
+│   ├─► Material
+│   ├─► Ocasión
+├─► Maquillaje de fiesta
+│   ├─► Producto
+│   ├─► Al agua
+│   ├─► Para
+│   ├─► Ocasión
+├─► Halloween
+│   ├─► Para
+│   ├─► Ocasión
+├─► Carnaval
+│   ├─► Para
+│   ├─► Ocasión
+
+```
+
+## 💍 Celebraciones
+
+```text
+Bodas
 │  [en todas]
 │   ├─► Celebración
 │   ├─► Para
@@ -6121,25 +9722,39 @@ Bodas y celebraciones
 ├─► Despedidas de soltero
 ├─► Fotografía y álbumes
 ├─► Luna de miel
-├─► Comuniones
-├─► Bautizos
-├─► Aniversarios
 
-Chorradas
+Comuniones
 │  [en todas]
-│   ├─► Tema
-│   ├─► Para regalar a
+│   ├─► Celebración
+│   ├─► Para
 │   ├─► Personalizable
-│   ├─► Material
-├─► Gadgets
-├─► Frikadas y coleccionables
-├─► Figuras
-├─► Tazas y camisetas
-├─► Decoración friki
-├─► Artículos de broma
-├─► Regalos tontos
-├─► Llaveros y pines
+│   ├─► Unidades
+├─► Trajes y vestidos
+├─► Recordatorios y detalles
 
+Bautizos
+│  [en todas]
+│   ├─► Celebración
+│   ├─► Para
+│   ├─► Personalizable
+│   ├─► Unidades
+├─► Faldones
+├─► Recordatorios y detalles
+
+Aniversarios
+│  [en todas]
+│   ├─► Celebración
+│   ├─► Para
+│   ├─► Personalizable
+│   ├─► Unidades
+├─► Decoración
+├─► Regalos
+
+```
+
+## 🎁 Regalos
+
+```text
 Regalos
 │  [en todas]
 │   ├─► Para ★
@@ -6179,20 +9794,6 @@ Regalos personalizados
 ├─► Impresión 3D a medida
 ├─► Otros
 
-Pegatinas y vinilos
-│  [en todas]
-│   ├─► Tema
-│   ├─► Para regalar a
-│   ├─► Personalizable
-│   ├─► Material
-├─► Pegatinas
-├─► Vinilos decorativos
-├─► Vinilos para coche
-├─► Parches
-├─► Etiquetas
-├─► Imanes
-├─► Papel y material para hacerlas
-
 Tarjetas regalo
 │  [en todas]
 │   ├─► Importe ★
@@ -6202,9 +9803,24 @@ Tarjetas regalo
 ├─► Experiencias
 ├─► Suscripciones
 
+Chorradas
+│  [en todas]
+│   ├─► Tema
+│   ├─► Para regalar a
+│   ├─► Personalizable
+│   ├─► Material
+├─► Gadgets
+├─► Frikadas y coleccionables
+├─► Figuras
+├─► Tazas y camisetas
+├─► Decoración friki
+├─► Artículos de broma
+├─► Regalos tontos
+├─► Llaveros y pines
+
 ```
 
-## 🏁 Modelismo y hobbies
+## 🏁 Hobbies
 
 ```text
 Slot (Scalextric)
@@ -6348,7 +9964,7 @@ Maquetas
 │   ├─► Se monta
 │   ├─► Piezas
 
-Pinturas y herramientas de modelismo
+Pinturas de modelismo
 │  [en todas]
 │   ├─► Producto ★
 ├─► Pinturas acrílicas
@@ -6377,6 +9993,14 @@ Pinturas y herramientas de modelismo
 │   ├─► Contenido
 │   ├─► Unidades del set
 ├─► Rotuladores
+├─► Pegamentos y masillas
+│   ├─► Tipo ★
+│   ├─► Densidad
+│   ├─► Producto
+
+Herramientas de modelismo
+│  [en todas]
+│   ├─► Producto ★
 ├─► Aerógrafos y compresores
 │   ├─► Aparato ★
 │   │    └─ si es Compresor ──► Boquilla ★
@@ -6387,10 +10011,6 @@ Pinturas y herramientas de modelismo
 ├─► Pinceles
 │   ├─► Pelo ★
 │   ├─► Tamaño ★
-│   ├─► Producto
-├─► Pegamentos y masillas
-│   ├─► Tipo ★
-│   ├─► Densidad
 │   ├─► Producto
 ├─► Herramientas de corte
 ├─► Lijas y abrasivos
@@ -6411,7 +10031,7 @@ Miniaturas a escala
 ├─► Tractores y maquinaria
 ├─► Fórmula 1 y competición
 
-Trenes y maquetas ferroviarias
+Trenes a escala
 │  [en todas]
 │   ├─► Escala ★
 │   ├─► Corriente
@@ -6433,11 +10053,8 @@ Trenes y maquetas ferroviarias
 ├─► Edificios y paisaje
 ├─► Recambios de tren
 
-Modelismo y radiocontrol
+Aeromodelismo
 │  [en todas]
-│   ├─► Escala
-│   ├─► Nivel
-├─► Aeromodelismo
 │   ├─► Tipo de avión ★
 │   ├─► Envergadura ★
 │   ├─► Motor ★
@@ -6447,6 +10064,7 @@ Modelismo y radiocontrol
 │   ├─► Material ★
 │   ├─► Tren de aterrizaje
 │   ├─► Peso en vuelo
+│   ├─► Escala
 │   ├─► Nivel ★
 ├─► Helicópteros RC
 │   ├─► Tamaño ★
@@ -6454,12 +10072,55 @@ Modelismo y radiocontrol
 │   ├─► Motor ★
 │   ├─► Flybarless (con giróscopo)
 │   ├─► Canales ★
-│   ├─► Nivel ★
+│   ├─► Tipo de avión
+│   ├─► Envergadura
+│   ├─► Estabilizador (giróscopo)
+│   ├─► Material
+│   ├─► Batería (celdas)
+├─► Aviones RC
+│   ├─► Tipo de avión
+│   ├─► Envergadura
+│   ├─► Motor
+│   ├─► Estabilizador (giróscopo)
+│   ├─► Canales
+│   ├─► Material
+│   ├─► Batería (celdas)
+│   ├─► Nivel
+├─► Veleros RC
+│   ├─► Tipo de avión
+│   ├─► Envergadura
+│   ├─► Motor
+│   ├─► Estabilizador (giróscopo)
+│   ├─► Canales
+│   ├─► Material
+│   ├─► Batería (celdas)
+│   ├─► Nivel
+├─► Reactores RC
+│   ├─► Tipo de avión
+│   ├─► Envergadura
+│   ├─► Motor
+│   ├─► Estabilizador (giróscopo)
+│   ├─► Canales
+│   ├─► Material
+│   ├─► Batería (celdas)
+│   ├─► Nivel
+
+Drones
+│  [en todas]
+│   ├─► Tamaño
+│   ├─► Vídeo
+│   ├─► Receptor
+│   ├─► Escala
+│   ├─► Nivel
 ├─► Drones y FPV
 │   ├─► Tamaño ★
 │   ├─► Vídeo ★
 │   ├─► Receptor ★
-├─► Coches RC
+├─► Con cámara
+├─► Recambios de dron
+
+Coches RC
+│  [en todas]
 │   ├─► Tipo de coche ★
 │   ├─► Motor ★
 │   ├─► Tracción ★
@@ -6467,13 +10128,54 @@ Modelismo y radiocontrol
 │   ├─► Velocidad
 │   ├─► Escala ★
 │   ├─► Nivel ★
-├─► Barcos RC
+├─► Eléctricos
+│   ├─► Tipo de coche
+│   ├─► Motor
+│   ├─► Tracción
+│   ├─► Escala
+│   ├─► Nivel
+├─► De combustión
+│   ├─► Tipo de coche
+│   ├─► Motor
+│   ├─► Tracción
+│   ├─► Escala
+│   ├─► Nivel
+├─► Crawler
+│   ├─► Tipo de coche
+│   ├─► Motor
+│   ├─► Tracción
+│   ├─► Escala
+│   ├─► Nivel
+
+Barcos RC
+│  [en todas]
 │   ├─► Tipo de barco ★
 │   ├─► Motor ★
 │   ├─► Eslora ★
 │   ├─► Velocidad
 │   ├─► Se endereza solo
+│   ├─► Escala
 │   ├─► Nivel ★
+├─► Lanchas
+│   ├─► Tipo de barco
+│   ├─► Motor
+│   ├─► Eslora
+│   ├─► Nivel
+├─► Veleros
+│   ├─► Tipo de barco
+│   ├─► Motor
+│   ├─► Eslora
+│   ├─► Nivel
+├─► Submarinos
+│   ├─► Tipo de barco
+│   ├─► Motor
+│   ├─► Eslora
+│   ├─► Nivel
+
+Radiocontrol
+│  [en todas]
+│   ├─► Escala
+│   ├─► Nivel
 ├─► Emisoras y receptores RC
 │   ├─► Protocolo ★
 │   ├─► Canales ★
@@ -6636,7 +10338,7 @@ Filatelia
 │   ├─► Formato
 │   ├─► Año
 
-Medallas e insignias
+Medallas
 │  [en todas]
 │   ├─► Pieza ★
 │   ├─► Tema
@@ -6652,12 +10354,24 @@ Medallas e insignias
 ├─► Medallas conmemorativas
 ├─► Medallas religiosas
 ├─► Medallas deportivas
-├─► Insignias y pins
-├─► Parches y emblemas
 ├─► Estuches y expositores
 │   ├─► Pieza
 │   ├─► Autenticidad
 │   ├─► País
+
+Insignias
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Tema
+│   ├─► Distintivo
+│   ├─► Metal
+│   ├─► Con estuche o diploma
+│   ├─► Autenticidad ★
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País ★
+├─► Insignias y pins
+├─► Parches y emblemas
 
 Efectos militares
 │  [en todas]
@@ -6672,25 +10386,6 @@ Efectos militares
 ├─► Cascos
 │   ├─► Modelo de casco ★
 │   ├─► Con interior (guarnición)
-├─► Armas blancas
-│   ├─► Pieza ★
-│   ├─► Con vaina ★
-│   ├─► Marcajes o punzones
-│   ├─► Longitud de la hoja
-├─► Armas inutilizadas y réplicas decorativas
-│   ├─► Situación ★
-│   ├─► Tipo ★
-│   ├─► Autenticidad
-│   ├─► Conservación
-│   ├─► Época
-│   ├─► País
-├─► Vainas y munición inerte
-│   ├─► Pieza ★
-│   ├─► Declarada inerte ★
-│   ├─► Autenticidad
-│   ├─► Conservación
-│   ├─► Época
-│   ├─► País
 ├─► Equipo de campaña y correajes
 ├─► Cinturones y hebillas
 ├─► Documentos, fotos y propaganda
@@ -6772,7 +10467,7 @@ Otros juegos de cartas (TCG)
 │   ├─► Producto
 │   ├─► Idioma
 
-Cromos y trading cards
+Cromos
 │  [en todas]
 │   ├─► Producto ★
 │   ├─► Editorial
@@ -6789,13 +10484,30 @@ Cromos y trading cards
 ├─► Sobres y cajas de cromos
 ├─► Colecciones completas
 ├─► Fútbol (LaLiga, Mundial, Adrenalyn)
-├─► Trading cards deportivas (Topps, Panini)
-│   ├─► Editorial ★
 ├─► Dibujos y series
 ├─► Cromos antiguos
 ├─► Fundas, archivadores y cajas
 │   ├─► Producto
 │   ├─► Tema
+
+Trading cards
+│  [en todas]
+│   ├─► Producto ★
+│   ├─► Editorial
+│   ├─► Tema ★
+│   ├─► Temporada o año
+│   ├─► Autografiada
+│   ├─► Numerada (serie limitada)
+│   ├─► Rookie
+│   ├─► Graduada por
+│   ├─► Nota
+│   ├─► Estado de la carta
+├─► Trading cards deportivas (Topps, Panini)
+│   ├─► Editorial ★
+├─► Fundas, archivadores y cajas
+│   ├─► Producto
+│   ├─► Tema
+├─► Cine y entretenimiento
 
 Antigüedades
 │  [en todas]
@@ -6833,261 +10545,10 @@ Coleccionismo
 │   ├─► Plato
 ├─► Vitrinas y expositores
 
+Armas históricas  (enlazada: está en Armas)
 ```
 
-## 🚲 Ciclismo
-
-```text
-Bicicletas
-│  [en todas]
-│   ├─► Disciplina ★
-│   ├─► Rueda ★
-│   ├─► Talla ★
-│   ├─► Cuadro ★
-│   ├─► Suspensión
-│   ├─► Recorrido
-│   ├─► Frenos ★
-│   ├─► Grupo ★
-│   ├─► Cambio electrónico
-│   ├─► Velocidades
-│   ├─► Peso
-│   ├─► Estado ★
-├─► Carretera
-├─► Montaña (MTB)
-├─► Gravel
-├─► Urbanas y paseo
-├─► Trekking y viaje
-├─► Plegables
-├─► Infantiles y de equilibrio
-│   ├─► Disciplina
-│   ├─► Talla
-│   ├─► Cuadro
-│   ├─► Frenos
-│   ├─► Grupo
-├─► BMX
-├─► Fixie y pista
-├─► Triatlón y crono
-├─► Segunda mano
-
-Bicicletas eléctricas
-│  [en todas]
-│   ├─► Disciplina ★
-│   ├─► Rueda ★
-│   ├─► Talla ★
-│   ├─► Cuadro
-│   ├─► Suspensión
-│   ├─► Recorrido
-│   ├─► Frenos
-│   ├─► Grupo
-│   ├─► Cambio electrónico
-│   ├─► Velocidades
-│   ├─► Peso
-│   ├─► Estado ★
-│   ├─► Motor ★
-│   ├─► Marca del motor
-│   ├─► Par ★
-│   ├─► Batería ★
-│   ├─► Batería extraíble
-│   ├─► Autonomía
-│   ├─► Legalmente ★
-├─► Montaña eléctrica
-├─► Urbanas eléctricas
-├─► Carretera y gravel eléctricas
-├─► Plegables eléctricas
-├─► De carga (cargo)
-├─► Infantiles eléctricas
-├─► Kits de conversión
-│   ├─► Disciplina
-│   ├─► Rueda
-│   ├─► Talla
-│   ├─► Estado
-│   ├─► Motor
-│   ├─► Marca del motor ★
-│   ├─► Par
-│   ├─► Batería
-│   ├─► Legalmente
-├─► Baterías y cargadores de e-bike
-│   ├─► Disciplina
-│   ├─► Rueda
-│   ├─► Talla
-│   ├─► Estado
-│   ├─► Motor
-│   ├─► Marca del motor ★
-│   ├─► Par
-│   ├─► Batería
-│   ├─► Legalmente
-
-Componentes de bici
-│  [en todas]
-│   ├─► Disciplina
-│   ├─► Marca del grupo
-├─► Transmisión
-│   ├─► Pieza ★
-│   ├─► Velocidades ★
-│   ├─► Rango del cassette
-│   ├─► Cambio electrónico
-│   ├─► Marca del grupo ★
-├─► Frenos
-│   ├─► Pieza ★
-│   ├─► Diámetro del disco
-│   ├─► Fijación
-│   ├─► Compuesto
-├─► Pedales y calas
-│   ├─► Tipo ★
-│   ├─► Con potenciómetro
-├─► Sillines y tijas
-│   ├─► Pieza ★
-│   ├─► Anchura
-│   ├─► Diámetro de la tija
-│   ├─► Material de los raíles
-│   ├─► Para
-├─► Manillares, potencias y puños
-│   ├─► Pieza ★
-│   ├─► Ancho
-│   ├─► Material
-├─► Horquillas y amortiguadores
-│   ├─► Pieza ★
-│   ├─► Recorrido ★
-│   ├─► Rueda ★
-│   ├─► Muelle
-│   ├─► Eje
-├─► Cuadros
-├─► Cables y fundas
-├─► Patillas y pequeños recambios
-
-Ruedas y cubiertas
-│  [en todas]
-│   ├─► Pieza ★
-│   ├─► Medida ★
-│   ├─► Ancho
-│   ├─► Tubeless
-│   ├─► Uso
-│   ├─► Válvula
-│   ├─► Perfil
-│   ├─► Eléctrica (reforzada)
-├─► Cubiertas
-│   ├─► Ancho ★
-│   ├─► Tubeless ★
-├─► Cámaras
-├─► Juegos de ruedas
-├─► Llantas y bujes
-├─► Tubeless y reparación
-│   ├─► Medida
-├─► Radios y herramientas
-│   ├─► Medida
-
-Ropa y calzado de ciclismo
-│  [en todas]
-│   ├─► Para ★
-│   ├─► Prenda
-│   ├─► Temporada
-│   ├─► Tirantes
-│   ├─► Reflectante
-├─► Cascos
-│   ├─► Tipo de casco ★
-│   ├─► Protección ★
-│   ├─► Peso
-│   ├─► Luz incorporada
-│   ├─► Visera o pantalla
-│   ├─► Válido para e-bike rápida (NTA 8776)
-├─► Gafas
-│   ├─► Lente ★
-│   ├─► Categoría
-├─► Maillots
-│   ├─► Temporada ★
-├─► Culottes
-│   ├─► Temporada ★
-├─► Chaquetas y chalecos
-│   ├─► Temporada ★
-├─► Guantes
-│   ├─► Temporada ★
-├─► Zapatillas de ciclismo
-│   ├─► Cala ★
-│   ├─► Cierre ★
-│   ├─► Suela
-├─► Manguitos, perneras y calcetines
-├─► Ropa de MTB
-├─► Protecciones
-├─► Ropa infantil
-
-Accesorios de bici
-│  [en todas]
-│   ├─► Artículo ★
-├─► Luces
-│   ├─► Posición ★
-│   ├─► Lúmenes ★
-│   ├─► Alimentación ★
-│   ├─► Con radar
-│   ├─► Artículo
-├─► Candados
-│   ├─► Tipo ★
-│   ├─► Nivel de seguridad ★
-│   ├─► Peso
-│   ├─► Alarma o GPS
-│   ├─► Artículo
-├─► Bolsas y bikepacking
-│   ├─► Se coloca en ★
-│   ├─► Capacidad ★
-│   ├─► Impermeable
-│   ├─► Artículo
-├─► Bidones y portabidones
-├─► Bombas
-├─► Guardabarros
-├─► Portabultos
-├─► Portabicis
-│   ├─► Se monta en ★
-│   ├─► Bicis ★
-│   ├─► Carga por bici
-│   ├─► Vale para e-bike
-│   ├─► Abatible (abre el maletero)
-│   ├─► Artículo
-├─► Remolques
-├─► Sillas infantiles
-├─► Timbres, espejos y soportes
-├─► Localizadores
-
-Electrónica de ciclismo
-│  [en todas]
-│   ├─► Aparato ★
-│   ├─► Conexión
-│   ├─► Mapas
-│   ├─► Pantalla táctil
-│   ├─► Autonomía
-├─► Ciclocomputadores GPS
-├─► Cuentakilómetros
-├─► Potenciómetros
-│   ├─► Se monta en ★
-│   ├─► Mide ★
-│   ├─► Precisión
-│   ├─► Aparato
-├─► Rodillos
-│   ├─► Tipo de rodillo ★
-│   ├─► Interactivo (Zwift…)
-│   ├─► Pendiente simulada
-│   ├─► Potencia máxima ★
-│   ├─► Precisión
-│   ├─► Cassette incluido
-│   ├─► Aparato
-├─► Sensores y pulsómetros
-├─► Radares y cámaras
-
-Taller de bici
-│  [en todas]
-│   ├─► Artículo ★
-│   ├─► Lubricante
-│   ├─► Contenido
-│   ├─► Presión máxima
-├─► Herramientas
-├─► Multiherramientas
-├─► Lubricantes y grasas
-├─► Limpieza
-├─► Caballetes y soportes
-├─► Reparación de pinchazos
-├─► Almacenaje
-
-```
-
-## 🛴 Movilidad personal
+## 🛴 Movilidad
 
 ```text
 Patinetes eléctricos
@@ -7124,7 +10585,7 @@ Patinetes eléctricos
 ├─► Con sillín
 ├─► Segunda mano
 
-Monociclos, hoverboards y otros
+Monociclos eléctricos
 │  [en todas]
 │   ├─► Certificado para circular (DGT) ★
 │   ├─► Velocidad máxima
@@ -7137,13 +10598,56 @@ Monociclos, hoverboards y otros
 │   ├─► Estado
 │   ├─► Vehículo ★
 │   ├─► Rueda
-├─► Monociclos eléctricos
-├─► Hoverboards
-├─► Segway y autoequilibrados
-├─► Skates eléctricos
+├─► Protecciones
+
+Hoverboards
+│  [en todas]
+│   ├─► Certificado para circular (DGT) ★
+│   ├─► Velocidad máxima
+│   ├─► Potencia nominal
+│   ├─► Batería
+│   ├─► Autonomía ★
+│   ├─► Peso
+│   ├─► Carga máxima
+│   ├─► Protección del agua
+│   ├─► Estado
+│   ├─► Vehículo ★
+│   ├─► Rueda
 ├─► Karts para hoverboard
 
-Sillas de ruedas y scooters de movilidad
+Segways
+│  [en todas]
+│   ├─► Certificado para circular (DGT) ★
+│   ├─► Velocidad máxima
+│   ├─► Potencia nominal
+│   ├─► Batería
+│   ├─► Autonomía ★
+│   ├─► Peso
+│   ├─► Carga máxima
+│   ├─► Protección del agua
+│   ├─► Estado
+│   ├─► Vehículo ★
+│   ├─► Rueda
+├─► Segway
+├─► Autoequilibrados
+├─► Recambios
+
+Skates eléctricos
+│  [en todas]
+│   ├─► Certificado para circular (DGT) ★
+│   ├─► Velocidad máxima
+│   ├─► Potencia nominal
+│   ├─► Batería
+│   ├─► Autonomía ★
+│   ├─► Peso
+│   ├─► Carga máxima
+│   ├─► Protección del agua
+│   ├─► Estado
+│   ├─► Vehículo ★
+│   ├─► Rueda
+├─► Recambios
+
+Sillas de ruedas
 │  [en todas]
 │   ├─► Vehículo ★
 │   ├─► Plegable ★
@@ -7155,20 +10659,40 @@ Sillas de ruedas y scooters de movilidad
 │   ├─► Batería
 ├─► Sillas manuales
 ├─► Sillas eléctricas
-├─► Scooters de movilidad
 ├─► Motores acoplables y handbikes
-├─► Andadores
-│   ├─► Vehículo
-│   ├─► Peso ★
-│   ├─► Peso máximo del usuario
-├─► Rampas
-│   ├─► Vehículo
-│   ├─► Plegable
-│   ├─► Peso máximo del usuario
 ├─► Accesorios y baterías
 │   ├─► Vehículo
 │   ├─► Plegable
 │   ├─► Peso máximo del usuario
+
+Scooters de movilidad
+│  [en todas]
+│   ├─► Vehículo ★
+│   ├─► Plegable ★
+│   ├─► Cabe en el avión o el maletero
+│   ├─► Autonomía
+│   ├─► Peso
+│   ├─► Ancho del asiento
+│   ├─► Peso máximo del usuario ★
+│   ├─► Batería
+├─► Accesorios y baterías
+│   ├─► Vehículo
+│   ├─► Plegable
+│   ├─► Peso máximo del usuario
+
+Andadores
+│  [en todas]
+│   ├─► Vehículo
+│   ├─► Plegable ★
+│   ├─► Cabe en el avión o el maletero
+│   ├─► Autonomía
+│   ├─► Peso ★
+│   ├─► Ancho del asiento
+│   ├─► Peso máximo del usuario
+│   ├─► Batería
+├─► Rampas
+│   ├─► Plegable
+│   ├─► Peso
 
 Carga del coche eléctrico
 │  [en todas]
@@ -7186,7 +10710,7 @@ Carga del coche eléctrico
 ├─► Adaptadores
 ├─► Soportes y accesorios
 
-Recambios y accesorios de movilidad
+Recambios de movilidad
 │  [en todas]
 │   ├─► Artículo ★
 │   ├─► Para ★
@@ -7195,6 +10719,12 @@ Recambios y accesorios de movilidad
 ├─► Ruedas y cámaras
 ├─► Frenos
 ├─► Controladoras y pantallas
+
+Accesorios de movilidad
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Para ★
+│   ├─► Voltaje
 ├─► Cascos y chalecos
 ├─► Candados y alarmas
 ├─► Bolsas y soportes
@@ -7532,7 +11062,7 @@ Recambios de moto
 │   ├─► Pieza ★
 │   ├─► Homologado
 
-Quads y buggies
+Quads
 │  [en todas]
 │   ├─► Motor ★
 │   │    └─ si es Gasolina / Diésel ──► Cilindrada ★
@@ -7545,12 +11075,6 @@ Quads y buggies
 │   ├─► Kilómetros
 ├─► Quad deportivo
 ├─► Quad utilitario (ATV)
-│   ├─► Reductora
-│   ├─► Cabestrante
-│   ├─► Bola de remolque
-│   ├─► Caja de carga
-│   ├─► Cabina o techo
-├─► Buggy y side by side (UTV)
 │   ├─► Reductora
 │   ├─► Cabestrante
 │   ├─► Bola de remolque
@@ -7578,561 +11102,23 @@ Quads y buggies
 │   ├─► Plazas
 │   ├─► Estado
 
-```
-
-## 🎯 Airsoft
-
-```text
-Pistolas
+Buggies
 │  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Tamaño
-│   ├─► Rosca para silenciador
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► Gas blowback
-├─► CO2
-├─► Muelle
-├─► Eléctricas
-
-Revólveres
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   ├─► Calibre ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Cañón ★
-│   ├─► Acción
-│   ├─► Casquillos
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► CO2
-├─► Gas
-├─► Muelle
-
-Rifles
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Eyecta casquillo
-│   ├─► Tipo
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► AEG
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-├─► Francotirador
-│   ├─► Mecanismo
-│   ├─► Plataforma
-│   ├─► Cañón estriado
-│   ├─► Visor incluido
-├─► Gas (GBBR)
-├─► Escopetas
-│   ├─► Bolas por disparo
-│   ├─► Funcionamiento
-├─► Subfusiles
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-
-Fusiles de asalto
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► AEG
-├─► Gas (GBBR)
-├─► Muelle
-
-Subfusiles
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► AEG
-├─► Gas (GBBR)
-├─► Eléctricos (AEP)
-
-Escopetas
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Eyecta casquillo
-│   ├─► Bolas por disparo
-│   ├─► Funcionamiento ★
-│   ├─► Culata
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► Muelle
-├─► Gas
-├─► CO2
-├─► Eléctricas
-├─► De palanca y doble cañón
-
-Ametralladoras
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-├─► AEG
-├─► De tambor rotativo (Minigun)
-├─► Gas
-
-Lanzagranadas
-│  [en todas]
-│   ├─► Propulsión
-│   ├─► Calibre ★
-│   ├─► Modo de disparo
-│   ├─► Cuerpo
-│   ├─► Gas compatible
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Capacidad (granadas) ★
-│   ├─► Material del cuerpo ★
-├─► De un disparo
-├─► De tambor (revólver)
-├─► Bajo cañón (M203, GP)
-├─► Pistola lanzagranadas
-
-Lanzacohetes
-│  [en todas]
-│   ├─► Propulsión
-│   ├─► Calibre ★
-│   ├─► Modo de disparo
-│   ├─► Cuerpo
-│   ├─► Gas compatible
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Capacidad (granadas) ★
-│   ├─► Material del cuerpo ★
-├─► RPG
-├─► Desechables (M72, AT4)
-├─► Multitubo
-├─► Recargables (Carl Gustaf)
-├─► Cohetes y recambios
-
-Granadas
-│  [en todas]
-│   ├─► Tipo ★
-│   │    └─ si es Mina / Claymore / Humo ──► Bolas ★
-│   ├─► Funciona con ★
-│   ├─► Material
-│   ├─► Reutilizable
-├─► 40 mm de gas
-├─► De mano
-├─► Minas y Claymore
-├─► Humo y sonido
-├─► Recambios y tapones
-
-Explosivos
-│  [en todas]
-│   ├─► Artefacto ★
-│   ├─► Alimentación ★
-│   ├─► Se activa con
-│   ├─► Lanza bolas
-│   ├─► Sonido y luz
-│   ├─► Reutilizable
-├─► C4 y simuladores
-├─► Minas y Claymore
-├─► Detonadores y mandos
-├─► Dinamita y artefactos de atrezo
-├─► Pirotecnia y humo
-
-Cargadores
-│  [en todas]
-│   ├─► Para arma ★
-│   ├─► Tipo ★
-│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Funciona con ★
-│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Bolas ★
-│   │    └─ si es Depósito de gas / Válvula o recambio ──► Calibre ★
-│   ├─► Material
-│   ├─► Pack
-├─► Pistola
-├─► Rifle
-├─► Hi-cap
-├─► Mid-cap
-├─► Low-cap
-
-Vainas
-│  [en todas]
-│   ├─► Para arma ★
-│   ├─► Funciona con
-│   ├─► Tipo
-│   ├─► Bolas
-│   ├─► Calibre ★
-│   ├─► Material
-│   ├─► Pack
-│   ├─► Potencia ★
-├─► Revólver
-├─► Rifle
-├─► Escopeta
-├─► Reductoras o aceleradoras
-
-Munición
-│  [en todas]
-│   ├─► Calibre ★
-│   ├─► Presentación
-│   │    └─ si es Cartuchos / vainas ──► Peso de cada BB ★
-│   │    └─ si es Cartuchos / vainas ──► BBs biodegradables ★
-│   │    └─ si es Cartuchos / vainas ──► Bolas por bolsa ★
-│   ├─► Precisión
-├─► BBs 6 mm
-├─► Balines 4,5 mm
-│   ├─► Forma ★
-│   ├─► Material ★
-│   ├─► Calibre
-│   ├─► Presentación
-│   ├─► Bolas por bolsa
-├─► Granadas y cartuchos
-│   ├─► Carga
-│   ├─► Bolas
-│   ├─► Presentación
-│   ├─► Bolas por bolsa
-
-Trazadores
-│  [en todas]
-│   ├─► Rosca ★
-│   ├─► Alimentación ★
-│   ├─► Ilumina
-│   ├─► Formato
-│   ├─► Longitud
-│   ├─► Material
-├─► Rosca de pistola y rifle
-├─► Para escopeta
-├─► Para lanzagranadas
-├─► Con efecto fogonazo
-
-Gas y baterías
-│  [en todas]
-│   ├─► Tipo ★
-├─► Green gas
-│   ├─► Potencia del gas ★
-│   ├─► Contenido ★
-│   ├─► Con silicona
-├─► CO2
-│   ├─► Cápsula ★
-│   ├─► Con lubricante
-├─► Baterías LiPo
-│   ├─► Batería: tipo ★
-│   ├─► Batería: voltaje ★
-│   ├─► Batería: capacidad ★
-│   ├─► Batería: descarga (C)
-│   ├─► Batería: conector ★
-│   ├─► Batería: formato ★
-├─► Cargadores de batería
-│   ├─► Química ★
-│   ├─► Pantalla
-│   ├─► Potencia
-
-Piezas internas
-│  [en todas]
-│   ├─► Pieza ★
-│   ├─► Material ★
-│   ├─► Para gearbox
-│   ├─► Conversión a CO₂
-├─► Gearbox
-│   ├─► Rodamientos
-│   ├─► Montado completo
-├─► Hop-up
-│   ├─► Dureza ★
-│   ├─► Tipo de hop
-├─► Cañones
-│   ├─► Diámetro interior ★
-│   ├─► Longitud ★
-├─► Motores
-│   ├─► Eje ★
-│   ├─► Tipo de motor ★
-│   ├─► Imán
-├─► Muelles
-│   ├─► Potencia del muelle ★
-├─► Engranajes
-│   ├─► Relación ★
-├─► Pistón y cilindro
-
-Piezas externas
-│  [en todas]
-│   ├─► Pieza ★
-│   ├─► Material ★
-│   ├─► Rosca
-│   ├─► Licencia oficial
-├─► Guardamanos
-│   ├─► Sistema de raíl
-├─► Culatas
-│   ├─► Tipo de culata
-├─► Empuñaduras
-├─► Silenciadores
-│   ├─► Longitud ★
-│   ├─► Con trazador
-│   ├─► Rosca ★
-├─► Raíles
-│   ├─► Sistema de raíl
-
-Ópticas
-│  [en todas]
-│   ├─► Tipo ★
-│   ├─► Aumentos
-│   ├─► Montura ★
-│   ├─► Aguanta arma de fuego
-├─► Red dot
-│   ├─► Color del punto ★
-│   ├─► Tamaño del punto
-│   ├─► Solar
-├─► Visores
-│   ├─► Objetivo ★
-│   ├─► Retícula iluminada
-│   ├─► Plano focal
-│   ├─► Aumentos ★
-├─► Linternas
-│   ├─► Lúmenes ★
-│   ├─► Alimentación ★
-│   ├─► Interruptor remoto
-├─► Láser
-│   ├─► Color del láser ★
-│   ├─► Uso
-
-Equipamiento
-│  [en todas]
-│   ├─► Pieza ★
-│   ├─► Camuflaje
-│   ├─► Sistema MOLLE
-│   ├─► Para
-├─► Chalecos y portaplacas
-│   ├─► Tipo de chaleco
-│   ├─► Portacargadores incluidos
-├─► Fundas y cartucheras
-│   ├─► Mano ★
-│   ├─► Colocación ★
-│   ├─► Material
-│   ├─► Retención
-│   ├─► Con linterna puesta
-├─► Protección ocular
-│   ├─► Tipo de protección ★
-│   ├─► Homologación ★
-│   ├─► Antivaho
-│   ├─► Vale con gafas graduadas
-├─► Máscaras
-│   ├─► Tipo de protección ★
-│   ├─► Homologación ★
-│   ├─► Antivaho
-│   ├─► Vale con gafas graduadas
-├─► Cascos
-│   ├─► Modelo de casco
-├─► Ropa táctica
-├─► Botas tácticas
-│   ├─► Caña
-│   ├─► Impermeable
-├─► Mochilas tácticas
-│   ├─► Capacidad ★
-
-Accesorios (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Pieza ★
-│   ├─► Material
-│   ├─► Rosca
-│   ├─► Licencia oficial
-
-```
-
-## 🔫 Balines y aire comprimido
-
-```text
-Pistolas de balines
-│  [en todas]
-│   ├─► Calibre del balín ★
-│   ├─► Mecanismo ★
-│   │    └─ si es CO₂ ──► Blowback ★
-│   ├─► Dispara ★
-│   ├─► Energía ★ (basta una)
-│   ├─► Velocidad ★ (basta una)
-│   ├─► Disparos del cargador
-│   ├─► Peso
-│   ├─► Longitud
-│   ├─► Marca
-│   ├─► Estado
-│   ├─► Cuerpo
-│   ├─► Cañón estriado
-│   ├─► Raíl
-├─► CO2 con blowback
-├─► CO2 sin blowback
-├─► De muelle o aire precomprimido (competición)
-├─► PCP
-├─► Revólveres de balines
-├─► Réplicas de modelos reales
-├─► Kits y estuches
-
-Carabinas de balines
-│  [en todas]
-│   ├─► Calibre del balín ★
-│   ├─► Mecanismo ★
-│   │    └─ si es CO₂ / PCP ──► Carga ★
-│   ├─► Dispara
-│   ├─► Energía ★ (basta una)
-│   ├─► Velocidad ★ (basta una)
-│   ├─► Disparos del cargador
-│   ├─► Peso ★
-│   ├─► Longitud
-│   ├─► Marca
-│   ├─► Estado
-│   ├─► Culata
-│   ├─► Visor incluido
-│   ├─► Moderador integrado
-│   ├─► Presión máxima
-│   ├─► Autonomía (disparos por carga)
-│   ├─► Para zurdos
-├─► De muelle (cañón basculante)
-├─► Nitro piston (gas)
-├─► PCP
-├─► CO2
-├─► De palanca o cerrojo
-├─► De competición
-├─► Bullpup
-├─► Iniciación
-├─► Kits con visor
-
-Balines y munición de aire
-│  [en todas]
-│   ├─► Munición ★
-│   │    └─ si es Bombona de CO₂ ──► Calibre del balín ★
-│   │    └─ si es Balín ──► Punta ★
-│   ├─► Material
-│   ├─► Peso
-│   ├─► Unidades ★
-│   ├─► Marca
-├─► Balines 4,5 mm (.177)
-├─► Balines 5,5 mm (.22)
-├─► Balines 6,35 mm (.25)
-├─► Balines 7,62 mm o más
-├─► BBs de acero 4,5 mm
-├─► Slugs
-├─► Bombonas de CO2
-
-Accesorios para balines
-│  [en todas]
-│   ├─► Artículo ★
-│   ├─► Vale para
-│   ├─► Presión máxima
-│   ├─► Aumentos del visor
-│   ├─► Preparado para retroceso de muelle
-├─► Visores y monturas
-├─► Bombas, compresores y botellas PCP
-├─► Cargadores
-├─► Dianas y parabalas
-├─► Fundas y maletines
-├─► Moderadores y cañones
-├─► Muelles, juntas y recambios
-├─► Limpieza y mantenimiento
-├─► Bípodes y correas
+│   ├─► Reductora
+│   ├─► Cabestrante
+│   ├─► Bola de remolque
+│   ├─► Caja de carga
+│   ├─► Cabina o techo
+│   ├─► Motor ★
+│   │    └─ si es Gasolina / Diésel ──► Cilindrada ★
+│   ├─► Tracción ★
+│   ├─► Cambio ★
+│   ├─► Matrícula ★
+│   ├─► Plazas ★
+│   ├─► Estado ★
+│   ├─► Año
+│   ├─► Kilómetros
+├─► Buggy y side by side (UTV)
+├─► Recambios de buggy
 
 ```

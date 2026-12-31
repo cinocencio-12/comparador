@@ -11,6 +11,7 @@
   // Domótica: lo mismo para todas las tecnologías (la tecnología ya la da la categoría)
   const H_REQ={'*':'Compatible con · Alimentación','Contactos de puerta y ventana':'Montaje','Movimiento y presencia':'Detección','Interruptores de pared':'Canales · Necesita neutro · Caja','Enchufes y regletas':'Corriente máxima · Mide el consumo','Relés y micromódulos':'Canales · Corriente máxima · Necesita neutro','Contadores de luz, agua y gas':'Mide · Fases <Mide=Electricidad> · Instalación','Bombillas':'=Compatible con · Casquillo · Color','Tiras LED y controladores':'=Compatible con · Artículo · Voltaje · Color','Termostatos y cabezales':'Para','Persianas y motores':'Artículo','Pasarelas y coordinadores':'=Compatible con · Se conecta por','Repetidores;Antenas y accesorios':'='};
   const REQ={
+    'Armas de fuego':{'*':'Calibre real · Uso · Sistema de armas · Estado'},'Munición real':{'*':'Calibre real · Tipo de munición · Unidades'},'Armas blancas':{'*':'Tipo · Longitud de la hoja · Acero','Afiladores;Fundas y expositores':'='},'Física':{'*':'Tema · Nivel'},'Biología':{'*':'Artículo'},'Geología':{'*':'Artículo'},'Meteorología':{'*':'Aparato · Conexión'},'Experimentos':{'*':'Tema · Edad desde'},
     // Airsoft
     'Pistolas;Réplicas;Rifles;Fusiles de asalto;Subfusiles;Ametralladoras;Rifles de francotirador':{'*':R_ARMA,'Réplica decorativa (no dispara)':'='},
     'Escopetas':{'*':R_ARMA+' · Funcionamiento'},

@@ -1,7 +1,8 @@
   // Ficha de planta (Huerto). Campos = enciclopedia del Garden Planner (garden.12segundos.es).
   // «Pegar ficha del Garden Planner»: acepta el objeto tal cual se copia (con comentarios // y comillas simples).
   const GP_URL='https://garden.12segundos.es/';
-  const isPlantCat=c=>c!=='Jardín y terraza'&&/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo|kokedama/i.test(c||'')||(c!=='Jardín y terraza'&&typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
+  const NO_PLANT=/^(jard[ií]n( y terraza)?|terraza|barbacoas|piscinas)$/i;// de jardín, pero no son plantas
+  const isPlantCat=c=>!NO_PLANT.test(c||'')&&/huert|jard[ií]n|planta|plant[oó]n|bons[aá]i|semill|arom[aá]tic|frutal|bulbo|kokedama|^flores$/i.test(c||'')||(!NO_PLANT.test(c||'')&&typeof secOf==='function'&&!!c&&secOf(c)==='Huerto');
   const GP_MAP={water:{low:'Poco',medium:'Medio',high:'Mucho'},sun:{direct:'Sol directo',full:'Sol directo',partial:'Semisombra',shade:'Sombra'},
     lifecycle:{annual:'Anual',biennial:'Bienal',perennial:'Vivaz (perenne)'},foliage:{evergreen:'Perenne',deciduous:'Caduco'},
     habit:{bushy:'Arbustivo',upright:'Erguido',trailing:'Rastrero',climbing:'Trepador'},diff:{easy:'Fácil',medium:'Media',hard:'Difícil'},
@@ -48,7 +49,7 @@
   function gpLinkHtml(specs){return specs&&(specs.plSci||specs.plGpId)?`<p class="hint"><a href="${GP_URL}" target="_blank" rel="noopener">🌱 Abrir en Garden Planner ↗</a></p>`:'';}
   // Huerto por dentro: Plantones, Semillas y Bonsái son categorías de la sección Huerto.
   // Lo guardado como «Huerto» (o sus subcategorías antiguas) se reparte por el nombre de todo el producto; lo que no encaja se queda en Huerto.
-  const PLANT_CAT_RE=[['Kokedamas',/kokedama/i],['Terrarios y ecosistemas cerrados',/terrario (?!para (?:reptil|gecko|serpiente|tortuga))|musgario|paludario|ecosistema (?:cerrado|en botella)/i],['Bonsái',/bons[aá]i/i],['Semillas',/semill|\bseeds?\b|sobre de/i],['Plantones',/plant[oó]n|plantel|esqueje|planta\b|plantas\b|maceta \d|\bm\d{1,2}\b|\d+\s*cm|\bpot\b|\bplug\b/i]];
+  const PLANT_CAT_RE=[['Kokedamas',/kokedama/i],['Terrarios cerrados',/terrario (?!para (?:reptil|gecko|serpiente|tortuga))|musgario|paludario|ecosistema (?:cerrado|en botella)/i],['Bonsái',/bons[aá]i/i],['Semillas',/semill|\bseeds?\b|sobre de/i],['Plantones',/plant[oó]n|plantel|esqueje|planta\b|plantas\b|maceta \d|\bm\d{1,2}\b|\d+\s*cm|\bpot\b|\bplug\b/i]];
   const plantCatFor=txt=>{for(const [c,re] of PLANT_CAT_RE)if(re.test(txt))return c;return '';};
   const AROM=/romero|tomillo|lavanda|salvia|menta|hierbabuena|albahaca|or[eé]gano|perejil|cilantro|eneldo|estrag[oó]n|melisa|cebollino|laurel|stevia|arom[aá]tic|lim[oó]n ?hierba|hierba ?luisa|manzanilla|ruda|santolina|curry/i;
   const HORT=/tomate|pimiento|lechuga|calabac|pepino|berenjena|cebolla|\bajos?\b|puerro|zanahoria|jud[ií]a|guisante|\bhabas?\b|\bcol\b|coles|br[oó]coli|coliflor|espinaca|acelga|r[aá]bano|calabaza|mel[oó]n|sand[ií]a|ma[ií]z|alcachofa|apio|remolacha|\bkale\b|r[uú]cula|hort[ií]col|huerta/i;
@@ -68,7 +69,7 @@
     for(const [s,re] of HUERTO_SUB)if(re.test(txt))return s;return '';}
   // Al abrir: lo de la sección Huerto (que no sea ya Plantones/Semillas/Bonsái) se reparte en esas categorías por el nombre,
   // y todo lo de Huerto sin subcategoría (o con una antigua de la lista vieja) recibe la suya. Por producto, todas sus ofertas a la vez.
-  async function plantRecat(){const groups=new Map();const TGT=['Plantones','Semillas','Bonsái','Kokedamas','Terrarios y ecosistemas cerrados','Plantas y flores'];// lo que ya está en una de estas no se mueve
+  async function plantRecat(){await catSplitRecat();const groups=new Map();const TGT=['Plantones','Semillas','Bonsái','Kokedamas','Terrarios cerrados','Plantas','Flores'];// lo que ya está en una de estas no se mueve
     items.forEach(i=>{if((i.status||'pending')==='discarded')return;const c=catOf(i);if(c===NOCAT||!(norm(c)==='huerto'||TGT.includes(c)||isPlantCat(c)))return;
       const k=key(groupName(i));if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i);});
     let n=0;for(const its of groups.values()){const txt=its.map(i=>[i.product,i.sub,i.platform,i.brand,i.description&&i.description.slice(0,200)].join(' ')).join(' ');

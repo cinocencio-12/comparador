@@ -31,6 +31,7 @@
   const xLines=t=>String(t||'').split('\n').map(clean).filter(Boolean);
   const X_IDX=new Map(),X_LABEL=new Map(),X_FIELD=new Map(),xMemo=new Map(),xLineMemo=new Map();
   Object.entries(DETAILS).forEach(([cs,d])=>cs.split(';').forEach(c=>{const subs=new Map();Object.entries(d).forEach(([ss,t])=>{if(ss!=='*')ss.split(';').forEach(s=>subs.set(norm(s),t));});X_IDX.set(norm(c),{base:d['*']||'',subs});}));
+  catInherit(X_IDX,true);// las que antes iban juntas con «y» heredan lo suyo (43b)
   function xField(l){if(!xLineMemo.has(l)){const f=xParse(l);xLineMemo.set(l,f);if(f&&!f.at){X_LABEL.set(f.key,f.label);if(!X_FIELD.has(f.key))X_FIELD.set(f.key,f);}}return xLineMemo.get(l);}
   X_IDX.forEach(d=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(xField)));
   // Detalles de una categoría + subcategoría. En las armas, primero lo general (Propulsión, Blowback…); en lo demás, lo propio de la subcategoría.
@@ -97,6 +98,7 @@
     'slot (scalextric)':[['circuitos completos',/circuito|\bset\b|pista completa/],['mandos y fuentes',/\bmando|transformador|fuente/],['neumaticos y llantas',/neumatic|llanta/],['chasis, guias y trencillas',/chasis|trencilla|\bguia/],['motores, coronas y pinones',/\bmotor\b|corona|pinon/],['pistas y accesorios de pista',/\b(recta|curva|pista|peralte)s?\b/],['coches de slot',/\bcoche|rally|\bgt3?\b|porsche|ferrari|audi|seat/]],
     'maquetas':[['gunpla y mechas',/gunpla|gundam|mecha|evangelion/],['tanques y vehiculos militares',/tanque|\btank\b|panzer|tiger|sherman|leopard/],['aviones',/\bavion|spitfire|messerschmitt|mustang|\bf-?\d{1,2}\b/],['barcos y submarinos',/\bbarco|submarin|acorazad|portaavion|titanic/],['calcas, fotograbados y mejoras',/\bcalca|fotograbad/]],
     'motos':[['naked y streetfighter',/naked/],['trail y adventure',/\btrail|adventure/],['motocross (cross)',/\bcross|motocross|\bmx\b/],['custom y cruiser',/custom|cruiser/],['cafe racer y clasicas',/cafe racer|clasica/],['sport (r)',/deportiva|sport\b/]]};
+  Object.entries(CAT_FROM).forEach(([n,o])=>{const h=X_SUB_HINT[norm(o)];if(h&&n!==o&&!X_SUB_HINT[norm(n)]){const mine=(TAXONOMY[n]||[]).map(norm);X_SUB_HINT[norm(n)]=h.filter(([x])=>mine.includes(norm(x)));}});
   function xSubOf(cat,sub,t){if(clean(sub))return sub;const d=X_IDX.get(norm(cat));const k=norm(cat);if(!d||(!d.subs.size&&!X_SUB_HINT[k]))return '';
     if(!xSubMemo.has(k))xSubMemo.set(k,[...d.subs.keys()].map(s=>{const w=s.replace(/\(.*?\)/g,'').split(/ y |, /)[0].trim();const st=w.replace(/(es|s)$/,'');return st.length>3?[s,new RegExp('(?<![a-z])'+xEscRe(st)+'(?:e?s)?(?![a-z])')]:null;}).filter(Boolean));
     const h=(X_SUB_HINT[k]||[]).find(([,re])=>re.test(t));if(h)return h[0];let best='',at=1e9;for(const [s,re] of xSubMemo.get(k)){const m=re.exec(t);if(m&&m.index<at){at=m.index;best=s;}}return best;}
@@ -104,7 +106,7 @@
   // Domótica: la tecnología sale de la categoría y de lo que diga el nombre (hay aparatos con varias); el tipo, de la subcategoría.
   const H_TECS=[['Zigbee',/zigbee/],['Z-Wave',/z-?wave/],['Matter',/\bmatter\b/],['Thread',/\bthread\b/],['Wifi',/wi-?fi|\bshelly\b|\bwlan\b/],['LoRaWAN',/lora ?wan/],['Bluetooth',/bluetooth|\bble\b/],['433 MHz',/\b433/],['868 MHz',/\b868/],['EnOcean',/enocean/],['io-homecontrol / RTS',/io-?homecontrol|somfy (?:io|rts)|\brts\b/],['KNX',/\bknx\b/],['DALI',/\bdali\b/],['Modbus',/modbus|rs-?485/],['BACnet',/bacnet/],['Ethernet / PoE',/ethernet|\bpoe\b|\brj45\b/]];
   const X_CALC={
-    tec(i,t){const c=xTxt(catOf(i)),o=H_TECS.filter(([,re])=>re.test(t)).map(x=>x[0]);const d=/^domotica zigbee/.test(c)?'Zigbee':/^domotica z-?wave/.test(c)?'Z-Wave':/^domotica wifi/.test(c)?'Wifi':/^domotica lorawan/.test(c)?'LoRaWAN':'';if(d&&!o.includes(d))o.unshift(d);return o;},
+    tec(i,t){const c=xTxt(catOf(i)),o=H_TECS.filter(([,re])=>re.test(t)).map(x=>x[0]);const d=/^domotica zigbee/.test(c)?'Zigbee':/^domotica z-?wave/.test(c)?'Z-Wave':/^domotica wifi/.test(c)?'Wifi':/^domotica lorawan/.test(c)?'LoRaWAN':{matter:'Matter',thread:'Thread',bluetooth:'Bluetooth',enocean:'EnOcean',knx:'KNX',dali:'DALI',modbus:'Modbus',bacnet:'BACnet'}[(c.match(/^domotica (\w+)$/)||[])[1]]||'';if(d&&!o.includes(d))o.unshift(d);return o;},
     htipo(i,t){const s=norm(xSubOf(catOf(i),i.sub,t));const k=s&&(TAXONOMY[catOf(i)]||[]).find(x=>norm(x)===s);return k?[k]:[];},
     // CO₂ manda sobre «GBB» (hay GBB de CO₂); los dos solo si el texto dice las dos cosas.
     prop(i,t){const sp=i.specs||{},a=t+' '+xTxt([sp.system,sp.gas,sp.battery].join(' '));const o=[];const co=/\bco2\b/.test(a),gr=/green ?gas|top gas|red gas|black gas|propano|gas o co2|gas\/co2/.test(a),el=/\b(aeg|aep|ebb|electric[ao]?|mosfet)\b/.test(a);

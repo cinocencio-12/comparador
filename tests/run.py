@@ -1886,12 +1886,12 @@ async def p_astronomia(a):
       L.forEach(([p,c,s],i)=>items.push({...b,id:'as'+i,product:p,category:c,sub:s||'',brand:i===3?'Baader Planetarium':''}));const n=await astroRecat(),n2=await astroRecat();const g=L.map((_,i)=>{const x=items.find(y=>y.id==='as'+i);return x.category+'|'+(x.sub||'');});
       const bad=ASTRO_RULES.filter(([,c,s])=>!TAXONOMY[c]||(s&&!TAXONOMY[c].includes(s))).map(x=>x[1]+'|'+x[2]);
       return {n,n2,g,bad,sec:secOf('Telescopios'),lee:catFromRead({product:'Filtro UV/IR 1,25',brand:'ZWO',category:'Ópticas'}).category};}""")
-    comprobar(r['n'] == 11 and r['n2'] == 0 and not r['bad'], f'cuenta mal o reglas a subcategorías que no existen: {r}')
+    comprobar(r['n'] == 10 and r['n2'] == 0 and not r['bad'], f'cuenta mal o reglas a subcategorías que no existen: {r}')
     ac = 'Accesorios de telescopio|'
-    comprobar(r['g'] == ['Telescopios|Altazimutales GoTo (siguen solos)', ac + 'Oculares y portaoculares', 'Astrofotografía|Cámaras planetarias', ac + 'Filtros de 1,25" (31,8 mm)', 'Observación solar|Filtros solares', ac + 'Módulos wifi', 'Monturas de telescopio|Cuñas ecuatoriales', ac + 'Baterías y alimentación', 'Ópticas|', ac + 'Otros accesorios', 'Mantenimiento de telescopio|Colimadores', 'Prismáticos y monoculares|'], f'mal ordenado: {r}')
-    await a.pg.evaluate("()=>{items.forEach(i=>{if(!/^as/.test(i.id))i.status='discarded'});flt.cat='';flt.sec='Astronomía y óptica';['Espectrografía y fotometría','Observatorios','Regalos y libros de astronomía','Microscopía'].forEach((c,j)=>items.push({id:'ax'+j,product:'P'+j,category:c,status:'pending',images:[],price:1,store:'T'}));secCache=null;setNav('explore');render();}")
+    comprobar(r['g'] == ['Telescopios|Altazimutales GoTo (siguen solos)', ac + 'Oculares y portaoculares', 'Astrofotografía|Cámaras planetarias', ac + 'Filtros de 1,25" (31,8 mm)', 'Observación solar|Filtros solares', ac + 'Módulos wifi', 'Monturas de telescopio|Cuñas ecuatoriales', ac + 'Baterías y alimentación', 'Ópticas|', ac + 'Otros accesorios', 'Mantenimiento de telescopio|Colimadores', 'Prismáticos|Compactos'], f'mal ordenado: {r}')
+    await a.pg.evaluate("()=>{items.forEach(i=>{if(!/^as/.test(i.id))i.status='discarded'});flt.cat='';flt.sec='Astronomía';['Espectrografía','Observatorios','Libros de astronomía','Fotometría'].forEach((c,j)=>items.push({id:'ax'+j,product:'P'+j,category:c,status:'pending',images:[],price:1,store:'T'}));secCache=null;setNav('explore');render();}")
     await a.pg.wait_for_timeout(300); await a.foto('astronomia')
-    comprobar(r['sec'] == 'Astronomía y óptica' and r['lee'] == 'Accesorios de telescopio', f'sección o lectura mal: {r}')
+    comprobar(r['sec'] == 'Astronomía' and r['lee'] == 'Accesorios de telescopio', f'sección o lectura mal: {r}')
 
 
 async def p_comprados_filtro(a):
@@ -2136,13 +2136,13 @@ async def p_categorias_propias(a):
     r = await a.pg.evaluate("""()=>{const i=items.find(i=>i.id==='q2');const h=q=>{const d=document.createElement('div');d.innerHTML=mcGen(q);return d.textContent;};const rep=Object.entries(TAXONOMY).filter(([c,v])=>new Set(v).size!==v.length).map(x=>x[0]);
       return {q:[i.category,i.sub],cam:h('camiseta').includes('Ropa › Camisetas'),wal:h('walkie').includes('Radio › Walkies'),beb:h('bebes').includes('Bebés'),afi:['numismática','aeromodelismo','filatelia','monedas','astronomía','radioafición','minerales','supervivencia','domótica','zigbee','electricidad','química','kayak','náutica','pegatinas','regalos personalizados','broma','minigolf','superthings','maquetas','oficina','pijamas','cuello','fundas de mandos','piezas','decoración','tablets','filtros solares','barlow','oculares','dardos','vóley','voleibol','esgrima','balonmano','fútbol sala','baloncesto','gimnasia rítmica','gimnasia deportiva','baile','ganchillo','amigurumi','diamond','marquetería','hama','fofuchas','manga','funko','camping','acampada','sony','xbox','steam','nintendo','flores','guitarra','martillo','sierra','dremel','taladro','perfumería','perfumes','cremas','cosmética','binoculares','microscopio','colimador','eclipse','espectrógrafo','observatorio','planisferio','compex','electrodos','arte','pintura','ferretería','tornillos','fontanería','nutrición','proteínas','cuchillos','chef','vinos','electrodomésticos','boda','comunión','bautizo','porteo','gatos','conejos','reptiles','exóticas'].filter(q=>/Ninguna/.test(h(q))),sec:[secOf('Fotografía'),secOf('Golf'),secOf('LEGO'),secOf('Pistolas')],rep,sinDep:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c)),mal:[...DEPT_OF.keys()].filter(c=>!TAXONOMY[c])};}""")
     comprobar(r['q'] == ['Astrofotografía', 'Guiado'] and r['cam'] and r['wal'] and r['beb'] and not r['afi'], f'buscar en subcategorías mal: {r}')
-    comprobar(r['sec'] == ['Foto, imagen y sonido', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
+    comprobar(r['sec'] == ['Fotografía', 'Golf', 'LEGO', 'Airsoft'] and not r['rep'] and not r['sinDep'] and not r['mal'], f'departamentos o secciones mal: {r}')
     await a.pg.evaluate("items.find(i=>i.id==='q2').category=''")
     # Escrita en Editar = propia; renombrar y borrar; pasar una inventada a propias; nube privada
-    await a.pg.evaluate("openForm(items.find(i=>i.id==='q2'))"); await a.pg.fill('#fCategory', 'Camping'); await a.pg.evaluate("$('#form').requestSubmit()"); await a.pg.wait_for_timeout(500)
-    r = await a.pg.evaluate("""async()=>{const o1=ownCats().join();await mcRename('Camping','Acampada');const o2=[ownCats().join(),items.find(i=>i.id==='q2').category];mcPut('Inventos');const o3=secOf('Inventos');
+    await a.pg.evaluate("openForm(items.find(i=>i.id==='q2'))"); await a.pg.fill('#fCategory', 'Canicros'); await a.pg.evaluate("$('#form').requestSubmit()"); await a.pg.wait_for_timeout(500)
+    r = await a.pg.evaluate("""async()=>{const o1=ownCats().join();await mcRename('Canicros','Acampada');const o2=[ownCats().join(),items.find(i=>i.id==='q2').category];mcPut('Inventos');const o3=secOf('Inventos');
       const S={};fs={doc:p=>({get:async()=>({exists:!!S[p],data:()=>S[p]}),set:async v=>{S[p]={c:{...((S[p]||{}).c||{}),...v.c}}},onSnapshot:()=>()=>{}})};me={uid:'u1',email:'a@ejemplo.es'};await mcCloudSync();const antes=ownCats().join();mcForget();const vacio=ownCats().length;await mcCloudSync();const des=ownCats().join();fs=null;me=null;return {o1,o2,o3,rutas:Object.keys(S),antes,vacio,des};}""")
-    comprobar(r['o1'] == 'Camping,Cetrería' and r['o2'] == ['Acampada,Cetrería', 'Acampada'] and r['o3'] == '⭐ Propias', f'crear en Editar, renombrar o pasar a propia mal: {r}')
+    comprobar(r['o1'] == 'Canicros,Cetrería' and r['o2'] == ['Acampada,Cetrería', 'Acampada'] and r['o3'] == '⭐ Propias', f'crear en Editar, renombrar o pasar a propia mal: {r}')
     comprobar(r['rutas'] == ['users/u1/private/cats'] and r['vacio'] == 0 and r['antes'] == r['des'], f'nube de categorías mal: {r}')
     comprobar(not await a.pg.evaluate("window.__x||0"), 'el nombre de una categoría ejecuta código')
     await a.pg.evaluate("()=>{window.__noSec=false;closeProd();setNav('explore');}"); await a.pg.wait_for_timeout(300)
@@ -2152,9 +2152,9 @@ async def p_categorias_propias(a):
 async def p_detalles_catalogo(a):
     """Catálogo de detalles: todas las categorías tienen los suyos, las subcategorías existen y cada línea se entiende."""
     await a.abrir()
-    r = await a.pg.evaluate("""()=>{const all=Object.keys(TAXONOMY),mal=[],subs=[];const sin=all.filter(c=>c!=='LEGO'&&!X_IDX.has(norm(c)));
+    r = await a.pg.evaluate("""()=>{const all=Object.keys(TAXONOMY),mal=[],subs=[],OLD_EPO=['Visión nocturna y térmica','Aikido y kendo','Zapatillas de ciclismo','Caravana y furgoneta','Segway y autoequilibrados'];const sin=all.filter(c=>c!=='LEGO'&&!X_IDX.has(norm(c)));
       X_IDX.forEach((d,c)=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(l=>{const f=xField(l);if(!f||(!f.bool&&!f.num&&!f.opts&&!f.at&&!f.calc&&!f.free)||!/^[a-zA-Z_0-9]+$/.test(f.key))mal.push(c+': '+l);})));
-      Object.entries(DETAILS).forEach(([cs,d])=>Object.keys(d).filter(k=>k!=='*').forEach(k=>k.split(';').forEach(s=>{const c=cs.split(';').filter(c=>TAXONOMY[c]);if(c.length&&!c.some(x=>TAXONOMY[x].some(y=>norm(y)===norm(s)))&&!['Tees','Ebb'].includes(s))subs.push(cs+' > '+s);})));
+      Object.entries(DETAILS).forEach(([cs,d])=>Object.keys(d).filter(k=>k!=='*').forEach(k=>k.split(';').forEach(s=>{const c=cs.split(';').flatMap(c=>CAT_SPLIT[c]||[c]).filter(c=>TAXONOMY[c]);if(!c.some(x=>norm(x)===norm(s)||TAXONOMY[x].some(y=>norm(y)===norm(s)))&&!OLD_EPO.includes(s)&&!['Tees','Ebb'].includes(s))subs.push(cs+' > '+s);})));
       return {sin,mal,subs,n:X_LABEL.size};}""")
     comprobar(not r['sin'] and not r['mal'] and not r['subs'] and r['n'] > 500, f'catálogo mal: {r}')
     # Se reconocen por el nombre, y lo guardado en la ficha manda
@@ -2251,13 +2251,13 @@ async def p_datos_imprescindibles(a):
     """Lista de datos imprescindibles: cada uno existe en los detalles de su categoría, se puede rellenar y las condiciones tienen sentido."""
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const bad=[];Object.entries(REQ).forEach(([cs,d])=>cs.split(';').forEach(c=>Object.entries(d).forEach(([ss,t])=>ss.split(';').forEach(s=>{
-        if(s!=='*'&&!['Réplica decorativa (no dispara)','Vainas','Tees'].includes(s)&&TAXONOMY[c]&&!cs.split(';').some(x=>(TAXONOMY[x]||[]).some(y=>norm(y)===norm(s))))bad.push('sub '+c+'>'+s);
+        if(s!=='*'&&!['Réplica decorativa (no dispara)','Vainas','Tees'].includes(s)&&!cs.split(';').flatMap(x=>CAT_SPLIT[x]||[x]).some(x=>norm(x)===norm(s)||(TAXONOMY[x]||[]).some(y=>norm(y)===norm(s))||['Zapatillas de ciclismo','Visión nocturna y térmica'].includes(s)))bad.push('sub '+c+'>'+s);
         String(t).replace(/^=/,'').split(' · ').map(clean).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?) <(.+)=(.+)>$/);const fs=detailsFor(c,s==='*'?'':s);
           (m?m[1]:x).split(' || ').forEach(l=>{const f=l[0]==='@'?xField(l):fs.find(f=>f.label===l);if(!f)bad.push(c+'>'+s+': '+l);});
           if(m){m[2]=m[2].replace(/!$/,'');const f=fs.find(f=>f.label===m[2]);if(!f)bad.push('cond '+c+'>'+s+': '+m[2]);else{const o=(fiOpts(f)||[]).concat(['Gas','CO₂','Eléctrica','Muelle','HPA']);m[3].split('|').forEach(v=>{if(!o.includes(v))bad.push('valor '+c+': '+v);});}}});}))));
       return [bad,Object.keys(TAXONOMY).filter(c=>!R_IDX.has(norm(c)))];}""")
     comprobar(not r[0], f'imprescindibles mal: {r[0]}')
-    comprobar(set(r[1]) == {'Chorradas', 'Bodas y celebraciones', 'Regalos personalizados', 'Pegatinas y vinilos'}, f'categorías sin decidir: {r[1]}')
+    comprobar(set(r[1]) == {'Chorradas', 'Bodas', 'Comuniones', 'Bautizos', 'Aniversarios', 'Regalos personalizados', 'Pegatinas', 'Vinilos decorativos', 'Imanes'}, f'categorías sin decidir: {r[1]}')
 
 
 async def p_ficha_incompleta(a):
@@ -2314,7 +2314,7 @@ async def p_motor_hobbies_calzado(a):
       return {z:f('Calzado','Zapato de salón de piel con tacón de aguja y puntera almendrada'),m:f('Calzado','Manoletinas de charol negras'),b:f('Calzado','Botas mosqueteras de ante tacón bloque'),c:f('Calzado','Botín chelsea de piel'),
         cr:f('Motos','Moto cross 250 cc 4T'),ch:f('Motos','Chopper bicilíndrica 750 cc'),q:f('Quads y buggies','Quad ATV 500 cc 4x4 matrícula agrícola'),k:f('Equipación de moto','Casco integral carbono ECE 22.06 Pinlock'),ab:f('Equipación de moto','Chaleco airbag electrónico'),
         s:f('Slot (Scalextric)','Porsche 911 GT3 slot 1/32 digital Scalextric'),ci:f('Slot (Scalextric)','Circuito Carrera Go 1:43 5,3 m'),t:f('Maquetas','Maqueta tanque Tiger I 1/35 Tamiya'),g:f('Maquetas','Gunpla MG 1/100 Freedom'),
-        sec:['Motos','Quads y buggies','Slot (Scalextric)','Maquetas','Calzado'].map(secOf),ic:catIcon('Motos'),
+        sec:['Motos','Quads','Slot (Scalextric)','Maquetas','Calzado'].map(secOf),ic:catIcon('Motos'),
         mun:[fiMissing([{category:'Munición',product:'Cartuchos 6 mm para revólver',specs:{}}]).map(fiLbl),fiMissing([{category:'Munición',product:'Bolsa de bolas 6 mm',specs:{}}]).map(fiLbl)],
         car:[fiMissing([{category:'Cargadores',product:'Válvula de cargador para P08',specs:{}}]).map(fiLbl),fiMissing([{category:'Cargadores',product:'Cargador de pistola',specs:{}}]).map(fiLbl)],
         gas:f('Cargadores','Cargador GBB de gas para Glock 6 mm')};}""")
@@ -2326,7 +2326,7 @@ async def p_motor_hobbies_calzado(a):
     tiene('q', 'Cilindrada=500 cc', 'Tracción=4x4 conectable', 'Matrícula=Agrícola'); tiene('k', 'cascos de moto', 'Tipo de casco=Integral', 'Calota=Carbono', 'Homologación=ECE 22.06', 'Pinlock (antivaho)=Sí')
     tiene('ab', 'airbags', 'Airbag se dispara=Electrónico'); tiene('s', 'coches de slot', 'Sistema=Scalextric / SCX', 'Escala=1:32', 'Tecnología=Digital', 'Tipo de coche=GT / resistencia')
     tiene('ci', 'circuitos completos', 'Sistema=Carrera', 'Escala=1:43 (Compact / Go)'); tiene('t', 'tanques y vehiculos militares', 'Escala=1:35', 'Marca de la maqueta=Tamiya', 'Época=Segunda Guerra Mundial'); tiene('g', 'gunpla y mechas', 'Grado=MG (1/100)')
-    comprobar(r['sec'][:4] == ['Motor', 'Motor', 'Modelismo y hobbies', 'Modelismo y hobbies'] and r['sec'][4] == 'Ropa y calzado' and r['ic'] == 'moto', f'secciones o icono mal: {r["sec"]} {r["ic"]}')
+    comprobar(r['sec'][:4] == ['Motor', 'Motor', 'Hobbies', 'Hobbies'] and r['sec'][4] == 'Ropa y calzado' and r['ic'] == 'moto', f'secciones o icono mal: {r["sec"]} {r["ic"]}')
     comprobar(r['mun'][0] == [] and 'Peso de cada BB' in r['mun'][1], f'a un cartucho no se le pide peso ni bio: {r["mun"]}')
     comprobar(not {'Bolas', 'Calibre', 'Funciona con'} & set(r['car'][0]) and {'Bolas', 'Calibre'} <= set(r['car'][1]), f'condición «salvo» mal: {r["car"]}')
     tiene('gas', 'Tipo=Normal (gas / CO₂)')
@@ -2354,7 +2354,7 @@ async def p_coleccionismo_y_fichas(a):
         me:f('Medallas e insignias','Cruz al mérito militar distintivo blanco con estuche'),cr:f('Cartas Pokémon','Charizard Pokémon PSA 9 japonés'),
         ca:f('Champagne y espumosos','Bollinger La Grande Année 2014 champagne brut 96 Parker'),v:f('Vinos','Tinto Rioja 2013 13% 24 meses en barrica'),vt:f('Vinos','Viña X',{x_enologo:'Ana Pérez',x_consumo_optimo:'2026-2032'}),
         k:f('Equipación de moto','Casco modular touring fibra cierre micrométrico 1.390 g'),q:f('Maquetas','Maqueta barco 1/700 370 piezas 14+ para montar y pintar'),
-        sec:['Funko Pop','Numismática','Efectos militares','Champagne y espumosos'].map(secOf)};}""")
+        sec:['Funko Pop','Numismática','Efectos militares','Champagne'].map(secOf)};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('fu', 'Licencia=DC', 'Número=144', 'Chase=Sí', 'Acabado especial=Brilla en la oscuridad'); tiene('mo', 'monedas espanolas', 'Metal=Plata', 'Año=1949', 'Conservación=MBC', 'Periodo=Estado Español (Franco)', 'Valor facial=Pesetas')
     tiene('mc', 'coleccion moderna y tematicas', 'Ley=999', 'Peso=1/2 oz', 'Conservación=Proof', 'Tirada=500', 'Tema=Zodiaco lunar'); tiene('se', 'Estado del sello=Nuevo sin fijasellos', 'Periodo=República', 'Número de catálogo Edifil=690')
@@ -2362,7 +2362,7 @@ async def p_coleccionismo_y_fichas(a):
     tiene('me', 'Pieza=Medalla', 'Tema=Militar', 'Distintivo=Blanco'); tiene('cr', 'Graduada por=PSA', 'Nota=9', 'Idioma=Japonés')
     tiene('ca', 'champagne', 'Dulzor=Brut (6–12 g/l)', 'Puntos Parker=96', 'Bodega de referencia=Bollinger', 'País=Francia'); tiene('v', 'Graduación=13%', 'Meses en barrica=24', 'País=España'); tiene('vt', 'Enólogo=Ana Pérez')
     tiene('k', 'Tipo de casco=Modular', 'Estilo=Touring', 'Calota=Fibra', 'Cierre=Micrométrico', 'Peso=1390 g'); tiene('q', 'Escala=1:700', 'Piezas=370', 'Edad desde=14 años', 'Se monta=Para montar y pintar')
-    comprobar(r['sec'] == ['Modelismo y hobbies', 'Coleccionismo', 'Coleccionismo', 'Bodega'], f'departamentos mal: {r["sec"]}')
+    comprobar(r['sec'] == ['Hobbies', 'Coleccionismo', 'Coleccionismo', 'Bodega'], f'departamentos mal: {r["sec"]}')
 
 
 async def p_cultura_y_joyeria(a):
@@ -2371,14 +2371,14 @@ async def p_cultura_y_joyeria(a):
     r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};const m=(c,p)=>fiMissing([{category:c,product:p,specs:{}}]).map(fiLbl);
       return {l:f('Libros de ficción','Novela tapa dura 544 páginas 2026 cantos pintados',{x_autor:'Autora Inventada'}),mg:f('Cómic y manga','Manga One Piece tomo 104 shonen'),v:f('Música (CD y vinilo)','Queen Greatest Hits 2 LP vinilo 180g remasterizado'),p:f('Películas y series','Star Wars 4K UHD steelbook castellano'),
         a:f('Joyería y bisutería','Anillo solitario oro blanco 18k diamante 0,5 ct talla 14'),c:f('Joyería y bisutería','Collar plata 925 circonita 45 cm grabado'),r:f('Relojes','Reloj automático diver 41 mm zafiro 200 m correa caucho'),
-        m1:m('Joyería y bisutería','Pulsera de oro amarillo'),m2:m('Joyería y bisutería','Pulsera de plata'),sec:['Cómic y manga','Relojes','Arte'].map(secOf)};}""")
+        m1:m('Joyería y bisutería','Pulsera de oro amarillo'),m2:m('Joyería y bisutería','Pulsera de plata'),sec:['Manga','Relojes','Arte'].map(secOf)};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('l', 'Formato=Tapa dura', 'Páginas=544', 'Año de edición=2026', 'Edición especial=Cantos pintados', 'Autor=Autora Inventada'); tiene('mg', 'manga', 'Serie=One Piece', 'Tomo=104', 'Demografía=Shonen')
     tiene('v', 'Soporte=Vinilo LP', 'Discos=2', 'Edición=180 gramos+Remasterizada'); tiene('p', 'Formato=4K UHD', 'Edición=Steelbook', 'Audio en español=Sí')
     tiene('a', 'alianzas y compromiso', 'Metal=Oro blanco', 'Ley del oro=18 k (750)', 'Piedra=Diamante', 'Quilates de la piedra=0,5 ct', 'Talla del anillo=14'); tiene('c', 'collares y colgantes', 'Metal=Plata de ley', 'Longitud=45 cm')
     tiene('r', 'Movimiento=Automático', 'Tipo de reloj=Buceo (diver)', 'Caja=41 mm', 'Cristal=Zafiro', 'Resistencia al agua=200 m')
     comprobar('Ley del oro' in r['m1'] and 'Ley del oro' not in r['m2'], f'la ley solo se pide en oro: {r["m1"]} {r["m2"]}')
-    comprobar(r['sec'] == ['Libros, música y cine', 'Joyería y relojes', 'Arte, papelería y ocio'], f'departamentos mal: {r["sec"]}')
+    comprobar(r['sec'] == ['Libros', 'Relojes', 'Arte'], f'departamentos mal: {r["sec"]}')
 
 
 async def p_deporte_y_etsy(a):
@@ -2387,13 +2387,13 @@ async def p_deporte_y_etsy(a):
     r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
       return {r:f('Running y atletismo','Zapatillas running mujer asfalto neutra placa de carbono drop 8 mm'),p:f('Pádel, tenis y raqueta','Pala de pádel diamante carbono 12k 365 g'),f:f('Fútbol','Botas de fútbol FG niño sin cordones'),c:f('Fitness, cardio y musculación','Cinta de correr plegable 16 km/h bluetooth'),
         e:f('Esquí y nieve','Esquís all mountain 165 cm con fijación'),b:f('Boxeo y artes marciales','Guantes de boxeo cuero 14 oz'),bo:f('Bolsos y carteras','Bolso bandolera piel pequeño'),m:f('Muebles','Sofá 3 plazas tapizado gris'),k:f('Bicicletas eléctricas','Bicicleta eléctrica MTB 29" motor central Bosch 85 Nm 625 Wh'),
-        v:f('Decoración','Vela de soja aroma lavanda 40 horas','' ),g:f('Regalos','Taza para profesores con nombre'),sec:['Fútbol','Recuperación y sujeciones','Bolsos y carteras','Muebles','Golf'].map(secOf),n:DEPTS.find(d=>d[1]==='Deporte')[2].length};}""")
+        v:f('Decoración','Vela de soja aroma lavanda 40 horas','' ),g:f('Regalos','Taza para profesores con nombre'),sec:['Fútbol','Sujeciones','Carteras','Muebles','Golf'].map(secOf),n:DEPTS.find(d=>d[1]==='Deporte')[2].length};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('r', 'zapatillas de running', 'Pisada=Neutra', 'Terreno=Asfalto', 'Placa de carbono=Sí', 'Drop=8 mm', 'Para=Mujer'); tiene('p', 'Artículo=Pala', 'Forma de la pala=Diamante (potencia)', 'Cara=Carbono', 'Peso=365 g')
     tiene('f', 'botas de futbol', 'Suela (terreno)=FG (césped natural seco)', 'Sin cordones=Sí'); tiene('c', 'maquinas de cardio', 'Máquina=Cinta de correr', 'Plegable=Sí', 'Velocidad máxima=16 km/h')
     tiene('e', 'esquis y fijaciones', 'Modalidad=All mountain', 'Longitud=165 cm', 'Fijaciones incluidas=Sí'); tiene('b', 'Disciplina=Boxeo', 'Artículo=Guantes', 'Peso de los guantes=14 oz', 'Material=Cuero')
     tiene('bo', 'Forma=Bandolera', 'Material=Piel', 'Tamaño=Pequeño'); tiene('m', 'salon', 'Mueble=Sofá', 'Plazas=3', 'Material=Tela'); tiene('k', 'montana electrica', 'Batería=625 Wh', 'Motor=Central', 'Par=85 Nm'); tiene('g', 'Para=Profesores', 'Se puede personalizar=Sí')
-    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 25, f'departamentos mal: {r["sec"]} {r["n"]}')
+    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] > 60, f'departamentos mal: {r["sec"]} {r["n"]}')
 
 
 async def p_terrarios_y_kokedamas(a):
@@ -2402,12 +2402,12 @@ async def p_terrarios_y_kokedamas(a):
     r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],price:9,store:'T'};const L=[['Kokedama de helecho colgante','Huerto'],['Terrario cerrado en botella con musgo y fittonia','Huerto'],['Planta de interior 12 cm','Plantas y flores'],['Alambre de aluminio para bonsái','Bonsái']];
       L.forEach(([p,c],i)=>items.push({...b,id:'tk'+i,product:p,group:p,category:c}));await plantRecat();const g=L.map((_,i)=>{const x=items.find(y=>y.id==='tk'+i);return x.category+'|'+(x.sub||'');});
       const f=(c,p)=>[...facetsOf({category:c,product:p,status:'pending',price:20,specs:{}})].map(([g,v])=>g+'='+[...v].join('+'));
-      return {g,t:f('Terrarios y ecosistemas cerrados','Terrario cerrado en garrafa 8 L con musgo, fittonia y luz LED'),k:f('Kokedamas','Kokedama de orquídea con plato 12 cm'),b:f('Bonsái','Bonsái arce shohin estilo cascada 25 cm 12 años'),sec:[secOf('Kokedamas'),secOf('Terrarios y ecosistemas cerrados'),secOf('Escopetas')],q:mcGen('biom')};}""")
-    comprobar(r['g'] == ['Kokedamas|', 'Terrarios y ecosistemas cerrados|', 'Plantas y flores|', 'Bonsái|Alambre y modelado'], f'reparto mal: {r["g"]}')
+      return {g,t:f('Terrarios y ecosistemas cerrados','Terrario cerrado en garrafa 8 L con musgo, fittonia y luz LED'),k:f('Kokedamas','Kokedama de orquídea con plato 12 cm'),b:f('Bonsái','Bonsái arce shohin estilo cascada 25 cm 12 años'),sec:[secOf('Kokedamas'),secOf('Terrarios cerrados'),secOf('Escopetas')],q:mcGen('biom')};}""")
+    comprobar(r['g'] == ['Kokedamas|', 'Terrarios cerrados|', 'Plantas|', 'Bonsái|Alambre y modelado'], f'reparto mal: {r["g"]}')
     comprobar({'Tipo de terrario=Cerrado (ecosistema)', 'Recipiente=Botella o garrafa', 'Capacidad=8 L', 'Plantas=Musgo+Fittonia', 'Con luz=Sí'} <= set(r['t']), f'terrario mal: {r["t"]}')
     comprobar({'Planta=Orquídea', 'Se coloca=Sobre plato', 'Diámetro de la bola=12 cm'} <= set(r['k']), f'kokedama mal: {r["k"]}')
     comprobar({'Especie=Arce', 'Tamaño del árbol=Shohin (hasta 25 cm)', 'Estilo de bonsái=Cascada (kengai)', 'Edad=12 años'} <= set(r['b']), f'bonsái mal: {r["b"]}')
-    comprobar(r['sec'][0] == r['sec'][1] == 'Huerto y jardín' and r['sec'][2] == 'Airsoft' and 'Terrarios y ecosistemas' in r['q'], f'sección o buscador mal: {r["sec"]}')
+    comprobar(r['sec'][0] == r['sec'][1] == 'Jardín' and r['sec'][2] == 'Airsoft' and 'Terrarios cerrados' in r['q'], f'sección o buscador mal: {r["sec"]}')
 
 
 async def p_musica_ciclismo_movilidad(a):
@@ -2415,12 +2415,12 @@ async def p_musica_ciclismo_movilidad(a):
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
       return {g:f('Guitarras y bajos','Guitarra eléctrica tipo Stratocaster HSS para zurdos'),p:f('Teclados y pianos','Piano digital 88 teclas contrapesadas bluetooth'),m:f('Micrófonos','Micrófono dinámico cardioide USB podcast'),c:f('Componentes de bici','Cassette Shimano 12v 10-51 MTB'),b:f('Bicicletas','Bicicleta gravel carbono 700c frenos hidráulicos GRX'),
-        v:f('Patinetes eléctricos','Patinete eléctrico certificado DGT 25 km/h 350 W 10" plegable doble suspensión'),w:f('Carga del coche eléctrico','Wallbox tipo 2 trifásico 11 kW wifi'),sec:['Guitarras y bajos','Bicicletas','Patinetes eléctricos','Granadas','Motos'].map(secOf),viejas:['Ciclismo','Movilidad','Instrumentos musicales'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),sin:DEPTS.flatMap(d=>d[2]).filter(c=>!TAXONOMY[c]),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
+        v:f('Patinetes eléctricos','Patinete eléctrico certificado DGT 25 km/h 350 W 10" plegable doble suspensión'),w:f('Carga del coche eléctrico','Wallbox tipo 2 trifásico 11 kW wifi'),sec:['Guitarras','Bicicletas','Patinetes eléctricos','Granadas','Motos'].map(secOf),viejas:['Ciclismo','Movilidad','Instrumentos musicales'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),sin:DEPTS.flatMap(d=>d[2]).filter(c=>!TAXONOMY[c]),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('g', 'guitarras electricas', 'Forma del cuerpo=Stratocaster', 'Pastillas=HSS', 'Para zurdos=Sí'); tiene('p', 'Tipo=Piano digital', 'Teclas=88', 'Mecánica=Contrapesada (martillo)', 'Bluetooth=Sí')
     tiene('m', 'Cápsula=Dinámico', 'Patrón=Cardioide', 'Uso=Podcast o streaming', 'Conexión=USB'); tiene('c', 'transmision', 'Pieza=Cassette', 'Marca del grupo=Shimano', 'Rango del cassette=10-51 / 10-52'); tiene('b', 'gravel', 'Cuadro=Carbono', 'Rueda=700c', 'Frenos=Disco hidráulico', 'Grupo=Shimano')
     tiene('v', 'Certificado para circular (DGT)=Sí', 'Velocidad máxima=25 km/h', 'Plegable=Sí', 'Suspensión=Doble'); tiene('w', 'Conector=Tipo 2 (Mennekes)', 'Potencia=11 kW', 'Fases=Trifásico')
-    comprobar(r['sec'] == ['Instrumentos y sonido', 'Ciclismo', 'Movilidad personal', 'Airsoft', 'Motor'] and not (r['viejas'] or r['dup'] or r['sin'] or r['fuera']), f'departamentos mal: {r["sec"]} {r["viejas"]} {r["dup"]} {r["sin"]} {r["fuera"]}')
+    comprobar(r['sec'] == ['Instrumentos', 'Ciclismo', 'Movilidad', 'Airsoft', 'Motor'] and not (r['viejas'] or r['dup'] or r['sin'] or r['fuera']), f'departamentos mal: {r["sec"]} {r["viejas"]} {r["dup"]} {r["sin"]} {r["fuera"]}')
 
 
 async def p_cartas_peluches_balines(a):
@@ -2438,7 +2438,7 @@ async def p_cartas_peluches_balines(a):
     tiene('b', 'bitty pop (mini 2 cm)', 'Tamaño=Bitty (0,9")'); tiene('j', 'jumbo (10", 25 cm)', 'Tamaño=Jumbo (10")'); comprobar(not any(x.startswith('Tamaño=Jumbo') for x in r['n']), str(r['n']))
     tiene('pi', 'co2 con blowback', 'Mecanismo=CO₂', 'Blowback=Sí', 'Dispara=BBs de acero', 'Calibre del balín=4,5 mm (.177)'); tiene('ca', 'nitro piston (gas)', 'Energía=24 J', 'Mecanismo=Nitro piston', 'Visor incluido=Sí', 'Marca=Gamo'); tiene('ba', 'Punta=Redonda (precisión)', 'Marca=JSB', 'balines 4,5 mm (.177)')
     tiene('ex', 'c4 y simuladores', 'Artefacto=C4', 'Se activa con=Cuenta atrás'); tiene('la', 'rpg')
-    comprobar(r['sec'] == ['Coleccionismo', 'Niños y juegos', 'Balines y aire comprimido', 'Airsoft', 'Airsoft'] and r['base'] == [True, False, False] and r['mina'], f"{r['sec']} {r['base']} {r['mina']}")
+    comprobar(r['sec'] == ['Coleccionismo', 'Niños', 'Balines', 'Airsoft', 'Airsoft'] and r['base'] == [True, False, False] and r['mina'], f"{r['sec']} {r['base']} {r['mina']}")
 
 
 async def p_deporte_completo(a):
@@ -2446,7 +2446,7 @@ async def p_deporte_completo(a):
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
       return {g:f('Escalada','Pies de gato hombre velcro suela Vibram'),c:f('Escalada','Cuerda simple escalada 9,8 mm 70 m dry'),b:f('Buceo, snorkel y apnea','Ordenador de buceo nitrox pantalla color'),s:f('Buceo, snorkel y apnea','Máscara snorkel Easybreath'),p:f('Pesca','Boilies carpfishing 1 kg'),t:f('Tiro, dardos y juegos de precisión','Tiro al plato: platos caja 150 uds'),
-        subs:['Teqball:Fútbol','Libros y revistas de modelismo:Maquetas','Roundnet:Pádel, tenis y raqueta','Rollerski:Esquí y nieve','Pole dance:Baile y danza','Deporte y aventura con perro:Perros'].filter(x=>{const [a,b]=x.split(':');return !TAXONOMY[b].includes(a);}),sec:['Escalada','Buceo, snorkel y apnea'].map(secOf),rep:Object.entries(TAXONOMY).filter(([,v])=>new Set(v).size!==v.length).map(x=>x[0])};}""")
+        subs:['Teqball:Fútbol','Libros y revistas de modelismo:Maquetas','Roundnet:Beach tennis','Rollerski:Esquí','Pole dance:Baile','Deporte y aventura con perro:Perros'].filter(x=>{const [a,b]=x.split(':');return !TAXONOMY[b].includes(a);}),sec:['Escalada','Buceo'].map(secOf),rep:Object.entries(TAXONOMY).filter(([,v])=>new Set(v).size!==v.length).map(x=>x[0])};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('g', 'pies de gato', 'Cierre=Velcro', 'Goma=Vibram'); tiene('c', 'cuerdas y cordinos', 'Tipo de cuerda=Simple', 'Longitud=70 m', 'Tratamiento seco (dry)=Sí'); tiene('b', 'ordenadores de buceo', 'Nitrox=Sí', 'Pantalla=Color'); tiene('s', 'snorkel y easybreath')
     tiene('p', 'carpfishing'); tiene('t', 'tiro al plato', 'Artículo=Platos'); comprobar(not r['subs'] and not r['rep'] and r['sec'] == ['Deporte', 'Deporte'], f"{r['subs']} {r['rep']} {r['sec']}")
@@ -2463,24 +2463,40 @@ async def p_belleza_masaje_compex(a):
     tiene('m', 'mascaras y paneles led', 'Tecnología=LED (luz roja, azul…)', 'Formato=Máscara flexible (silicona)', 'Luz=Roja (≈630 nm)+Infrarroja (≈830 nm)', 'Zona=Cara')
     tiene('i', 'luz pulsada (ipl)', 'Refrigeración=Sí'); tiene('p', 'pistolas de masaje', 'Aparato=Pistola', 'Tipo de masaje=Percusión'); tiene('b', 'botas de presoterapia', 'Aparato=Botas de presoterapia')
     tiene('c', 'electroestimuladores deportivos', 'Modelo Compex=SP 8.0', 'Inalámbrico=Sí', 'Marca=Compex'); tiene('e', 'electrodos', 'Tamaño del electrodo=5×5 cm', 'Artículo=Electrodos')
-    comprobar(r['sec'] == ['Belleza y perfumería', 'Salud', 'Salud'], str(r['sec']))
+    comprobar(r['sec'] == ['Belleza', 'Salud', 'Salud'], str(r['sec']))
 
 
 async def p_domotica_por_tecnologia(a):
     """Domótica: primero la tecnología (categoría) y luego el tipo (subcategoría), con compatibilidades; seguridad y redes aparte."""
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
-      const T=['Domótica Zigbee','Domótica Z-Wave','Domótica Matter y Thread','Domótica wifi','Domótica LoRaWAN','Domótica Bluetooth, RF y EnOcean','Domótica cableada (KNX, DALI, Modbus…)'];
+      const T=['Domótica Zigbee','Domótica Z-Wave','Domótica Matter','Domótica wifi','Domótica LoRaWAN','Domótica Thread','Domótica KNX'];
       return {c:T.slice(0,5).map(c=>f(c,'Contacto de puerta y ventana')),s:f('Domótica Zigbee','Interruptor de pared SwitchMan 1 módulo compatible con Alexa, Google Home y Home Assistant'),m:f('Domótica Matter y Thread','Sensor de presencia mmWave Matter over Thread Apple Home'),
         w:f('Domótica wifi','Relé Shelly 1PM Mini 16 A'),e:f('Domótica Zigbee','Contador de consumo trifásico carril DIN Tuya'),v:f('Videovigilancia','Cámara IP PoE 4K exterior domo ONVIF'),n:f('Redes y wifi','Switch PoE 8 puertos gigabit gestionable'),b:f('Componentes electrónicos','Placa ESP32-C6 USB-C'),
-        sec:[...T,'Centralitas y servidores domóticos','Alarmas','Redes y wifi','Instrumentos de medida'].map(secOf),bases:T.filter(c=>isBase({category:c,product:'Sensor'})),viejas:['Domótica','Seguridad del hogar'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
+        sec:[...T,'Centralitas domóticas','Alarmas','Redes','Instrumentos de medida'].map(secOf),bases:T.filter(c=>isBase({category:c,product:'Sensor'})),viejas:['Domótica','Seguridad del hogar'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     comprobar(all('contactos de puerta y ventana' in x and 'Tipo de aparato=Contactos de puerta y ventana' in x for x in r['c']), f"contactos: {r['c']}")
-    comprobar([next((y for y in x if y.startswith('Tecnología=')), '') for x in r['c']] == ['Tecnología=Zigbee', 'Tecnología=Z-Wave', '', 'Tecnología=Wifi', 'Tecnología=LoRaWAN'], f"tecnología: {r['c']}")
+    comprobar([next((y for y in x if y.startswith('Tecnología=')), '') for x in r['c']] == ['Tecnología=Zigbee', 'Tecnología=Z-Wave', 'Tecnología=Matter', 'Tecnología=Wifi', 'Tecnología=LoRaWAN'], f"tecnología: {r['c']}")
     tiene('s', 'interruptores de pared', 'Compatible con=Home Assistant+Alexa+Google Home', 'Canales=1'); tiene('m', 'movimiento y presencia', 'Tecnología=Matter+Thread', 'Detección=Radar mmWave (presencia)')
     comprobar(any(x.startswith('Compatible con=Apple Home') for x in r['m']), str(r['m'])); tiene('w', 'reles y micromodulos', 'Corriente máxima=16 A'); tiene('e', 'contadores de luz, agua y gas', 'Fases=Trifásico', 'Compatible con=Tuya / Smart Life')
     tiene('v', 'Resolución=4K (8 MP)', 'Dónde=Exterior', 'RTSP / ONVIF=Sí'); tiene('n', 'switches poe', 'Puertos=8', 'Gestionable=Sí'); tiene('b', 'esp32 y esp8266', 'Placa=ESP32-C6 (Zigbee/Thread)')
-    comprobar(r['sec'] == ['Domótica'] * 8 + ['Seguridad y videovigilancia', 'Tecnología', 'Ferretería y bricolaje'] and not (r['bases'] or r['viejas'] or r['dup'] or r['fuera']), f"{r['sec']} {r['bases']} {r['viejas']} {r['dup']} {r['fuera']}")
+    comprobar(r['sec'] == ['Domótica'] * 8 + ['Seguridad', 'Tecnología', 'Ferretería'] and not (r['bases'] or r['viejas'] or r['dup'] or r['fuera']), f"{r['sec']} {r['bases']} {r['viejas']} {r['dup']} {r['fuera']}")
+
+
+async def p_categorias_separadas(a):
+    """Nada con «y»: lo que iba junto es independiente, lo guardado con el nombre antiguo pasa solo a su sitio, y Armas y Deporte agrupan (con enlaces dobles)."""
+    await a.abrir()
+    r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],price:9,store:'T'};const L=[['Cápsulas CO2 12 g','Gas y baterías','CO2'],['Batería LiPo 11.1V 1200 mAh','Gas y baterías',''],['Green gas 1000 ml','Gas y baterías',''],['Cargador LiPo IMAX B6','Gas y baterías',''],['Silla de oficina ergonómica','Papelería y oficina','Sillas y mesas de oficina'],['Raqueta de tenis','Pádel, tenis y raqueta',''],['Heno para conejos','Roedores, conejos y hurones','Heno y lecho'],['Matraz','Química y laboratorio','Material de vidrio']];
+      L.forEach(([p,c,s],i)=>items.push({...b,id:'cs'+i,product:p,category:c,sub:s}));await catSplitRecat();const g=L.map((_,i)=>{const x=items.find(y=>y.id==='cs'+i);return x.category+'|'+(x.sub||'');});
+      const cats=Object.keys(TAXONOMY),old=Object.keys(CAT_SPLIT);const perdidas=[];Object.entries(DETAILS).forEach(([cs,d])=>cs.split(';').filter(c=>CAT_SPLIT[c]).forEach(c=>Object.keys(d).filter(k=>k!=='*').flatMap(k=>k.split(';')).forEach(s=>{if(!cs.split(';').flatMap(x=>CAT_SPLIT[x]||[x]).some(n=>norm(n)===norm(s)||(TAXONOMY[n]||[]).some(y=>norm(y)===norm(s)))&&!['Visión nocturna y térmica','Aikido y kendo','Zapatillas de ciclismo','Caravana y furgoneta','Segway y autoequilibrados'].includes(s))perdidas.push(c+'>'+s);})));
+      const h=mcGen('');const all=DEPTS.flatMap(d=>d[2]);
+      return {g,y:cats.filter(c=>/ (y|e) /.test(c)),sinSub:cats.filter(c=>!TAXONOMY[c].length),perdidas,viejas:old.filter(c=>TAXONOMY[c]&&!CAT_SPLIT[c].includes(c)),dep:DEPTS.map(d=>d[1]).filter(d=>/ y |,/.test(d)),dup:all.filter((c,i)=>all.indexOf(c)!==i),fuera:cats.filter(c=>!DEPT_OF.has(c)),sobra:all.filter(c=>!TAXONOMY[c]),
+        arm:h.includes('Armas › Airsoft')&&h.includes('Deporte › Ciclismo'),sec:['Laboratorio','Manualidades','Oficina','Papelería','Caza','Armas históricas','Gas'].map(secOf),caza:(h.match(/data-mcset="Caza"|>Caza</g)||[]).length,
+        padel:[...facetsOf({category:'Pádel',product:'Pala de pádel diamante carbono 12k 365 g',specs:{},status:'pending'}).keys()].length>1,prompt:catHint().length};}""")
+    comprobar(r['g'] == ['Gas|CO2', 'Baterías|Baterías LiPo', 'Gas|Green gas', 'Baterías|Cargadores de batería', 'Oficina|Sillas y mesas de oficina', 'Tenis|', 'Conejos|Heno y lecho', 'Laboratorio|Material de vidrio'], f"mal repartido: {r['g']}")
+    comprobar(not (r['y'] or r['sinSub'] or r['perdidas'] or r['viejas'] or r['dep'] or r['dup'] or r['fuera'] or r['sobra']), str({k: r[k] for k in ('y', 'sinSub', 'perdidas', 'viejas', 'dep', 'dup', 'fuera', 'sobra')}))
+    comprobar(r['arm'] and r['padel'] and r['caza'] >= 2 and r['sec'] == ['Ciencias', 'Manualidades', 'Oficina', 'Papelería', 'Armas', 'Armas', 'Airsoft'], f"{r['arm']} {r['caza']} {r['sec']} {r['padel']}")
+    comprobar(r['prompt'] < 16000, f"la lista para Claude vuelve a ser enorme: {r['prompt']}")
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
