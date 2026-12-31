@@ -1,0 +1,10 @@
+/* Comparador · 07-filtros.css — filtros por grupos y detalles de cada categoría (js/46-detalles-y-filtros.js) */
+.subchips.facs button.fall{font-weight:750}.subchips.facs button.fall b{color:var(--accent-fg);background:var(--accent);border-radius:999px;padding:1px 7px}
+.subchips.facs button[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.subchips.facs button.on{background:var(--accent);color:var(--accent-fg);box-shadow:none}
+.fpanel{background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px;margin:2px 0 10px;display:grid;gap:14px}
+.fgrp h4{margin:0 0 8px;font:750 .84rem var(--f-body);color:var(--muted)}
+.fvals{display:flex;flex-wrap:wrap;gap:8px}
+.fvals button{border:0;border-radius:999px;min-height:40px;padding:8px 14px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg);font:600 .9rem var(--f-body);cursor:pointer;max-width:100%;text-align:left}
+.fvals button b{color:var(--muted);margin-left:3px}
+.fvals button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);box-shadow:none}.fvals button[aria-pressed="true"] b{color:inherit;opacity:.8}

@@ -58,7 +58,7 @@
     const pick=k=>{for(const o of offers){const v=clean(o[k]);if(v)return v;}return '';};
     const specs={};offers.forEach(o=>Object.assign(specs,mergeSpecs(specs,o.specs)));
     const rows=[['Marca',pick('brand')],['Variante',pick('variant')],['Categoría',[catOf(f),pick('sub')].filter(Boolean).join(' · ')],['Modelo / plataforma',pick('platform')],['Compatible con',pick('compat')],['Talla',pick('size')],['Color',pick('color')],['Ref. tienda (SKU)',pick('sku')],['Ref. fabricante',pick('mpn')],['EAN',pick('ean')],['Etiquetas',[...new Set(offers.flatMap(tagList))].join(', ')]]
-      .concat(SPECS.filter(([k])=>specs[k]).map(([k,l])=>[l,specs[k]])).filter(r=>r[1]);
+      .concat(specDefs(specs).map(([k,l])=>[l,specs[k]])).filter(r=>r[1]);
     const desc=pick('description');
     const tech=`<div class="ptab" data-pt="tech" ${pTab==='tech'?'':'hidden'}><p class="ptsub">Marca, referencias, compatibilidades${Object.keys(specs).length?' y características':''}</p><div class="in">${typeof gpAboutHtml==='function'?gpAboutHtml(specs):''}${typeof legoAboutHtml==='function'?legoAboutHtml(specs,valid.length?calc(lt).total:0):''}${rows.length?`<table class="tech">${rows.map(([l,v])=>`<tr><th>${esc(l)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:'<p class="hint">Sin datos técnicos todavía. Pulsa «Volver a leer» en una oferta.</p>'}${desc?`<p class="pdesc">${esc(desc)}</p>`:''}${typeof gpLinkHtml==='function'?gpLinkHtml(specs):''}</div></div>`;
     // Compras y acciones
@@ -214,7 +214,7 @@
     if(gs.length&&showGrid()&&!allMode){const bestOf=new Map();gs.forEach(g=>{const v=g.offers.filter(canBuy);bestOf.set(g.offers[0].id,v.length?Math.min(...v.map(o=>calc(o).total)):0);});
       return catGrid(gs.map(g=>g.offers[0]),i=>bestOf.get(i.id)||0);}
     const back=flt.cat?catBack(gs.length):(allMode&&showGrid()?`<div class="catback" style="${hueOf('Todo')}"><button class="iconbtn" type="button" data-cat="" aria-label="Volver a categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="ic">${svgI('all')}</span><h2>Todo<small>${gs.length} productos</small></h2></div>`:'');
-    const inCat=flt.cat?items.filter(i=>(i.status||'pending')==='pending'&&catOf(i)===flt.cat):[];
+    const inCat=flt.cat||allMode?items.filter(i=>(i.status||'pending')==='pending'&&(flt.cat?catOf(i)===flt.cat:!flt.sec||secOf(catOf(i))===flt.sec)):[];
     const gUp=g=>{const v=g.offers.map(unitPrice).filter(Boolean).map(x=>x.v/x.per);return v.length?Math.min(...v):null;};
     const nUp=gs.filter(g=>gUp(g)!=null).length;
     if(upSort&&nUp)gs=gs.slice().sort((a,b)=>{const x=gUp(a),y=gUp(b);return x==null?1:y==null?-1:x-y;});

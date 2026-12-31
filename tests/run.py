@@ -2149,6 +2149,81 @@ async def p_categorias_propias(a):
     comprobar(await a.n('[data-sec="⭐ Propias"]') == 1, 'no sale la sección Propias'); await a.foto('categorias-secciones')
 
 
+async def p_detalles_catalogo(a):
+    """Catálogo de detalles: todas las categorías tienen los suyos, las subcategorías existen y cada línea se entiende."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const all=Object.keys(TAXONOMY),mal=[],subs=[];const sin=all.filter(c=>c!=='LEGO'&&!X_IDX.has(norm(c)));
+      X_IDX.forEach((d,c)=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(l=>{const f=xField(l);if(!f||(!f.bool&&!f.num&&!f.opts&&!f.at&&!f.calc)||!/^[a-zA-Z_0-9]+$/.test(f.key))mal.push(c+': '+l);})));
+      Object.entries(DETAILS).forEach(([cs,d])=>Object.keys(d).filter(k=>k!=='*').forEach(k=>k.split(';').forEach(s=>{const c=cs.split(';').filter(c=>TAXONOMY[c]);if(c.length&&!c.some(x=>TAXONOMY[x].some(y=>norm(y)===norm(s)))&&!['Tees','Ebb'].includes(s))subs.push(cs+' > '+s);})));
+      return {sin,mal,subs,n:X_LABEL.size};}""")
+    comprobar(not r['sin'] and not r['mal'] and not r['subs'] and r['n'] > 500, f'catálogo mal: {r}')
+    # Se reconocen por el nombre, y lo guardado en la ficha manda
+    v = await a.pg.evaluate("""()=>{const f=(category,product,sub,specs)=>Object.fromEntries([...facetsOf({category,product,sub:sub||'',specs:specs||{}})].map(([g,s])=>[g,[...s].join('+')]));
+      return [f('Pistolas','WE M92 GBB CO2 negra'),f('Pistolas','Pistola green gas blowback'),f('Rifles','M4 AEG mosfet','AEG'),f('Pistolas','Pistola X','',{system:'Gas sin blowback (NBB)'}),
+        f('Golf','Hierros forjados 5-PW acero stiff zurdo','Hierros'),f('Golf','Driver 10.5° grafito','Drivers',{x_flex:'Senior',x_loft:'12'}),f('Golf','Bolas recuperadas 3 capas x24'),f('Golf','Red de práctica','Entrenamiento'),
+        f('Accesorios de telescopio','Ocular Plössl 25 mm 1,25"','Oculares y portaoculares'),f('Hogar','Freidora sin grill')];}""")
+    comprobar(v[0].get('Propulsión') == 'CO₂' and v[0].get('Blowback') == 'Con blowback' and v[0].get('Color') == 'Negro', f'GBB de CO₂ mal: {v[0]}')
+    comprobar(v[1].get('Propulsión') == 'Gas' and v[2].get('Propulsión') == 'Eléctrica' and v[2].get('Mosfet / gatillo electrónico') == 'Sí', f'gas o eléctrica mal: {v[1]} {v[2]}')
+    comprobar(v[3].get('Blowback') == 'Sin blowback' and v[3].get('Propulsión') == 'Gas', f'la ficha no cuenta: {v[3]}')
+    comprobar(v[4].get('Mano') == 'Zurdo' and v[4].get('Flex') == 'Stiff (S)' and v[4].get('Juego') == '5-PW' and v[4].get('Fabricación') == 'Forjado', f'hierros mal: {v[4]}')
+    comprobar(v[5].get('Flex') == 'Senior (A)' and v[5].get('Loft') == '12°', f'lo de la ficha debe mandar sobre el nombre: {v[5]}')
+    comprobar(v[6].get('Estado') == 'Recuperadas' and v[6].get('Capas') == '3 capas' and v[6].get('Bolas por caja') == '24', f'bolas mal: {v[6]}')
+    comprobar('Color' not in v[7] and v[8].get('Diseño') == 'Plössl' and v[8].get('Focal') == '25 mm', f'red u ocular mal: {v[7]} {v[8]}')
+
+
+async def p_filtros_grupos(a):
+    """Filtros por grupos: dentro de un grupo suma, entre grupos cruza, recuentos al día, subcategorías, atrás y «Todo Airsoft»."""
+    b = {'price': 100, 'shipping': 0, 'discount': 0, 'discountType': 'eur', 'status': 'pending', 'images': [], 'store': 'T'}
+    X = [dict(b, id=f'fg{n}', product=p, category=c, sub=s) for n, (p, c, s) in enumerate([
+        ('Hierros Uno 5-PW acero regular diestro', 'Golf', 'Hierros'), ('Hierros Dos 5-PW grafito stiff zurdo', 'Golf', 'Hierros'), ('Hierros Tres 6-SW acero stiff diestro', 'Golf', 'Hierros'),
+        ('Rifle A AEG mosfet', 'Rifles', 'AEG'), ('Rifle B GBBR green gas', 'Rifles', ''), ('Pistola C CO2 sin blowback', 'Pistolas', ''), ('Pistola D green gas blowback', 'Pistolas', '')])]
+    await a.abrir(extra=X)
+    n = lambda: a.pg.evaluate("[...document.querySelectorAll('#view [data-open]')].map(x=>x.textContent).filter(t=>/Hierros|Rifle|Pistola [CD]/.test(t)).length")
+    await a.pg.click('.hmod .cattile[data-cat=Golf]'); await a.pg.wait_for_timeout(300)
+    await a.pg.click('[data-sub=Hierros]'); await a.pg.wait_for_timeout(200)
+    await a.pg.click('[data-fopen=Flex]'); await a.pg.wait_for_timeout(200)
+    await a.foto('filtros-golf')
+    await a.pg.click('.fpanel [data-fac="Flex¦Stiff (S)"]'); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 2, 'Flex no filtra')
+    await a.pg.click('[data-fopen=Mano]'); await a.pg.wait_for_timeout(200)
+    t = await a.pg.evaluate("[...document.querySelectorAll('.fpanel [data-fac]')].map(x=>x.textContent)")
+    comprobar(t == ['Diestro 1', 'Zurdo 1'], f'recuentos sin tener en cuenta lo demás: {t}')
+    await a.pg.click('.fpanel [data-fac="Mano¦Zurdo"]'); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 1, 'dos grupos no cruzan')
+    await a.pg.click('.fpanel [data-fac="Mano¦Diestro"]'); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 2, 'dos valores del mismo grupo no suman')
+    await a.pg.click('[data-fopen="*"]'); await a.pg.wait_for_timeout(200)
+    comprobar(await a.n('.fgrp') >= 3, 'el panel «Filtros» no enseña todos los grupos'); await a.foto('filtros-panel')
+    ancho = await a.pg.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    comprobar(ancho, 'la pantalla se desborda a lo ancho')
+    await a.pg.click('.facs [data-fac=""]'); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 3, '«Quitar» no quita')
+    # Toda la sección: propulsión y blowback a la vez en pistolas y rifles
+    await a.pg.evaluate("()=>{facOpen='';flt.cat='';flt.sub='';flt.sec='Airsoft';allMode=true;flt.fac='Propulsión¦Gas';render();}"); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 2 and await a.n('[data-fopen="Propulsión"]') == 1, 'en «Todo Airsoft» no filtra por propulsión')
+    await a.pg.evaluate("()=>{flt.fac='Propulsión¦Gas\\nPropulsión¦CO₂\\nBlowback¦Sin blowback';render();}"); await a.pg.wait_for_timeout(200)
+    comprobar(await n() == 1, 'propulsión y blowback no cruzan')
+    await a.foto('filtros-airsoft')
+
+
+async def p_detalles_editor(a):
+    """Editor: campos propios según categoría y subcategoría, se guardan, no se pierden al cambiar y lo que lee Claude cae en su sitio."""
+    await a.abrir()
+    await a.pg.click('[data-nav=add]'); await a.pg.wait_for_timeout(200); await a.pg.click('#addLink'); await a.pg.wait_for_timeout(300)
+    r = await a.pg.evaluate("""()=>{const set=(k,v)=>{F(k).value=v;F(k).dispatchEvent(new Event('input'));F(k).dispatchEvent(new Event('change'));};
+      set('fProduct','Driver 10.5° stiff');set('fCategory','Golf');set('fSub','Drivers');document.getElementById('form').querySelectorAll('details').forEach(d=>d.open=true);
+      const o={t:$('#specTitle').textContent,box:!$('#specBox').hidden,sys:F('sp_system').closest('.f').hidden,loft:F('x_x_loft').placeholder,flex:F('x_x_flex').options[0].text};
+      F('x_x_mano').value='Zurdo';F('x_x_loft').value='9';set('fSub','Bolas');o.capas=!!F('x_x_capas');o.sigue=readSpecs();set('fSub','Drivers');o.vuelve=F('x_x_mano').value;
+      set('fCategory','Pistolas');set('fSub','');o.arma=!F('sp_system').closest('.f').hidden;o.prop=!!F('x_x_propulsion');return o;}""")
+    comprobar(r['t'] == 'Detalles de Golf · Drivers' and r['box'] and r['sys'] and '10,5°' in r['loft'] and 'Stiff' in r['flex'], f'editor de golf mal: {r}')
+    comprobar(r['capas'] and r['sigue'] == {'x_mano': 'Zurdo', 'x_loft': '9'} and r['vuelve'] == 'Zurdo', f'al cambiar de subcategoría se pierden datos: {r}')
+    comprobar(r['arma'] and not r['prop'], f'en armas debe salir la ficha de siempre: {r}')
+    r = await a.pg.evaluate("""()=>[xFromDetails({category:'Golf',sub:'Drivers',product:'Driver',details:{Flex:'Regular',Loft:'10,5°','Cabeza ajustable':true,Invento:'x','<b>':'y'}}),cleanSpecs({x_flex:'S','x_<b>':'1',otra:'2',x_mano:{a:1}}),xPromptHint(['Golf','LEGO']),specsHtml({specs:{x_flex:'<img src=x>'}})]""")
+    comprobar(r[0] == {'x_flex': 'Regular (R)', 'x_loft': '10,5°', 'x_cabeza_ajustable': 'Sí'}, f'lo leído no cae en su sitio: {r[0]}')
+    comprobar(r[1] == {'x_flex': 'S'} and 'Loft' in r[2] and 'LEGO' not in r[2] and '<img' not in r[3], f'limpieza mal: {r[1:]}')
+    await a.pg.evaluate("()=>{F('fCategory').value='Golf';F('fSub').value='Drivers';specVis();$('#specBox').scrollIntoView();}"); await a.foto('detalles-editor')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

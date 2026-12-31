@@ -149,26 +149,6 @@
     const cs=norm(i.color||'')+' '+t;for(const [k,v] of Object.entries(BBCOL))if(new RegExp('\\b'+k).test(cs)){out.push(v);break;}
     const g=(clean(sp.bbGrams)||(t.match(/\b0[.,]\d{2}\s?g/)||[''])[0]).replace('.',',').replace(/\s/g,'');if(g)out.push(g.replace(/g$/,' g'));
     return out;}
-  const capW=w=>w?w.charAt(0).toUpperCase()+w.slice(1):'';
-  function attrsOf(i){const c=catOf(i),sp=i.specs||{},t=norm([i.product,i.variant,i.sub,i.color].join(' '));const out=[];
-    if(AMMO_CAT.test(c))out.push(...ammoAttrs(i));
-    else if(isLegoCat(c)&&typeof legoAttrs==='function')out.push(...legoAttrs(i));
-    else{
-      if(/golf/i.test(c)&&/\btees?\b/.test(t)||/^tees?$/i.test(clean(i.sub))){const mt=/bamb/.test(t)?'Bambú':/madera|wood/.test(t)?'Madera':/goma|rubber/.test(t)?'Goma':/pl[aá]stic|plastic/.test(t)?'Plástico':'';if(mt)out.push(mt);const h=t.match(/\b(\d{2,3})\s?mm\b/);if(h)out.push(h[1]+' mm');}
-      if(/golf/i.test(c)&&/\b(bolas?|balls?)\b/.test(t)){const ly=t.match(/\b(\d)\s?(?:capas|piezas|piece|pieces|layers?)\b/);if(ly)out.push(ly[1]+' capas');out.push(/recuperad|lake|reacondic|usad|segunda mano|refurb/.test(t)?'Recuperadas':'Nuevas');}
-      const col=clean(i.color).split(/[\s,/]+/)[0];if(col&&col.length<14)out.push(capW(norm(col)));
-      const mat=clean(sp.material);if(mat&&mat.length<18)out.push(capW(norm(mat)));
-      const sz=clean(i.size);if(sz&&sz.length<8)out.push('Talla '+sz);}
-    splitList(i.compat).forEach(c=>{if(c.length<30)out.push('Para '+c);});
-    tagList(i).forEach(g=>out.push('#'+g));
-    return [...new Set(out)];}
-  function facChips(list){if(!flt.cat)return '';const m=new Map();list.forEach(i=>attrsOf(i).forEach(a=>m.set(a,(m.get(a)||0)+1)));
-    const on0=new Set(splitList(flt.fac||''));[...m.keys()].forEach(k=>{if(m.get(k)===list.length&&!on0.has(k)&&!k.startsWith('#'))m.delete(k);});if(m.size<1||(m.size<2&&!on0.size))return '';
-    const on=new Set(splitList(flt.fac||''));const order=['Bio','No bio','Trazadora'];
-    const ks=[...m.keys()].sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);if(ia>=0||ib>=0)return (ia<0?9:ia)-(ib<0?9:ib);const ga=/g$/.test(a),gb=/g$/.test(b);return ga!==gb?(ga?1:-1):a.localeCompare(b,'es');});
-    return `<div class="subchips facs">${ks.map(k=>`<button type="button" data-fac="${esc(k)}" aria-pressed="${on.has(k)}">${esc(k)} <b>${m.get(k)}</b></button>`).join('')}${on.size?'<button type="button" data-fac="">Quitar filtros</button>':''}</div>`;}
-  $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-fac]');if(!b)return;const on=new Set(splitList(flt.fac||''));const k=b.dataset.fac;if(!k)on.clear();else if(on.has(k))on.delete(k);else{if(k==='Bio')on.delete('No bio');if(k==='No bio')on.delete('Bio');if(k==='Nuevas')on.delete('Recuperadas');if(k==='Recuperadas')on.delete('Nuevas');on.add(k);}flt.fac=[...on].join(', ');render();});
-  function subChips(list){if(!flt.cat)return '';const fc=facChips(list);const m=new Map();list.forEach(i=>{const s=clean(i.sub);if(s)m.set(s,(m.get(s)||0)+1);});if(!m.size)return fc;
-    return fc+`<div class="subchips"><button type="button" data-sub="" aria-pressed="${!flt.sub}">Todas</button>${[...m.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button type="button" data-sub="${esc(k)}" aria-pressed="${norm(flt.sub)===norm(k)}">${esc(k)} <b>${n}</b></button>`).join('')}</div>`;}
-  $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;flt.sub=b.dataset.sub;render();});
+  // Lista plana de lo filtrable de un artículo (los grupos, los botones y subChips están en 46-detalles-y-filtros.js)
+  const attrsOf=i=>isLegoCat(catOf(i))?legoAttrs(i):[...facetsOf(i).values()].flatMap(s=>[...s]);
 

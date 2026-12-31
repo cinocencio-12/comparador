@@ -94,7 +94,7 @@
     if(flt.sec&&secOf(catOf(it))!==flt.sec)return false;
     if(flt.cat&&catOf(it)!==flt.cat)return false;
     if(flt.sub&&norm(it.sub)!==norm(flt.sub))return false;
-    if(flt.fac){const a=new Set(attrsOf(it));if(!splitList(flt.fac).every(x=>a.has(x)))return false;}
+    if(flt.fac&&!facOk(it,facParse()))return false;
     if(flt.shop&&shopKey(it)!==norm(flt.shop))return false;
     if(flt.plat){const p=norm(flt.plat);if(norm(it.platform)!==p&&!compatList(it).some(c=>norm(c)===p||norm(c)==='todos'))return false;}
     if(flt.tag&&!tagList(it).some(t=>norm(t)===norm(flt.tag)))return false;
@@ -195,7 +195,7 @@
       ${row('Refs',i=>[i.sku&&'Ref. '+esc(i.sku),i.mpn&&'Fab. '+esc(i.mpn),i.ean&&'EAN '+esc(i.ean)].filter(Boolean).join('<br>')||'—')}
       ${row('Categoría',i=>esc(catOf(i))+(i.platform?'<br>'+esc(i.platform):''))}
       ${row('Comparado como',i=>esc(groupName(i)))}
-      ${SPECS.filter(([k])=>list.some(i=>i.specs&&i.specs[k])).map(([k,l])=>row(esc(l),i=>esc((i.specs||{})[k]||'—'))).join('')}
+      ${specDefs(...list.map(i=>i.specs)).map(([k,l])=>row(esc(l),i=>esc((i.specs||{})[k]||'—'))).join('')}
       ${row('Descripción',i=>`<div style="max-height:160px;overflow:auto;white-space:pre-line">${esc(i.description||'—')}</div>`)}
     </table></div>`;
   }

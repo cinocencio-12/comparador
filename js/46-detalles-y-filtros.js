@@ -1,0 +1,157 @@
+// Comparador · 46-detalles-y-filtros.js
+// Motor de los detalles por categoría (catálogo en 44 y 45): los reconoce en el nombre, los guarda en la ficha (`specs.x_…`),
+// monta los filtros por grupos (Propulsión, Loft, Capas…) y los campos del editor. Sin IA: funciona solo con lo guardado.
+// Se carga como script normal: comparte el ámbito global con el resto (ver js/LEEME.md).
+  const FSEP='¦';// grupo¦valor en flt.fac; un filtro por línea
+  const xTxt=s=>norm(String(s||'').replace(/₂/g,'2').replace(/[“”″]/g,'"'));
+  const xSlug=l=>'x_'+norm(l).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);
+  const xEscRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  // Sin regex propia, una opción se busca por su texto (sin lo de los paréntesis). Lo demasiado corto o solo números, no.
+  function xAutoRe(o){const alts=xTxt(o).replace(/\(.*?\)/g,'').split(' / ').map(clean).filter(a=>/^\d+$/.test(a)?a.length>=4:a.length>=3||(/\d/.test(a)&&/[a-z]/.test(a)));
+    return alts.length?new RegExp('(?<![a-z0-9])(?:'+alts.map(xEscRe).join('|')+')(?:e?s)?(?![a-z0-9])'):null;}
+  const X_NUM='(\\d{1,3}(?:\\.\\d{3})+(?!\\d)|\\d+(?:[.,]\\d+)?)';
+  function xN(v){const m=String(v==null?'':v).match(/-?\d+(?:[.,]\d+)*/);if(!m)return NaN;let s=m[0];if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s.replace(',','.'));}
+  // ---------- leer el catálogo ----------
+  function xParse(line){let [lab,...rest]=line.split(' | ');let opts=rest.join(' | '),cap=null;const f={};lab=clean(lab);
+    {const i=opts.lastIndexOf(' ~ ');if(i>=0){cap=opts.slice(i+3).trim();opts=opts.slice(0,i);}else if(/^~ /.test(opts)){cap=opts.slice(2).trim();opts='';}}
+    let m;if((m=lab.match(/^(.*) &(\w+)$/))){lab=m[1];f.calc=m[2];}
+    if((m=lab.match(/^(.*) \?$/))){lab=m[1];f.bool=true;}
+    else if((m=lab.match(/^(.*) #(.*?)( ?!)?$/))){lab=m[1];f.num=true;f.unit=clean(m[2]);f.auto=!!m[3];}
+    else if((m=lab.match(/^(.*) \+$/))){lab=m[1];f.multi=true;}
+    if(lab[0]==='@'){f.key=lab.slice(1);const s=SPECS.find(x=>x[0]===f.key);if(!s)return null;f.label=s[1];f.at=true;f.multi=!!s[4];
+      if(s[3]&&s[3].join()==='Sí,No'){f.bool=true;}
+      else if(!opts&&s[3])f.opts=s[3].map(o=>({o,re:null}));}
+    else{f.key=xSlug(lab);f.label=lab;}
+    if(f.bool){f.re=opts&&opts!=='-'?new RegExp(opts):f.at?null:xAutoRe(lab);return f;}
+    const parts=opts?opts.split(' · ').map(clean).filter(Boolean):[];
+    if(f.num||(f.at&&parts.length&&parts.every(p=>/^-?[\d.,]+$/.test(p)))){f.num=true;f.unit=f.unit||({joules:'J',fps:'fps',batCap:'mAh'})[f.key]||'';f.cuts=parts.map(xN);
+      const u=norm(f.unit);f.re=cap?new RegExp(cap):f.auto&&u?new RegExp(X_NUM+' ?'+xEscRe(u)+'(?![a-z0-9])'):f.at&&u&&f.key!=='batCap'?new RegExp(X_NUM+' ?'+u+'(?![a-z])'):null;return f;}
+    if(parts.length)f.opts=parts.map(p=>{const i=p.indexOf('=');const o=i<0?p:p.slice(0,i),r=i<0?'':p.slice(i+1);return {o,re:r==='-'?null:r?new RegExp(r):xAutoRe(o)};});
+    return f;}
+  const xLines=t=>String(t||'').split('\n').map(clean).filter(Boolean);
+  const X_IDX=new Map(),X_LABEL=new Map(),X_FIELD=new Map(),xMemo=new Map(),xLineMemo=new Map();
+  Object.entries(DETAILS).forEach(([cs,d])=>cs.split(';').forEach(c=>{const subs=new Map();Object.entries(d).forEach(([ss,t])=>{if(ss!=='*')ss.split(';').forEach(s=>subs.set(norm(s),t));});X_IDX.set(norm(c),{base:d['*']||'',subs});}));
+  function xField(l){if(!xLineMemo.has(l)){const f=xParse(l);xLineMemo.set(l,f);if(f&&!f.at){X_LABEL.set(f.key,f.label);if(!X_FIELD.has(f.key))X_FIELD.set(f.key,f);}}return xLineMemo.get(l);}
+  X_IDX.forEach(d=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(xField)));
+  // Detalles de una categoría + subcategoría. En las armas, primero lo general (Propulsión, Blowback…); en lo demás, lo propio de la subcategoría.
+  function detailsFor(cat,sub){const k=norm(cat)+'|'+norm(sub);if(xMemo.has(k))return xMemo.get(k);const d=X_IDX.get(norm(cat));let out=[];
+    if(d){const a=xLines(d.base).map(xField),b=xLines(d.subs.get(norm(sub))||'').map(xField);const own=new Set(b.filter(Boolean).map(f=>f.label));
+      const gen=a.filter(f=>f&&!own.has(f.label));out=(WEAPON_RE.test(cat)?[...gen,...b]:[...b,...gen]).filter(Boolean);}
+    xMemo.set(k,out);return out;}
+  // Sin subcategoría guardada: la que diga el nombre («Bolas Titleist…» → Bolas). Solo para filtrar; no se guarda.
+  const xSubMemo=new Map(),X_SUB_HINT={'gas y baterias':[['cargadores de bateria',/cargador de bater|\bimax\b|charger/],['baterias lipo',/\bakku\b|\d ?mah|bateria (li|ni)/],['co2',/\bco2\b/],['green gas',/green gas/]]};
+  function xSubOf(cat,sub,t){if(clean(sub))return sub;const d=X_IDX.get(norm(cat));if(!d||!d.subs.size)return '';
+    const k=norm(cat);if(!xSubMemo.has(k))xSubMemo.set(k,[...d.subs.keys()].map(s=>{const w=s.replace(/\(.*?\)/g,'').split(/ y |, /)[0].trim();const st=w.replace(/(es|s)$/,'');return st.length>3?[s,new RegExp('(?<![a-z])'+xEscRe(st)+'(?:e?s)?(?![a-z])')]:null;}).filter(Boolean));
+    const h=(X_SUB_HINT[k]||[]).find(([,re])=>re.test(t));if(h)return h[0];let best='',at=1e9;for(const [s,re] of xSubMemo.get(k)){const m=re.exec(t);if(m&&m.index<at){at=m.index;best=s;}}return best;}
+  // ---------- cálculos con reglas propias ----------
+  const X_CALC={
+    // CO₂ manda sobre «GBB» (hay GBB de CO₂); los dos solo si el texto dice las dos cosas.
+    prop(i,t){const sp=i.specs||{},a=t+' '+xTxt([sp.system,sp.gas,sp.battery].join(' '));const o=[];const co=/\bco2\b/.test(a),gr=/green ?gas|top gas|red gas|black gas|propano|gas o co2|gas\/co2/.test(a),el=/\b(aeg|aep|ebb|electric[ao]?|mosfet)\b/.test(a);
+      if(gr||(!co&&!el&&/\b(gbbr?|nbb|gas)\b|blowback/.test(a)))o.push('Gas');if(co)o.push('CO₂');if(el)o.push('Eléctrica');if(/\bhpa\b/.test(a))o.push('HPA');
+      if(!o.length&&/muelle|\bspring\b|cerrojo|bolt[- ]action|striker as/.test(a))o.push('Muelle');return o;},
+    blow(i,t){const sp=i.specs||{},s=norm(sp.blowback),y=xTxt(sp.system);if(/^n/.test(s)||/sin blowback|nbb/.test(y))return ['Sin blowback'];if(/^s/.test(s)||/con blowback|gbb/.test(y))return ['Con blowback'];
+      if(/sin blowback|non[- ]?blowback|no blowback|\bnbb\b/.test(t))return ['Sin blowback'];return /blowback|\bgbbr?\b|\bebb\b/.test(t)?['Con blowback']:[];},
+    magprop(i,t){if(/\bco2\b/.test(t))return ['CO₂'];if(/\bgas\b|\bgbb/.test(t))return ['Gas'];if(/striker|sniper|\bspring\b|muelle/.test(t))return ['Muelle (sin gas)'];return /\baeg\b|hi-?cap\b(?!a)|mid-?cap/.test(t)?['Eléctrico']:[];}};
+  // ---------- valor de un detalle ----------
+  const xU=(n,u)=>fmtNum(n,Number.isInteger(n)?0:(String(n).split('.')[1]||'').length).replace(/^(-?\d)\.(\d{3})$/,'$1$2')+(u?(/^[°"%€²]/.test(u)?u:' '+u):'');
+  function xBucket(f,n){if(isNaN(n))return '';const c=f.cuts||[];if(!c.length||(!f.unit&&Math.max(...c)<=30))return xU(n,f.unit);
+    if(n<=c[0])return (n===c[0]&&c.length>1&&f.unit===''?'':'Hasta ')+xU(c[0],f.unit);for(let k=1;k<c.length;k++)if(n<=c[k])return xU(c[k-1],'')+'–'+xU(c[k],f.unit);return 'Más de '+xU(c[c.length-1],f.unit);}
+  const xCap=v=>{v=clean(v);return v?v.charAt(0).toUpperCase()+v.slice(1):'';};
+  function xCanon(f,v){const n=xTxt(v);if(!n)return '';if(!f.opts)return xCap(v);const e=f.opts.find(x=>xTxt(x.o)===n);if(e)return e.o;const r=f.opts.find(x=>x.re&&x.re.source!=='.'&&x.re.test(n));if(r)return r.o;
+    const p=f.opts.find(x=>{const o=xTxt(x.o).replace(/\(.*?\)/g,'').trim();return o.length>2&&n.length>2&&(n.startsWith(o)||o.startsWith(n));});return p?p.o:xCap(v);}
+  const xRaw=(i,f)=>clean((i.specs||{})[f.key]||(f.key==='x_material'?(i.specs||{}).material:''));
+  // Lo que se deduce del nombre (sin guardarlo)
+  function xInfer(i,f,t){if(f.calc)return X_CALC[f.calc](i,t);
+    if(f.bool){if(!f.re)return [];const m=f.re.exec(t);return m&&!/\b(sin|no|non)[ -]$/.test(t.slice(0,m.index))?['Sí']:[];}
+    if(f.num){const m=f.re&&f.re.exec(t);return m&&m[1]?[m[1]]:[];}
+    if(!f.opts)return [];const hit=f.opts.filter(x=>x.re&&x.re.test(t)).map(x=>x.o);return f.multi?hit:hit.slice(0,1);}
+  function xVals(i,f,t){const raw=xRaw(i,f);
+    if(!raw){const v=xInfer(i,f,t);return f.num?v.map(xN).filter(n=>!isNaN(n)):v;}
+    if(f.bool)return /^(s|con|yes|true)/.test(norm(raw))?['Sí']:[];
+    if(f.num)return [xN(raw)].filter(n=>!isNaN(n));
+    if(f.multi){const n=xTxt(raw),k=(f.opts||[]).filter(x=>n.includes(xTxt(x.o))).map(x=>x.o);return k.length?k:raw.split(/\s*[,;]\s+/).map(v=>xCanon(f,v)).filter(Boolean);}
+    return [xCanon(f,raw)];}
+  // Colores con un solo nombre: «Black», «negra» y «Negro» son el mismo filtro.
+  const X_COL=[['Negro',/\b(negr[oa]s?|black|czarny)\b/],['Blanco',/\b(blanc[oa]s?|white)\b/],['Gris',/\b(gris(es)?|gr[ae]y)\b/],['Plata / níquel',/\b(plata|plateado|silver|niquel|nickel|cromad[oa]|chrome)\b/],['Dorado',/\b(dorad[oa]|gold|oro)\b/],['Tan / coyote',/\b(tan|coyote|fde|desert|arena|beige)\b/],['Verde',/\b(verdes?|green(?! gas)|olive|od)\b/],['Azul',/\b(azul(es)?|blue)\b/],['Rojo',/\b(roj[oa]s?|red(?! (dot|gas|de|para|practica)\b))\b/],['Rosa',/\b(rosa|pink)\b/],['Amarillo',/\b(amarill[oa]s?|yellow)\b/],['Naranja',/\b(naranjas?|orange)\b/],['Morado',/\b(morad[oa]|violeta|purple|lila)\b/],['Marrón',/\b(marron|brown)\b/],['Multicam',/\bmulticam\b/]];
+  function xColor(i,t){const c=xTxt(i.color);if(c){const r=X_COL.find(([,re])=>re.test(c));if(r)return r[0];const w=clean(i.color).split(/[,/]+/)[0];return w.length<16?xCap(w):'';}const r=X_COL.find(([,re])=>re.test(t));return r?r[0]:'';}
+  // ---------- todos los filtros de un artículo: Map(grupo → valores) ----------
+  const xCache=new WeakMap();
+  function facetsOf(i){const sig=[i.category,i.sub,i.product,i.variant,i.brand,i.color,i.size,i.tags,i.compat,JSON.stringify(i.specs||0)].join('|');const h=xCache.get(i);if(h&&h.sig===sig)return h.m;
+    const c=catOf(i),t=xTxt([i.product,i.variant,i.sub].join(' ')),m=new Map();m.tr=new Map();/* tr: tramos de los números, por si hay demasiados valores distintos */ const add=(g,v)=>{if(!v)return;if(!m.has(g))m.set(g,new Set());m.get(g).add(v);};
+    if(isLegoCat(c)&&typeof legoAttrs==='function')legoAttrs(i).forEach(a=>{if(/^Edad /.test(a))add('Edad',a.slice(5));else if(/ piezas$/.test(a))add('Piezas',a);else if(a==='Con minifiguras'||a==='Exclusivo LEGO')add(a,'Sí');else if(a==='Se retira pronto'||a==='Retirado')add('En LEGO.com',a);else if(LEGO_THEMES.includes(a))add('Tema',a);else if(LEGO_INTERESTS.includes(a))add('Intereses',a);else add('Tipo',a);});
+    const ammo=AMMO_CAT.test(c);const shell=/vaina|\bshells?\b|cartucho|cartouche|cartridge|casquillo/.test(t);if(ammo)ammoAttrs(i).forEach(a=>{if(/bio$/i.test(a)){if(!shell)add('Biodegradable',a);}else if(a==='Trazadora')add(a,'Sí');else if(/ g$/.test(a))add('Peso de la bola',a);else add('Color',a);});
+    detailsFor(c,xSubOf(c,i.sub,t)).forEach(f=>xVals(i,f,t).forEach(v=>{if(!f.num){add(f.label,v);return;}add(f.label,xU(v,f.unit));m.tr.set(f.label,xBucket(f,v));}));
+    add('Marca',clean(i.brand)&&xCap(i.brand));if(!ammo)add('Color',xColor(i,t));if(!m.has('Material'))add('Material',clean((i.specs||{}).material).length<18?xCap(norm((i.specs||{}).material)):'');
+    if(clean(i.size)&&clean(i.size).length<8)add('Talla',clean(i.size));splitList(i.compat).forEach(x=>{if(x.length<30)add('Aplica a',x);});tagList(i).forEach(x=>add('Etiquetas','#'+x));
+    xCache.set(i,{sig,m});return m;}
+  const xIsBool=(g)=>xBoolSet.has(g);const xBoolSet=new Set(['Trazadora','Con minifiguras','Exclusivo LEGO']);xLineMemo.forEach(f=>{if(f&&f.bool)xBoolSet.add(f.label);});
+  // ---------- filtro elegido (flt.fac) ----------
+  const facParse=()=>{const m=new Map();String(flt.fac||'').split('\n').filter(Boolean).forEach(x=>{const i=x.indexOf(FSEP);const g=i<0?x:x.slice(0,i),v=i<0?'Sí':x.slice(i+1);if(!m.has(g))m.set(g,new Set());m.get(g).add(v);});return m;};
+  const facSet=m=>{flt.fac=[...m].flatMap(([g,s])=>[...s].map(v=>xIsBool(g)?g:g+FSEP+v)).join('\n');};
+  // Dentro de un grupo vale cualquiera de lo marcado; entre grupos, todo a la vez. `skip`: grupo que no se mira (para los recuentos).
+  function facOk(it,on,skip){if(!on.size)return true;const m=facetsOf(it);for(const [g,s] of on){if(g===skip)continue;const h=m.get(g);if(!h||![...s].some(v=>h.has(v)||m.tr.get(g)===v))return false;}return true;}
+  let facOpen='';const FALL='*';
+  const xOrder=new Map();xLineMemo.forEach(f=>{if(f&&f.opts&&!xOrder.has(f.label))xOrder.set(f.label,f.opts.map(o=>o.o));});
+  function facGroups(list){const on=facParse(),prod=i=>key(groupName(i)),total=new Set(list.map(prod)).size;const G=new Map();
+    list.forEach(i=>facetsOf(i).forEach((s,g)=>{if(!G.has(g))G.set(g,{all:new Map(),cov:new Set()});const e=G.get(g);e.cov.add(prod(i));s.forEach(v=>{if(!e.all.has(v))e.all.set(v,new Set());e.all.get(v).add(prod(i));});}));
+    // Muchos valores distintos de un número: se agrupan en tramos (con pocos, el valor exacto).
+    const tram=new Set();G.forEach((e,g)=>{if(e.all.size<=8)return;const b=new Map();list.forEach(i=>{const v=facetsOf(i).tr.get(g);if(v){if(!b.has(v))b.set(v,new Set());b.get(v).add(prod(i));}});if(b.size){e.all=b;tram.add(g);}});
+    const valsOf=(i,g)=>tram.has(g)?[facetsOf(i).tr.get(g)].filter(Boolean):[...(facetsOf(i).get(g)||[])];
+    const last=['Marca','Color','Material','Talla','Aplica a','Etiquetas'];let out=[];
+    G.forEach((e,g)=>{const act=on.get(g);const useful=e.all.size>1||[...e.all.values()][0].size<total;if(!useful&&!act)return;
+      const cnt=new Map([...e.all.keys(),...(act||[])].map(v=>[v,new Set()]));list.forEach(i=>{if(facOk(i,on,g))valsOf(i,g).forEach(v=>cnt.get(v).add(prod(i)));});
+      const od=xOrder.get(g)||[];const n0=v=>/^Más de/.test(v)?1e9+xN(v):/^Hasta/.test(v)?xN(v)-.001:xN(v);
+      const vals=[...cnt].map(([v,s])=>({v,n:s.size,on:!!(act&&act.has(v))})).filter(x=>x.n||x.on).sort((a,b)=>{const x=od.indexOf(a.v),y=od.indexOf(b.v);if(x>=0||y>=0)return (x<0?999:x)-(y<0?999:y);const p=n0(a.v),q=n0(b.v);if(!isNaN(p)&&!isNaN(q)&&/^(Más|Hasta|-?\d)/.test(a.v)&&/^(Más|Hasta|-?\d)/.test(b.v))return p-q;return b.n-a.n||a.v.localeCompare(b.v,'es');});
+      if(vals.length)out.push({g,vals,cov:e.cov.size,act:!!act,last:last.indexOf(g)});});
+    if(!flt.cat)out=out.filter(x=>x.act||x.cov>=3).sort((a,b)=>b.cov-a.cov).slice(0,14);// «Todo»: solo lo que comparten varios
+    return out.sort((a,b)=>a.last-b.last||0);}
+  const facBtn=(g,x)=>`<button type="button" data-fac="${esc(xIsBool(g)?g:g+FSEP+x.v)}" aria-pressed="${x.on}">${esc(xIsBool(g)?g:x.v)} <b>${x.n}</b></button>`;
+  function facBar(list){const gs=facGroups(list);if(!gs.length)return '';const on=facParse();if(facOpen&&facOpen!==FALL&&!gs.some(x=>x.g===facOpen))facOpen='';
+    const nOn=[...on.values()].reduce((a,s)=>a+s.size,0);const lbl=x=>{const s=x.vals.filter(v=>v.on).map(v=>v.v);return s.length?`${x.g}: ${s.length>2?s.length+' opciones':s.join(' o ')}`:x.g;};
+    const grp=x=>`<div class="fgrp"><h4>${esc(x.g)}</h4><div class="fvals">${x.vals.map(v=>facBtn(x.g,v)).join('')}</div></div>`;
+    const cur=gs.find(x=>x.g===facOpen);
+    return `<div class="subchips facs"><button type="button" class="fall" data-fopen="${FALL}" aria-expanded="${facOpen===FALL}">☰ Filtros${nOn?` <b>${nOn}</b>`:''}</button>${nOn?'<button type="button" data-fac="">✕ Quitar</button>':''}${gs.map(x=>xIsBool(x.g)?facBtn(x.g,x.vals[0]):`<button type="button" data-fopen="${esc(x.g)}" aria-expanded="${facOpen===x.g}" class="${x.act?'on':''}">${esc(lbl(x))} ▾</button>`).join('')}</div>${facOpen===FALL?`<div class="fpanel">${gs.filter(x=>!xIsBool(x.g)).map(grp).join('')}${gs.some(x=>xIsBool(x.g))?`<div class="fgrp"><h4>Que tenga…</h4><div class="fvals">${gs.filter(x=>xIsBool(x.g)).map(x=>facBtn(x.g,x.vals[0])).join('')}</div></div>`:''}</div>`:cur?`<div class="fpanel">${grp(cur)}</div>`:''}`;}
+  // Subcategorías arriba y, debajo, los filtros propios de lo que se está viendo.
+  function subChips(list){if(!flt.cat)return list.length?facBar(list):'';const m=new Map();list.forEach(i=>{const s=clean(i.sub);if(s)m.set(s,(m.get(s)||0)+1);});
+    const subs=m.size?`<div class="subchips"><button type="button" data-sub="" aria-pressed="${!flt.sub}">Todas</button>${[...m.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<button type="button" data-sub="${esc(k)}" aria-pressed="${norm(flt.sub)===norm(k)}">${esc(k)} <b>${n}</b></button>`).join('')}</div>`:'';
+    return subs+facBar(flt.sub?list.filter(i=>norm(i.sub)===norm(flt.sub)):list);}
+  // Repintar sin perder el desplazamiento de la fila de filtros
+  function facRender(){const x=(document.querySelector('.subchips.facs')||{}).scrollLeft||0;render();const e=document.querySelector('.subchips.facs');if(e)e.scrollLeft=x;}
+  $('#view').addEventListener('click',e=>{const o=e.target.closest('[data-fopen]');if(o){facOpen=facOpen===o.dataset.fopen?'':o.dataset.fopen;facRender();return;}
+    const b=e.target.closest('[data-fac]');if(!b)return;const k=b.dataset.fac;if(!k){flt.fac='';facRender();return;}
+    const on=facParse(),i=k.indexOf(FSEP),g=i<0?k:k.slice(0,i),v=i<0?'Sí':k.slice(i+1);if(!on.has(g))on.set(g,new Set());const s=on.get(g);if(s.has(v))s.delete(v);else s.add(v);if(!s.size)on.delete(g);facSet(on);facRender();});
+  // Al cambiar de subcategoría se conservan los filtros que siguen existiendo allí (Propulsión, Marca…).
+  $('#view').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;flt.sub=b.dataset.sub;
+    if(flt.fac){const have=new Set();items.forEach(i=>{if(catOf(i)===flt.cat&&(!flt.sub||norm(i.sub)===norm(flt.sub)))facetsOf(i).forEach((s,g)=>s.forEach(v=>have.add(g+FSEP+v)));});const on=facParse();on.forEach((s,g)=>{s.forEach(v=>{if(!have.has(g+FSEP+v))s.delete(v);});if(!s.size)on.delete(g);});facSet(on);}
+    render();});
+  // ---------- ficha técnica: todo lo que tiene datos, en orden ----------
+  const isXKey=k=>/^x_[a-z0-9_]{1,40}$/.test(k);
+  const xLabel=k=>X_LABEL.get(k)||xCap(k.slice(2).replace(/_/g,' '));
+  function specDefs(...sps){const r=SPECS.filter(([k])=>sps.some(s=>s&&s[k])).map(([k,l])=>[k,l]);const xs=new Set(sps.flatMap(s=>Object.keys(s||{}).filter(k=>isXKey(k)&&s[k])));return [...r,...[...xs].map(k=>[k,xLabel(k)])];}
+  // Para «Editar a la vez»: [clave, etiqueta, ejemplo, opciones, varias] como SPECS
+  function xSpec(k){const f=X_FIELD.get(k);return f?[k,f.label,f.num?f.unit:'',f.bool?SN:f.opts?f.opts.map(o=>o.o):undefined,f.multi]:[k,xLabel(k),''];}
+  const xEditable=(c,f)=>!f.at&&!(f.calc&&f.calc!=='magprop'&&WEAPON_RE.test(c));// en armas, propulsión y blowback salen de «Sistema» y «Blowback»
+  // ---------- editor ----------
+  let xCur={};
+  function xRead(){document.querySelectorAll('#xGrid [data-xk]').forEach(el=>{const k=el.dataset.xk;const v=el.matches('.spchips')?[...el.querySelectorAll('input:checked')].map(x=>x.value).join(', '):clean(el.value);if(v)xCur[k]=v;else delete xCur[k];});return {...xCur};}
+  function xDraw(){const c=clean(F('fCategory').value),s=clean(F('fSub').value);const it={product:F('fProduct').value,variant:F('fVariant').value,sub:s,specs:{}},t=xTxt([it.product,it.variant,s].join(' '));
+    const fs=detailsFor(c,xSubOf(c,s,t)).filter(f=>xEditable(c,f));const have=new Set(fs.map(f=>f.key));Object.keys(xCur).forEach(k=>{if(!have.has(k))fs.push(X_FIELD.get(k)||{key:k,label:xLabel(k)});});
+    $('#xGrid').innerHTML=fs.map(f=>{const v=xCur[f.key]||'',g=xInfer(it,f,t),hint=g.length?(f.num?xU(xN(g[0]),f.unit):g.join(', ')):'';const id='x_'+f.key;
+      const ops=f.bool?SN:f.opts?f.opts.map(o=>o.o):f.calc?['Gas','CO₂','Muelle (sin gas)','Eléctrico']:null;
+      if(!ops)return `<div class="f"><label for="${id}">${esc(f.label)}${f.unit?` (${esc(f.unit)})`:''}</label><input id="${id}" data-xk="${f.key}" value="${esc(v)}" placeholder="${esc(hint?'Por el nombre: '+hint:'')}"${f.num?' inputmode="decimal"':''}></div>`;
+      const cur=f.multi?ops.filter(o=>xTxt(v).includes(xTxt(o))):[v?(f.bool?xCap(v):xCanon(f,v)):''];
+      if(f.multi)return `<div class="f full spmulti"><span class="lbl">${esc(f.label)}${hint&&!v?` <small class="hint">por el nombre: ${esc(hint)}</small>`:''}</span><div class="spchips" id="${id}" data-xk="${f.key}">${[...ops,...(v&&!cur.length?[v]:[])].map(o=>`<label class="spchip"><input type="checkbox" value="${esc(o)}"${cur.includes(o)||(v&&!cur.length&&o===v)?' checked':''}><span>${esc(o)}</span></label>`).join('')}</div></div>`;
+      const all=cur[0]&&!ops.includes(cur[0])?[...ops,cur[0]]:ops;
+      return `<div class="f"><label for="${id}">${esc(f.label)}</label><select id="${id}" data-xk="${f.key}"><option value="">${hint?'('+esc(hint)+')':'—'}</option>${all.map(o=>`<option${o===cur[0]?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;}).join('');
+    return fs.length;}
+  function xFill(sp){xCur={};Object.entries(sp||{}).forEach(([k,v])=>{if(isXKey(k)&&clean(v))xCur[k]=clean(v);});$('#xGrid').innerHTML='';}
+  ['fSub','fProduct','fVariant'].forEach(id=>F(id).addEventListener('change',()=>specVis()));
+  // ---------- lo que lee Claude de la web ----------
+  // «details»: {"Flex":"Regular","Loft":"10,5°"} → claves de la ficha. Solo se guarda lo que es un detalle conocido de su categoría.
+  function xFromDetails(d){const o=d&&d.details,r={};if(!o||typeof o!=='object'||Array.isArray(o))return r;const c=clean(d.category),t=xTxt([d.product,d.variant,d.sub].join(' '));const fs=detailsFor(c,xSubOf(c,d.sub,t));
+    Object.entries(o).slice(0,40).forEach(([l,v])=>{if(Array.isArray(v))v=v.join(', ');if(typeof v==='boolean')v=v?'Sí':'No';v=clean(v==null?'':String(v)).slice(0,120);if(!v||typeof v==='object')return;const s=xSlug(l);
+      const f=fs.find(f=>xSlug(f.label)===s)||fs.find(f=>{const x=xSlug(f.label);return s.length>6&&x.length>6&&(x.startsWith(s)||s.startsWith(x));});if(!f||(f.calc&&!xEditable(c,f)))return;
+      r[f.key]=f.num?v:f.bool?(/^(n|sin|false)/.test(norm(v))?'No':'Sí'):f.multi?v:xCanon(f,v);});return r;}
+  // Al leer se le dan solo los nombres de los detalles de las categorías que ya se usan (pocos tokens).
+  function xPromptHint(cats){const l=cats.map(c=>{const d=X_IDX.get(norm(c));if(!d)return '';const n=t=>[...new Set(xLines(t).map(xField).filter(f=>f&&!f.at&&!f.calc).map(f=>f.label))];const b=n(d.base).join(', '),s=[...new Set(d.subs.values())].map(t=>n(t).join(', ')).join(', ');const all=[...new Set((b+', '+s).split(', ').filter(Boolean))].slice(0,45);return all.length?`${c}: ${all.join(', ')}`:'';}).filter(Boolean);
+    return l.length?`\nNombres para "details" según la categoría: ${l.join(' | ')}.`:'';}

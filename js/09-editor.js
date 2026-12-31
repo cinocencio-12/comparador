@@ -30,7 +30,7 @@
     fillSpecs(it.specs);if(typeof shipKgHint==='function')shipKgHint();
   }
   // Campo libre, lista (una opción) o casillas (varias). Todos guardan texto, así filtros y comparativas siguen igual.
-  const specOpt=k=>SPECS.find(s=>s[0]===k)||[];
+  const specOpt=k=>SPECS.find(s=>s[0]===k)||(k?xSpec(k):[]);
   function drawSpecGrid(){$('#specGrid').innerHTML=SPECS.map(([k,l,ph,op,multi])=>!op?`<div class="f"><label for="sp_${k}">${esc(l)}</label><input id="sp_${k}" placeholder="${esc(ph)}"></div>`
     :multi?`<div class="f full spmulti"><span class="lbl">${esc(l)}</span><div class="spchips" id="sp_${k}">${op.map(o=>`<label class="spchip"><input type="checkbox" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></div>`
     :`<div class="f"><label for="sp_${k}">${esc(l)}</label><select id="sp_${k}"><option value="">—</option>${op.map(o=>`<option>${esc(o)}</option>`).join('')}</select></div>`).join('');}
@@ -45,13 +45,15 @@
     el.value=v?[...el.options].find(o=>norm(o.value)===norm(v)).value:'';}
   function getSpec(k){const [,,,op,multi]=specOpt(k);const el=F('sp_'+k);return op&&multi?[...el.querySelectorAll('input:checked')].map(x=>x.value).join(', '):el.value;}
   drawSpecGrid();
-  function fillSpecs(sp){sp=sp||{};SPECS.forEach(([k])=>setSpec(k,sp[k]));specVis();}
-  function readSpecs(){const o={};SPECS.forEach(([k])=>{o[k]=getSpec(k);});return cleanSpecs(o);}
+  function fillSpecs(sp){sp=sp||{};SPECS.forEach(([k])=>setSpec(k,sp[k]));xFill(sp);specVis();}
+  function readSpecs(){const o={};SPECS.forEach(([k])=>{o[k]=getSpec(k);});return cleanSpecs({...o,...xRead()});}
   function specVis(){const plant=typeof isPlantCat==='function'&&isPlantCat(F('fCategory').value);const lego=!plant&&isLegoCat(F('fCategory').value);
     const grp=k=>isPlantKey(k)?'pl':isLegoKey(k)?'lego':'gen',want=plant?'pl':lego?'lego':'gen';
-    SPECS.forEach(([k])=>{const f=F('sp_'+k).closest('.f');f.hidden=grp(k)!==want&&!clean(getSpec(k));});
-    const filled=SPECS.some(([k])=>clean(getSpec(k)));const box=$('#specBox');box.hidden=!(filled||plant||lego||WEAPON_RE.test(F('fCategory').value+' '+F('fPlatform').value));if(filled)box.open=true;
-    $('#specTitle').textContent=plant?'Ficha de la planta':lego?'Ficha del set LEGO':'Ficha técnica (armas y réplicas)';const gp=$('#gpPaste');if(gp)gp.hidden=!plant;const gf=$('#gpFind');if(gf)gf.hidden=!plant;}
+    // Detalles propios de la categoría (46): sus campos y, de la ficha general, solo los que pide; en armas, la ficha entera.
+    const cat=F('fCategory').value,weapon=WEAPON_RE.test(cat+' '+F('fPlatform').value);xRead();const nx=xDraw(),decl=new Set(detailsFor(cat,F('fSub').value).filter(f=>f.at).map(f=>f.key));
+    SPECS.forEach(([k])=>{const f=F('sp_'+k).closest('.f');f.hidden=(grp(k)!==want||(want==='gen'&&!weapon&&X_IDX.has(norm(cat))&&!decl.has(k)))&&!clean(getSpec(k));});
+    const filled=SPECS.some(([k])=>clean(getSpec(k)));const box=$('#specBox');box.hidden=!(filled||plant||lego||weapon||nx||decl.size);if(filled)box.open=true;
+    $('#specTitle').textContent=plant?'Ficha de la planta':lego?'Ficha del set LEGO':weapon||!nx?'Ficha técnica (armas y réplicas)':`Detalles de ${clean(cat)}${clean(F('fSub').value)?' · '+clean(F('fSub').value):''}`;const gp=$('#gpPaste');if(gp)gp.hidden=!plant;const gf=$('#gpFind');if(gf)gf.hidden=!plant;}
   function subList(){const c=F('fCategory').value;$('#subList').innerHTML=[...new Set([...subsFor(c),...subsUsed(c)])].map(x=>`<option value="${esc(x)}">`).join('');}
   F('fCategory').addEventListener('input',subList);F('fSub').addEventListener('focus',subList);
   F('fCategory').addEventListener('input',specVis);F('fPlatform').addEventListener('input',specVis);
@@ -192,7 +194,7 @@
   function bkValField(n){const k=$('#bkSpec'+n).value;const [,,ph,op,multi]=specOpt(k);const box=$('#bkValBox'+n);
     box.innerHTML=op?`<select id="bkVal${n}"><option value="">—</option>${op.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="bkVal${n}" placeholder="${esc(ph||'')}">`;}
   function openBulk(){const n=sel.size;if(!n)return;
-    const opts='<option value="">— ninguno —</option>'+SPECS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
+    const opts='<option value="">— ninguno —</option>'+(()=>{const ks=new Map();[...sel].forEach(id=>{const i=items.find(x=>x.id===id);if(i)detailsFor(catOf(i),i.sub).forEach(f=>{if(xEditable(catOf(i),f))ks.set(f.key,f.label);});});return [...ks,...SPECS];})().map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
     [1,2].forEach(n=>{$('#bkSpec'+n).innerHTML=opts;bkValField(n);});
     ['bkCat','bkSub','bkStore','bkBrand','bkPlat','bkTags','bkCompat','bkPrio'].forEach(id=>$('#'+id).value='');$('#bkShip').checked=false;['bkShipV','bkFreeV','bkCodeV'].forEach(id=>$('#'+id).value='');$('#bkShipPick').innerHTML='';
     $('#bkStoreList').innerHTML=[...new Set(items.map(i=>clean(i.store)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(x=>`<option value="${esc(x)}">`).join('');

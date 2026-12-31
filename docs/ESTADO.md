@@ -1,0 +1,59 @@
+# Comparador · estado del proyecto
+
+**Léeme primero.** Este documento resume qué es la app, qué hace, qué ha decidido Carlos y qué queda, para no tener que releer los chats. Se actualiza en cada publicación (qué cambió, decisiones nuevas, pendientes). El detalle técnico de cada función está en `CLAUDE.md`; el mapa del código, en `js/LEEME.md`; los filtros de cada categoría, en `docs/DETALLES.md`.
+
+*Última puesta al día: 31 de diciembre de 2026.*
+
+## Qué es
+App personal (PWA) para guardar productos de tiendas online y comparar precio, portes, importación y descuentos antes de comprar. La usan Carlos y su familia, sobre todo en un móvil Android. Se publica en GitHub Pages desde este repositorio; los datos están en Firebase (`comparador12`) y en el propio aparato. Sin servidor ni IA obligatoria: la IA solo ayuda a leer webs.
+
+## Qué hace hoy
+| Parte | Lo principal |
+|---|---|
+| Guardar | Compartir desde Chrome, capturas, marcador, pegar carrito, a mano; el conector de Claude también crea y edita |
+| Comparar | Una ficha por producto con todas sus tiendas; total con portes, IVA e importación; precio por unidad; ¿es el mismo producto? |
+| Organizar | Sección → categoría → subcategoría → filtros propios; categorías propias aparte |
+| Seguir precios | Historial, gráfica por tienda, tendencias, avisos, rebajas, precios a mano |
+| Comprar | Listas, cestas por mes o sueltas (también compartidas), compras, «Mis cosas», recompra, regalos, Sueños imposibles |
+| Tiendas | Ficha con portes, tablas por peso, agencias, promociones, directorio por temas |
+| Accesorios | «Aplica a», vincular accesorios con réplicas o radios, familias y versiones |
+
+## Categorías, detalles y filtros
+- 95 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
+- **Cada categoría y subcategoría tiene sus detalles** (`js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js`; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
+- De ese catálogo salen **los filtros, los campos del editor y lo que se pide al leer una web**. Para añadir un filtro basta una línea en el catálogo.
+- El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
+- Filtros: dentro de un grupo se suma (Gas **o** CO₂); entre grupos se cruza (Gas **y** con blowback). Funcionan también en «Todo Airsoft» o «Todo Golf».
+- Los detalles se guardan en `specs` con clave `x_<nombre>` («Flex» → `x_flex`). El conector los admite tal cual en `ficha`.
+- Al tocar el catálogo: `python3 tests/run.py detalles_catalogo filtros_grupos detalles_editor` y `node tools/detalles_doc.js`.
+
+## Decisiones de Carlos (no volver a preguntar)
+- Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
+- Nunca quitar ni simplificar funciones por estética. Nada de código monolítico.
+- Con las pruebas en verde se publica sin preguntar.
+- La app debe funcionar sin IA. Sin servidor para vigilar precios con la app cerrada y sin servicios de pago.
+- Lo leído de la web manda sobre lo copiado o supuesto. Los cupones no entran en el total: caducan.
+- Mismo enlace en la misma tienda: lo nuevo sustituye a lo viejo sin preguntar.
+- Lo descatalogado no pasa a Descartados: a menudo vuelve.
+- Los precios se comprueban solo en los productos que él elige.
+- Categorías propias separadas de las generales. Comida no, salvo vinos. Outlet es una etiqueta, no una categoría.
+- «Conector comparador» y conector12s son independientes: no tocar uno para el otro.
+- Repositorio público: ni claves, ni correos, ni datos reales.
+
+## Pendiente
+- Conector: desplegar solo en OVH (faltan los secretos del repositorio); hasta entonces se sube por FileZilla. La versión desplegada aún no tiene `mis_enlaces`.
+- Probar en móvil de verdad: aviso con la app cerrada y reservas con dos cuentas de Google.
+- Valorar una API gratuita de AliExpress, para que consulte la app y no Claude.
+- Artículos «Sin leer» y sin categoría: no tienen filtros hasta que se lean o se clasifiquen.
+
+## Cómo se trabaja
+1. Leer este documento y, si hace falta, la parte de `CLAUDE.md` que toque.
+2. `git pull --rebase` antes de subir: puede haber otra sesión editando.
+3. Cada función con su prueba en `tests/run.py` (datos inventados). `python3 tests/run.py`, `python3 tools/bump.py`, commit y push.
+4. Comprobar que la versión publicada ha cambiado y **actualizar este documento**.
+
+## Últimos cambios
+- **31 dic 2026:** detalles propios en todas las categorías, filtros por grupos con recuento, editor que cambia con la categoría y este documento.
+- **30 dic 2026:** Astronomía con categorías propias, «Borrar» a la vista, cestas por tienda.
+- **29 dic 2026:** cestas (también compartidas), agencias y promociones, categorías generales y propias, aduana por país.
+- **24 dic 2026:** pegar carrito, gráfica comparativa, Mi ficha.

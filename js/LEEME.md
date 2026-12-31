@@ -55,3 +55,5 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `41-cestas-compartidas.js`: cestas entre varias personas (cada una publica sus líneas en su cuenta y lee las de las demás).
 - `42-mis-categorias.js`: categorías propias aparte de las generales y pregunta de categoría al guardar algo no reconocido.
 - `43-astronomia.js`: ordena las cosas de telescopio en sus categorías (Telescopios, Accesorios de telescopio, Astrofotografía…).
+- `44-detalles-aficiones.js` y `45-detalles-casa-y-mas.js`: catálogo de detalles de cada categoría y subcategoría (solo datos; el formato se explica en el 44).
+- `46-detalles-y-filtros.js`: reconoce los detalles en el nombre, filtros por grupos con recuento, campos del editor y lo que se pide a Claude al leer; estilos en `css/07-filtros.css`.

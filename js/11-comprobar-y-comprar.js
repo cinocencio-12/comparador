@@ -182,7 +182,7 @@ Ofertas: ${JSON.stringify(reps.map(row))}`;
     ['price','Precio','m'],['discount','Descuento','m'],['code','Cupón'],['shipping','Envío','m'],['freeFrom','Envío gratis desde','m'],['availability','Disponibilidad'],
     ['category','Categoría'],['sub','Subcategoría'],['size','Talla'],['color','Color'],['platform','Modelo / plataforma'],['compat','Aplica a'],['description','Descripción']];
   let rrItem=null,rrRead=null,rrRows=[],rrImgs=[];
-  const rrVal=(k,v,m)=>k==='specs'?esc(SPECS.filter(([x])=>v&&v[x]).map(([x,l])=>l+': '+v[x]).join(' · ')||'—'):m?(num(v)>0?eur(num(v)):'—'):(k==='description'?esc(clean(v).slice(0,220))+(clean(v).length>220?'…':''):esc(clean(v)||'—'));
+  const rrVal=(k,v,m)=>k==='specs'?esc(specDefs(v).map(([x,l])=>l+': '+v[x]).join(' · ')||'—'):m?(num(v)>0?eur(num(v)):'—'):(k==='description'?esc(clean(v).slice(0,220))+(clean(v).length>220?'…':''):esc(clean(v)||'—'));
   async function rereadReview(it){
     if(!cfg.key){setStatus('Falta la clave de API en Ajustes.','err');return;}
     setStatus(`Volviendo a leer ${fullName(it)}…`,'busy');

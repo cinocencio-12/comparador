@@ -1,0 +1,623 @@
+# Filtros y detalles de cada categoría
+
+Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js`: no se edita a mano.
+Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquetas. LEGO tiene los suyos en `js/35-lego.js`; la munición añade bio, trazadora y peso.
+
+## Accesorios
+- **Todas:** Pieza, Material, Rosca, Licencia oficial
+- **Silenciadores:** Longitud, Con trazador
+- **Raíles / Guardamanos:** Sistema de raíl
+- **Culatas:** Tipo de culata
+
+## Accesorios de telescopio
+- **Todas:** Barrilete, Marca compatible
+- **Oculares y portaoculares:** Diseño, Focal, Campo aparente, Distancia ocular larga (gafas)
+- **Lentes Barlow:** Multiplica, Apocromática, Rosca T2 (cámara)
+- **Filtros de 1,25" (31,8 mm) / Filtros de 2" (50,8 mm) / Filtros de colores:** Filtro, Barrilete
+- **Buscadores:** Tipo de buscador
+- **Reductores de focal:** Reducción, Corrige el campo
+- **Prismas y diagonales:** Tipo de diagonal, Ángulo
+- **Baterías y alimentación:** Capacidad, Salida
+
+## Ametralladoras
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+
+## Arte
+- **Todas:** Técnica, Calidad, Piezas del set
+- **Lienzos y caballetes / Papel y blocs / Láminas y pósteres / Marcos:** Tamaño, Gramaje
+
+## Astrofotografía
+- **Todas:** Marca compatible, Rosca
+- **Cámaras planetarias / Cámaras de cielo profundo / Guiado:** Color o mono, Sensor, Refrigerada, Conexión
+- **Ruedas portafiltros:** Posiciones, Motorizada
+- **Antirrocío y refrigeración:** Alimentación, Para apertura
+
+## Baile y danza
+- **Todas:** Para, Suela, Tacón, Material
+
+## Bebés
+- **Todas:** Etapa, Para
+- **Sillas de coche:** Grupo, Isofix, A contramarcha, Gira 360°
+- **Carritos y paseo:** Tipo, Peso, Apto cabina de avión
+- **Pañales e higiene:** Talla del pañal, Unidades
+- **Biberones y lactancia:** Material, Contenido, Anticólicos
+- **Vigilabebés:** Con cámara, Wifi, Visión nocturna
+
+## Belleza
+- **Todas:** Para
+- **Pelo:** Producto, Tipo de pelo, Contenido
+- **Secadores y planchas:** Aparato, Potencia, Iónico
+- **Afeitado y barba / Depilación:** Aparato, En mojado, Sin cable
+
+## Bodas y celebraciones
+- **Todas:** Celebración, Para, Personalizable, Unidades
+- **Alianzas y joyas:** Metal, Quilates, Con diamante
+
+## Bonsái
+- **Todas:** Especie, Dónde, Edad, Material, Herramienta
+
+## Calzado
+- **Todas:** Para, Material, Tacón, Cierre, Impermeable, Plantilla extraíble
+
+## Camping y acampada
+- **Todas:** Plazas, Peso
+- **Tiendas de campaña:** Plazas, Tipo de tienda, Estaciones, Columna de agua, Peso, Oscura (fresh & black)
+- **Sacos de dormir:** Temperatura de confort, Relleno, Forma
+- **Esterillas y colchones:** Tipo, Valor R (aísla), Plazas
+- **Hornillos y cocina:** Combustible, Fuegos, Encendido piezo
+- **Neveras portátiles:** Tipo de nevera, Capacidad, Enchufe
+- **Energía y baterías:** Capacidad, Potencia, Entrada solar
+
+## Cargadores
+- **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack
+
+## Chorradas
+- **Todas:** Tema, Para regalar a, Personalizable, Material
+
+## Ciclismo
+- **Todas:** Disciplina, Para
+- **Bicicletas:** Rueda, Cuadro, Frenos, Eléctrica, Doble suspensión
+- **Cascos y gafas:** MIPS, Luz trasera
+- **Luces y ciclocomputadores:** Lúmenes, GPS
+- **Portabicis:** Se monta en, Bicis
+
+## Cine y series
+- **Todas:** Formato, Steelbook, Audio en español, Zona
+
+## Coche y moto
+- **Todas:** Vehículo, Marca compatible, Original (OEM)
+- **Neumáticos:** Temporada, Llanta, Antipinchazos (run flat), Consumo
+- **Aceites y líquidos:** Viscosidad, Producto, Contenido
+- **Electrónica de coche / Audio y GPS de coche:** Aparato, CarPlay / Android Auto, Doble cámara
+- **Cascos de moto / Ropa de moto:** Para, Tipo de casco, Homologación, Prenda, Airbag
+- **Recambios y piezas:** Pieza, Eje
+
+## Cocina
+- **Todas:** Material, Apto lavavajillas, Uso profesional
+- **Cuchillos y afiladores:** Tipo, Origen, Hoja, Acero, Mano
+- **Ollas y cacerolas / Sartenes y planchas:** Diámetro, Inducción, Antiadherente, Al horno, A presión, Capacidad
+- **Básculas y termómetros:** Aparato, Precisión, Inalámbrico
+- **Moldes y repostería:** Forma, Diámetro
+- **Vacío y conservación:** Artículo, De campana
+- **Cocción a baja temperatura:** Potencia, Wifi / app
+- **Ropa de cocinero:** Prenda, Para
+
+## Coleccionismo
+- **Todas:** Licencia, Exclusiva / edición limitada, Estado
+- **Funko Pop:** Número, Tamaño, Tipo, Brilla / metalizado
+- **Figuras de manga y anime / Figuras de cine y cómic:** Altura, Escala, Marca de figura, Articulada
+- **Numismática (monedas y billetes):** Pieza, Metal, Conservación, Año
+- **Detectores de metales:** Sumergible, Multifrecuencia, Plato
+
+## Complementos
+- **Todas:** Para, Material
+- **Bolsos / Mochilas / Bolsos de fiesta / Riñoneras:** Forma, Tamaño, Cabe portátil
+- **Relojes:** Movimiento, Caja, Resistencia al agua, Correa
+- **Gafas de sol:** Polarizadas, Forma, Protección
+- **Colgantes y collares / Pendientes / Pulseras / Anillos:** Metal, Piedra
+- **Llaveros y pines:** Tipo, Tema
+
+## Cosmética y cremas
+- **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
+
+## Deportes
+- **Todas:** Para, Tipo de artículo, Nivel
+- **Pádel:** Forma de la pala, Núcleo, Cara
+- **Tenis / Bádminton / Squash y frontón:** Peso de la raqueta, Tamaño de cabeza, Encordada
+- **Tiro con arco:** Tipo de arco, Potencia, Mano
+- **Dardos:** Punta, Tungsteno
+- **Patinaje / Skate y longboard:** Tipo, Ajustable
+- **Nieve y esquí:** Material de nieve, Impermeable
+- **Tiro deportivo:** Propulsión, Calibre, Potencia máxima (J)
+
+## Domótica
+- **Todas:** Protocolo, Funciona sin nube (local), Compatible con, Alimentación
+- **Relés y módulos (Shelly, Sonoff) / Enchufes e interruptores:** Canales, Corriente máxima, Mide consumo, Necesita neutro, Contacto seco
+- **Medidores de consumo:** Fases, Instalación
+- **Sensores de movimiento y presencia:** Tecnología, Mide luz
+- **Sensores de temperatura y humedad:** Con pantalla, Exterior
+- **Bombillas inteligentes / Tiras LED y controladores:** Casquillo, Color, Direccionable (WLED)
+- **Cámaras:** Resolución, Dónde, RTSP / ONVIF, Sin cables
+- **Termostatos y válvulas:** Para
+- **Timbres y cerraduras inteligentes:** Tipo, Abre con
+
+## Electricidad
+- **Todas:** Marca de mecanismo / sistema, Montaje
+- **Cables y mangueras:** Sección, Hilos, Metros, Libre de halógenos
+- **Cuadros y protecciones:** Aparato, Intensidad, Polos, Curva / clase
+- **Fuentes de alimentación / Transformadores:** Salida, Potencia
+- **Medidores y polímetros:** Aparato, True RMS
+- **Energía solar:** Artículo, Potencia
+- **SAI y baterías:** Potencia, Onda senoidal pura, Tipo
+
+## Electrodomésticos
+- **Todas:** Clase energética, Color, Wifi
+- **Lavado y secado:** Aparato, Carga, Centrifugado, Carga superior, Bomba de calor
+- **Frigoríficos y congeladores:** Tipo, Capacidad, No Frost, Integrable
+- **Hornos y microondas:** Aparato, Capacidad, Grill, Limpieza pirolítica, Integrable
+- **Lavavajillas:** Ancho, Cubiertos, Ruido, Integrable
+- **Aspiradores y robots:** Tipo, Succión, Friega, Autovaciado, Autonomía
+- **Cafeteras:** Tipo, Presión, Con molinillo, Espuma leche
+- **Freidoras de aire:** Capacidad, Potencia, Doble cesta
+- **Robots de cocina:** Capacidad, Cocina (calienta), Tipo
+- **Climatización:** Aparato, Frigorías, Potencia, Inverter
+
+## Electroestimulación (Compex)
+- **Todas:** Artículo, Conexión del electrodo, Tamaño del electrodo, Inalámbrico, Canales, Programas
+
+## Electrónica
+- **Todas:** Alimentación
+- **Cables y adaptadores:** Conector, Longitud, Potencia
+- **Pilas y cargadores:** Tamaño, Recargable, Unidades
+- **Baterías externas:** Capacidad, Potencia, Magnética
+- **Arduino, ESP32 y Raspberry Pi:** Placa, Con pantalla, Wifi / Bluetooth
+- **Sensores y módulos:** Mide
+- **Relojes inteligentes:** Compatible, GPS propio, Pago NFC, Con SIM
+- **Drones:** Peso, Cámara, GPS, Autonomía
+- **Soldadura y herramientas:** Herramienta, Potencia
+
+## Equipamiento
+- **Todas:** Pieza, Camuflaje, Sistema MOLLE, Para
+- **Fundas y cartucheras:** Mano, Colocación, Material, Retención, Con linterna puesta
+- **Protección ocular / Máscaras:** Tipo de protección, Homologación, Antivaho, Vale con gafas graduadas
+- **Cascos:** Modelo de casco
+- **Chalecos y portaplacas:** Tipo de chaleco, Portacargadores incluidos
+- **Botas tácticas:** Caña, Impermeable
+- **Mochilas tácticas:** Capacidad
+
+## Escopetas
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Bolas por disparo, Funcionamiento, Culata
+
+## Espectrografía y fotometría
+- **Todas:** Conexión, Automatizable, Diámetro
+
+## Ferretería
+- **Todas:** Material, Unidades
+- **Tornillos, tuercas y arandelas:** Métrica, Cabeza, Largo
+- **Tacos y anclajes:** Para, Diámetro
+- **Cerrajería y candados:** Tipo, Apertura
+
+## Fiestas y disfraces
+- **Todas:** Para, Ocasión, Tema
+
+## Fitness y running
+- **Todas:** Para
+- **Zapatillas de running:** Para, Pisada, Terreno, Placa de carbono, Drop, Impermeable
+- **Pesas y mancuernas:** Tipo, Peso, Ajustable, Material
+- **Máquinas:** Máquina, Plegable, Peso máximo de usuario, Con app / Bluetooth
+- **Pulsómetros:** Se lleva en, Conexión
+
+## Fontanería
+- **Todas:** Medida, Material
+- **Grifos:** Dónde, Tipo, Acabado
+- **Calentadores:** Tipo, Capacidad
+- **Filtros de agua:** Tipo
+
+## Fotografía
+- **Todas:** Montura / marca, Estado
+- **Cámaras réflex y sin espejo / Cámaras compactas:** Sensor, Megapíxeles, Vídeo, Objetivo incluido
+- **Cámaras de acción:** Resolución, 360°, Sumergible sin carcasa
+- **Objetivos:** Tipo, Focal, Apertura, Estabilizado
+- **Trípodes y estabilizadores:** Tipo, Material, Carga máxima
+- **Tarjetas de memoria:** Formato, Capacidad, Clase de vídeo
+- **Filtros:** Diámetro, Filtro
+
+## Fusiles de asalto
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+
+## Gas y baterías
+- **Todas:** Tipo
+- **Green gas:** Potencia del gas, Contenido, Con silicona
+- **CO2:** Cápsula, Con lubricante
+- **Baterías LiPo:** Batería: tipo, Batería: voltaje, Batería: capacidad, Batería: descarga (C), Batería: conector, Batería: formato
+- **Cargadores de batería:** Química, Pantalla, Potencia
+
+## Golf
+- **Todas:** Artículo, Para
+- **Drivers:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Loft, Volumen de la cabeza, Cabeza ajustable, Forma de vuelo, Material de la cara
+- **Maderas de calle:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número, Loft, Cabeza ajustable
+- **Híbridos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número, Loft, Cabeza ajustable
+- **Hierros:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Tipo de hierro, Juego, Fabricación, Offset, Medida de la varilla
+- **Wedges:** Mano, Para, Estado, Material de la varilla, Flex, Tipo de wedge, Loft, Bounce, Grind (suela), Acabado, Fabricación
+- **Putters:** Mano, Para, Estado, Cabeza, Equilibrio, Longitud, Cuello, Cara, Grip
+- **Juegos completos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número de palos, Bolsa incluida
+- **Bolas:** Estado, Capas, Tipo de bola, Cubierta, Compresión, Grado (recuperadas), Mate / con dibujo, Bolas por caja
+- **Bolsas:** Tipo de bolsa, Separadores, Impermeable
+- **Carros:** Tipo de carro, Ruedas, Batería, Freno, Autonomía
+- **Guantes:** Mano del guante, Material, Tiempo, Para
+- **Zapatos de golf:** Suela, Cierre, Impermeable, Para
+- **Ropa de golf / Gorras y viseras:** Prenda, Para, Tiempo
+- **Telémetros y GPS:** Tipo de medidor, Compensa la pendiente (slope), Vibra al fijar bandera, Aumentos, Alcance, Imán
+- **Tees y accesorios:** Accesorio, Material, Altura del tee, Unidades
+- **Fundas:** Funda para
+- **Redes y práctica en casa / Entrenamiento:** Tipo de práctica, Medida, Retorno de bola, Plegable
+- **Paraguas:** Diámetro, Doble capa (antiviento)
+- **Tees:** Accesorio, Material, Altura del tee, Unidades
+
+## Granadas
+- **Todas:** Tipo, Funciona con, Bolas, Material, Reutilizable
+
+## Herramientas y bricolaje
+- **Todas:** Alimentación, Voltaje, Sistema de batería, Viene con, Sin escobillas, Maletín
+- **Taladros y atornilladores / Martillos percutores:** Tipo, Par, Energía de impacto
+- **Sierras eléctricas / Sierras manuales:** Sierra, Disco
+- **Amoladoras y radiales:** Disco, Velocidad regulable
+- **Lijadoras:** Tipo
+- **Brocas, discos y puntas / Accesorios de Dremel:** Para, Piezas
+- **Medición y nivel láser:** Aparato, Color del láser, Alcance
+- **Soldadura:** Tipo, Amperios
+- **Compresores y aire:** Depósito, Silencioso / sin aceite, Presión
+- **Baterías de herramienta:** Capacidad
+- **Escaleras:** Tipo, Peldaños
+
+## Hogar
+- **Todas:** Material
+- **Muebles:** Material, Mueble, Ancho, Viene montado
+- **Colchones y descanso:** Medida, Núcleo, Firmeza
+- **Ropa de cama:** Medida, Pieza, Material
+- **Baño y toallas:** Gramaje, Tamaño
+- **Alfombras y cortinas:** Pieza, Opaca, Largo
+
+## Huerto
+- **Todas:** Material, Ecológico
+- **Sustratos y tierra / Abonos y fertilizantes / Compostaje:** Tipo, Formato del abono, Volumen, Peso
+- **Tratamientos y fitosanitarios:** Contra, Producto, Necesita carné
+- **Riego:** Tipo de riego, Medida, Alimentación, Zonas
+- **Herramientas:** Herramienta, A batería
+- **Macetas y jardineras / Mesas de cultivo / Invernaderos y túneles:** Forma, Autorriego, Largo
+
+## Iluminación
+- **Todas:** Casquillo, Tono de luz, Lúmenes, Potencia, Regulable, Exterior, Solar, Sensor de movimiento
+
+## Imagen y sonido
+- **Todas:** Conexión, Estado
+- **Televisores:** Pulgadas, Panel, Resolución, Refresco, Sistema, HDMI 2.1
+- **Proyectores:** Resolución nativa, Luz, Portátil, Tiro corto
+- **Auriculares:** Forma, Cancelación de ruido, Inalámbricos, Con micrófono
+- **Altavoces / Barras de sonido / Alta fidelidad:** Potencia, Portátil, Resistente al agua, Dolby Atmos, Subwoofer
+
+## Informática
+- **Todas:** Estado
+- **Portátiles / Sobremesa:** Procesador, RAM, Disco, Pulgadas, Gráfica dedicada, Sistema
+- **Monitores:** Pulgadas, Resolución, Panel, USB-C con carga
+- **Almacenamiento:** Tipo, Capacidad
+- **Componentes de PC:** Componente, Zócalo, Memoria
+- **Redes y wifi:** Aparato, Wifi, Puertos, PoE, Gestionable
+- **Impresoras:** Tecnología, Color, Multifunción, A3, Doble cara automática
+- **Teclados y ratones:** Tipo, Mecánico, Inalámbrico, Distribución
+- **Impresión 3D:** Artículo, Filamento, Diámetro, Multicolor
+
+## Jardín y terraza
+- **Todas:** Material, A batería
+- **Barbacoas:** Combustible, Quemadores, Con tapa
+- **Piscinas y spa:** Artículo, Diámetro / largo
+- **Cortacéspedes y maquinaria:** Máquina, Motor, Ancho de corte
+- **Sombrillas y toldos:** Medida, Con manivela
+
+## Juegos
+- **Todas:** Edad desde, Jugadores, Idioma, Duración
+- **Puzles:** Piezas, Tipo
+- **Cartas coleccionables:** Juego, Producto, Idioma
+- **Ajedrez y clásicos:** Material, Electrónico
+- **Futbolín y mesas de juego:** Mesa
+
+## Juguetes
+- **Todas:** Edad desde, Personaje / marca, Funciona con, Educativo, Exterior
+- **Radiocontrol y drones:** Edad desde, Vehículo, Escala, Tracción 4x4, Velocidad, Con cámara
+- **Lanzadores de espuma:** Edad desde, Dardos incluidos, Motorizado
+- **Construcción:** Edad desde, Piezas, Sistema
+- **Peluches:** Edad desde, Tamaño, Interactivo
+
+## Labores y costura
+- **Todas:** Fibra, Kit, Nivel
+- **Lanas y algodones:** Grosor, Peso del ovillo, Metros
+- **Agujas y ganchillos:** Grosor, Material, Tipo
+- **Máquinas de coser:** Tipo, Puntadas
+- **Telas:** Tejido, Se vende por
+
+## Lanzacohetes
+- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
+
+## Lanzagranadas
+- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
+
+## Libros y cómics
+- **Todas:** Formato, Idioma, Estado, Edición especial / integral, Tomo
+
+## Maletas y viaje
+- **Todas:** Material, Tamaño, Capacidad, Peso, Ruedas, Candado TSA, Cabe debajo del asiento
+
+## Mantenimiento de telescopio
+- **Todas:** Para, Tipo de colimador, Barrilete
+
+## Manualidades
+- **Todas:** Edad desde, Nivel, Kit completo, Piezas
+- **Diamond painting / Pintar por números:** Tamaño, Diamante, Con bastidor
+- **Resina epoxi:** Tipo de resina, Cantidad
+- **Miniaturas y casitas / Marquetería:** Escala, Con luz
+
+## Mascotas
+- **Todas:** Para, Tamaño del animal
+- **Pienso y comida:** Etapa, Tipo, Peso, Sin cereales, Esterilizado / light
+- **Arena y areneros:** Tipo, Arenero automático
+- **Localizadores GPS:** Sin cuota, Resistente al agua
+- **Salud y antiparasitarios:** Formato, Peso del animal
+
+## Microscopía
+- **Todas:** Tipo, Cabezal, Aumentos máximos, Iluminación, Cámara incluida
+
+## Modelismo y radiocontrol
+- **Todas:** Escala, Nivel
+- **Coches RC / Barcos RC / Aeromodelismo / Helicópteros RC:** Motor, Tracción, Canales, Velocidad
+- **Drones y FPV:** Tamaño, Vídeo, Receptor
+- **Baterías y cargadores RC:** Celdas, Capacidad, Conector
+- **Trenes y maquetas ferroviarias:** Escala, Corriente, Digital, Sonido
+- **Emisoras y receptores RC:** Protocolo, Canales
+
+## Montaña y senderismo
+- **Todas:** Para, Impermeable
+- **Mochilas de montaña:** Para, Capacidad, Compatible con hidratación, Funda de lluvia
+- **Botas de montaña:** Para, Impermeable, Caña, Suela
+- **Bastones:** Material, Plegado, Unidades
+- **Frontales:** Lúmenes, Alimentación, Luz roja
+- **GPS y brújulas:** Tipo, Mapas
+- **Escalada:** Material de escalada, Longitud
+- **Navajas y multiherramienta:** Tipo, Hoja, Acero
+- **Hidratación:** Capacidad, Con filtro
+
+## Monturas de telescopio
+- **Todas:** Tipo de montura, Motor / GoTo, Carga máxima, Cola de milano, Compatible
+- **Trípodes y pilares:** Material
+
+## Móviles y tablets
+- **Todas:** Sistema, Estado
+- **Móviles / Tablets:** Almacenamiento, RAM, Pulgadas, Batería, 5G
+- **Fundas y protectores:** Tipo, MagSafe, Resistente (rugged)
+- **Cargadores:** Potencia, Conexión, Puertos, Tecnología GaN
+
+## Movilidad
+- **Todas:** Vehículo, Autonomía, Potencia, Peso, Homologado DGT, Suspensión, Rueda
+
+## Munición
+- **Todas:** Calibre, Presentación, Precisión, Bolas por bolsa
+- **Balines 4,5 mm:** Forma, Material
+- **Granadas y cartuchos:** Carga, Bolas
+
+## Música e instrumentos
+- **Todas:** Nivel, Estado
+- **Guitarras y bajos / Ukeleles:** Tipo, Mano, Tamaño, Previo (se enchufa)
+- **Teclados y pianos:** Teclas, Contrapesadas, Tipo
+- **Vinilos y CD:** Soporte, Edición limitada / color
+
+## Natación y playa
+- **Todas:** Para
+- **Snorkel y buceo:** Para, Pieza, Grosor del neopreno
+- **Surf y paddle surf:** Tabla, Hinchable, Peso máximo
+- **Hinchables:** Plazas
+
+## Náutica y kayak
+- **Todas:** Para
+- **Kayaks y canoas:** Plazas, Construcción, Bañera, Uso, Eslora, Carga máxima
+- **Palas y remos:** Material, Desmontable, Longitud
+- **Chalecos salvavidas:** Para, Flotabilidad, Autohinchable
+- **Ropa y neopreno:** Para, Grosor
+- **Bolsas estancas:** Capacidad
+- **Embarcaciones y motores:** Motor, Potencia
+
+## Navidad
+- **Todas:** Artículo, Altura, Exterior, Con luz
+
+## Nintendo
+- **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
+- **Consolas:** Almacenamiento, Con lector de discos, Pack con juego
+- **Mandos:** Inalámbrico, Efecto Hall (sin deriva), Palancas traseras
+- **Volantes y simulación:** Force feedback, Pedales, Compatible
+- **Monitores gaming:** Pulgadas, Resolución, Refresco
+- **Tarjetas gráficas:** Chip, Memoria
+
+## Nutrición deportiva
+- **Todas:** Producto, Formato, Sabor, Sello Creapure, Cantidad, Sin lactosa / isolate, Vegano
+
+## Observación solar
+- **Todas:** Tipo, Certificado ISO 12312-2, Para apertura, Para
+
+## Observatorios
+- **Todas:** Conexión, Automatizable, Diámetro
+
+## Ópticas
+- **Todas:** Tipo, Aumentos, Montura, Aguanta arma de fuego
+- **Red dot:** Color del punto, Tamaño del punto, Solar
+- **Visores:** Objetivo, Retícula iluminada, Plano focal
+- **Linternas:** Lúmenes, Alimentación, Interruptor remoto
+- **Láser:** Color del láser, Uso
+
+## Papelería y oficina
+- **Todas:** Tamaño, Unidades
+- **Bolígrafos y plumas:** Tipo, Punto, Recargable
+- **Impresión y tinta:** Consumible, Color del tóner / tinta, Marca de impresora, Original o compatible, Alta capacidad, Páginas
+- **Sillas y mesas de oficina:** Mueble, Regulable en altura, Apoyo lumbar
+- **Mochilas escolares:** Con ruedas, Capacidad
+
+## PC gaming
+- **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
+- **Consolas:** Almacenamiento, Con lector de discos, Pack con juego
+- **Mandos:** Inalámbrico, Efecto Hall (sin deriva), Palancas traseras
+- **Volantes y simulación:** Force feedback, Pedales, Compatible
+- **Monitores gaming:** Pulgadas, Resolución, Refresco
+- **Tarjetas gráficas:** Chip, Memoria
+
+## Pegatinas y vinilos
+- **Todas:** Tema, Para regalar a, Personalizable, Material
+
+## Perfumes
+- **Todas:** Para, Concentración, Contenido, Familia, Tester, Estuche, Recargable
+
+## Pesca
+- **Todas:** Modalidad, Peso máximo de lance
+- **Cañas:** Modalidad, Longitud, Tramos, Carrete incluido
+- **Carretes:** Tipo de carrete, Tamaño, Rodamientos
+- **Sedales:** Hilo, Grosor, Metros
+
+## Piezas externas
+- **Todas:** Pieza, Material, Rosca, Licencia oficial
+- **Silenciadores:** Longitud, Con trazador
+- **Raíles / Guardamanos:** Sistema de raíl
+- **Culatas:** Tipo de culata
+
+## Piezas internas
+- **Todas:** Pieza, Material, Para gearbox, Conversión a CO₂
+- **Hop-up:** Dureza, Tipo de hop
+- **Cañones:** Diámetro interior, Longitud
+- **Motores:** Eje, Tipo de motor, Imán
+- **Muelles:** Potencia del muelle
+- **Engranajes:** Relación
+- **Gearbox:** Rodamientos, Montado completo
+
+## Pinturas y adhesivos
+- **Todas:** Acabado, Dónde, Superficie, Contenido, Al agua
+- **Colas y adhesivos / Siliconas y selladores:** Tipo, Color
+- **Lijas:** Grano
+
+## Pistolas
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
+
+## Plantas y flores
+- **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Segura para mascotas, Maceta incluida, Tamaño de maceta
+
+## Plantones
+- **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Presentación, Tamaño de maceta
+
+## PlayStation
+- **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
+- **Consolas:** Almacenamiento, Con lector de discos, Pack con juego
+- **Mandos:** Inalámbrico, Efecto Hall (sin deriva), Palancas traseras
+- **Volantes y simulación:** Force feedback, Pedales, Compatible
+- **Monitores gaming:** Pulgadas, Resolución, Refresco
+- **Tarjetas gráficas:** Chip, Memoria
+
+## Prismáticos y monoculares
+- **Todas:** Aumentos, Objetivo, Prisma, Cristal, Impermeable, Estabilizado, Rosca para trípode
+- **Telémetros:** Alcance, Ángulo / pendiente
+- **Visión nocturna y térmica:** Tecnología, Resolución térmica, Graba vídeo
+
+## Protección laboral
+- **Todas:** Nivel / norma, Para, Unidades
+- **Protección auditiva:** Tipo, Reducción
+
+## Química y laboratorio
+- **Todas:** Pureza, Estado, Cantidad, Volumen
+- **Material de vidrio:** Pieza, Borosilicato
+- **Balanzas y medición:** Precisión, Capacidad
+
+## Radio
+- **Todas:** Artículo, Modelo compatible, Conector
+- **Walkies / Emisoras:** Banda, Digital (DMR), Potencia, Resistente al agua, Unidades, Se carga por USB-C
+- **Antenas:** Banda, Longitud, Montaje, Plegable
+- **Baterías y cargadores de radio:** Capacidad, Carga por USB-C
+- **Micrófonos y auriculares:** Tipo, Conector
+
+## Regalos personalizados
+- **Todas:** Tema, Para regalar a, Personalizable, Material
+
+## Regalos y libros de astronomía
+- **Todas:** Formato, Edad, Idioma
+
+## Réplicas
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
+
+## Revólveres
+- **Todas:** Propulsión, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Cañón, Acción, Casquillos
+
+## Rifles
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Tipo, Culata, Tipo de raíl
+- **AEG / Subfusiles:** Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+- **Francotirador:** Mecanismo, Plataforma, Cañón estriado, Visor incluido
+- **Escopetas:** Bolas por disparo, Funcionamiento, Culata
+
+## Rifles de francotirador
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Mecanismo, Plataforma, Cañón estriado, Visor incluido
+
+## Ropa
+- **Todas:** Para, Material, Temporada, Estampado
+- **Vestidos / Faldas / Monos:** Largo, Ocasión, Manga
+- **Camisetas / Polos / Camisas / Blusas / Tops / Jerséis y sudaderas:** Manga, Cuello, Corte
+- **Pantalones / Vaqueros / Shorts / Leggings:** Corte, Tiro
+- **Abrigos / Chaquetas / Chalecos:** Tipo, Capucha, Impermeable
+- **Ropa de baño:** Tipo
+- **Ropa interior / Sujetadores / Calcetines y medias / Pijamas / Batas:** Unidades del pack, Aro
+
+## Salud y bienestar
+- **Todas:** Para
+- **Tensiómetros y termómetros:** Aparato, Bluetooth / app, Validado clínicamente
+- **Básculas:** Mide composición corporal, Conexión
+- **Higiene dental:** Artículo, Tecnología
+- **Masaje:** Aparato
+- **Ortopedia y sujeción:** Zona, Lado
+
+## Seguridad del hogar
+- **Todas:** Sin cuota mensual, Conexión
+- **Cámaras de vigilancia:** Resolución, Dónde, Se mueve (PTZ), Alimentación, Guarda en
+- **Cerraduras:** Nivel de seguridad, Medida del bombín, Inteligente
+- **Cajas fuertes:** Apertura, Volumen, Anclable, Armero
+- **Detectores de humo y gas:** Detecta, Interconectable
+
+## Semillas
+- **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Formato
+
+## Subfusiles
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+
+## Tarjetas regalo
+- **Todas:** Importe, Formato, Caduca
+
+## Telescopios
+- **Todas:** Óptica, Apertura, Distancia focal, Relación focal, Montura, Ideal para, Nivel, Wifi / app, Peso total
+
+## Trazadores
+- **Todas:** Calibre, Presentación, Precisión, Bolas por bolsa
+- **Balines 4,5 mm:** Forma, Material
+- **Granadas y cartuchos:** Carga, Bolas
+
+## Vainas
+- **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack, Potencia
+
+## Videojuegos
+- **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
+- **Consolas:** Almacenamiento, Con lector de discos, Pack con juego
+- **Mandos:** Inalámbrico, Efecto Hall (sin deriva), Palancas traseras
+- **Volantes y simulación:** Force feedback, Pedales, Compatible
+- **Monitores gaming:** Pulgadas, Resolución, Refresco
+- **Tarjetas gráficas:** Chip, Memoria
+
+## Vinos y bodega
+- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Ecológico, Caja de
+- **Vinotecas:** Botellas, Zonas, Compresor, Integrable
+- **Copas y decantadores / Sacacorchos y accesorios:** Artículo, Cristal de Bohemia / soplado, Unidades
+
+## Xbox
+- **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
+- **Consolas:** Almacenamiento, Con lector de discos, Pack con juego
+- **Mandos:** Inalámbrico, Efecto Hall (sin deriva), Palancas traseras
+- **Volantes y simulación:** Force feedback, Pedales, Compatible
+- **Monitores gaming:** Pulgadas, Resolución, Refresco
+- **Tarjetas gráficas:** Chip, Memoria

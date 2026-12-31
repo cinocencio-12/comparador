@@ -1,4 +1,7 @@
 
+## Empezar aquí
+- **Leer primero `docs/ESTADO.md`** (qué hay, decisiones, pendientes): evita releer chats. Actualizarlo en CADA publicación (pedido por Carlos el 31 dic 2026).
+
 ## Publicar
 - El código está por partes en `css/` y `js/` (mapa en `js/LEEME.md`); nada de volver a un archivo único (Carlos no quiere código monolítico).
 - Antes de publicar: `python3 tests/run.py` en verde y `python3 tools/bump.py` (sube `APP_V`, `version.json` y los `?v=` a la vez, para que el móvil se recargue con lo nuevo).
@@ -217,3 +220,10 @@
 ## Borrar a la vista (30 dic 2026)
 - «Borrar» en rojo macizo (`.delred`, doble toque) en cada fila de Revisión y en la ficha cuando el producto tiene una sola oferta; con varias, cada oferta lleva el suyo. Las filas de botones de Revisión saltan de línea (con error de lectura se salía de la pantalla). Al borrar lo único de la ficha se vuelve a donde estabas. Prueba `borrar_a_la_vista`.
 - Cestas por tienda (30 dic 2026): chips (`csShopBar`, `csShopF`) en «Mis cestas» y dentro de cada cesta, con cuántas cosas y cuánto queda por comprar en cada tienda. El filtro se conserva al abrir la cesta y se quita solo si la tienda ya no tiene nada por comprar. Prueba `cestas_por_tienda`.
+
+## Detalles y filtros por categoría (31 dic 2026)
+- Pedido por Carlos: cada categoría y subcategoría con sus características y sus filtros. Catálogo de datos en `js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js` (formato en la cabecera del 44); motor en `js/46-detalles-y-filtros.js`; estilos en `css/07-filtros.css`; listado en `docs/DETALLES.md` (`node tools/detalles_doc.js`).
+- Se guardan en `specs.x_<nombre>` (`xSlug`; los deja pasar `cleanSpecs`). `@clave` en el catálogo = dato que ya estaba en `SPECS`. Lo escrito en la ficha manda; si no hay, se deduce del nombre al vuelo (`xInfer`) y no se guarda.
+- `facetsOf(i)` = Map(grupo → valores), con caché; `flt.fac` = una línea por filtro, «grupo¦valor» (los Sí/No, solo el grupo). Dentro de un grupo suma, entre grupos cruza; los recuentos (por producto) tienen en cuenta los demás grupos. Más de 8 números distintos → tramos. Sin categoría abierta («Todo Airsoft»), solo los grupos que comparten 3 productos o más.
+- Reglas propias en `X_CALC`: `prop` (CO₂ manda sobre «GBB», porque hay GBB de CO₂), `blow`, `magprop`. En armas el editor no repite Propulsión ni Blowback: salen de «Sistema» y «Blowback».
+- Lectura con Claude: devuelve `details` con los nombres del catálogo (`xPromptHint`, solo categorías ya usadas) y `xFromDetails` lo pasa a la ficha; lo que no es un detalle conocido se descarta. Pruebas `detalles_catalogo`, `filtros_grupos`, `detalles_editor`.
