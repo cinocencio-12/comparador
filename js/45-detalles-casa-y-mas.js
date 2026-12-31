@@ -247,10 +247,7 @@ Momento &momento | Día · Noche · Día y noche
     Motorizado ? | motoriz|electric|automatic`,
     'Construcción':D_EDAD+String.raw`
     Piezas # | 100 · 300 · 1000 ~ (\d+) ?(?:piezas|pcs)
-    Sistema | Bloques=bloque|brick · Magnético=magnet|iman · Madera=madera · Metal (Meccano)=meccano`,
-    'Peluches':D_EDAD+String.raw`
-    Tamaño #cm! | 20 · 35 · 60
-    Interactivo ? | interactiv|habla|sonido`};
+    Sistema | Bloques=bloque|brick · Magnético=magnet|iman · Madera=madera · Metal (Meccano)=meccano`};
   DETAILS['Bebés']={'*':String.raw`
     Etapa | 0–3 meses=0-?3 ?m|recien nacido|newborn · 3–6 meses=3-?6 ?m · 6–12 meses=6-?12 ?m · 12–24 meses=12-?(18|24) ?m · Más de 2 años=[23]-?\d? ?anos
     ${D_GEN.replace('Mujer=mujer|senora|chica|women|ladies · Hombre=hombre|caballero|chico|\\bmen\\b · Unisex · Niño/a=nin[oa]s?|infantil|junior|kids?','Niña=\\bnina · Niño=\\bnino · Unisex')}`,
@@ -312,10 +309,6 @@ Momento &momento | Día · Noche · Día y noche
     'Puzles':String.raw`
     Piezas # | 100 · 500 · 1000 · 2000 ~ (\d+) ?(?:piezas|pcs|pieces)
     Tipo | 2D=- · 3D=3d · Madera=madera`,
-    'Cartas coleccionables':String.raw`
-    Juego | Pokémon=pokemon · Magic=magic · Yu-Gi-Oh!=yu-?gi · One Piece=one piece · Lorcana=lorcana
-    Producto | Sobre=sobre|booster(?! box) · Caja=booster box|caja|display · Mazo=mazo|deck · Lata=lata|tin · Carta suelta=carta suelta|single|psa
-    Idioma | Español=espanol · Inglés=ingles|english · Japonés=japones|japanese`,
     'Ajedrez y clásicos':String.raw`
     Material | Madera=madera · Plástico=plastic · Magnético=magnet
     Electrónico ? | electronic`,

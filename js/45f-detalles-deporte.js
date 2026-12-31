@@ -145,7 +145,7 @@
   const DP_NEO=String.raw`
     Neopreno | Shorty=shorty|corto · 2/2 mm=2/2 · 3/2 mm=3/2 · 4/3 mm=4/3 · 5/4 mm=5/4 · 5 mm=\b5 ?mm · 7 mm=\b7 ?mm · Lycra=lycra|licra`;
   DETAILS['Surf y deportes de agua']={'*':DP_TALLA+DP_NEO,
-    'Surf y bodyboard':DP_TALLA+DP_NEO+String.raw`
+    'Surf;Bodyboard y skimboard':DP_TALLA+DP_NEO+String.raw`
     Artículo | Tabla=tabla · Neopreno=neopreno|traje · Invento=invento|leash · Quillas=quilla · Parafina=parafina · Funda=funda
     Tipo de tabla | Softboard=soft|espuma · Shortboard=short · Evolutiva=evolutiv · Longboard=longboard · Bodyboard=bodyboard · Skimboard=skimboard
     Volumen #L! | 30 · 50 · 80`,
@@ -155,16 +155,45 @@
     Volumen #L! | 200 · 280 · 350
     Peso máximo #kg! | 80 · 120 · 150
     Kit completo ? | \bkit|completo|remo incluid`,
-    'Snorkel, buceo y apnea':DP_TALLA+DP_NEO+String.raw`
+    'Kitesurf y landkite;Windsurf;Wing foil':DP_TALLA+String.raw`
+    Artículo | Cometa=cometa · Tabla=tabla · Vela=\bvela · Arnés=arnes · Barra=\bbarra · Mástil o botavara=mastil|botavara · Wing=\bwing · Foil=\bfoil
+    Superficie #m²! | 5 · 9 · 12`};
+  DETAILS['Buceo, snorkel y apnea']={'*':DP_TALLA+DP_NEO+String.raw`
     Artículo | Máscara=mascara|gafas · Máscara integral=facial|integral|easybreath · Tubo=\btubo · Aletas=aleta · Regulador=regulador · Chaleco (BCD)=jacket|\bbcd\b|chaleco · Ordenador=ordenador|computador · Traje=traje|neopreno · Linterna=linterna · Cuchillo=cuchillo · Boya=\bboya
     Graduada ? | graduad`,
     'Pesca submarina':DP_TALLA+DP_NEO+String.raw`
     Artículo | Fusil=fusil · Carrete=carrete · Varilla o arpón=varilla|arpon · Aletas=aleta · Traje=traje · Boya=\bboya · Plomos y cinturón=plomo|cinturon
     Propulsión | Gomas=\bgomas? · Neumático=neumatic
     Longitud del fusil #cm! | 60 · 75 · 90 · 110`,
-    'Kitesurf y windsurf':DP_TALLA+String.raw`
-    Artículo | Cometa=cometa · Tabla=tabla · Vela=\bvela · Arnés=arnes · Barra=\bbarra · Mástil o botavara=mastil|botavara · Wing=\bwing · Foil=\bfoil
-    Superficie #m²! | 5 · 9 · 12`};
+    'Ordenadores de buceo':String.raw`
+    Integra la presión de la botella ? | transmisor|air integrat|integracion de aire
+    Nitrox ? | nitrox
+    Modo apnea ? | apnea|freedive
+    Pantalla | Color=color|amoled · Monocromo=-
+    Profundidad máxima #m! | 40 · 100 · 120`,
+    'Aletas':DP_TALLA+String.raw`
+    Tipo de aleta | Calzante=calzante|full ?foot · Regulable=regulable|ajustable|correa · Larga (apnea)=apnea|larga · Corta=corta`};
+  DETAILS['Escalada']={'*':DP_TALLA+String.raw`
+    Material de escalada | Pies de gato=pies? de gato · Arnés=arnes · Cuerda=cuerda · Mosquetón o exprés=mosqueton|expres · Casco=casco · Asegurador=asegurador|grigri|reverso · Friends o fisureros=friend|camalot|fisurero · Kit de vía ferrata=ferrata · Crash pad=crash ?pad · Magnesio=magnesio · Presa=\bpresas?\b|rocodromo|hangboard · Mochila o bolsa=mochila|bolsa
+    Modalidad | Deportiva=deportiva · Boulder=boulder · Clásica=clasica|trad\b · Vía ferrata=ferrata · Rocódromo=rocodromo|indoor`,
+    'Pies de gato':DP_TALLA+String.raw`
+    Forma | Plana=plana|neutr · Media=media · Agresiva=agresiv|asimetric|downturn
+    Cierre | Velcro=velcro · Cordones=cordon · Elástico (slipper)=slipper|elastic
+    Goma | Vibram=vibram|xs grip|xs edge · Otra=-`,
+    'Cuerdas y cordinos':String.raw`
+    Tipo de cuerda | Simple=simple|single · Doble=doble|half · Gemela=gemel|twin · Semiestática=semi ?-?estatic · Cordino=cordino
+    Diámetro #mm! | 8 · 9 · 9,8 · 10,5
+    Longitud #m! | 40 · 60 · 70 · 80
+    Tratamiento seco (dry) ? | \bdry\b|hidrofug`,
+    'Mosquetones y expreses':String.raw`
+    Cierre | Sin seguro=- · Rosca=rosca|screw · Automático=automatic|twist|triact
+    Resistencia #kN! | 20 · 22 · 25
+    Unidades # | 1 · 6 · 12 ~ (?:pack|set|x) ?(?:de )?(\d{1,2})`,
+    'Aseguradores y poleas':String.raw`
+    Tipo de asegurador | Con bloqueo asistido=grigri|asistid|click ?up · Tubo o cesta=reverso|cesta|\batc\b · Ocho=\bocho · Polea=polea · Puño o bloqueador=\bpuno|bloqueador|jumar`,
+    'Vía ferrata':String.raw`
+    Pieza | Kit completo=\bkit\b|\bset\b · Disipador=disipador · Arnés=arnes · Casco=casco · Guantes=guante
+    Peso del usuario &libre`};
   // ---------- combate, patines, precisión ----------
   DETAILS['Boxeo y artes marciales']={'*':DP_TALLA+String.raw`
     Disciplina | Boxeo=boxeo|boxing · Kickboxing y muay thai=kick|muay|thai · MMA=\bmma\b|grappling · Judo=judo · Kárate=karate · Taekwondo=taekwondo · Jiu jitsu=jiu|\bbjj · Aikido y kendo=aikido|kendo|hakama · Esgrima=esgrima · Defensa personal=defensa personal|krav
@@ -194,6 +223,13 @@
     'Billar':String.raw`
     Artículo | Mesa=\bmesa · Taco=\btaco · Bolas=\bbolas · Tiza y accesorios=tiza|triangulo
     Modalidad | Pool americano=pool|americano · Carambola=carambola|frances · Snooker=snooker`,
+    'Tiro al plato':String.raw`
+    Artículo | Platos=\bplatos?\b · Cartuchos=cartucho · Lanzaplatos=lanzaplatos|lanzador · Chaleco o bolsa=chaleco|bolsa|cinturon · Gafas y cascos=gafas|cascos|tapon · Funda=funda
+    Calibre | 12=calibre 12|\b12/70 · 20=calibre 20 · 28=calibre 28 · .410=\.?410
+    Unidades # | 25 · 100 · 250 ~ (\d{2,3}) ?(?:uds|unidades|platos|cartuchos)`,
+    'Cornhole, tejos y mölkky':String.raw`
+    Juego | Cornhole=cornhole · Tejos=\btejos? · Mölkky (bolos finlandeses)=molkky|finlandes · Otro=-
+    Material | Madera=madera · Plástico=plastic`,
     'Bolos y petanca':String.raw`
     Artículo | Bolas=\bbolas · Juego completo=juego|\bset\b · Boliche=boliche
     Uso | Competición=competicion|homologad · Ocio=ocio|playa|plastic`};

@@ -1,6 +1,6 @@
 # Filtros y detalles de cada categoría
 
-Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js`, `js/45c-detalles-hobbies.js`, `js/45d-detalles-coleccionismo.js`, `js/45e-detalles-cultura-y-joyeria.js`, `js/45f-detalles-deporte.js`, `js/45g-detalles-bolsos-casa-y-regalos.js` y `js/45h-detalles-musica-ciclismo-y-movilidad.js`: no se edita a mano.
+Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js`, `js/45c-detalles-hobbies.js`, `js/45d-detalles-coleccionismo.js`, `js/45e-detalles-cultura-y-joyeria.js`, `js/45f-detalles-deporte.js`, `js/45g-detalles-bolsos-casa-y-regalos.js`, `js/45h-detalles-musica-ciclismo-y-movilidad.js` y `js/45i-detalles-peluches-squishies-y-balines.js`: no se edita a mano.
 Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquetas. LEGO tiene los suyos en `js/35-lego.js`; la munición añade bio, trazadora y peso.
 
 ## Accesorios
@@ -54,6 +54,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cojines de cuello:** Relleno
 - **Organizadores de maleta:** Piezas, De compresión
 
+## Accesorios para balines
+- **Todas:** Artículo, Vale para, Presión máxima, Aumentos del visor, Preparado para retroceso de muelle
+
 ## Ametralladoras
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
@@ -96,6 +99,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Baile y danza
 - **Todas:** Para, Suela, Tacón, Material
+
+## Balines y munición de aire
+- **Todas:** Calibre del balín, Munición, Punta, Material, Peso, Unidades, Marca
 
 ## Baño, jabones y spa
 - **Todas:** Para, Artículo, Tipo de piel, Ingrediente, Natural o vegano, Peso, Contenido
@@ -154,6 +160,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Brandy, coñac y armañac
 - **Todas:** Edad, Graduación, Barrica, Categoría, Zona, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
+## Buceo, snorkel y apnea
+- **Todas:** Para, Nivel, Neopreno, Artículo, Graduada
+- **Pesca submarina:** Para, Nivel, Neopreno, Artículo, Propulsión, Longitud del fusil
+- **Ordenadores de buceo:** Integra la presión de la botella, Nitrox, Modo apnea, Pantalla, Profundidad máxima
+- **Aletas:** Para, Nivel, Tipo de aleta
+
 ## Caballos y granja
 - **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
 - **Snacks y premios:** Tipo, Sin cereales
@@ -196,11 +208,19 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Neveras portátiles:** Tipo de nevera, Capacidad, Enchufe
 - **Energía y baterías:** Capacidad, Potencia, Entrada solar
 
+## Carabinas de balines
+- **Todas:** Calibre del balín, Mecanismo, Dispara, Energía, Velocidad, Disparos del cargador, Peso, Longitud, Marca, Estado, Carga, Culata, Visor incluido, Moderador integrado, Presión máxima, Autonomía (disparos por carga), Para zurdos
+
 ## Carga del coche eléctrico
 - **Todas:** Artículo, Conector, Potencia, Fases, Longitud del cable, Wifi / app, Se integra con, Protección incluida (diferencial)
 
 ## Cargadores
 - **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack
+
+## Cartas Pokémon
+- **Todas:** Producto, Idioma, Era / bloque, Expansión, Rareza, Primera edición, Número de la carta, Original (no proxy), Precintado, Sobres que trae
+- **Cartas sueltas / Cartas graduadas (PSA, CGC…):** Graduada por, Nota, Estado de la carta
+- **Fundas, carpetas y cajas / Tapetes y accesorios:** Accesorio, Unidades
 
 ## Caza
 - **Todas:** Para, Nivel, Artículo, Modalidad, Color de seguridad, Impermeable, Silencioso
@@ -265,8 +285,8 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Cosmética y cremas
 - **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
 
-## Cromos y cartas coleccionables
-- **Todas:** Tipo, Colección, Producto, Graduada, Nota, Idioma
+## Cromos y trading cards
+- **Todas:** Producto, Editorial, Tema, Temporada o año, Autografiada, Numerada (serie limitada), Rookie, Graduada por, Nota, Estado de la carta
 
 ## Cuidado masculino
 - **Todas:** Contenido, Tipo de piel, Aroma, Natural / vegano
@@ -385,6 +405,14 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Equitación
 - **Todas:** Para, Nivel, Para quien, Artículo, Disciplina, Talla del caballo, Material
 
+## Escalada
+- **Todas:** Para, Nivel, Material de escalada, Modalidad
+- **Pies de gato:** Para, Nivel, Forma, Cierre, Goma
+- **Cuerdas y cordinos:** Tipo de cuerda, Diámetro, Longitud, Tratamiento seco (dry)
+- **Mosquetones y expreses:** Cierre, Resistencia, Unidades
+- **Aseguradores y poleas:** Tipo de asegurador
+- **Vía ferrata:** Pieza, Peso del usuario
+
 ## Escopetas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Bolas por disparo, Funcionamiento, Culata
 
@@ -407,6 +435,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Interfaces de audio:** Conexión, Entradas, Salidas, Previos de micro, Frecuencia máxima, Phantom 48 V, Loopback
 - **Monitores de estudio:** Conexión, Potencia, Woofer, Activo, Se vende por
 - **Auriculares:** Conexión, Diseño, Impedancia
+
+## Explosivos
+- **Todas:** Artefacto, Alimentación, Se activa con, Lanza bolas, Sonido y luz, Reutilizable
 
 ## Ferretería
 - **Todas:** Material, Unidades
@@ -612,7 +643,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Juegos
 - **Todas:** Edad desde, Jugadores, Idioma, Duración
 - **Puzles:** Piezas, Tipo
-- **Cartas coleccionables:** Juego, Producto, Idioma
 - **Ajedrez y clásicos:** Material, Electrónico
 - **Futbolín y mesas de juego:** Mesa
 
@@ -621,7 +651,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Radiocontrol y drones:** Edad desde, Vehículo, Escala, Tracción 4x4, Velocidad, Con cámara
 - **Lanzadores de espuma:** Edad desde, Dardos incluidos, Motorizado
 - **Construcción:** Edad desde, Piezas, Sistema
-- **Peluches:** Edad desde, Tamaño, Interactivo
 
 ## Kokedamas
 - **Todas:** Planta, Dónde, Sol, Riego, Se coloca, Diámetro de la bola, Musgo, Incluye, Segura para mascotas
@@ -730,7 +759,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Bastones:** Material, Plegado, Unidades
 - **Frontales:** Lúmenes, Alimentación, Luz roja
 - **GPS y brújulas:** Tipo, Mapas
-- **Escalada:** Material de escalada, Longitud
 - **Navajas y multiherramienta:** Tipo, Hoja, Acero
 - **Hidratación:** Capacidad, Con filtro
 - **Alpinismo:** Para, Nivel, Material, Fijación del crampón, Compatible con
@@ -823,6 +851,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Linternas:** Lúmenes, Alimentación, Interruptor remoto
 - **Láser:** Color del láser, Uso
 
+## Otros juegos de cartas (TCG)
+- **Todas:** Juego, Producto, Idioma, Graduada por, Nota, Estado de la carta, Precintado, Sobres que trae, Foil, Expansión
+
 ## Pádel, tenis y raqueta
 - **Todas:** Para, Nivel, Artículo
 - **Pádel:** Para, Nivel, Artículo, Forma de la pala, Núcleo, Cara, Superficie, Peso, Suela
@@ -882,6 +913,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Series de TV:** Temporadas, Origen
 - **Merchandising y pósteres:** Artículo, Licencia
 
+## Peluches
+- **Todas:** Edad desde, Personaje / marca, Es un, Marca, Tamaño, Interactivo o con sonido, Lavable a máquina, Con peso (relajante), Apto desde el nacimiento, Edición limitada
+
 ## Perfumes
 - **Todas:** Para, Concentración, Contenido, Momento, Familia, Color del frasco, Estación, Duración, Tester, Estuche, Recargable
 
@@ -908,9 +942,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Pesca
 - **Todas:** Modalidad, Peso máximo de lance
+- **Señuelos y anzuelos:** Señuelo, Peso, Longitud, Acción
+- **Cebos y engodos:** Cebo, Peso
+- **Carpfishing:** Artículo, Alarmas en el juego
+- **Sondas y electrónica de pesca:** Aparato, Pantalla, Transductor incluido
 - **Cañas:** Modalidad, Longitud, Tramos, Carrete incluido
 - **Carretes:** Tipo de carrete, Tamaño, Rodamientos
-- **Sedales:** Hilo, Grosor, Metros
+- **Hilos y sedales:** Hilo, Grosor, Metros
 
 ## Piezas externas
 - **Todas:** Pieza, Material, Rosca, Licencia oficial
@@ -941,6 +979,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Pistolas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
+
+## Pistolas de balines
+- **Todas:** Calibre del balín, Mecanismo, Dispara, Energía, Velocidad, Disparos del cargador, Peso, Longitud, Marca, Estado, Blowback, Cuerpo, Cañón estriado, Raíl
 
 ## Plantas y flores
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Segura para mascotas, Maceta incluida, Tamaño de maceta
@@ -1142,16 +1183,17 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Sonido en directo (PA)
 - **Todas:** Conexión, Potencia, Artículo, Activo o pasivo, Altavoz, Canales, Mezclador digital, Con batería, Bluetooth
 
+## Squishies y antiestrés
+- **Todas:** Edad desde, Personaje / marca, Tipo, Subida lenta, Con olor, Relleno, Tamaño, Unidades, Marcado CE
+
 ## Subfusiles
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
 ## Surf y deportes de agua
 - **Todas:** Para, Nivel, Neopreno
-- **Surf y bodyboard:** Para, Nivel, Neopreno, Artículo, Tipo de tabla, Volumen
+- **Surf / Bodyboard y skimboard:** Para, Nivel, Neopreno, Artículo, Tipo de tabla, Volumen
 - **Paddle surf:** Para, Nivel, Construcción, Longitud (pies), Volumen, Peso máximo, Kit completo
-- **Snorkel, buceo y apnea:** Para, Nivel, Neopreno, Artículo, Graduada
-- **Pesca submarina:** Para, Nivel, Neopreno, Artículo, Propulsión, Longitud del fusil
-- **Kitesurf y windsurf:** Para, Nivel, Artículo, Superficie
+- **Kitesurf y landkite / Windsurf / Wing foil:** Para, Nivel, Artículo, Superficie
 
 ## Taller de bici
 - **Todas:** Artículo, Lubricante, Contenido, Presión máxima
@@ -1181,6 +1223,8 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Dardos:** Artículo, Punta, Tungsteno, Peso
 - **Tiro deportivo:** Propulsión, Calibre, Potencia máxima (J)
 - **Billar:** Artículo, Modalidad
+- **Tiro al plato:** Artículo, Calibre, Unidades
+- **Cornhole, tejos y mölkky:** Juego, Material
 - **Bolos y petanca:** Artículo, Uso
 
 ## Trazadores

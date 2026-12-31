@@ -127,6 +127,13 @@
     Bolas # | 30 · 80 · 120 · 200 ~ (\d+) ?(?:bbs?|bolas|rds?)\b
     Material | Aluminio=alumin|cnc · Plástico=plastic|abs · Goma=goma|rubber
     Reutilizable ? | reutilizable|reusable|recargable`};
+  DETAILS['Explosivos']={'*':String.raw`
+    Artefacto | C4=\bc-?4\b · Mina / Claymore=\bminas?\b|claymore · Dinamita=dinamita · Bomba de atrezo=bomba|artefacto · Detonador o mando=detonador|\bmando · Humo o pirotecnia=humo|smoke|pirot|petardo
+    Alimentación | Pilas=\bpilas · Batería recargable=recargable|usb|bateria · Gas=\bgas · CO₂=\bco2 · Mecha o fricción=mecha|friccion · Sin alimentación=inerte|dummy|decorativ
+    Se activa con | Cuenta atrás=cuenta atras|temporizador|timer · Mando a distancia=distancia|remote|remoto · Cable trampa=cable|trampa|tripwire · Código=codigo|teclado
+    Lanza bolas ? | \bbbs?\b|bolas
+    Sonido y luz ? | sonido|\bluz|\bled
+    Reutilizable ? | reutilizable|reusable|recargable`};
   DETAILS['Piezas internas']={'*':String.raw`
     Pieza | Kit completo=\bkits?\b|\bset\b|conjunto|juego completo|c\.?p\.?s\.?b · Gearbox=gearbox|carcasa · Silenciador (adaptador)=silencia|silencer · Hop-up=hop-?up|goma|bucking · Cañón interior=canon|inner barrel|6[.,]0[1-5] · Motor · Guía de muelle=guia de muelle|spring guide · Muelle=muelle|spring · Pistón=piston · Cilindro=cilindro|cylinder · Engranajes=engranaje|gears? · Nozzle=nozzle · Válvula=valvula|valve · Gatillo=gatillo|trigger
     Material | Acero=acero|steel · Aluminio=alumin|cnc · Latón=laton|brass · Titanio · Goma / silicona=goma|silicon|rubber · Polímero=polimer|pom|plastic
@@ -574,9 +581,6 @@
     'GPS y brújulas':String.raw`
     Tipo | GPS de mano=\bgps · Reloj=reloj|watch · Brújula=brujula|compass · Baliza=baliza|\bplb|inreach
     Mapas ? | mapa|topo`,
-    'Escalada':String.raw`
-    Material de escalada | Arnés=arnes · Cuerda=cuerda · Mosquetón / cinta=mosqueton|cinta · Pies de gato=pies de gato · Casco=casco · Asegurador=asegurador|grigri
-    Longitud #m! | 40 · 60 · 70`,
     'Navajas y multiherramienta':String.raw`
     Tipo | Navaja=navaja · Multiherramienta=multiherr|leatherman|multitool · Cuchillo fijo=cuchillo · Hacha=hacha
     Hoja #cm! | 6 · 8 · 11
@@ -641,6 +645,21 @@
   DETAILS['Pesca']={'*':String.raw`
     Modalidad | Río=\brio|trucha · Mar=\bmar\b|surfcasting|sea · Spinning=spinning · Carpfishing=carp · Mosca=mosca|fly
     Peso máximo de lance #g! | 20 · 60 · 120`,
+    'Señuelos y anzuelos':String.raw`
+    Señuelo | Vinilo=vinilo|shad · Minnow / pez duro=minnow|crankbait|jerkbait · Cucharilla=cucharilla|spinner · Jig=\bjig · Popper y superficie=popper|superficie · Pulpera / egi=\begi|calamar|poter[ao] · Anzuelo suelto=anzuelo
+    Peso #g! | 5 · 14 · 30 · 80
+    Longitud #cm! | 5 · 9 · 14
+    Acción | Flotante=flotant · Suspendida=suspend · Hundida=sinking|hundid`,
+    'Cebos y engodos':String.raw`
+    Cebo | Boilies=boilie · Pellets=pellet · Engodo o harina=engodo|harina · Maíz o semillas=maiz|semilla · Cebo vivo=vivo|gusan|lombriz · Aditivo=aditiv
+    Peso #g! | 250 · 1000 · 2500`,
+    'Carpfishing':String.raw`
+    Artículo | Caña=\bcana · Carrete=carrete · Alarma=alarma · Trípode o rod pod=tripode|rod ?pod · Refugio o bedchair=bivvy|refugio|bedchair|tienda · Moqueta y sacadera=moqueta|sacadera · Montaje=montaje|bajo de linea|plomo
+    Alarmas en el juego # | 1 · 2 · 3 · 4 ~ (\d) ?alarmas`,
+    'Sondas y electrónica de pesca':String.raw`
+    Aparato | Sonda=\bsonda · Sonda con GPS=sonda.*gps|chartplotter|plotter · Cebador (barco)=cebador
+    Pantalla #" ! | 5 · 7 · 9 · 12
+    Transductor incluido ? | transductor incluid|con transductor`,
     'Cañas':String.raw`
     Modalidad | Río=\brio|trucha · Surfcasting=surfcasting|playa · Spinning=spinning · Carpfishing=carp · Mosca=mosca|fly · Barco=barco|jigging
     Longitud #m! | 2 · 2,7 · 3,6 · 4,2
@@ -650,7 +669,7 @@
     Tipo de carrete | Frontal=spinning|frontal · Casting=casting|baitcast · Mosca=mosca · Eléctrico=electric
     Tamaño | 1000 · 2500 · 3000 · 4000 · 5000 · 8000
     Rodamientos # | 4 · 7 · 10 ~ (\d+) ?(?:rodamientos|bb)\b`,
-    'Sedales':String.raw`
+    'Hilos y sedales':String.raw`
     Hilo | Monofilamento=mono|nylon · Trenzado=trenzad|braid|pe\b · Fluorocarbono=fluoro
     Grosor #mm! | 0,15 · 0,25 · 0,35
     Metros #m! | 150 · 300 · 1000`};

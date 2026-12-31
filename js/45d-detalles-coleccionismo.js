@@ -14,8 +14,8 @@
     País | España=espan|spain|falange|guardia civil · Alemania=aleman|german|wehrmacht · Francia=franc(?!o)|french · Reino Unido=britan|inglaterra|british|reino unido · EE. UU.=ee\.? ?uu|\busa\b|american · Italia=itali · URSS / Rusia=urss|sovietic|\brus[oi] · Otro=-`;
   DETAILS['Funko Pop']={'*':C_LIC+String.raw`
     Número # | 100 · 500 · 1000 · 1500 ~ (?:#|n[ºo°] ?)(\d{1,4})
-    Tamaño | Normal=- · Jumbo / 6"=jumbo|super sized|6 ?("|pulg) · 10"=\b10 ?("|pulg) · Llavero=llavero|keychain · Bitty=bitty
-    Formato | Figura suelta=- · Pack=\bpack · Moment / Deluxe=moment|deluxe|\bride|town · Portada o álbum=album|cover|poster
+    Tamaño | Normal (4")=- · Bitty (0,9")=bitty · Pocket / llavero (1–2")=pocket|llavero|keychain · Super (6")=super sized|\bsuper\b.*pop|\b6 ?("|pulg|inch)|15 ?cm · Jumbo (10")=jumbo|\b10 ?("|pulg|inch)|25 ?cm · Mega (18")=\bmega\b(?! ?(?:man|evol))|\b18 ?("|pulg|inch)|4[56] ?cm
+    Formato | Figura suelta=- · Pack=\bpack · Moment=moment · Deluxe=deluxe · Ride o tren=\brides?\b|\btrain · Town=\btown · Pop & Buddy=buddy · Portada=album|cover|poster · Funko Soda=\bsoda\b · Otro=die-?cast|\bpez\b|\bpins?\b
     Chase ? | \bchase
     Exclusivo de tienda | Funko Shop=funko (?:shop|exclusive) · Evento (SDCC, NYCC)=sdcc|nycc|convention|\beccc · Hot Topic / Target / Walmart=hot topic|target|walmart · Game / El Corte Inglés=\bgame\b|corte ingles · Otra=exclusiv
     Acabado especial | Brilla en la oscuridad=glow|gitd|brilla · Metalizado=metallic|metaliz|chrome · Aterciopelado (flocked)=flocked · Diamante=diamond · Translúcido=translucid
@@ -95,13 +95,40 @@
     Declarada inerte ? | inerte|inutilizad`,
     'Documentos, fotos y propaganda':String.raw`
     Pieza | Fotografía=foto · Documento o cartilla=documento|cartilla|carnet|licencia · Cartel=cartel|poster · Revista o periódico=revista|periodico · Libro o manual=libro|manual · Mapa=mapa|plano`};
-  DETAILS['Cromos y cartas coleccionables']={'*':String.raw`
-    Tipo | Trading card=trading|rookie|topps|panini select|megacracks · Cromo=cromo · Juego de cartas (TCG)=pokemon|magic|yu-?gi-?oh|lorcana|one piece card|\btcg\b · Álbum=album
-    Colección | Fútbol=futbol|\bliga|megacracks|messi · Pokémon=pokemon · Magic=magic · Yu-Gi-Oh!=yu-?gi-?oh · One Piece=one piece · NBA=\bnba · Dibujos y series=-
-    Producto | Carta suelta=- · Sobre=\bsobres? · Caja de sobres=booster box|caja de sobres|display · Mazo=mazo|deck · Colección completa=completa
-    Graduada | PSA=\bpsa · Beckett (BGS)=\bbgs|beckett · CGC=\bcgc · Sin graduar=-
-    Nota # | 7 · 8 · 9 · 10 ~ (?:psa|bgs|cgc) ?(\d{1,2}(?:[.,]5)?)
-    Idioma | Español=espanol|castellano · Inglés=ingles|english · Japonés=japon`};
+  const C_IDIO=String.raw`
+    Idioma | Español=espanol|castellano|\besp\b · Inglés=ingles|english · Japonés=japon|\bjap\b · Coreano=corean · Chino=\bchin[oa] · Otro=-`;
+  const C_GRAD=String.raw`
+    Graduada por | PSA=\bpsa · Beckett (BGS)=\bbgs|beckett · CGC=\bcgc · Otra casa=\bsgc\b|graad|\bace ?\d · Sin graduar=-
+    Nota # | 7 · 8 · 9 · 10 ~ (?:psa|bgs|cgc|sgc) ?(\d{1,2}(?:[.,]5)?)
+    Estado de la carta | Mint / casi nueva=\bmint|near mint|\bnm\b · Excelente=excellent|\bex\+ · Buena o jugada=played|jugada|\blp\b|\bmp\b · Dañada=danada|damaged|\bpoor\b`;
+  const C_SELL=String.raw`
+    Precintado ? | precintad|sellad|sealed
+    Sobres que trae # | 1 · 9 · 18 · 36 ~ (\d{1,2}) ?(?:sobres|boosters?|packs)`;
+  DETAILS['Cartas Pokémon']={'*':String.raw`
+    Producto | Carta suelta=- · Sobre=\bsobre\b|booster(?! (?:box|display))|blister · Caja de sobres=booster box|caja de (?:\d+ )?sobres|display · Caja de Entrenador Élite=\betb\b|entrenador elite|elite trainer · Colección o caja especial=coleccion|collection|premium|ultra ?premium|\bupc\b · Mazo=\bmazo|deck|baraja · Lata=\blatas?\b|\btin\b · Lote=\blote`+C_IDIO+String.raw`
+    Era / bloque | Megaevolución=megaevolucion|mega evolution · Escarlata y Púrpura=escarlata|scarlet|\b151\b|destinos de paldea|chispas fulgurantes|evoluciones prismaticas|prismatic · Espada y Escudo=espada y escudo|sword|celebraciones · Sol y Luna=sol y luna|sun ?(?:&|and) ?moon · XY=\bxy\b · Negro y Blanco=negro y blanco|black ?(?:&|and) ?white · Clásica (Base, Jungla, Fósil, Neo)=base set|set base|jungla|jungle|\bfosil|\bneo\b|1999|team rocket · Otra=-
+    Expansión &libre
+    Rareza | Ilustración especial=ilustracion especial|special illustration|\bsir\b|\bsar\b · Ilustración rara=ilustracion rara|illustration rare · Hiperrara / dorada=hiper ?rara|hyper|dorada|\bgold\b · Ultrarrara (ex, V, GX…)=ultra ?rara|\bex\b|\bvmax\b|\bvstar\b|\bgx\b · Holo=\bholo · Reverse holo=reverse · Promo=\bpromo · Común o infrecuente=-
+    Primera edición ? | primera edicion|1st edition
+    Número de la carta &libre
+    Original (no proxy) ? | original|autentic`+C_SELL,
+    'Cartas sueltas;Cartas graduadas (PSA, CGC…)':C_GRAD,
+    'Fundas, carpetas y cajas;Tapetes y accesorios':String.raw`
+    Accesorio | Fundas=\bfundas?\b|sleeve · Toploader o magnético=toploader|magnetic|one ?touch · Carpeta o álbum=carpeta|album|binder · Caja de mazo=deck ?box|caja de mazo · Tapete=tapete|playmat · Protector de caja (acrílico)=acrilic
+    Unidades # | 50 · 65 · 100 ~ (\d{2,3}) ?(?:fundas|uds|unidades)`};
+  DETAILS['Otros juegos de cartas (TCG)']={'*':String.raw`
+    Juego | Magic=magic|\bmtg\b · Yu-Gi-Oh!=yu-?gi-?oh · One Piece=one piece · Lorcana=lorcana · Dragon Ball=dragon ball · Digimon=digimon · Star Wars Unlimited=star wars · Riftbound=riftbound · Otro=-
+    Producto | Carta suelta=- · Sobre=\bsobres?\b|booster(?! box) · Caja de sobres=booster box|caja de sobres|display · Mazo=\bmazo|deck|commander · Bundle o caja especial=bundle|coleccion|gift|starter · Fundas y tapetes=\bfundas?\b|tapete|playmat|carpeta`+C_IDIO+C_GRAD+C_SELL+String.raw`
+    Foil ? | \bfoil
+    Expansión &libre`};
+  DETAILS['Cromos y trading cards']={'*':String.raw`
+    Producto | Cromo suelto=- · Sobre=\bsobre\b · Caja de sobres=caja|box|display · Álbum=\balbum · Colección completa=completa · Trading card=trading|rookie|topps chrome|prizm|panini select · Fundas o archivador=\bfundas?\b|archivador|toploader
+    Editorial | Panini=panini|adrenalyn|megacracks · Topps=topps|match attax · Este=\beste\b · Fher, Maga, Bruguera…=fher|\bmaga\b|bruguera|ruiz romero · Otra=-
+    Tema | Fútbol=futbol|laliga|\bliga\b|mundial|eurocopa|champions|megacracks|adrenalyn|messi · NBA=\bnba|baloncesto · Fórmula 1 y motor=formula 1|\bf1\b|motogp · Dibujos y series=dibujos|serie|dragon ball|disney|heidi|mazinger · Animales y cultura=animales|naturaleza|vida y color · Otro=-
+    Temporada o año &libre
+    Autografiada ? | autograf|\bauto\b|signed
+    Numerada (serie limitada) ? | numerad|/\d{2,3}\b
+    Rookie ? | rookie|\brc\b`+C_GRAD};
   DETAILS['Antigüedades']={'*':C_CONS+String.raw`
     Objeto | Mueble=mueble|mesa|silla|arcon|comoda · Porcelana y cerámica=porcelana|ceramica|loza|lladro · Reloj=reloj · Lámpara=lampara|quinque · Religioso=religios|virgen|cristo|crucifijo · Técnico (radios, cámaras, máquinas)=radio|camara|maquina|registradora|telefono · Cristal y plata=cristal|\bplata · Pintura y escultura=\boleo|pintura|escultura · Otro=-
     Siglo | XVII o antes=xvii\b|xvi\b · XVIII=xviii · XIX=\bxix · Primera mitad del XX=principios del siglo xx|anos (?:20|30|40)|art ?deco|modernis · Segunda mitad del XX=anos (?:50|60|70|80)|vintage`};

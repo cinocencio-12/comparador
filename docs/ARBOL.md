@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-26 departamentos · 202 categorías · 1848 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+27 departamentos · 213 categorías · 2005 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -834,9 +834,6 @@ Juguetes
 │   ├─► Funciona con ★
 ├─► Robots y programación
 ├─► Ciencia y experimentos
-├─► Peluches
-│   ├─► Tamaño
-│   ├─► Interactivo
 ├─► Primera infancia
 ├─► Muñecas y accesorios
 ├─► Cocinitas y oficios
@@ -848,6 +845,52 @@ Juguetes
 │   ├─► Motorizado
 ├─► Instrumentos musicales
 ├─► Libros y cómics infantiles
+
+Peluches
+│  [en todas]
+│   ├─► Edad desde ★
+│   ├─► Personaje / marca
+│   ├─► Es un
+│   ├─► Marca
+│   ├─► Tamaño ★
+│   ├─► Interactivo o con sonido
+│   ├─► Lavable a máquina
+│   ├─► Con peso (relajante)
+│   ├─► Apto desde el nacimiento
+│   ├─► Edición limitada
+├─► Animales
+├─► Personajes (Disney, Marvel, anime…)
+├─► Pokémon
+├─► Videojuegos
+├─► Squishmallows
+├─► Jellycat y de diseño
+├─► Gigantes
+├─► Interactivos y con sonido
+├─► De bebé y doudous
+├─► De ventosa y llaveros
+├─► Cojines de peluche
+├─► Peluches de colección
+
+Squishies y antiestrés
+│  [en todas]
+│   ├─► Edad desde ★
+│   ├─► Personaje / marca
+│   ├─► Tipo ★
+│   ├─► Subida lenta
+│   ├─► Con olor
+│   ├─► Relleno
+│   ├─► Tamaño
+│   ├─► Unidades
+│   ├─► Marcado CE
+├─► Squishies de espuma (subida lenta)
+├─► De gel y estirables
+├─► Mochis
+├─► Bolas antiestrés
+├─► Slime y masas
+├─► Pop it y burbujas
+├─► Fidgets y spinners
+├─► Kits para hacer squishies
+├─► Sorpresas y sobres
 
 Juegos
 │  [en todas]
@@ -862,10 +905,6 @@ Juegos
 ├─► Puzles
 │   ├─► Piezas ★
 │   ├─► Tipo
-├─► Cartas coleccionables
-│   ├─► Juego ★
-│   ├─► Producto ★
-│   ├─► Idioma ★
 ├─► Rol y miniaturas
 ├─► Wargames (Warhammer)
 ├─► Escape room y party games
@@ -1970,6 +2009,7 @@ Perros
 ├─► Bolsas y empapadores
 ├─► Muebles y escaleras
 ├─► Urnas y recuerdos
+├─► Deporte y aventura con perro
 
 Gatos
 ├─► Pienso y comida
@@ -3166,9 +3206,6 @@ Montaña y senderismo
 │   ├─► Material
 │   ├─► Plegado
 │   ├─► Unidades
-├─► Escalada
-│   ├─► Material de escalada
-│   ├─► Longitud
 ├─► Alpinismo
 │   ├─► Nivel
 │   ├─► Material
@@ -3195,6 +3232,44 @@ Montaña y senderismo
 │   ├─► Acero
 ├─► Supervivencia
 ├─► Marcha nórdica
+
+Escalada
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Material de escalada ★
+│   ├─► Modalidad
+├─► Pies de gato
+│   ├─► Para ★
+│   ├─► Forma ★
+│   ├─► Cierre ★
+│   ├─► Goma
+├─► Arneses
+├─► Cuerdas y cordinos
+│   ├─► Tipo de cuerda ★
+│   ├─► Diámetro ★
+│   ├─► Longitud ★
+│   ├─► Tratamiento seco (dry)
+│   ├─► Material de escalada
+├─► Mosquetones y expreses
+│   ├─► Cierre
+│   ├─► Resistencia
+│   ├─► Unidades
+├─► Cascos de escalada
+├─► Aseguradores y poleas
+│   ├─► Tipo de asegurador ★
+│   ├─► Material de escalada
+├─► Friends y fisureros
+├─► Vía ferrata
+│   ├─► Pieza ★
+│   ├─► Peso del usuario
+│   ├─► Material de escalada
+├─► Boulder y crash pads
+├─► Magnesio y cepillos
+├─► Presas y entrenamiento
+├─► Zapatillas de aproximación
+├─► Ropa de escalada
+├─► Mochilas y bolsas de cuerda
 
 Camping y acampada
 │  [en todas]
@@ -3330,6 +3405,8 @@ Fitness, cardio y musculación
 ├─► Zapatillas de gimnasio
 ├─► Suelos y organización
 ├─► Recambios de máquinas
+├─► Halterofilia y powerlifting
+├─► Hyrox
 
 Yoga, pilates y gimnasia
 │  [en todas]
@@ -3390,6 +3467,9 @@ Pádel, tenis y raqueta
 ├─► Pelota vasca
 ├─► Calzado de raqueta
 ├─► Paleteros y raqueteros
+├─► Beach tennis
+├─► Frontenis
+├─► Roundnet
 
 Fútbol
 │  [en todas]
@@ -3431,6 +3511,7 @@ Fútbol
 ├─► Fútbol playa
 ├─► Árbitro
 ├─► Bolsas y mochilas
+├─► Teqball
 
 Deportes de equipo
 │  [en todas]
@@ -3452,6 +3533,8 @@ Deportes de equipo
 ├─► Hockey sobre patines y hielo
 ├─► Floorball
 ├─► Waterpolo
+├─► Flag football
+├─► Tchoukball y balonmano playa
 
 Golf
 │  [en todas]
@@ -3641,6 +3724,8 @@ Esquí y nieve
 ├─► Trineos
 ├─► Fundas y portaesquís
 ├─► Après-ski
+├─► Rollerski
+├─► Pieles, crampones y ceras
 
 Natación y piscina
 │  [en todas]
@@ -3662,13 +3747,19 @@ Natación y piscina
 ├─► Hinchables y piscina
 │   ├─► Artículo ★
 │   ├─► Medidas
+├─► Salvamento y socorrismo
+├─► Natación sincronizada
 
 Surf y deportes de agua
 │  [en todas]
 │   ├─► Para
 │   ├─► Nivel
 │   ├─► Neopreno
-├─► Surf y bodyboard
+├─► Surf
+│   ├─► Artículo ★
+│   ├─► Tipo de tabla
+│   ├─► Volumen
+├─► Bodyboard y skimboard
 │   ├─► Artículo ★
 │   ├─► Tipo de tabla
 │   ├─► Volumen
@@ -3678,21 +3769,54 @@ Surf y deportes de agua
 │   ├─► Volumen
 │   ├─► Peso máximo ★
 │   ├─► Kit completo
-├─► Kitesurf y windsurf
+├─► Kitesurf y landkite
+│   ├─► Artículo ★
+│   ├─► Superficie
+├─► Windsurf
+│   ├─► Artículo ★
+│   ├─► Superficie
+├─► Wing foil
 │   ├─► Artículo ★
 │   ├─► Superficie
 ├─► Wakeboard y esquí acuático
-├─► Snorkel, buceo y apnea
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Neopreno ★
+├─► Ponchos y escarpines
+├─► Sombrillas y sillas de playa
+
+Buceo, snorkel y apnea
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
 │   ├─► Artículo ★
 │   ├─► Graduada
+├─► Máscaras y gafas de buceo
+├─► Snorkel y Easybreath
+├─► Aletas
+│   ├─► Tipo de aleta
+├─► Trajes de buceo
+├─► Ordenadores de buceo
+│   ├─► Integra la presión de la botella
+│   ├─► Nitrox
+│   ├─► Modo apnea
+│   ├─► Pantalla
+│   ├─► Profundidad máxima
+│   ├─► Artículo
+├─► Reguladores
+│   ├─► Artículo
+├─► Chalecos (BCD)
+├─► Botellas
+│   ├─► Artículo
+├─► Lastres y cinturones
+├─► Apnea
 ├─► Pesca submarina
 │   ├─► Artículo ★
 │   ├─► Propulsión
 │   ├─► Longitud del fusil
-├─► Neoprenos y licras
-│   ├─► Para ★
-│   ├─► Neopreno ★
-├─► Sombrillas y sillas de playa
+├─► Boyas y señalización
+├─► Bolsas y maletas de buceo
 
 Náutica y kayak
 │  [en todas]
@@ -3737,11 +3861,31 @@ Pesca
 │   ├─► Tipo de carrete ★
 │   ├─► Tamaño ★
 │   ├─► Rodamientos
+├─► Hilos y sedales
+│   ├─► Hilo ★
+│   ├─► Grosor ★
+│   ├─► Metros ★
 ├─► Señuelos y anzuelos
-├─► Sedales
-│   ├─► Hilo
-│   ├─► Grosor
-│   ├─► Metros
+│   ├─► Señuelo ★
+│   ├─► Peso
+│   ├─► Longitud
+│   ├─► Acción
+├─► Cebos y engodos
+│   ├─► Cebo
+│   ├─► Peso
+├─► Aparejos, plomos y bajos de línea
+├─► Carpfishing
+│   ├─► Artículo
+│   ├─► Alarmas en el juego
+├─► Surfcasting
+├─► Coup, feeder e inglesa
+├─► Mosca
+├─► Sondas y electrónica de pesca
+│   ├─► Aparato
+│   ├─► Pantalla
+│   ├─► Transductor incluido
+├─► Patos y embarcaciones de pesca
+├─► Sacaderas, rejones y soportes
 ├─► Cajas y accesorios
 ├─► Ropa de pesca
 
@@ -3763,6 +3907,9 @@ Caza
 ├─► Cuchillos
 ├─► Perros de caza
 ├─► Protección auditiva
+├─► Cartuchos y munición
+├─► Limpieza y accesorios del arma
+├─► Collares localizadores y beeper
 
 Boxeo y artes marciales
 │  [en todas]
@@ -3802,6 +3949,10 @@ Patinaje, skate y scooter
 ├─► Scooters y patinetes infantiles
 ├─► Cascos y protecciones
 ├─► Ruedas y recambios
+├─► Patinaje artístico
+├─► Hockey en línea
+├─► Zapatillas con ruedas
+├─► Waveboards
 
 Tiro, dardos y juegos de precisión
 │  [en todas]
@@ -3827,6 +3978,14 @@ Tiro, dardos y juegos de precisión
 │   ├─► Artículo ★
 │   ├─► Uso
 ├─► Cometas y juegos al aire libre
+├─► Tiro al plato
+│   ├─► Artículo
+│   ├─► Calibre
+│   ├─► Unidades
+├─► Cornhole, tejos y mölkky
+│   ├─► Juego
+│   ├─► Material
+├─► Armeros
 
 Equitación
 │  [en todas]
@@ -3860,6 +4019,7 @@ Baile y danza
 ├─► Zapatillas y zapatos de baile
 ├─► Maillots, tutús y ropa
 ├─► Accesorios
+├─► Pole dance
 
 Ropa y calzado deportivo
 │  [en todas]
@@ -3914,6 +4074,9 @@ Deportes
 ├─► Árbitro y entrenador
 ├─► Trofeos y medallas
 ├─► Otros deportes
+├─► Danzas aéreas y equilibrio
+├─► Boccia y fútbol 5 adaptado
+├─► Sillas de ruedas deportivas
 
 ```
 
@@ -5155,6 +5318,20 @@ Funko Pop
 │   ├─► Retirado (vaulted)
 │   ├─► Estado de la caja ★
 │   ├─► Con protector
+├─► Bitty Pop (mini 2 cm)
+│   ├─► Número
+│   ├─► Estado de la caja
+├─► Pocket Pop y llaveros
+│   ├─► Número
+│   ├─► Estado de la caja
+├─► Super (6", 15 cm)
+├─► Jumbo (10", 25 cm)
+├─► Mega (18", 46 cm)
+├─► Rides y trenes
+├─► Moments y Deluxe
+├─► Town (con edificio)
+├─► Portadas (álbum, cómic, juego)
+├─► Packs
 ├─► Marvel
 ├─► DC
 ├─► Star Wars
@@ -5165,10 +5342,7 @@ Funko Pop
 ├─► Videojuegos
 ├─► Música
 ├─► Deportes
-├─► Packs, Moments y Deluxe
-├─► Llaveros y mini
-│   ├─► Número
-│   ├─► Estado de la caja
+├─► Funko Soda y otras líneas
 ├─► Protectores y vitrinas
 │   ├─► Licencia
 │   ├─► Número
@@ -5191,7 +5365,6 @@ Figuras de colección
 ├─► Figuras de acción
 ├─► Estatuas y bustos
 ├─► Escala real
-├─► Peluches de colección
 ├─► Katanas y réplicas de atrezo
 
 ```
@@ -5341,22 +5514,105 @@ Efectos militares
 │   ├─► Pieza
 ├─► Banderas y metopas
 
-Cromos y cartas coleccionables
+Cartas Pokémon
 │  [en todas]
-│   ├─► Tipo ★
-│   ├─► Colección ★
-│   ├─► Producto
-│   ├─► Graduada
+│   ├─► Producto ★
+│   ├─► Idioma ★
+│   ├─► Era / bloque
+│   ├─► Expansión
+│   ├─► Rareza
+│   ├─► Primera edición
+│   ├─► Número de la carta
+│   ├─► Original (no proxy)
+│   ├─► Precintado
+│   ├─► Sobres que trae
+├─► Cartas sueltas
+│   ├─► Graduada por
 │   ├─► Nota
-│   ├─► Idioma
-├─► Cromos y álbumes
-├─► Trading cards
-├─► Pokémon
-├─► Magic
-├─► Yu-Gi-Oh! y otros TCG
+│   ├─► Estado de la carta ★
+│   ├─► Expansión ★
+│   ├─► Rareza ★
+├─► Cartas graduadas (PSA, CGC…)
+│   ├─► Graduada por ★
+│   ├─► Nota ★
+│   ├─► Estado de la carta
+│   ├─► Expansión ★
+├─► Sobres
+│   ├─► Expansión ★
+│   ├─► Precintado ★
+├─► Cajas de sobres (display)
+│   ├─► Expansión ★
+│   ├─► Precintado ★
+├─► Caja de Entrenador Élite (ETB)
+│   ├─► Expansión ★
+│   ├─► Precintado ★
+├─► Colecciones y cajas especiales
+│   ├─► Expansión ★
+│   ├─► Precintado ★
+├─► Mazos
+├─► Latas y minilatas
+├─► Lotes de cartas
 ├─► Fundas, carpetas y cajas
-│   ├─► Tipo
-│   ├─► Colección
+│   ├─► Accesorio ★
+│   ├─► Unidades
+│   ├─► Producto
+│   ├─► Idioma
+├─► Tapetes y accesorios
+│   ├─► Accesorio ★
+│   ├─► Unidades
+│   ├─► Producto
+│   ├─► Idioma
+
+Otros juegos de cartas (TCG)
+│  [en todas]
+│   ├─► Juego ★
+│   ├─► Producto ★
+│   ├─► Idioma ★
+│   ├─► Graduada por
+│   ├─► Nota
+│   ├─► Estado de la carta
+│   ├─► Precintado
+│   ├─► Sobres que trae
+│   ├─► Foil
+│   ├─► Expansión
+├─► Magic
+├─► Yu-Gi-Oh!
+├─► One Piece
+├─► Lorcana
+├─► Dragon Ball
+├─► Digimon
+├─► Star Wars Unlimited
+├─► Riftbound
+├─► Otros
+├─► Fundas, carpetas y tapetes
+│   ├─► Juego
+│   ├─► Producto
+│   ├─► Idioma
+
+Cromos y trading cards
+│  [en todas]
+│   ├─► Producto ★
+│   ├─► Editorial
+│   ├─► Tema ★
+│   ├─► Temporada o año
+│   ├─► Autografiada
+│   ├─► Numerada (serie limitada)
+│   ├─► Rookie
+│   ├─► Graduada por
+│   ├─► Nota
+│   ├─► Estado de la carta
+├─► Álbumes
+├─► Cromos sueltos
+├─► Sobres y cajas de cromos
+├─► Colecciones completas
+├─► Fútbol (LaLiga, Mundial, Adrenalyn)
+├─► Trading cards deportivas (Topps, Panini)
+│   ├─► Editorial ★
+├─► Dibujos y series
+├─► Cromos antiguos
+├─► Fundas, archivadores y cajas
+│   ├─► Producto
+│   ├─► Tema
 
 Antigüedades
 │  [en todas]
@@ -6366,11 +6622,29 @@ Lanzagranadas
 ├─► Bajo cañón (M203, GP)
 ├─► Pistola lanzagranadas
 
+Lanzacohetes
+│  [en todas]
+│   ├─► Propulsión
+│   ├─► Calibre ★
+│   ├─► Modo de disparo
+│   ├─► Cuerpo
+│   ├─► Gas compatible
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Capacidad (granadas) ★
+│   ├─► Material del cuerpo ★
+├─► RPG
+├─► Desechables (M72, AT4)
+├─► Multitubo
+├─► Recargables (Carl Gustaf)
+├─► Cohetes y recambios
+
 Granadas
 │  [en todas]
 │   ├─► Tipo ★
+│   │    └─ si es Mina / Claymore / Humo ──► Bolas ★
 │   ├─► Funciona con ★
-│   ├─► Bolas ★
 │   ├─► Material
 │   ├─► Reutilizable
 ├─► 40 mm de gas
@@ -6378,6 +6652,20 @@ Granadas
 ├─► Minas y Claymore
 ├─► Humo y sonido
 ├─► Recambios y tapones
+
+Explosivos
+│  [en todas]
+│   ├─► Artefacto ★
+│   ├─► Alimentación ★
+│   ├─► Se activa con
+│   ├─► Lanza bolas
+│   ├─► Sonido y luz
+│   ├─► Reutilizable
+├─► C4 y simuladores
+├─► Minas y Claymore
+├─► Detonadores y mandos
+├─► Dinamita y artefactos de atrezo
+├─► Pirotecnia y humo
 
 Cargadores
 │  [en todas]
@@ -6565,24 +6853,103 @@ Equipamiento
 ├─► Mochilas tácticas
 │   ├─► Capacidad ★
 
-Lanzacohetes (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Propulsión
-│   ├─► Calibre ★
-│   ├─► Modo de disparo
-│   ├─► Cuerpo
-│   ├─► Gas compatible
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Capacidad (granadas) ★
-│   ├─► Material del cuerpo ★
-
 Accesorios (la usas tú; fuera de la lista general)
 │  [en todas]
 │   ├─► Pieza ★
 │   ├─► Material
 │   ├─► Rosca
 │   ├─► Licencia oficial
+
+```
+
+## 🔫 Balines y aire comprimido
+
+```text
+Pistolas de balines
+│  [en todas]
+│   ├─► Calibre del balín ★
+│   ├─► Mecanismo ★
+│   │    └─ si es CO₂ ──► Blowback ★
+│   ├─► Dispara ★
+│   ├─► Energía ★ (basta una)
+│   ├─► Velocidad ★ (basta una)
+│   ├─► Disparos del cargador
+│   ├─► Peso
+│   ├─► Longitud
+│   ├─► Marca
+│   ├─► Estado
+│   ├─► Cuerpo
+│   ├─► Cañón estriado
+│   ├─► Raíl
+├─► CO2 con blowback
+├─► CO2 sin blowback
+├─► De muelle o aire precomprimido (competición)
+├─► PCP
+├─► Revólveres de balines
+├─► Réplicas de modelos reales
+├─► Kits y estuches
+
+Carabinas de balines
+│  [en todas]
+│   ├─► Calibre del balín ★
+│   ├─► Mecanismo ★
+│   │    └─ si es CO₂ / PCP ──► Carga ★
+│   ├─► Dispara
+│   ├─► Energía ★ (basta una)
+│   ├─► Velocidad ★ (basta una)
+│   ├─► Disparos del cargador
+│   ├─► Peso ★
+│   ├─► Longitud
+│   ├─► Marca
+│   ├─► Estado
+│   ├─► Culata
+│   ├─► Visor incluido
+│   ├─► Moderador integrado
+│   ├─► Presión máxima
+│   ├─► Autonomía (disparos por carga)
+│   ├─► Para zurdos
+├─► De muelle (cañón basculante)
+├─► Nitro piston (gas)
+├─► PCP
+├─► CO2
+├─► De palanca o cerrojo
+├─► De competición
+├─► Bullpup
+├─► Iniciación
+├─► Kits con visor
+
+Balines y munición de aire
+│  [en todas]
+│   ├─► Munición ★
+│   │    └─ si es Bombona de CO₂ ──► Calibre del balín ★
+│   │    └─ si es Balín ──► Punta ★
+│   ├─► Material
+│   ├─► Peso
+│   ├─► Unidades ★
+│   ├─► Marca
+├─► Balines 4,5 mm (.177)
+├─► Balines 5,5 mm (.22)
+├─► Balines 6,35 mm (.25)
+├─► Balines 7,62 mm o más
+├─► BBs de acero 4,5 mm
+├─► Slugs
+├─► Bombonas de CO2
+
+Accesorios para balines
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Vale para
+│   ├─► Presión máxima
+│   ├─► Aumentos del visor
+│   ├─► Preparado para retroceso de muelle
+├─► Visores y monturas
+├─► Bombas, compresores y botellas PCP
+├─► Cargadores
+├─► Dianas y parabalas
+├─► Fundas y maletines
+├─► Moderadores y cañones
+├─► Muelles, juntas y recambios
+├─► Limpieza y mantenimiento
+├─► Bípodes y correas
 
 ```

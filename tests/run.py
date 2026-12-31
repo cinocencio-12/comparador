@@ -2351,7 +2351,7 @@ async def p_coleccionismo_y_fichas(a):
     r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
       return {fu:f('Funko Pop','Funko Pop Batman #144 Chase glow in the dark'),mo:f('Numismática','Moneda 5 pesetas 1949 plata Estado Español MBC'),mc:f('Numismática','Year of the Goat 2027 silver 999 1/2 oz proof tirada 500'),
         se:f('Filatelia','Serie completa sellos España 1935 República nuevos sin fijasellos Edifil 690'),mi:f('Efectos militares','Casco alemán M40 segunda guerra original de época con guarnición'),sa:f('Efectos militares','Sable de caballería 1880 Toledo con vaina reproducción'),
-        me:f('Medallas e insignias','Cruz al mérito militar distintivo blanco con estuche'),cr:f('Cromos y cartas coleccionables','Charizard Pokémon PSA 9 japonés'),
+        me:f('Medallas e insignias','Cruz al mérito militar distintivo blanco con estuche'),cr:f('Cartas Pokémon','Charizard Pokémon PSA 9 japonés'),
         ca:f('Champagne y espumosos','Bollinger La Grande Année 2014 champagne brut 96 Parker'),v:f('Vinos','Tinto Rioja 2013 13% 24 meses en barrica'),vt:f('Vinos','Viña X',{x_enologo:'Ana Pérez',x_consumo_optimo:'2026-2032'}),
         k:f('Equipación de moto','Casco modular touring fibra cierre micrométrico 1.390 g'),q:f('Maquetas','Maqueta barco 1/700 370 piezas 14+ para montar y pintar'),
         sec:['Funko Pop','Numismática','Efectos militares','Champagne y espumosos'].map(secOf)};}""")
@@ -2359,7 +2359,7 @@ async def p_coleccionismo_y_fichas(a):
     tiene('fu', 'Licencia=DC', 'Número=144', 'Chase=Sí', 'Acabado especial=Brilla en la oscuridad'); tiene('mo', 'monedas espanolas', 'Metal=Plata', 'Año=1949', 'Conservación=MBC', 'Periodo=Estado Español (Franco)', 'Valor facial=Pesetas')
     tiene('mc', 'coleccion moderna y tematicas', 'Ley=999', 'Peso=1/2 oz', 'Conservación=Proof', 'Tirada=500', 'Tema=Zodiaco lunar'); tiene('se', 'Estado del sello=Nuevo sin fijasellos', 'Periodo=República', 'Número de catálogo Edifil=690')
     tiene('mi', 'cascos', 'Modelo de casco=M35 / M40 / M42 (alemán)', 'Época=Segunda Guerra Mundial', 'Autenticidad=Original de época'); tiene('sa', 'armas blancas', 'Pieza=Sable', 'Con vaina=Sí', 'Autenticidad=Reproducción')
-    tiene('me', 'Pieza=Medalla', 'Tema=Militar', 'Distintivo=Blanco'); tiene('cr', 'Graduada=PSA', 'Nota=9', 'Idioma=Japonés')
+    tiene('me', 'Pieza=Medalla', 'Tema=Militar', 'Distintivo=Blanco'); tiene('cr', 'Graduada por=PSA', 'Nota=9', 'Idioma=Japonés')
     tiene('ca', 'champagne', 'Dulzor=Brut (6–12 g/l)', 'Puntos Parker=96', 'Bodega de referencia=Bollinger', 'País=Francia'); tiene('v', 'Graduación=13%', 'Meses en barrica=24', 'País=España'); tiene('vt', 'Enólogo=Ana Pérez')
     tiene('k', 'Tipo de casco=Modular', 'Estilo=Touring', 'Calota=Fibra', 'Cierre=Micrométrico', 'Peso=1390 g'); tiene('q', 'Escala=1:700', 'Piezas=370', 'Edad desde=14 años', 'Se monta=Para montar y pintar')
     comprobar(r['sec'] == ['Modelismo y hobbies', 'Coleccionismo', 'Coleccionismo', 'Bodega'], f'departamentos mal: {r["sec"]}')
@@ -2393,7 +2393,7 @@ async def p_deporte_y_etsy(a):
     tiene('f', 'botas de futbol', 'Suela (terreno)=FG (césped natural seco)', 'Sin cordones=Sí'); tiene('c', 'maquinas de cardio', 'Máquina=Cinta de correr', 'Plegable=Sí', 'Velocidad máxima=16 km/h')
     tiene('e', 'esquis y fijaciones', 'Modalidad=All mountain', 'Longitud=165 cm', 'Fijaciones incluidas=Sí'); tiene('b', 'Disciplina=Boxeo', 'Artículo=Guantes', 'Peso de los guantes=14 oz', 'Material=Cuero')
     tiene('bo', 'Forma=Bandolera', 'Material=Piel', 'Tamaño=Pequeño'); tiene('m', 'salon', 'Mueble=Sofá', 'Plazas=3', 'Material=Tela'); tiene('k', 'montana electrica', 'Batería=625 Wh', 'Motor=Central', 'Par=85 Nm'); tiene('g', 'Para=Profesores', 'Se puede personalizar=Sí')
-    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 23, f'departamentos mal: {r["sec"]} {r["n"]}')
+    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 25, f'departamentos mal: {r["sec"]} {r["n"]}')
 
 
 async def p_terrarios_y_kokedamas(a):
@@ -2421,6 +2421,35 @@ async def p_musica_ciclismo_movilidad(a):
     tiene('m', 'Cápsula=Dinámico', 'Patrón=Cardioide', 'Uso=Podcast o streaming', 'Conexión=USB'); tiene('c', 'transmision', 'Pieza=Cassette', 'Marca del grupo=Shimano', 'Rango del cassette=10-51 / 10-52'); tiene('b', 'gravel', 'Cuadro=Carbono', 'Rueda=700c', 'Frenos=Disco hidráulico', 'Grupo=Shimano')
     tiene('v', 'Certificado para circular (DGT)=Sí', 'Velocidad máxima=25 km/h', 'Plegable=Sí', 'Suspensión=Doble'); tiene('w', 'Conector=Tipo 2 (Mennekes)', 'Potencia=11 kW', 'Fases=Trifásico')
     comprobar(r['sec'] == ['Instrumentos y sonido', 'Ciclismo', 'Movilidad personal', 'Airsoft', 'Motor'] and not (r['viejas'] or r['dup'] or r['sin'] or r['fuera']), f'departamentos mal: {r["sec"]} {r["viejas"]} {r["dup"]} {r["sin"]} {r["fuera"]}')
+
+
+async def p_cartas_peluches_balines(a):
+    """Cartas Pokémon, cromos, peluches, squishies, Funko por tamaño y armas de balines; explosivos y lanzacohetes en la lista general de airsoft."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {p:f('Cartas Pokémon','Caja de Entrenador Élite Escarlata y Púrpura 151 español precintada'),g:f('Cartas Pokémon','Charizard ex 151 PSA 10 japonés'),t:f('Otros juegos de cartas (TCG)','Magic Commander deck inglés'),c:f('Cromos y trading cards','Álbum Panini LaLiga 2026-27'),
+        pe:f('Peluches','Squishmallow ajolote 40 cm'),sq:f('Squishies y antiestrés','Pack 12 squishies mochi animales'),b:f('Funko Pop','Funko Bitty Pop Marvel pack 4'),j:f('Funko Pop','Funko Pop Jumbo Groot 10" #1000'),n:f('Funko Pop','Funko Pop Goku #9'),
+        pi:f('Pistolas de balines','Umarex Beretta 92 FS CO2 blowback BBs 4,5 mm full metal'),ca:f('Carabinas de balines','Carabina Gamo IGT Mach 1 5,5 mm 24 J con visor'),ba:f('Balines y munición de aire','JSB Exact 4,5 mm punta redonda 500 uds'),ex:f('Explosivos','Simulador C4 airsoft con temporizador'),la:f('Lanzacohetes','Matrix RPG-7'),
+        sec:['Cartas Pokémon','Peluches','Carabinas de balines','Explosivos','Lanzacohetes'].map(secOf),base:[isBase({category:'Pistolas de balines',product:'x'}),isBase({category:'Accesorios para balines',product:'Bomba'}),isBase({category:'Balines y munición de aire',product:'JSB'})],
+        mina:reqFor('Granadas','').some(x=>x.cond&&x.cond.not)};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('p', 'caja de entrenador elite (etb)', 'Producto=Caja de Entrenador Élite', 'Idioma=Español', 'Era / bloque=Escarlata y Púrpura', 'Precintado=Sí'); tiene('g', 'cartas graduadas (psa, cgc…)', 'Graduada por=PSA', 'Nota=10', 'Idioma=Japonés')
+    tiene('t', 'Juego=Magic', 'Producto=Mazo', 'Idioma=Inglés'); tiene('c', 'Producto=Álbum', 'Editorial=Panini', 'Tema=Fútbol'); tiene('pe', 'squishmallows', 'Marca=Squishmallows', 'Tamaño=40 cm'); tiene('sq', 'mochis')
+    tiene('b', 'bitty pop (mini 2 cm)', 'Tamaño=Bitty (0,9")'); tiene('j', 'jumbo (10", 25 cm)', 'Tamaño=Jumbo (10")'); comprobar(not any(x.startswith('Tamaño=Jumbo') for x in r['n']), str(r['n']))
+    tiene('pi', 'co2 con blowback', 'Mecanismo=CO₂', 'Blowback=Sí', 'Dispara=BBs de acero', 'Calibre del balín=4,5 mm (.177)'); tiene('ca', 'nitro piston (gas)', 'Energía=24 J', 'Mecanismo=Nitro piston', 'Visor incluido=Sí', 'Marca=Gamo'); tiene('ba', 'Punta=Redonda (precisión)', 'Marca=JSB', 'balines 4,5 mm (.177)')
+    tiene('ex', 'c4 y simuladores', 'Artefacto=C4', 'Se activa con=Cuenta atrás'); tiene('la', 'rpg')
+    comprobar(r['sec'] == ['Coleccionismo', 'Niños y juegos', 'Balines y aire comprimido', 'Airsoft', 'Airsoft'] and r['base'] == [True, False, False] and r['mina'], f"{r['sec']} {r['base']} {r['mina']}")
+
+
+async def p_deporte_completo(a):
+    """Los 92 deportes del menú de Decathlon: escalada, buceo, pesca, tiro al plato… con su subcategoría y sus filtros."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {g:f('Escalada','Pies de gato hombre velcro suela Vibram'),c:f('Escalada','Cuerda simple escalada 9,8 mm 70 m dry'),b:f('Buceo, snorkel y apnea','Ordenador de buceo nitrox pantalla color'),s:f('Buceo, snorkel y apnea','Máscara snorkel Easybreath'),p:f('Pesca','Boilies carpfishing 1 kg'),t:f('Tiro, dardos y juegos de precisión','Tiro al plato: platos caja 150 uds'),
+        subs:['Teqball:Fútbol','Roundnet:Pádel, tenis y raqueta','Rollerski:Esquí y nieve','Pole dance:Baile y danza','Deporte y aventura con perro:Perros'].filter(x=>{const [a,b]=x.split(':');return !TAXONOMY[b].includes(a);}),sec:['Escalada','Buceo, snorkel y apnea'].map(secOf),rep:Object.entries(TAXONOMY).filter(([,v])=>new Set(v).size!==v.length).map(x=>x[0])};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('g', 'pies de gato', 'Cierre=Velcro', 'Goma=Vibram'); tiene('c', 'cuerdas y cordinos', 'Tipo de cuerda=Simple', 'Longitud=70 m', 'Tratamiento seco (dry)=Sí'); tiene('b', 'ordenadores de buceo', 'Nitrox=Sí', 'Pantalla=Color'); tiene('s', 'snorkel y easybreath')
+    tiene('p', 'carpfishing'); tiene('t', 'tiro al plato', 'Artículo=Platos'); comprobar(not r['subs'] and not r['rep'] and r['sec'] == ['Deporte', 'Deporte'], f"{r['subs']} {r['rep']} {r['sec']}")
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
