@@ -51,6 +51,8 @@
       if(!o.length&&/muelle|\bspring\b|cerrojo|bolt[- ]action|striker as/.test(a))o.push('Muelle');return o;},
     blow(i,t){const sp=i.specs||{},s=norm(sp.blowback),y=xTxt(sp.system);if(/^(desconocido|no aplica)$/.test(s))return [];if(/^n/.test(s)||/sin blowback|nbb/.test(y))return ['Sin blowback'];if(/^s/.test(s)||/con blowback|gbb/.test(y))return ['Con blowback'];
       if(/sin blowback|non[- ]?blowback|no blowback|\bnbb\b/.test(t))return ['Sin blowback'];return /blowback|\bgbbr?\b|\bebb\b/.test(t)?['Con blowback']:[];},
+    // Bodega: la gama sale del precio en euros (el vino es más barato que un destilado de su misma gama)
+    gama(i){const p=num(i.price)/Math.max(1,num(i.units)||1);if(!(p>0))return [];const c=/^vinos$/i.test(clean(i.category))?[15,40,120]:/^cerveza/i.test(clean(i.category))?[4,8,20]:[35,80,250];return [['De diario','Premium','Alta gama','Colección'][c.filter(x=>p>=x).length]];},
     // Perfumes: lo que diga el nombre (noche, nuit, noir…); si no, orienta la familia y, por último, el color del frasco. Es una pista: lo escrito en la ficha manda.
     momento(i,t){const sp=i.specs||{},a=t+' '+xTxt([sp.x_familia,i.description].join(' ').slice(0,1500)),c=xTxt(sp.x_color_del_frasco||'')||t;
       if(/\b(noche|night|nuit|noir|midnight)\b/.test(t))return ['Noche'];if(/\b(de dia|day|jour|morning)\b/.test(t))return ['Día'];
@@ -83,7 +85,7 @@
   function xColor(i,t){const c=xTxt(i.color);if(c){const r=X_COL.find(([,re])=>re.test(c));if(r)return r[0];const w=clean(i.color).split(/[,/]+/)[0];return w.length<16?xCap(w):'';}const r=X_COL.find(([,re])=>re.test(t));return r?r[0]:'';}
   // ---------- todos los filtros de un artículo: Map(grupo → valores) ----------
   const xCache=new WeakMap();
-  function facetsOf(i){const sig=[i.category,i.sub,i.product,i.variant,i.brand,i.color,i.size,i.tags,i.compat,JSON.stringify(i.specs||0)].join('|');const h=xCache.get(i);if(h&&h.sig===sig)return h.m;
+  function facetsOf(i){const sig=[i.category,i.sub,i.product,i.variant,i.brand,i.color,i.size,i.tags,i.compat,i.price,i.units,JSON.stringify(i.specs||0)].join('|');const h=xCache.get(i);if(h&&h.sig===sig)return h.m;
     const c=catOf(i),t=xTxt([i.product,i.variant,i.sub].join(' ')),m=new Map();m.tr=new Map();/* tr: tramos de los números, por si hay demasiados valores distintos */ const add=(g,v)=>{if(!v)return;if(!m.has(g))m.set(g,new Set());m.get(g).add(v);};
     if(isLegoCat(c)&&typeof legoAttrs==='function')legoAttrs(i).forEach(a=>{if(/^Edad /.test(a))add('Edad',a.slice(5));else if(/ piezas$/.test(a))add('Piezas',a);else if(a==='Con minifiguras'||a==='Exclusivo LEGO')add(a,'Sí');else if(a==='Se retira pronto'||a==='Retirado')add('En LEGO.com',a);else if(LEGO_THEMES.includes(a))add('Tema',a);else if(LEGO_INTERESTS.includes(a))add('Intereses',a);else add('Tipo',a);});
     const ammo=AMMO_CAT.test(c);const shell=/vaina|\bshells?\b|cartucho|cartouche|cartridge|casquillo/.test(t);if(ammo)ammoAttrs(i).forEach(a=>{if(/bio$/i.test(a)){if(!shell)add('Biodegradable',a);}else if(a==='Trazadora')add(a,'Sí');else if(/ g$/.test(a))add('Peso de la bola',a);else add('Color',a);});

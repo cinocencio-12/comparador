@@ -9,6 +9,15 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Raíles / Guardamanos:** Sistema de raíl
 - **Culatas:** Tipo de culata
 
+## Accesorios de bodega
+- **Todas:** Material
+- **Vinotecas:** Botellas, Zonas de temperatura, Tecnología, Instalación, Uso, Ruido
+- **Copas y vasos:** Para, Marca de cristal, Hecha a mano, Unidades
+- **Conservación (vacío y argón):** Sistema
+- **Coctelería:** Artículo
+- **Sacacorchos:** Tipo
+- **Humidores y puros:** Capacidad (puros), Con higrómetro
+
 ## Accesorios de telescopio
 - **Todas:** Barrilete, Marca compatible
 - **Oculares y portaoculares:** Diseño, Focal, Campo aparente, Distancia ocular larga (gafas)
@@ -38,6 +47,27 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Ruedas portafiltros:** Posiciones, Motorizada
 - **Antirrocío y refrigeración:** Alimentación, Para apertura
 
+## Aves
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
 ## Baile y danza
 - **Todas:** Para, Suela, Tacón, Material
 
@@ -48,6 +78,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cambiadores:** Tipo de cambiador, Medidas, Peso máximo, Impermeable / se limpia fácil, Colchoneta incluida, Bolsillos (pañales, toallitas), Bordes antivuelco
 - **Bolsos de bebé:** Forma, Cambiador incluido, Bolsillo térmico (biberón), Se engancha al carro, Capacidad
 - **Pañales e higiene:** Talla del pañal, Unidades
+- **Tronas:** Tipo de trona, Edad desde, Peso máximo, Arnés, Bandeja extraíble, Plegada cabe en el bolso o el coche, Se limpia fácil / lavable
+- **Vajilla y comidas:** Artículo, Material, Con ventosa
+- **Cunas y habitación:** Tipo de cuna, Medida del colchón, Peso, Con ruedas
 - **Biberones y lactancia:** Material, Contenido, Anticólicos
 - **Vigilabebés:** Con cámara, Wifi, Visión nocturna
 
@@ -68,6 +101,30 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Bonsái
 - **Todas:** Especie, Dónde, Edad, Material, Herramienta
 
+## Brandy, coñac y armañac
+- **Todas:** Edad, Graduación, Barrica, Categoría, Zona, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
+## Caballos y granja
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
 ## Calzado
 - **Todas:** Para, Material, Tacón, Cierre, Impermeable, Plantilla extraíble
 
@@ -82,6 +139,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Cargadores
 - **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack
+
+## Cerveza artesana
+- **Todas:** Estilo, Graduación, Formato, Unidades, Envejecida en barrica, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Chorradas
 - **Todas:** Tema, Para regalar a, Personalizable, Material
@@ -257,6 +317,30 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Baterías LiPo:** Batería: tipo, Batería: voltaje, Batería: capacidad, Batería: descarga (C), Batería: conector, Batería: formato
 - **Cargadores de batería:** Química, Pantalla, Potencia
 
+## Gatos
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
+## Ginebra
+- **Todas:** Estilo, Perfil, Origen, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
 ## Golf
 - **Todas:** Artículo, Para
 - **Drivers:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Loft, Volumen de la cabeza, Cabeza ajustable, Forma de vuelo, Material de la cara
@@ -372,6 +456,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Libros y cómics
 - **Todas:** Formato, Idioma, Estado, Edición especial / integral, Tomo
 
+## Licores, vermut y aperitivos
+- **Todas:** Tipo, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
 ## Maletas
 - **Todas:** Material, Altura, Capacidad, Peso, Vale como equipaje de, Compartimento para portátil, Impermeable, Ruedas, Candado TSA, Ampliable, Piezas del juego
 
@@ -399,13 +486,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Brumas fijadoras:** Efecto, Con alcohol, Tipo de piel
 - **Pestañas postizas:** Tipo, Pegamento incluido
 - **Brochas y esponjas:** Artículo, Para, Cerdas
-
-## Mascotas
-- **Todas:** Para, Tamaño del animal
-- **Pienso y comida:** Etapa, Tipo, Peso, Sin cereales, Esterilizado / light
-- **Arena y areneros:** Tipo, Arenero automático
-- **Localizadores GPS:** Sin cuota, Resistente al agua
-- **Salud y antiparasitarios:** Formato, Peso del animal
 
 ## Microscopía
 - **Todas:** Tipo, Cabezal, Aumentos máximos, Iluminación, Cámara incluida
@@ -514,11 +594,53 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Monitores gaming:** Pulgadas, Resolución, Refresco
 - **Tarjetas gráficas:** Chip, Memoria
 
+## Peces y acuarios
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
 ## Pegatinas y vinilos
 - **Todas:** Tema, Para regalar a, Personalizable, Material
 
 ## Perfumes
 - **Todas:** Para, Concentración, Contenido, Momento, Familia, Color del frasco, Estación, Duración, Tester, Estuche, Recargable
+
+## Perros
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
 
 ## Pesca
 - **Todas:** Modalidad, Peso máximo de lance
@@ -593,6 +715,27 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Réplicas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
 
+## Reptiles y exóticas
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
 ## Revólveres
 - **Todas:** Propulsión, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Cañón, Acción, Casquillos
 
@@ -604,6 +747,30 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Rifles de francotirador
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Mecanismo, Plataforma, Cañón estriado, Visor incluido
+
+## Roedores, conejos y hurones
+- **Pienso y comida:** Tipo de comida, Etapa, Peso, Tamaño del animal, Proteína, Dieta especial, Sin cereales, Veterinario (con receta o consejo)
+- **Snacks y premios:** Tipo, Sin cereales
+- **Comederos y fuentes:** Tipo, Material, Capacidad, Con cámara / app
+- **Higiene y peluquería:** Artículo, Tipo de pelo
+- **Salud y antiparasitarios:** Producto, Formato, Protege de, Peso del animal, Necesita receta
+- **Camas y casetas:** Tipo, Largo, Tamaño del animal, Desenfundable / lavable, Ortopédica
+- **Transportines y viaje:** Tipo, Homologado para avión (IATA), Peso máximo del animal
+- **Collares, correas y arneses:** Artículo, Talla, Reflectante / con luz
+- **Ropa de mascota:** Tamaño del animal, Prenda
+- **Juguetes:** Tipo, Resistente
+- **Localizadores GPS:** Sin cuota mensual, Resistente al agua, Autonomía
+- **Arena y areneros:** Artículo, Tipo de arena, Peso o volumen, Perfumada
+- **Rascadores y árboles:** Altura, Tipo, Material del poste
+- **Jaulas y voladeras / Jaulas y parques / Gallineros y corrales:** Largo, Tipo, Material, Exterior
+- **Acuarios y peceras / Estanques:** Volumen, Agua, Kit completo, Con mueble
+- **Filtros y bombas:** Tipo de filtro, Para acuario de hasta, Caudal
+- **Iluminación de acuario / Iluminación y calor / Calentadores:** Potencia, Tipo, Termostato
+- **Terrarios:** Largo, Ambiente, Apertura frontal
+- **Heno y lecho:** Artículo, Peso
+
+## Ron
+- **Todas:** Edad, Graduación, Barrica, Origen, Estilo, Azúcar añadido, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Ropa
 - **Todas:** Para, Material, Temporada, Estampado
@@ -644,6 +811,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Telescopios
 - **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Wifi / app, Peso total
 
+## Tequila y mezcal
+- **Todas:** Destilado, Reposo, 100 % agave, Agave, Región, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
 ## Trazadores
 - **Todas:** Rosca, Alimentación, Ilumina, Formato, Longitud, Material
 
@@ -658,10 +828,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Monitores gaming:** Pulgadas, Resolución, Refresco
 - **Tarjetas gráficas:** Chip, Memoria
 
-## Vinos y bodega
-- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Ecológico, Caja de
-- **Vinotecas:** Botellas, Zonas, Compresor, Integrable
-- **Copas y decantadores / Sacacorchos y accesorios:** Artículo, Cristal de Bohemia / soplado, Unidades
+## Vinos
+- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Puntuación (Parker, Peñín…), Ecológico, Botellas de la caja, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+- **Espumosos y champán:** Dulzor, Método, Millésimé (con añada)
+- **Generosos y dulces:** Estilo, Vejez certificada
+
+## Vodka
+- **Todas:** Materia prima, Origen, Destilaciones, Aromatizado, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
+## Whisky
+- **Todas:** Edad, Graduación, Barrica, Origen, Región escocesa, Tipo de whisky, Ahumado (turba), Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Xbox
 - **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial

@@ -298,6 +298,23 @@ Momento &momento | Día · Noche · Día y noche
     'Pañales e higiene':String.raw`
     Talla del pañal | 1=talla 1|t1\b · 2=talla 2|t2\b · 3=talla 3|t3\b · 4=talla 4|t4\b · 5=talla 5|t5\b · 6=talla 6|t6\b
     Unidades # | 50 · 100 · 200 ~ (\d{2,3}) ?(?:panales|uds|unidades)`,
+    'Tronas':String.raw`
+    Tipo de trona | Portátil / de viaje=portatil|viaje|plegable de viaje|textil|\bbolso · De mesa (se engancha)=engancha|de mesa|gancho|hook · Elevador para silla=elevador|booster · Evolutiva=evolutiv|tripp|crece · Fija plegable=plegable · Fija=-
+    Edad desde #meses | 3 · 6 · 12 ~ (\d{1,2}) ?(?:meses|m\b)
+    Peso máximo #kg! | 15 · 25 · 100
+    Arnés | 3 puntos=3 puntos · 5 puntos=5 puntos
+    Bandeja extraíble ? | bandeja
+    Plegada cabe en el bolso o el coche ? | compact|bolsa de transporte|ligera
+    Se limpia fácil / lavable ? | lavable|limpi`,
+    'Vajilla y comidas':String.raw`
+    Artículo | Plato=\bplato · Babero=babero · Vaso de aprendizaje=vaso|learning cup · Cubiertos=cubiert|cuchara · Termo=termo · Procesador (papillas)=procesador|babycook|papilla · Calientabiberones=calienta
+    Material | Silicona=silicon · Bambú=bamb · Plástico=plastic · Acero=acero
+    Con ventosa ? | ventosa`,
+    'Cunas y habitación':String.raw`
+    Tipo de cuna | De viaje (portátil)=viaje|travel|portatil|parque cuna · Colecho=colecho|next2me|co-?sleep · Minicuna / moisés=minicuna|moises · Convertible en cama=convertible|evolutiv · Cuna fija=\bcuna
+    Medida del colchón | 50×80 cm=50 ?x ?80 · 60×120 cm=60 ?x ?120 · 70×140 cm=70 ?x ?140
+    Peso #kg! | 6 · 12 · 25
+    Con ruedas ? | ruedas`,
     'Biberones y lactancia':String.raw`
     Material | Vidrio=vidrio|cristal · Plástico=plastic|\bpp\b · Silicona=silicona
     Contenido #ml! | 150 · 260 · 330
@@ -659,24 +676,6 @@ Momento &momento | Día · Noche · Día y noche
     'Detectores de humo y gas':String.raw`
     Detecta + | Humo=humo · CO=monoxido|\bco\b · Gas=\bgas
     Interconectable ? | interconect`};
-  DETAILS['Mascotas']={'*':String.raw`
-    Para + | Perro=perr|dog\b · Gato=gat[oa]|cat\b · Ave=\bave|pajar|loro · Pez=\bpez|peces|acuario · Conejo / roedor=conejo|roedor|hamster|cobaya|huron · Reptil=reptil|terrario
-    Tamaño del animal | Pequeño=pequen|mini|small · Mediano=median|medium · Grande=grande|large|maxi`,
-    'Pienso y comida':String.raw`
-    Etapa | Cachorro=cachorr|puppy|kitten · Adulto=adult · Sénior=senior
-    Tipo | Seco=pienso|seco|kibble · Húmedo=humed|lata|sobre · Snack=snack|premio
-    Peso #kg! | 2 · 5 · 12 · 20
-    Sin cereales ? | sin cereales|grain free
-    Esterilizado / light ? | esterilizad|light`,
-    'Arena y areneros':String.raw`
-    Tipo | Aglomerante=aglomer · Sílice=silice · Vegetal=vegetal|madera|tofu
-    Arenero automático ? | automatic|autolimpi`,
-    'Localizadores GPS':String.raw`
-    Sin cuota ? | sin cuota|sin suscrip
-    Resistente al agua ? | ip6\d|waterproof`,
-    'Salud y antiparasitarios':String.raw`
-    Formato | Pipeta=pipeta · Collar=collar|seresto · Pastilla=pastilla|comprimid
-    Peso del animal #kg! | 4 · 10 · 25 · 40`};
   DETAILS['Navidad']={'*':String.raw`
     Artículo | Árbol=arbol · Belén=belen|figura · Luces=\bluces|led · Adorno=bola|adorno|guirnalda · Calendario de adviento=adviento · Cesta=cesta
     Altura #cm! | 60 · 120 · 180 · 210
@@ -734,24 +733,181 @@ Momento &momento | Día · Noche · Día y noche
     'Ropa de cocinero':String.raw`
     Prenda | Chaquetilla=chaquetilla · Delantal=delantal · Pantalón=pantalon · Gorro=gorro · Zuecos=zueco
     ${D_GEN}`};
-  DETAILS['Vinos y bodega']={'*':String.raw`
-    Tipo | Tinto=tinto · Blanco=blanco · Rosado=rosado · Cava / espumoso=\bcava|espumos|champagn|prosecco · Generoso / dulce=jerez|\bpx\b|oporto|moscatel|dulce|amontillado · Vermut=vermut · Licor / destilado=whisk|ginebra|\bgin\b|\bron\b|vodka|licor|brandy · Cerveza=cervez|\bipa\b|beer
-    Denominación | Rioja=rioja · Ribera del Duero=ribera · Rueda=rueda · Rías Baixas=rias baixas|albarino · Priorat=priorat · Bierzo=bierzo · Toro=\btoro\b · Jumilla / Murcia=jumilla|yecla|bullas · Madrid=vinos de madrid · Jerez=jerez · Extranjero=francia|italia|bordeaux|borgona|chianti
-    Crianza | Joven=joven · Crianza=crianza · Reserva=(?<!gran )reserva · Gran reserva=gran reserva
-    Uva + | Tempranillo=tempranillo|tinta fina · Garnacha=garnacha · Monastrell=monastrell · Cabernet=cabernet · Syrah=syrah · Mencía=mencia · Verdejo=verdejo · Albariño=albarino · Godello=godello · Chardonnay=chardonnay
-    Añada # | 2010 · 2015 · 2018 · 2021 ~ \b((?:19|20)\d{2})\b
-    Botella | 37,5 cl=37[.,]5|375 · 75 cl=\b75 ?cl|0[.,]75 · Mágnum (1,5 L)=magnum|1[.,]5 ?l · Más grande=jeroboam|doble magnum
-    Ecológico ? | ecologic|organic
-    Caja de # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b`,
+  // ==================== BODEGA ====================
+  const D_GAMA=String.raw`
+    Gama (por precio) &gama | De diario · Premium · Alta gama · Colección
+    Edición limitada / numerada ? | limitad|limited|numerad|single cask|cask strength|vintage|small batch
+    Estuche / caja de regalo ? | estuche|caja de madera|gift ?box|cofre|decanter`;
+  const D_BOT=String.raw`
+    Botella | 35–37,5 cl=37[.,]5|375 ?ml|35 ?cl|350 ?ml · 50 cl=50 ?cl|500 ?ml · 70 cl=70 ?cl|0[.,]7 ?l|700 ?ml · 75 cl=75 ?cl|0[.,]75 ?l|750 ?ml · 1 litro=\b1 ?l\b|100 ?cl · Mágnum (1,5 L)=magnum|1[.,]5 ?l · Más grande=jeroboam|doble magnum|[34] ?l\b`;
+  const D_DEST=String.raw`
+    Edad #años | 3 · 8 · 12 · 18 · 25 ~ (\d{1,2}) ?(?:anos|years?|yo\b|y\.o)
+    Graduación #% | 38 · 43 · 50 · 60 ~ (\d{2}(?:[.,]\d)?) ?%
+    Barrica + | Jerez (sherry)=sherry|jerez|oloroso|\bpx\b|pedro ximenez · Bourbon=bourbon cask|barrica de bourbon|ex-?bourbon · Oporto=\bport\b|oporto · Vino=wine cask|barrica de vino|sauternes · Ron=rum cask · Roble nuevo=virgin oak|roble nuevo · Mizunara=mizunara`;
+  DETAILS['Vinos']={'*':String.raw`
+    Tipo | Tinto=tinto · Blanco=\bblanco · Rosado=rosado · Espumoso=\bcava|espumos|champagn|champan|prosecco|corpinnat · Generoso / dulce=jerez|\bpx\b|oporto|moscatel|dulce|amontillado|fino\b|manzanilla|oloroso
+    Denominación | Rioja=rioja · Ribera del Duero=ribera|vega sicilia|pingus|pesquera · Rueda=\brueda · Rías Baixas=rias baixas|albarino · Priorat=priorat|priorato · Bierzo=bierzo · Toro=\btoro\b · Jumilla / Yecla / Bullas=jumilla|yecla|bullas · Madrid=vinos de madrid · Jerez=jerez|sanlucar · Penedès / Cava=penedes|\bcava|corpinnat · Champagne=champagn|champan · Burdeos=burdeos|bordeaux|pauillac|margaux|pomerol · Borgoña=borgona|bourgogne|burgundy · Toscana=toscana|chianti|brunello|bolgheri · Piamonte=piamonte|barolo|barbaresco · Oporto / Douro=oporto|douro · Otra=-
+    Crianza | Joven=joven · Crianza=crianza · Reserva=(?<!gran )reserva · Gran reserva=gran reserva · De autor / parcela=de autor|parcela|vinedo singular
+    Uva + | Tempranillo=tempranillo|tinta fina · Garnacha=garnacha · Monastrell=monastrell · Cabernet Sauvignon=cabernet · Merlot=merlot · Syrah=syrah · Pinot Noir=pinot noir · Nebbiolo=nebbiolo|barolo · Mencía=mencia · Verdejo=verdejo · Albariño=albarino · Godello=godello · Chardonnay=chardonnay · Palomino=palomino
+    Añada # | 1990 · 2005 · 2015 · 2020 ~ \b((?:19|20)\d{2})\b${D_BOT}
+    Puntuación (Parker, Peñín…) # | 90 · 93 · 96 ~ (\d{2,3}) ?(?:puntos|pts|points)
+    Ecológico ? | ecologic|organic|biodinamic
+    Botellas de la caja # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b${D_GAMA}`,
+    'Espumosos y champán':String.raw`
+    Dulzor | Brut nature=brut nature|zero · Extra brut=extra brut · Brut=\bbrut\b · Seco / semiseco=semi ?seco|\bseco\b|demi-?sec · Dulce=dulce
+    Método | Tradicional=tradicional|champen|ancestral · Granvás=granvas|charmat|prosecco
+    Millésimé (con añada) ? | millesim|vintage`,
+    'Generosos y dulces':String.raw`
+    Estilo | Fino=\bfino\b · Manzanilla=manzanilla · Amontillado=amontillado · Palo cortado=palo cortado · Oloroso=oloroso · Pedro Ximénez=\bpx\b|ximenez · Oporto=oporto|\bport\b|tawny|ruby · Moscatel=moscatel · Tokaj / Sauternes=tokaj|sauternes
+    Vejez certificada | VOS (20 años)=\bvos\b · VORS (30 años)=\bvors\b`};
+  DETAILS['Whisky']={'*':D_DEST+String.raw`
+    Origen | Escocia=escoc|scotch|macallan|lagavulin|ardbeg|glen|highland park|talisker · Irlanda=irland|irish|redbreast|midleton · Japón=japon|japan|yamazaki|hibiki|hakushu|nikka · EE. UU.=bourbon|\brye\b|tennessee|kentucky|pappy|blanton · España=espan|navazos|lepanto · Taiwán=taiwan|kavalan · Otro=-
+    Región escocesa | Speyside=speyside|macallan|glenfiddich|balvenie · Islay=islay|lagavulin|laphroaig|ardbeg|bowmore|bruichladdich · Highlands=highland|dalmore|oban|glenmorangie · Islas=talisker|highland park|jura|arran · Lowlands=lowland|auchentoshan · Campbeltown=campbeltown|springbank
+    Tipo de whisky | Single malt=single malt|pure malt · Blended malt=blended malt · Blended=\bblend(ed)?\b(?! malt) · Single grain=grain · Single pot still=pot still · Bourbon=bourbon · Rye (centeno)=\brye\b|centeno
+    Ahumado (turba) | Sin humo=unpeated|sin turba · Suave=- · Intenso=peated|turbad|ahumad|islay|laphroaig|lagavulin|ardbeg|octomore${D_BOT}${D_GAMA}`};
+  DETAILS['Ron']={'*':D_DEST+String.raw`
+    Origen | Venezuela=venezuel|diplomatico|santa teresa · Guatemala=guatemal|zacapa|botran · Cuba=\bcuba|havana|santiago de cuba · Rep. Dominicana=dominican|brugal|barcelo|matusalem · Panamá=panama|abuelo · Jamaica=jamaic|appleton|hampden · Barbados=barbados|foursquare|mount gay · Martinica / Guadalupe=martini|guadalup|clement|\bjm\b · Nicaragua=nicaragu|flor de cana · España=canari|granada|motril · Otro=-
+    Estilo | Solera=solera · Añejo=anejo|\baged|\bxo\b · Agrícola=agricol · Blanco=\bblanco|silver · Especiado=especiad|spiced
+    Azúcar añadido | No=sin azucar|no sugar · Sí=-${D_BOT}${D_GAMA}`};
+  DETAILS['Ginebra']={'*':String.raw`
+    Estilo | London Dry=london dry · Dry contemporánea=\bdry|contempor · Old Tom=old tom · Envejecida=envejecid|barrel|aged · Sloe=sloe|endrin · Afrutada=fresa|strawberr|pink|fruta · Navy strength=navy
+    Perfil | Cítrico=citric|limon|naranja|pomelo · Floral=floral|rosa|jazmin|violeta · Herbal=herbal|hierba|romero|albahaca · Especiado=especia|cardamomo|pimienta · Enebro clásico=enebro|juniper
+    Origen | Reino Unido=london|inglaterra|escoc|hendrick · España=espan|mahon|mediterr|nordes|galici · Japón=japon|roku|ki no bi · Otro=-
+    Graduación #% | 40 · 45 · 57 ~ (\d{2}(?:[.,]\d)?) ?%${D_BOT}${D_GAMA}`};
+  DETAILS['Vodka']={'*':String.raw`
+    Materia prima | Trigo=trigo|wheat|grey goose · Centeno=centeno|\brye|belvedere · Patata=patata|potato|chopin · Uva=\buva|grape|ciroc · Maíz=maiz|corn|tito
+    Origen | Polonia=polon|poland|belvedere|chopin · Rusia=\brus[oi]|beluga · Francia=franc|grey goose|ciroc · Suecia=suec|absolut · Otro=-
+    Destilaciones # | 3 · 5 · 7 ~ (\d) ?(?:destilaciones|veces|times)
+    Aromatizado ? | aromatiz|flavou?r|sabor
+    Graduación #% | 40 · 45 ~ (\d{2}(?:[.,]\d)?) ?%${D_BOT}${D_GAMA}`};
+  DETAILS['Tequila y mezcal']={'*':String.raw`
+    Destilado | Tequila=tequila|don julio|patron|clase azul|1942|jose cuervo · Mezcal=mezcal · Sotol=sotol · Raicilla=raicilla
+    Reposo | Blanco / joven=\bblanco|joven|silver|plata · Reposado=reposado · Extra añejo=extra anejo|ultra · Añejo=\banejo|1942 · Cristalino=cristalino
+    100 % agave ? | 100 ?% ?(de )?agave|100 agave
+    Agave | Azul (tequila)=agave azul|weber|tequila · Espadín=espadin · Tobalá=tobala · Cuishe / Madrecuixe=cuishe|cuixe · Ensamble=ensamble|ensemble
+    Región | Los Altos=los altos|highlands · Valles de Jalisco=valles|lowlands · Oaxaca=oaxaca|mezcal · Otra=-
+    Graduación #% | 38 · 40 · 46 ~ (\d{2}(?:[.,]\d)?) ?%${D_BOT}${D_GAMA}`};
+  DETAILS['Brandy, coñac y armañac']={'*':D_DEST+String.raw`
+    Categoría | VS=\bvs\b · VSOP=\bvsop\b · XO=\bxo\b · XXO / Extra=\bxxo\b|\bextra\b · Hors d'âge=hors d · Solera=(?<!gran )(?<!reserva )solera(?! gran)(?! reserva) · Solera reserva=solera reserva · Solera gran reserva=gran reserva
+    Zona | Grande Champagne=grande champagne · Petite Champagne=petite champagne · Fine Champagne=fine champagne · Bas-Armagnac=bas-? ?armagnac · Jerez=jerez|lepanto|cardenal mendoza|gran duque · Otra=-${D_BOT}${D_GAMA}`};
+  DETAILS['Licores, vermut y aperitivos']={'*':String.raw`
+    Tipo | Vermut rojo=vermut? (rojo|rosso)|vermouth rosso · Vermut blanco=vermut? (blanco|bianco) · Vermut=vermut|vermouth · Hierbas=hierbas|chartreuse|jager · Crema=\bcrema|cream|baileys · Anís=\banis · Pacharán=pacharan · Amargo / bitter=amargo|bitter|campari|aperol|\bamaro · Absenta=absent|absinthe · Sake=\bsake · Café=\bcafe\b|coffee
+    Graduación #% | 15 · 25 · 40 ~ (\d{2}(?:[.,]\d)?) ?%${D_BOT}${D_GAMA}`};
+  DETAILS['Cerveza artesana']={'*':String.raw`
+    Estilo | IPA=\bd?ipa\b|neipa · Stout / porter=stout|porter · Trapista=trapist|trappist|westvleteren|rochefort|chimay|orval · Abadía / belga=abadia|dubbel|tripel|quadrupel · Trigo=trigo|weiss|wit · Ácida / lambic=lambic|gueuze|sour|acida · Barley wine=barley · Lager / pils=lager|pils
+    Graduación #% | 5 · 7 · 10 · 13 ~ (\d{1,2}(?:[.,]\d)?) ?%
+    Formato | Botella=botella|bottle · Lata=\blata|\bcan\b · Barril=barril|keg
+    Unidades # | 1 · 6 · 12 · 24 ~ (?:x ?|pack (?:de )?)(\d{1,2})
+    Envejecida en barrica ? | barrica|barrel aged|\bba\b${D_GAMA}`};
+  DETAILS['Accesorios de bodega']={'*':String.raw`
+    Material | Cristal=cristal|crystal|vidrio · Acero=acero|steel|inox · Madera=madera|roble · Cuero=cuero|piel`,
     'Vinotecas':String.raw`
-    Botellas # | 12 · 30 · 60 · 150 ~ (\d+) ?botellas
-    Zonas | Una=una zona · Dos=doble zona|dos zonas|2 zonas
-    Compresor ? | compresor
-    Integrable ? | integrab|encastr`,
-    'Copas y decantadores;Sacacorchos y accesorios':String.raw`
-    Artículo | Copa=\bcopa · Decantador=decantador · Sacacorchos=sacacorchos|coravin · Aireador=aireador · Tapón=tapon
-    Cristal de Bohemia / soplado ? | bohemia|soplad|riedel|zalto
-    Unidades # | 1 · 2 · 6 ~ (?:x ?|set de |pack de )(\d+)`};
+    Botellas # | 12 · 40 · 80 · 180 ~ (\d+) ?botellas
+    Zonas de temperatura | Una=una zona|1 zona|monozona · Dos=doble zona|dos zonas|2 zonas|bizona · Tres=tres zonas|3 zonas
+    Tecnología | Compresor=compresor · Termoeléctrica=termoelectric
+    Instalación | Libre=libre · Integrable=integrab|encastr
+    Uso | Servicio=servicio · Envejecimiento (guarda)=envejec|guarda|cava de
+    Ruido #dB! | 38 · 42`,
+    'Copas y vasos':String.raw`
+    Para | Tinto=tinto|burdeos|borgona · Blanco=\bblanco · Champán=champ|flauta|cava · Whisky=whisk|glencairn|tumbler|old fashioned · Coctelería=coctel|martini|gin · Cerveza=cerveza
+    Marca de cristal | Riedel=riedel · Zalto=zalto · Schott Zwiesel=schott|zwiesel · Spiegelau=spiegelau · Gabriel-Glas=gabriel · Baccarat=baccarat
+    Hecha a mano ? | a mano|soplad|handmade
+    Unidades # | 1 · 2 · 6 ~ (?:x ?|set de |pack de |juego de )(\d+)`,
+    'Conservación (vacío y argón)':String.raw`
+    Sistema | Argón (Coravin)=argon|coravin · Bomba de vacío=vacio|vacuum · Tapón de champán=champ`,
+    'Coctelería':String.raw`
+    Artículo | Coctelera=coctelera|shaker · Kit completo=\bkit|\bset\b · Vaso mezclador=mezclador · Hielo=hielo|\bice\b · Medidor=medidor|jigger`,
+    'Sacacorchos':String.raw`
+    Tipo | Dos tiempos (camarero)=camarero|dos tiempos|sommelier · Eléctrico=electric · De palanca=palanca|conejo|lever · De láminas=lamina|durand`,
+    'Humidores y puros':String.raw`
+    Capacidad (puros) # | 20 · 50 · 100 ~ (\d+) ?(?:puros|cigars)
+    Con higrómetro ? | higrometr`};
+
+  // ==================== MASCOTAS ====================
+  const D_TALLA_AN=String.raw`
+    Tamaño del animal | Mini / toy=\bmini\b|\btoy\b · Pequeño=pequen|small · Mediano=median|medium · Grande=grande|large|maxi · Gigante=gigante|giant`;
+  DETAILS['Perros;Gatos;Aves;Peces y acuarios;Roedores, conejos y hurones;Reptiles y exóticas;Caballos y granja']={'*':'',
+    'Pienso y comida':String.raw`
+    Tipo de comida | Seca / pienso=pienso|seco|kibble|croqueta · Húmeda=humed|\blata|sobre|pate · Natural / BARF=barf|natural|cruda · Semillas / mezcla=semilla|mixtura|mezcla · Escamas / gránulos=escama|granulo · Vivo / insecto=insecto|grillo|tenebrio|congelad
+    Etapa | Cachorro / joven=cachorr|puppy|kitten|junior · Adulto=adult · Sénior=senior|mature
+    Peso #kg! | 1 · 3 · 7 · 12 · 20${D_TALLA_AN}
+    Proteína + | Pollo=pollo|chicken · Ternera=ternera|beef|buey · Salmón / pescado=salmon|pescado|atun|fish · Cordero=cordero|lamb · Pavo / pato=\bpavo|\bpato|duck|turkey · Vegetal=vegetal|vegan
+    Dieta especial + | Esterilizado=esterilizad|sterili · Light / control de peso=light|weight|obesity|peso ideal · Digestivo=digest|gastro|sensible · Urinario=urinar · Renal=renal · Hipoalergénico=hipoalerg|monoprotein|hydrolyz · Articulaciones=articul|joint|mobility
+    Sin cereales ? | sin cereales|grain ?free
+    Veterinario (con receta o consejo) ? | veterinar|prescription`,
+    'Snacks y premios':String.raw`
+    Tipo | Dental=dental · Adiestramiento=adiestr|training · Hueso / masticable=hueso|mastic|asta|chew · Cremoso=cremos|churu
+    Sin cereales ? | sin cereales|grain ?free`,
+    'Comederos y fuentes':String.raw`
+    Tipo | Comedero=comedero|bowl · Automático=automatic|programable|dispensador · Fuente de agua=fuente|fountain · Bebedero=bebedero · Antivoracidad=antivorac|slow
+    Material | Acero=acero|inox · Cerámica=ceramic · Plástico=plastic · Silicona=silicon
+    Capacidad #L! | 1 · 2,5 · 5
+    Con cámara / app ? | camara|\bapp\b|wi-?fi`,
+    'Higiene y peluquería':String.raw`
+    Artículo | Champú=champu|shampoo · Cepillo=cepillo|furminator|brush|carda · Cortapelos=cortapelo|clipper|esquilad · Cortaúñas=cortaun|nail · Toallitas=toallita|wipes · Secador=secador · Dental=dental|dientes
+    Tipo de pelo | Corto=pelo corto · Largo=pelo largo · Rizado=rizad`,
+    'Salud y antiparasitarios':String.raw`
+    Producto | Antiparasitario=antiparasit|pulgas|garrapat|frontline|seresto|bravecto|nexgard|advantix · Suplemento=suplement|vitamin|condro|omega · Botiquín=botiquin|vendaje|cura · Calmante=calm|feliway|adaptil|feromona · Collar isabelino=isabelin
+    Formato | Pipeta=pipeta|spot · Collar=collar · Pastilla=pastilla|comprimid|masticable · Espray=spray
+    Protege de + | Pulgas=pulga · Garrapatas=garrapat · Mosquito (leishmania)=mosquito|leishman|flebotomo · Lombrices=lombri|intern
+    Peso del animal #kg | 4 · 10 · 25 · 40 ~ (\d{1,2}) ?kg
+    Necesita receta ? | receta`,
+    'Camas y casetas':String.raw`
+    Tipo | Cama=\bcama|colchon|\bbed · Cueva / iglú=cueva|iglu|cave · Caseta de exterior=caseta · Manta=manta · Refrigerante=refrigerant|cooling
+    Largo #cm! | 50 · 70 · 90 · 120${D_TALLA_AN}
+    Desenfundable / lavable ? | desenfund|lavable
+    Ortopédica ? | ortoped|memory|visco`,
+    'Transportines y viaje':String.raw`
+    Tipo | Rígido=rigid · Blando / bolso=bland|bolso|bolsa · Mochila=mochila · Jaula plegable=plegable|jaula|crate · Asiento de coche=asiento|coche|arnes de coche · Carrito=carrito|stroller
+    Homologado para avión (IATA) ? | \biata\b|avion
+    Peso máximo del animal #kg! | 5 · 8 · 15 · 30`,
+    'Collares, correas y arneses':String.raw`
+    Artículo | Collar=\bcollar · Correa=correa|leash · Correa extensible=extensible|flexi · Arnés=arnes|harness · Antitirones=antitir|no pull · Chapa=chapa|placa
+    Talla | XS · S=talla s\b · M=talla m\b · L=talla l\b · XL
+    Reflectante / con luz ? | reflect|\bled|\bluz`,
+    'Ropa de mascota':D_TALLA_AN+String.raw`
+    Prenda | Abrigo=abrigo · Impermeable=impermeable|chubasquero · Jersey=jersey|sudadera · Botas=bota · Disfraz=disfraz · Chaleco salvavidas=salvavidas`,
+    'Juguetes':String.raw`
+    Tipo | Pelota=pelota|\bball · Mordedor=mordedor|kong|chew · Cuerda=cuerda|rope · Peluche=peluche · Inteligente / olfato=intelig|puzzle|olfat|snuffle · Caña / plumero=\bcana|plumero|raton · Electrónico=electronic|laser|automatic
+    Resistente ? | resistente|indestruct|tough`,
+    'Localizadores GPS':String.raw`
+    Sin cuota mensual ? | sin cuota|sin suscrip|no subscription
+    Resistente al agua ? | ip6\d|waterproof
+    Autonomía #días | 3 · 7 · 20 ~ (\d+) ?dias`,
+    'Arena y areneros':String.raw`
+    Artículo | Arena=\barena · Arenero abierto=bandeja|abierto · Arenero cerrado=cerrad · Arenero automático=automatic|autolimpi|litter-?robot
+    Tipo de arena | Aglomerante=aglomer|bentonita · Sílice=silice · Vegetal=vegetal|madera|tofu|maiz
+    Peso o volumen #L! | 5 · 10 · 20
+    Perfumada ? | perfum|lavanda`,
+    'Rascadores y árboles':String.raw`
+    Altura #cm! | 60 · 120 · 180
+    Tipo | Poste=poste · Árbol=arbol|tree · Alfombrilla / cartón=carton|alfombr · De pared=pared
+    Material del poste | Sisal=sisal · Cartón=carton · Madera=madera`,
+    'Jaulas y voladeras;Jaulas y parques;Gallineros y corrales':String.raw`
+    Largo #cm! | 60 · 100 · 150
+    Tipo | Jaula=jaula · Voladera=voladera · Parque=parque|corral · Gallinero=gallinero · Conejera=conejera
+    Material | Metal=metal|acero · Madera=madera · Plástico=plastic
+    Exterior ? | exterior`,
+    'Acuarios y peceras;Estanques':String.raw`
+    Volumen #L! | 30 · 60 · 120 · 250
+    Agua | Dulce=dulce · Marino=marin
+    Kit completo ? | \bkit|completo|con filtro
+    Con mueble ? | mueble`,
+    'Filtros y bombas':String.raw`
+    Tipo de filtro | Interno=intern · Externo=extern|canister · Mochila (cascada)=mochila|cascada · Esponja=esponja · Bomba de aire=bomba de aire|aireador
+    Para acuario de hasta #L! | 60 · 150 · 300 · 600
+    Caudal #L/h! | 300 · 800 · 1500`,
+    'Iluminación de acuario;Iluminación y calor;Calentadores':String.raw`
+    Potencia #W! | 25 · 50 · 100 · 200
+    Tipo | LED=\bled · UVB=\buvb · Calor=calor|heat|infrarroj|ceramic · Calentador=calentador
+    Termostato ? | termostat`,
+    'Terrarios':String.raw`
+    Largo #cm! | 45 · 60 · 90 · 120
+    Ambiente | Desértico=desert · Tropical=tropic|humed|selva · Acuático (tortugas)=tortug|acuatic
+    Apertura frontal ? | frontal`,
+    'Heno y lecho':String.raw`
+    Artículo | Heno=heno|hay\b · Lecho=lecho|viruta|bedding|papel
+    Peso #kg! | 1 · 3 · 10`};
 
   // ==================== FERRETERÍA Y BRICOLAJE ====================
   DETAILS['Herramientas y bricolaje']={'*':String.raw`

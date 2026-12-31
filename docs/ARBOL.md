@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-16 departamentos · 109 categorías · 984 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+18 departamentos · 124 categorías · 1075 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -512,11 +512,26 @@ Bebés
 │   ├─► A contramarcha
 │   ├─► Gira 360°
 ├─► Cunas y habitación
+│   ├─► Tipo de cuna ★
+│   │    └─ si es De viaje (portátil) ──► Peso ★
+│   ├─► Medida del colchón ★
+│   ├─► Con ruedas
 ├─► Biberones y lactancia
 │   ├─► Material
 │   ├─► Contenido
 │   ├─► Anticólicos
-├─► Tronas y comidas
+├─► Tronas
+│   ├─► Tipo de trona ★
+│   │    └─ si es Portátil / de viaje / De mesa (se engancha) ──► Plegada cabe en el bolso o el coche ★
+│   ├─► Edad desde ★
+│   ├─► Peso máximo ★
+│   ├─► Arnés ★
+│   ├─► Bandeja extraíble
+│   ├─► Se limpia fácil / lavable
+├─► Vajilla y comidas
+│   ├─► Artículo
+│   ├─► Material
+│   ├─► Con ventosa
 ├─► Vigilabebés
 │   ├─► Con cámara
 │   ├─► Wifi
@@ -1526,42 +1541,6 @@ Seguridad del hogar
 │   ├─► Detecta
 │   ├─► Interconectable
 
-Mascotas
-│  [en todas]
-│   ├─► Para ★
-│   ├─► Tamaño del animal
-├─► Perros
-├─► Gatos
-├─► Aves
-├─► Conejos
-├─► Roedores y hurones
-├─► Peces y acuarios
-├─► Reptiles y terrarios
-├─► Exóticas
-├─► Pienso y comida
-│   ├─► Etapa ★
-│   ├─► Tipo
-│   ├─► Peso ★
-│   ├─► Sin cereales
-│   ├─► Esterilizado / light
-├─► Comederos y fuentes
-├─► Arena y areneros
-│   ├─► Tipo
-│   ├─► Arenero automático
-├─► Rascadores
-├─► Jaulas y casetas
-├─► Salud y antiparasitarios
-│   ├─► Formato
-│   ├─► Peso del animal
-├─► Adiestramiento
-├─► Localizadores GPS
-│   ├─► Sin cuota
-│   ├─► Resistente al agua
-├─► Camas y transportines
-├─► Correas y arneses
-├─► Higiene
-├─► Juguetes para mascotas
-
 Navidad
 │  [en todas]
 │   ├─► Artículo ★
@@ -1576,7 +1555,290 @@ Navidad
 
 ```
 
-## 🍳 Cocina y vinos
+## 🐾 Mascotas
+
+```text
+Perros
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   │    └─ si es Seca / pienso ──► Tamaño del animal ★
+│   ├─► Etapa ★
+│   ├─► Peso ★
+│   ├─► Proteína ★
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Snacks y premios
+│   ├─► Tipo
+│   ├─► Sin cereales
+├─► Comederos y fuentes
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Higiene y peluquería
+│   ├─► Artículo ★
+│   ├─► Tipo de pelo
+├─► Salud y antiparasitarios
+│   ├─► Producto ★
+│   │    └─ si es Antiparasitario ──► Formato ★
+│   │    └─ si es Antiparasitario ──► Protege de ★
+│   │    └─ si es Antiparasitario ──► Peso del animal ★
+│   ├─► Necesita receta
+├─► Camas y casetas
+│   ├─► Tipo ★
+│   ├─► Largo ★
+│   ├─► Tamaño del animal
+│   ├─► Desenfundable / lavable
+│   ├─► Ortopédica
+├─► Transportines y viaje
+│   ├─► Tipo ★
+│   ├─► Homologado para avión (IATA)
+│   ├─► Peso máximo del animal ★
+├─► Collares, correas y arneses
+│   ├─► Artículo ★
+│   ├─► Talla ★
+│   ├─► Reflectante / con luz
+├─► Ropa de mascota
+│   ├─► Tamaño del animal
+│   ├─► Prenda
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Adiestramiento
+├─► Localizadores GPS
+│   ├─► Sin cuota mensual ★
+│   ├─► Resistente al agua
+│   ├─► Autonomía
+├─► Bolsas y empapadores
+
+Gatos
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   │    └─ si es Seca / pienso ──► Tamaño del animal ★
+│   ├─► Etapa ★
+│   ├─► Peso ★
+│   ├─► Proteína ★
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Snacks y premios
+│   ├─► Tipo
+│   ├─► Sin cereales
+├─► Comederos y fuentes
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Arena y areneros
+│   ├─► Artículo ★
+│   │    └─ si es Arena ──► Tipo de arena ★
+│   ├─► Peso o volumen
+│   ├─► Perfumada
+├─► Rascadores y árboles
+│   ├─► Altura ★
+│   ├─► Tipo ★
+│   ├─► Material del poste
+├─► Higiene y peluquería
+│   ├─► Artículo ★
+│   ├─► Tipo de pelo
+├─► Salud y antiparasitarios
+│   ├─► Producto ★
+│   │    └─ si es Antiparasitario ──► Formato ★
+│   │    └─ si es Antiparasitario ──► Protege de ★
+│   │    └─ si es Antiparasitario ──► Peso del animal ★
+│   ├─► Necesita receta
+├─► Camas y casetas
+│   ├─► Tipo ★
+│   ├─► Largo ★
+│   ├─► Tamaño del animal
+│   ├─► Desenfundable / lavable
+│   ├─► Ortopédica
+├─► Transportines y viaje
+│   ├─► Tipo ★
+│   ├─► Homologado para avión (IATA)
+│   ├─► Peso máximo del animal ★
+├─► Collares, correas y arneses
+│   ├─► Artículo ★
+│   ├─► Talla ★
+│   ├─► Reflectante / con luz
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Localizadores GPS
+│   ├─► Sin cuota mensual ★
+│   ├─► Resistente al agua
+│   ├─► Autonomía
+├─► Puertas y redes de seguridad
+
+Aves
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Jaulas y voladeras
+│   ├─► Largo ★
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Exterior
+├─► Comederos y fuentes
+│   ├─► Tipo
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Perchas y nidos
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Higiene y peluquería
+│   ├─► Artículo
+│   ├─► Tipo de pelo
+
+Peces y acuarios
+├─► Acuarios y peceras
+│   ├─► Volumen ★
+│   ├─► Agua ★
+│   ├─► Kit completo
+│   ├─► Con mueble
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Filtros y bombas
+│   ├─► Tipo de filtro ★
+│   ├─► Para acuario de hasta ★
+│   ├─► Caudal
+├─► Iluminación de acuario
+│   ├─► Potencia
+│   ├─► Tipo
+│   ├─► Termostato
+├─► Calentadores
+│   ├─► Potencia ★
+│   ├─► Tipo
+│   ├─► Termostato
+├─► Plantas, grava y decoración
+├─► Tratamiento del agua
+├─► Estanques
+│   ├─► Volumen
+│   ├─► Agua
+│   ├─► Kit completo
+│   ├─► Con mueble
+
+Roedores, conejos y hurones
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Heno y lecho
+│   ├─► Artículo ★
+│   ├─► Peso ★
+├─► Jaulas y parques
+│   ├─► Largo ★
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Exterior
+├─► Comederos y fuentes
+│   ├─► Tipo
+│   ├─► Material
+│   ├─► Capacidad
+│   ├─► Con cámara / app
+├─► Juguetes
+│   ├─► Tipo
+│   ├─► Resistente
+├─► Casitas y túneles
+├─► Transportines y viaje
+│   ├─► Tipo
+│   ├─► Homologado para avión (IATA)
+│   ├─► Peso máximo del animal
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Higiene y peluquería
+│   ├─► Artículo
+│   ├─► Tipo de pelo
+
+Reptiles y exóticas
+├─► Terrarios
+│   ├─► Largo ★
+│   ├─► Ambiente ★
+│   ├─► Apertura frontal
+├─► Erizos, petauros y otras exóticas
+├─► Iluminación y calor
+│   ├─► Potencia ★
+│   ├─► Tipo ★
+│   ├─► Termostato
+├─► Pienso y comida
+│   ├─► Tipo de comida
+│   ├─► Etapa
+│   ├─► Peso
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Sustrato y decoración
+├─► Humedad y control
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+
+Caballos y granja
+├─► Pienso y comida
+│   ├─► Tipo de comida ★
+│   ├─► Etapa
+│   ├─► Peso ★
+│   ├─► Tamaño del animal
+│   ├─► Proteína
+│   ├─► Dieta especial
+│   ├─► Sin cereales
+│   ├─► Veterinario (con receta o consejo)
+├─► Monturas y arreos
+├─► Higiene y peluquería
+│   ├─► Artículo
+│   ├─► Tipo de pelo
+├─► Salud y antiparasitarios
+│   ├─► Producto
+│   ├─► Formato
+│   ├─► Protege de
+│   ├─► Peso del animal
+│   ├─► Necesita receta
+├─► Gallineros y corrales
+│   ├─► Largo ★
+│   ├─► Tipo ★
+│   ├─► Material
+│   ├─► Exterior
+├─► Cercados
+
+```
+
+## 🍳 Cocina
 
 ```text
 Cocina
@@ -1629,54 +1891,216 @@ Cocina
 │   ├─► Para
 ├─► Maquinaria profesional
 
-Vinos y bodega
+```
+
+## 🍷 Bodega
+
+```text
+Vinos
 │  [en todas]
 │   ├─► Tipo ★
-│   ├─► Denominación
+│   ├─► Denominación ★
 │   ├─► Crianza
 │   ├─► Uva
+│   ├─► Añada ★
+│   ├─► Botella ★
+│   ├─► Puntuación (Parker, Peñín…)
+│   ├─► Ecológico
+│   ├─► Botellas de la caja
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Tintos
+│   ├─► Crianza ★
+│   ├─► Uva ★
+├─► Blancos
+├─► Rosados
+├─► Espumosos y champán
+│   ├─► Dulzor ★
+│   ├─► Método
+│   ├─► Millésimé (con añada)
+│   ├─► Tipo
+│   ├─► Añada
+├─► Generosos y dulces
+│   ├─► Estilo ★
+│   ├─► Vejez certificada
+│   ├─► Tipo
+│   ├─► Añada
+├─► Vinos de guarda y colección
+│   ├─► Crianza ★
+│   ├─► Uva ★
+├─► Estuches y lotes de vino
+│   ├─► Denominación
 │   ├─► Añada
 │   ├─► Botella
-│   ├─► Ecológico
-│   ├─► Caja de
-├─► Vinos de colección y guarda
-│   ├─► Denominación ★
-│   ├─► Añada ★
+│   ├─► Botellas de la caja ★
+
+Whisky
+│  [en todas]
+│   ├─► Edad ★
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Origen ★
+│   │    └─ si es Escocia ──► Región escocesa ★
+│   │    └─ si es Escocia / Japón / Irlanda ──► Ahumado (turba) ★
+│   ├─► Tipo de whisky ★
 │   ├─► Botella ★
-├─► Tintos
-│   ├─► Denominación ★
-│   ├─► Añada ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Escocés de malta (single malt)
+├─► Escocés blended
+├─► Irlandés
+├─► Bourbon y rye
+├─► Japonés
+├─► Español y resto del mundo
+├─► Ediciones limitadas y colección
+│   ├─► Barrica ★
+
+Ron
+│  [en todas]
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Origen ★
+│   ├─► Estilo ★
+│   │    └─ si es Solera / Añejo ──► Edad ★
+│   ├─► Azúcar añadido
 │   ├─► Botella ★
-├─► Blancos
-│   ├─► Denominación ★
-│   ├─► Añada ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Añejo y solera
+├─► Agrícola
+├─► Blanco
+├─► Especiado
+├─► Ediciones limitadas y colección
+
+Ginebra
+│  [en todas]
+│   ├─► Estilo ★
+│   ├─► Perfil ★
+│   ├─► Origen
+│   ├─► Graduación ★
 │   ├─► Botella ★
-├─► Rosados
-│   ├─► Denominación ★
-│   ├─► Añada ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► London Dry
+├─► Premium y de autor
+├─► Envejecida y Old Tom
+├─► Afrutada y sloe
+
+Vodka
+│  [en todas]
+│   ├─► Materia prima ★
+│   ├─► Origen
+│   ├─► Destilaciones
+│   ├─► Aromatizado
+│   ├─► Graduación ★
 │   ├─► Botella ★
-├─► Espumosos y cava
-├─► Generosos y dulces
-├─► Licores y destilados
-├─► Cervezas
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Clásico
+├─► Premium
+├─► Aromatizado
+
+Tequila y mezcal
+│  [en todas]
+│   ├─► Destilado ★
+│   │    └─ si es Mezcal ──► Agave ★
+│   ├─► Reposo ★
+│   ├─► 100 % agave ★
+│   ├─► Región
+│   ├─► Graduación
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Tequila blanco
+├─► Tequila reposado
+├─► Tequila añejo
+├─► Tequila extra añejo
+├─► Tequila cristalino
+├─► Mezcal
+├─► Sotol y raicilla
+
+Brandy, coñac y armañac
+│  [en todas]
+│   ├─► Edad
+│   ├─► Graduación ★
+│   ├─► Barrica
+│   ├─► Categoría ★
+│   ├─► Zona
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Brandy de Jerez
+├─► Coñac
+├─► Armañac
+├─► Calvados
+├─► Pisco, grappa y orujo
+
+Licores, vermut y aperitivos
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Graduación ★
+│   ├─► Botella ★
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► Vermut
+├─► Licores de hierbas
+├─► Cremas de licor
+├─► Anís y pacharán
+├─► Aperitivos y amargos
+├─► Absenta
+├─► Sake y licores asiáticos
+
+Cerveza artesana
+│  [en todas]
+│   ├─► Estilo ★
+│   ├─► Graduación ★
+│   ├─► Formato ★
+│   ├─► Unidades
+│   ├─► Envejecida en barrica
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+├─► IPA y lupuladas
+├─► Negras y stout
+├─► Trapistas y de abadía
+├─► Trigo y ácidas
+├─► Envejecidas en barrica
+├─► Packs y calendarios
+
+Accesorios de bodega
+│  [en todas]
+│   ├─► Material
 ├─► Vinotecas
 │   ├─► Botellas ★
-│   ├─► Zonas ★
-│   ├─► Compresor
-│   ├─► Integrable
-│   ├─► Tipo
-├─► Copas y decantadores
+│   ├─► Zonas de temperatura ★
+│   ├─► Tecnología ★
+│   ├─► Instalación ★
+│   ├─► Uso ★
+│   ├─► Ruido
+├─► Copas y vasos
+│   ├─► Para ★
+│   ├─► Marca de cristal
+│   ├─► Hecha a mano
+│   ├─► Unidades ★
+├─► Decantadores y aireadores
+├─► Sacacorchos
+│   ├─► Tipo ★
+├─► Conservación (vacío y argón)
+│   ├─► Sistema ★
+├─► Coctelería
 │   ├─► Artículo
-│   ├─► Cristal de Bohemia / soplado
-│   ├─► Unidades
-│   ├─► Tipo
-├─► Sacacorchos y accesorios
-│   ├─► Artículo
-│   ├─► Cristal de Bohemia / soplado
-│   ├─► Unidades
-│   ├─► Tipo
-├─► Estuches y lotes
-│   ├─► Tipo
+├─► Botelleros y muebles bar
+├─► Humidores y puros
+│   ├─► Capacidad (puros)
+│   ├─► Con higrómetro
 
 ```
 

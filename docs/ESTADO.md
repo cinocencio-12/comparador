@@ -19,7 +19,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 | Accesorios | «Aplica a», vincular accesorios con réplicas o radios, familias y versiones |
 
 ## Categorías, detalles y filtros
-- 100 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
+- 115 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
 - **Cada categoría y subcategoría tiene sus detalles** (`js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js`; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
 - De ese catálogo salen **los filtros, los campos del editor y lo que se pide al leer una web**. Para añadir un filtro basta una línea en el catálogo.
 - El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
@@ -42,7 +42,10 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 - Mismo enlace en la misma tienda: lo nuevo sustituye a lo viejo sin preguntar.
 - Lo descatalogado no pasa a Descartados: a menudo vuelve.
 - Los precios se comprueban solo en los productos que él elige.
-- Categorías propias separadas de las generales. Comida no, salvo vinos. Outlet es una etiqueta, no una categoría. Viaje es un departamento propio, no parte de Moda.
+- Categorías propias separadas de las generales. Comida no, salvo la bodega y la de mascotas. Outlet es una etiqueta, no una categoría. Viaje, Mascotas y Bodega son departamentos propios.
+- Bodega: interesa lo bueno y caro (lista de deseos), no lo de diario.
+- Mascotas: primero el animal y, dentro, comida, higiene, salud, camas, paseo…
+- Lo que exista fijo y portátil (cambiadores, tronas, cunas) se distingue con su propio dato.
 - Ropa: la subcategoría dice qué prenda es; el modelo (sobretodo, bomber, cargo, campana…) y si abriga son filtros.
 - «Conector comparador» y conector12s son independientes: no tocar uno para el otro.
 - Repositorio público: ni claves, ni correos, ni datos reales.
@@ -59,8 +62,10 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 2. `git pull --rebase` antes de subir: puede haber otra sesión editando.
 3. Cada función con su prueba en `tests/run.py` (datos inventados). `python3 tests/run.py`, `python3 tools/bump.py`, commit y push.
 4. Comprobar que la versión publicada ha cambiado y **actualizar este documento**.
+5. Carlos va dictando categorías y filtros sueltos: se juntan en una tanda y salen en la versión siguiente, con el árbol al día (no una publicación por cada idea).
 
 ## Últimos cambios
+- **31 dic 2026 (tarde, 6.ª):** «Bodega» propia y de gama alta, para la lista de deseos (vinos, whisky, ron, ginebra, vodka, tequila y mezcal, brandy y coñac, licores, cerveza artesana y accesorios), con «Gama» según el precio; «Mascotas» como departamento por animal; tronas y cunas también portátiles.
 - **31 dic 2026 (tarde, 5.ª):** en Bebés, «Cambiadores» (fijos y portátiles, con datos distintos) y «Bolsos de bebé».
 - **31 dic 2026 (tarde, 4.ª):** «Cuidado masculino» como categoría propia (barba, afeitado, aftershave, cabello, depilación, facial, cuerpo) y perfumes por momento (día o noche), familia, estación y color del frasco. El color del frasco solo orienta: mandan la ficha y las notas de la fragancia.
 - **31 dic 2026 (tarde, 3.ª):** «Maquillaje» como categoría propia, en el orden en que se aplica (prebase, base, corrector, polvos, colorete, sombras, eyeliner, pestañas, cejas, labios, bruma fijadora) y con dependencias: los polvos traslúcidos no piden tono.

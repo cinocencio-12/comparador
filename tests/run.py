@@ -2183,6 +2183,14 @@ async def p_detalles_catalogo(a):
     comprobar('Tipo de afeitadora' in r[4][1] and 'Tipo de afeitadora' not in r[5][1] and 'Tipo de piel' in r[5][1] and not r[6][1], f'cuidado masculino mal: {r[4:]}')
     r = await a.pg.evaluate("()=>['Cambiador portátil de viaje','Mueble cambiador con cajones'].map(p=>{const i={category:'Bebés',sub:'Cambiadores',product:p,specs:{}};return fiMissing([i]).map(fiLbl);})")
     comprobar('Bolsillos (pañales, toallitas)' in r[0] and 'Peso máximo' not in r[0] and 'Peso máximo' in r[1] and 'Colchoneta incluida' in r[1], f'cambiadores mal: {r}')
+    r = await a.pg.evaluate("""()=>{const f=(category,sub,product,price)=>{const i={category,sub,product,price,specs:{}};return [Object.fromEntries([...facetsOf(i)].map(([g,x])=>[g,[...x].join('+')])),fiMissing([i]).map(fiLbl)];};
+      return [f('Whisky','Escocés de malta (single malt)','Macallan 18 años Sherry Oak single malt 43 % 70 cl estuche',350),f('Whisky','Escocés blended','Whisky blended 70 cl',12),f('Tequila y mezcal','Mezcal','Mezcal espadín joven 100% agave 70 cl',60),f('Vinos','Tintos','Vega Sicilia Único 2012 gran reserva tempranillo 75 cl',400),
+        f('Perros','Salud y antiparasitarios','Pipeta antiparasitaria pulgas y garrapatas'),f('Perros','Pienso y comida','Pienso cachorro raza grande pollo 12 kg'),f('Bebés','Tronas','Trona portátil de viaje plegable'),f('Bebés','Tronas','Trona fija de madera')];}""")
+    w = r[0][0]
+    comprobar(w.get('Origen') == 'Escocia' and w.get('Región escocesa') == 'Speyside' and w.get('Edad') == '18 años' and w.get('Barrica') == 'Jerez (sherry)' and w.get('Gama (por precio)') == 'Colección' and r[1][0].get('Gama (por precio)') == 'De diario', f'whisky mal: {r[:2]}')
+    comprobar(r[2][0].get('Destilado') == 'Mezcal' and r[2][0].get('Agave') == 'Espadín' and not r[2][1] and r[3][0].get('Añada') == '2012' and r[3][0].get('Gama (por precio)') == 'Colección', f'mezcal o vino mal: {r[2:4]}')
+    comprobar(r[4][0].get('Formato') == 'Pipeta' and r[4][1] == ['Peso del animal'] and not r[5][1], f'mascotas mal: {r[4:6]}')
+    comprobar(r[6][0].get('Tipo de trona') == 'Portátil / de viaje' and 'Plegada cabe en el bolso o el coche' in r[6][1] and 'Plegada cabe en el bolso o el coche' not in r[7][1], f'tronas mal: {r[6:]}')
     comprobar('Color' not in v[7] and v[8].get('Diseño') == 'Plössl' and v[8].get('Focal') == '25 mm', f'red u ocular mal: {v[7]} {v[8]}')
 
 
