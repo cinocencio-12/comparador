@@ -1,6 +1,6 @@
 # Filtros y detalles de cada categoría
 
-Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js`: no se edita a mano.
+Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js` y `js/45c-detalles-hobbies.js`: no se edita a mano.
 Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquetas. LEGO tiene los suyos en `js/35-lego.js`; la munición añade bio, trazadora y peso.
 
 ## Accesorios
@@ -18,9 +18,19 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Sacacorchos:** Tipo
 - **Humidores y puros:** Capacidad (puros), Con higrómetro
 
+## Accesorios de moto
+- **Todas:** Vale para
+- **Maletas y baúles / Alforjas y bolsas de depósito:** Tipo, Capacidad, Material, Cabe, Anclaje incluido
+- **Antirrobos:** Tipo, Homologación, Con alarma
+- **Intercomunicadores:** Alcance, Conexión en grupo, Unidades
+- **GPS y soportes de móvil:** Tipo, Carga el móvil, Antivibración
+- **Cúpulas y protección de la moto:** Pieza
+- **Puños calefactables, manoplas y cubrepiernas:** Pieza
+- **Caballetes, herramientas y manómetros:** Pieza, Rueda
+
 ## Accesorios de telescopio
 - **Todas:** Barrilete, Marca compatible
-- **Oculares y portaoculares:** Diseño, Focal, Campo aparente, Distancia ocular larga (gafas)
+- **Oculares y portaoculares:** Diseño, Focal, Campo aparente, Distancia ocular (extracción), Distancia ocular larga (gafas)
 - **Lentes Barlow:** Multiplica, Apocromática, Rosca T2 (cámara)
 - **Filtros de 1,25" (31,8 mm) / Filtros de 2" (50,8 mm) / Filtros de colores:** Filtro, Barrilete
 - **Buscadores:** Tipo de buscador
@@ -126,7 +136,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Heno y lecho:** Artículo, Peso
 
 ## Calzado
-- **Todas:** Para, Material, Tacón, Cierre, Impermeable, Plantilla extraíble
+- **Todas:** Para, Material, Altura del tacón, Cierre, Ancho, Impermeable, Plantilla extraíble
+- **Zapatos de salón / Tacones / Zapatos de novia y fiesta:** Forma del tacón, Puntera, Talón
+- **Manoletinas y bailarinas / Merceditas:** Puntera, Adorno, Plegables (para el bolso)
+- **Botines / Botas de media caña / Botas altas / Botas mosqueteras / Botas camperas / Botas moteras y militares / Botas de agua / Botas de nieve / Botas:** Forma del tacón, Puntera, Caña, Tipo de bota, Forro, Caña ancha
+- **Zapatos de vestir / Mocasines / Náuticos:** Puntera, Modelo, Suela
+- **Sandalias / Alpargatas / Zuecos y mules:** Forma del tacón, Tipo
+- **Playeras / Zapatillas deportivas:** Caña, Uso
 
 ## Camping y acampada
 - **Todas:** Plazas, Peso
@@ -156,12 +172,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Cine y series
 - **Todas:** Formato, Steelbook, Audio en español, Zona
 
-## Coche y moto
-- **Todas:** Vehículo, Marca compatible, Original (OEM)
+## Coches
+- **Todas:** Marca compatible, Original (OEM)
+- **Coches nuevos y de ocasión / Coches clásicos:** Estado, Año, Kilómetros, Carrocería, Combustible, Cambio, Etiqueta DGT, Potencia, Plazas, Tracción
 - **Neumáticos:** Temporada, Llanta, Antipinchazos (run flat), Consumo
 - **Aceites y líquidos:** Viscosidad, Producto, Contenido
 - **Electrónica de coche / Audio y GPS de coche:** Aparato, CarPlay / Android Auto, Doble cámara
-- **Cascos de moto / Ropa de moto:** Para, Tipo de casco, Homologación, Prenda, Airbag
 - **Recambios y piezas:** Pieza, Eje
 
 ## Cocina
@@ -258,6 +274,20 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Drones:** Peso, Cámara, GPS, Autonomía
 - **Soldadura y herramientas:** Herramienta, Potencia
 
+## Equipación de moto
+- **Todas:** Para
+- **Cascos de moto:** Para, Tipo de casco, Homologación, Calota, Visor solar interior, Pinlock (antivaho), Cierre, Intercomunicador
+- **Chaquetas de moto / Monos de moto / Pantalones de moto / Vaqueros de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Forro desmontable, Piezas del mono, Airbag
+- **Guantes de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Calefactables
+- **Botas y calzado de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Caña
+- **Protecciones:** Para, Protección, Nivel CE
+- **Airbags:** Para, Airbag se dispara, Se lleva, Se recarga
+- **Accesorios de casco:** Pieza, Color de la pantalla
+- **Equipación off-road:** Para, Prenda, Disciplina
+- **Gafas off-road:** Lente, Para, Vale con gafas graduadas
+- **Impermeables / Térmicos y cubrecuellos:** Para, Prenda
+- **Bolsas y mochilas de moto:** Tipo, Capacidad, Impermeable
+
 ## Equipamiento
 - **Todas:** Pieza, Camuflaje, Sistema MOLLE, Para
 - **Fundas y cartucheras:** Mano, Colocación, Material, Retención, Con linterna puesta
@@ -343,13 +373,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Golf
 - **Todas:** Artículo, Para
-- **Drivers:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Loft, Volumen de la cabeza, Cabeza ajustable, Forma de vuelo, Material de la cara
-- **Maderas de calle:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número, Loft, Cabeza ajustable
-- **Híbridos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número, Loft, Cabeza ajustable
-- **Hierros:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Tipo de hierro, Juego, Fabricación, Offset, Medida de la varilla
+- **Drivers:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Velocidad de swing, Estatura del jugador, Loft, Volumen de la cabeza, Cabeza ajustable, Forma de vuelo, Material de la cara
+- **Maderas de calle:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Velocidad de swing, Estatura del jugador, Número, Loft, Cabeza ajustable
+- **Híbridos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Velocidad de swing, Estatura del jugador, Número, Loft, Cabeza ajustable
+- **Hierros:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Velocidad de swing, Estatura del jugador, Tipo de hierro, Juego, Fabricación, Offset, Medida de la varilla
 - **Wedges:** Mano, Para, Estado, Material de la varilla, Flex, Tipo de wedge, Loft, Bounce, Grind (suela), Acabado, Fabricación
 - **Putters:** Mano, Para, Estado, Cabeza, Equilibrio, Longitud, Cuello, Cara, Grip
-- **Juegos completos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Número de palos, Bolsa incluida
+- **Juegos completos:** Mano, Para, Estado, Material de la varilla, Flex, Nivel, Velocidad de swing, Estatura del jugador, Número de palos, Bolsa incluida
 - **Bolas:** Estado, Capas, Tipo de bola, Cubierta, Compresión, Grado (recuperadas), Mate / con dibujo, Bolas por caja
 - **Bolsas:** Tipo de bolsa, Separadores, Impermeable
 - **Carros:** Tipo de carro, Ruedas, Batería, Freno, Autonomía
@@ -471,6 +501,15 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Resina epoxi:** Tipo de resina, Cantidad
 - **Miniaturas y casitas / Marquetería:** Escala, Con luz
 
+## Maquetas
+- **Todas:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta
+- **Aviones / Tanques y vehículos militares / Barcos y submarinos / Helicópteros:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Fotograbados incluidos
+- **Figuras y soldados:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Postura
+- **Gunpla y mechas:** Grado, Serie, Peana incluida
+- **Maquetas de madera / Book nook, casas y edificios:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Con luz, Mecánica (se mueve)
+- **Calcas, fotograbados y mejoras:** Pieza, Escala
+- **Dioramas y vegetación:** Pieza
+
 ## Maquillaje
 - **Todas:** Resistente al agua, Larga duración, Vegano, Sin perfume, Contenido, Peso neto
 - **Prebases:** Para qué, Zona, Tipo de piel
@@ -490,6 +529,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Microscopía
 - **Todas:** Tipo, Cabezal, Aumentos máximos, Iluminación, Cámara incluida
 
+## Miniaturas a escala
+- **Todas:** Escala, Material, Marca del fabricante, Se abre (puertas, capó), Edición limitada, Vitrina o urna incluida
+
 ## Modelismo y radiocontrol
 - **Todas:** Escala, Nivel
 - **Aeromodelismo:** Tipo de avión, Envergadura, Motor, Estabilizador (giróscopo), Canales, Material, Batería (celdas), Tren de aterrizaje, Peso en vuelo
@@ -499,7 +541,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Coches RC:** Tipo de coche, Motor, Tracción, Canales, Velocidad
 - **Drones y FPV:** Tamaño, Vídeo, Receptor
 - **Baterías y cargadores RC:** Celdas, Capacidad, Conector
-- **Trenes y maquetas ferroviarias:** Escala, Corriente, Digital, Sonido
 - **Emisoras y receptores RC:** Protocolo, Canales
 
 ## Montaña y senderismo
@@ -516,6 +557,15 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Monturas de telescopio
 - **Todas:** Tipo de montura, Motor / GoTo, Carga máxima, Cola de milano, Compatible
 - **Trípodes y pilares:** Material
+
+## Motos
+- **Todas:** Motor, Cilindrada, Carnet, Potencia, Altura del asiento, Peso, ABS, Cambio, Estado, Año, Kilómetros
+- **Enduro / Motocross (cross) / Trial / Supermotard:** Homologada para calle, Arranque, Suspensión delantera, Rueda trasera
+- **Chopper / Bobber / Custom y cruiser:** Estilo custom, Plazas
+- **Trail y adventure:** Uso, Rueda delantera, Maletas incluidas
+- **Scooter / Ciclomotores:** Formato de scooter, Cabe un casco bajo el asiento
+- **Eléctricas:** Autonomía, Batería extraíble, Equivale a
+- **Minimotos e infantiles:** Edad desde, Con limitador de velocidad
 
 ## Móviles y tablets
 - **Todas:** Sistema, Estado
@@ -668,6 +718,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Colas y adhesivos / Siliconas y selladores:** Tipo, Color
 - **Lijas:** Grano
 
+## Pinturas y herramientas de modelismo
+- **Todas:** Producto
+- **Pinturas acrílicas / Esmaltes y lacas / Sprays e imprimaciones / Barnices:** Marca, Acabado, Base, Contenido, Unidades del set
+- **Aerógrafos y compresores:** Aparato, Boquilla, Acción, Alimentación, Calderín
+- **Pinceles:** Pelo, Tamaño
+- **Pegamentos y masillas:** Tipo, Densidad
+
 ## Pistolas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
 
@@ -694,6 +751,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Nivel / norma, Para, Unidades
 - **Protección auditiva:** Tipo, Reducción
 
+## Quads y buggies
+- **Todas:** Motor, Cilindrada, Tracción, Cambio, Matrícula, Plazas, Estado, Año, Kilómetros
+- **Quad utilitario (ATV) / Buggy y side by side (UTV):** Reductora, Cabestrante, Bola de remolque, Caja de carga, Cabina o techo
+- **Quad infantil:** Edad desde, Mando de parada a distancia, Con limitador de velocidad
+- **Recambios y accesorios de quad:** Pieza
+
 ## Química y laboratorio
 - **Todas:** Pureza, Estado, Cantidad, Volumen
 - **Material de vidrio:** Pieza, Borosilicato
@@ -705,6 +768,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Antenas:** Banda, Longitud, Montaje, Plegable
 - **Baterías y cargadores de radio:** Capacidad, Carga por USB-C
 - **Micrófonos y auriculares:** Tipo, Conector
+
+## Recambios de moto
+- **Todas:** Vale para, Montaje
+- **Neumáticos de moto:** Uso, Llanta
+- **Escapes y colectores:** Tipo de escape, Homologado, Material
+- **Aceites, líquidos y filtros:** Producto, Para motor, Contenido
+- **Frenos:** Pieza, Compuesto
+- **Transmisión y arrastre:** Pieza, Paso de cadena
+- **Suspensión y dirección:** Pieza
+- **Manillares, puños y mandos / Luces e intermitentes / Retrovisores, asientos y estriberas:** Pieza, Homologado
 
 ## Regalos personalizados
 - **Todas:** Tema, Para regalar a, Personalizable, Material
@@ -802,6 +875,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Semillas
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Formato
 
+## Slot (Scalextric)
+- **Todas:** Sistema, Escala, Tecnología
+- **Circuitos completos:** Sistema, Escala, Tecnología, Longitud de la pista, Carriles, Coches incluidos, Alimentación, Cuentavueltas, Mandos inalámbricos
+- **Coches de slot:** Sistema, Escala, Tecnología, Tipo de coche, Posición del motor, Tracción, Luces, Digitalizable, Presentación, Estado
+- **Pistas y accesorios de pista:** Sistema, Escala, Tecnología, Pieza
+- **Mandos y fuentes:** Sistema, Escala, Tecnología, Pieza, Mando, Resistencia, Inalámbrico
+- **Motores, coronas y piñones:** Pieza, Caja del motor, Revoluciones, Dientes
+- **Chasis, guías y trencillas:** Pieza
+- **Neumáticos y llantas:** Pieza, Compuesto, Medida
+
 ## Subfusiles
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
@@ -809,13 +892,19 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Importe, Formato, Caduca
 
 ## Telescopios
-- **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Wifi / app, Peso total
+- **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Material del tubo, Wifi / app, Peso total
 
 ## Tequila y mezcal
 - **Todas:** Destilado, Reposo, 100 % agave, Agave, Región, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Trazadores
 - **Todas:** Rosca, Alimentación, Ilumina, Formato, Longitud, Material
+
+## Trenes y maquetas ferroviarias
+- **Todas:** Escala, Corriente, Digital, Sonido, Época
+- **Locomotoras:** Tracción
+- **Vagones:** Tipo
+- **Vías y desvíos:** Pieza
 
 ## Vainas
 - **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack, Potencia
@@ -829,7 +918,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Tarjetas gráficas:** Chip, Memoria
 
 ## Vinos
-- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Puntuación (Parker, Peñín…), Ecológico, Botellas de la caja, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Bodega de referencia, Ecológico, Botellas de la caja, Puntuación más alta, Puntos Parker, Puntos Peñín, Puntos Tim Atkin, Puntos James Suckling, Puntos Wine Spectator, Puntos Wine Enthusiast, Puntos Decanter, Puntos Vinous, Puntos Falstaff, Puntos otra guía, Vivino (sobre 5), Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 - **Espumosos y champán:** Dulzor, Método, Millésimé (con añada)
 - **Generosos y dulces:** Estilo, Vejez certificada
 
@@ -837,7 +926,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Materia prima, Origen, Destilaciones, Aromatizado, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Whisky
-- **Todas:** Edad, Graduación, Barrica, Origen, Región escocesa, Tipo de whisky, Ahumado (turba), Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+- **Todas:** Edad, Graduación, Barrica, Origen, Región escocesa, Tipo de whisky, Ahumado (turba), Puntuación más alta, Puntos Whisky Bible, Puntos Whisky Advocate, Puntos Whiskybase, Puntos Wine Enthusiast, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
 ## Xbox
 - **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial

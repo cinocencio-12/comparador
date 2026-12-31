@@ -20,7 +20,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Categorías, detalles y filtros
 - 115 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
-- **Cada categoría y subcategoría tiene sus detalles** (`js/44-detalles-aficiones.js` y `js/45-detalles-casa-y-mas.js`; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
+- **Cada categoría y subcategoría tiene sus detalles** (`js/44…`, `js/45…`, `js/45b…` motor y calzado, `js/45c…` hobbies; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
 - De ese catálogo salen **los filtros, los campos del editor y lo que se pide al leer una web**. Para añadir un filtro basta una línea en el catálogo.
 - El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
 - Filtros: dentro de un grupo se suma (Gas **o** CO₂); entre grupos se cruza (Gas **y** con blowback). Funcionan también en «Todo Airsoft» o «Todo Golf».
@@ -65,6 +65,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 5. Carlos va dictando categorías y filtros sueltos: se juntan en una tanda y salen en la versión siguiente, con el árbol al día (no una publicación por cada idea).
 
 ## Últimos cambios
+- **31 dic 2026 (tarde, 7.ª):** Motor separado en Coches, Motos (enduro, cross, trial, chopper, sport…), Equipación, Accesorios y Recambios de moto (como Motocard y Autoservicio del Motorista) y Quads y buggies; departamento «Modelismo y hobbies» con Slot (Scalextric), Maquetas, Pinturas y herramientas, Miniaturas y Trenes (como 1001hobbies y super-hobby); Calzado con zapato de salón, manoletinas y botas por caña y tipo; filtro «Modelo de réplica» en airsoft. Las fichas dejan de pedir lo que no viene a cuento (bolas a una válvula, peso a un cartucho, material a un llavero). Vinos y whisky con puntuaciones por crítico (Parker, Peñín, Tim Atkin, Suckling…), «Puntuación más alta» y «Bodega de referencia».
 - **31 dic 2026 (tarde, 6.ª):** «Bodega» propia y de gama alta, para la lista de deseos (vinos, whisky, ron, ginebra, vodka, tequila y mezcal, brandy y coñac, licores, cerveza artesana y accesorios), con «Gama» según el precio; «Mascotas» como departamento por animal; tronas y cunas también portátiles.
 - **31 dic 2026 (tarde, 5.ª):** en Bebés, «Cambiadores» (fijos y portátiles, con datos distintos) y «Bolsos de bebé».
 - **31 dic 2026 (tarde, 4.ª):** «Cuidado masculino» como categoría propia (barba, afeitado, aftershave, cabello, depilación, facial, cuerpo) y perfumes por momento (día o noche), familia, estación y color del frasco. El color del frasco solo orienta: mandan la ficha y las notas de la fragancia.

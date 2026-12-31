@@ -8,7 +8,7 @@
   // [{alts:[campo…], cond:{label,vals}}]
   function reqFor(cat,sub){const k=norm(cat)+'|'+norm(sub);if(rMemo.has(k))return rMemo.get(k);const d=R_IDX.get(norm(cat));let out=[];
     if(d){let s=d.subs.get(norm(sub))||'';const only=s.startsWith('=');if(only)s=s.slice(1);const fs=detailsFor(cat,sub);
-      out=[...(only?'':d.base).split(' · '),...s.split(' · ')].map(clean).filter(Boolean).map(x=>{const m=x.match(/^(.*?) <(.+)=(.+)>$/);const cond=m?{label:m[2],vals:m[3].split('|')}:null;
+      out=[...(only?'':d.base).split(' · '),...s.split(' · ')].map(clean).filter(Boolean).map(x=>{const m=x.match(/^(.*?) <(.+)=(.+)>$/);const cond=m?{label:m[2].replace(/!$/,''),not:/!$/.test(m[2]),vals:m[3].split('|')}:null;
         const alts=(m?m[1]:x).split(' || ').map(l=>l[0]==='@'?xField(l):fs.find(f=>f.label===l)).filter(Boolean);return alts.length?{alts,cond}:null;}).filter(Boolean);}
     rMemo.set(k,out);return out;}
   const reqKey=f=>f.calc==='blow'?'blowback':f.key;// el blowback vive en su dato de siempre
@@ -21,7 +21,7 @@
   // Datos imprescindibles que faltan (v = todas las ofertas del producto; draft = lo que se está rellenando)
   function fiMissing(v,draft){const c=catOf(v[0]),D=draft||{};if(!v.length||!R_IDX.has(norm(c)))return [];
     const w=v.map(i=>draft?{...i,specs:{...(i.specs||{}),...D}}:i);
-    return reqFor(c,fiSub(v)).filter(r=>{if(r.cond){const h=fiVals(w,r.cond.label);if(!r.cond.vals.some(x=>h.has(x)))return false;}return !r.alts.some(f=>fiHas(v,f));});}
+    return reqFor(c,fiSub(v)).filter(r=>{if(r.cond){const h=fiVals(w,r.cond.label);if(r.cond.vals.some(x=>h.has(x))===r.cond.not)return false;}return !r.alts.some(f=>fiHas(v,f));});}
   const fiSkip=v=>v.some(i=>i.fichaIgn)||v.every(isUnread);
   const fiLbl=r=>r.alts.map(f=>f.label).join(' o ');
   // Productos con la ficha incompleta: pendientes y comprados (no sueños, alternativas ni lo «Sin leer», que ya sale aparte)

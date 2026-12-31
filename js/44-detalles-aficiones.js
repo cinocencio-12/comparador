@@ -75,7 +75,7 @@
   DETAILS['Cargadores']={'*':String.raw`
     Para arma | Revólver=revolver|dan wesson|rhino · Pistola=pistol|glock|p08|luger|beretta|m9\b|m92|m712|usp|1911|hi-?capa · Rifle=rifle|m4\b|striker|ak\b|amoeba · Escopeta=shotgun|escopeta|m870|m401 · Subfusil=mp5|thompson|mac-?1[01]
     Funciona con &magprop | Gas · CO₂ · Muelle (sin gas) · Eléctrico
-    Tipo | Low-cap=low-?cap · Mid-cap=mid-?cap · Hi-cap=hi-?cap\b(?!a) · Real-cap=real-?cap · Tambor=drum|tambor · Cargador rápido=speed ?loader|cargador rapido · Vainas / cartuchos=vaina|casquillo|cartucho|shells?\b|cartouche|cartridge · Depósito de gas=tanque|deposito
+    Tipo | Low-cap=low-?cap · Mid-cap=mid-?cap · Hi-cap=hi-?cap\b(?!a) · Real-cap=real-?cap · Tambor=drum|tambor · Cargador rápido=speed ?loader|cargador rapido · Vainas / cartuchos=vaina|casquillo|cartucho|shells?\b|cartouche|cartridge · Depósito de gas=tanque|deposito|gas tank|\btank m\d · Válvula o recambio=valvula|labio|\bjunta · Normal (gas / CO₂)=(?:cargador|magazine)\b.*\b(?:gas|co2|gbb|blowback)\b|\b(?:gas|co2|gbb)\b.*(?:cargador|magazine)\b
     Bolas # | 10 · 15 · 30 · 50 · 150 · 400 ~ (\d+) ?(?:bolas|bbs?|rds|rounds|tiros|disparos)\b
     ${A_CAL}
     Material | Metal=metal|acero|steel|aluminio|cnc · Polímero=polimer|plastic|abs
@@ -103,7 +103,7 @@
     Pantalla ? | pantalla|digital|display
     Potencia #W! | 30 · 60 · 100`};
   DETAILS['Trazadores']={'*':String.raw`
-    Rosca | 14 mm izquierda (CCW)=14 ?mm.*(ccw|izq)|ccw · 14 mm derecha (CW)=14 ?mm.*(\bcw|der) · 11 mm (con adaptador)=11 ?mm · 12 mm=12 ?mm · Para 40 mm=40 ?mm|volcano
+    Rosca | 14 mm izquierda (CCW)=14 ?mm.*(ccw|izq)|ccw · 14 mm derecha (CW)=14 ?mm.*(\bcw|der) · 11 mm (con adaptador)=11 ?mm · 12 mm=12 ?mm · Para 40 mm=40 ?mm|volcano · Dentro del cañón (escopeta)=quark [cr]\b
     Alimentación | USB recargable=usb|recargable|quark|lighter · Pilas=\bpilas|\baaa?\b|cr123
     Ilumina + | Bolas verdes=verde|green · Bolas rojas=roj[ao]|\bred\b · Efecto fogonazo=bifrost|flash|fogonazo|flame
     Formato | Compacto=quark|lighter|compact|mini · Silenciador=silenc|silencer|octagon|suppressor · Para lanzagranadas=volcano|40 ?mm
@@ -149,7 +149,7 @@
     Rodamientos | 6 mm · 7 mm · 8 mm · 9 mm
     Montado completo ? | completo|complete|full`};
   DETAILS['Piezas externas;Accesorios']={'*':String.raw`
-    Pieza | Silenciador=silencia|silencer|suppressor · Cañón exterior=canon exterior|outer barrel|external barrel · Bocacha=bocacha|flash ?hider|apagallamas · Culata=culata|stock\b|carriller|butt pad|cheek · Guardamanos=guardamano|handguard · Empuñadura / cachas=empunadura|grip|cacha · Raíl=\brail · Maneta=manija|mango|cocking|maneta|cerrojo · Corredera=corredera|slide · Bípode=bipod · Correa=correa|sling · Peine / cargador rápido=stripper|speed ?loader · Trazador=tracer · Diana=diana|target · Expositor=soporte|stand\b|expositor
+    Pieza | Silenciador=silencia|silencer|suppressor · Cañón exterior=canon exterior|outer barrel|external barrel · Bocacha=bocacha|flash ?hider|apagallamas · Culata=culata|stock\b|carriller|butt pad|cheek · Guardamanos=guardamano|handguard · Empuñadura / cachas=empunadura|grip|cacha · Raíl=\brail · Maneta=manija|mango|cocking|maneta|cerrojo · Corredera=corredera|slide · Bípode=bipod · Correa=correa|sling · Peine / cargador rápido=stripper|speed ?loader · Trazador=tracer · Diana / campo de tiro=diana|campo de tiro|target|sentry · Expositor=soporte|stand\b|expositor · Juego de madera=wooden conversion|juego de madera · Cartuchos / vainas=cartucho|casquillo|vaina|shells?\b|cargadora velocidad · Depósito de gas=gas tank|deposito de gas · Colimador (puesta a cero)=colima|bore ?sight · Visor=visor|\bscope · Tapón o junta de granada=tapon|cover cap|stopper|o-?ring|\bjuntas? · Apoyo de tiro=tactipod · Funda, bolsa o maletín=funda|bolsa|\bbag\b|maletin · Montura o adaptador=montura|adaptador|\bmount
     Material | Metal=metal|zinc|zine · Aluminio CNC=cnc|alumin · Acero=acero|steel · Madera=madera|wood · Polímero=polimer|plastic · Goma=goma|rubber
     Rosca | 14 mm izquierda (CCW)=14 ?mm.*(ccw|izq)|ccw · 14 mm derecha (CW)=14 ?mm.*(\bcw|der) · 11 mm · 16 mm
     Licencia oficial ? | licensed|licencia oficial`,
@@ -181,7 +181,7 @@
     Color del láser | Rojo=rojo|red · Verde=verde|green · Infrarrojo=infrarroj|\bir\b
     Uso | Colimador (puesta a cero)=colimador|bore ?sight · Puntero en arma=-`};
   DETAILS['Equipamiento']={'*':String.raw`
-    Pieza | Chaleco / portaplacas=chaleco|portaplaca|plate carrier|chest · Funda=funda|holster|cartuchera · Gafas=gafas|goggle|glasses · Máscara=mascara|mask · Casco=casco|helmet · Guantes=guante|glove · Cinturón=cinturon|belt · Portacargadores=portacargador|pouch · Mochila=mochila|backpack · Parche=parche|patch · Ropa=pantalon|camisa|chaqueta|uniforme · Botas=botas|boots · Correa=correa|sling
+    Pieza | Chaleco / portaplacas=chaleco|portaplaca|plate carrier|chest · Funda=funda|holster|cartuchera · Gafas=gafas|goggle|glasses · Máscara=mascara|mask · Casco=casco|helmet · Guantes=guante|glove · Cinturón=cinturon|belt · Maletín / bolsa de transporte=maletin|gun bag|rifle bag|hard case · Portacargadores=portacargador|pouch · Mochila=mochila|backpack · Parche=parche|patch · Ropa=pantalon|camisa|chaqueta|uniforme · Botas=botas|boots · Correa=correa|sling
     Camuflaje | Negro=negr|black · Verde / Ranger green=ranger green|verde|olive|\bod\b · Coyote / tan=coyote|\btan\b|\bfde\b · Multicam=multicam|\bmtp\b · Woodland · Digital / Marpat=marpat|digital|acu\b|ucp · Flecktarn=flecktarn · Pixelado español=pixelad|boscoso|arido
     Sistema MOLLE ? | molle
     ${D_GEN}`,
@@ -217,7 +217,9 @@
     Material de la varilla | Acero=acero|steel · Grafito=grafito|graphite
     Flex | Ladies (L)=\bladies|flex l\b|\blady · Senior (A)=senior|flex a\b|amateur · Regular (R)=regular|flex r\b · Stiff (S)=\bstiff|flex s\b · Extra stiff (X)=x-?stiff|extra stiff|flex x\b · Junior (J)=junior`;
   const G_NIV=String.raw`
-    Nivel | Principiante=principiante|iniciacion|beginner · Intermedio=intermedi · Avanzado=avanzad|tour|pro\b|players`;
+    Nivel | Principiante=principiante|iniciacion|beginner · Intermedio=intermedi · Avanzado=avanzad|tour|pro\b|players
+    Velocidad de swing | Lenta=swing lento|baja velocidad · Media=velocidad media · Rápida=swing rapido|alta velocidad
+    Estatura del jugador | Hasta 1,65 m=- · 1,65–1,80 m=- · 1,80–1,95 m=- · A medida=a medida`;
   DETAILS['Golf']={'*':String.raw`
     Artículo | Palo=driver|madera \d|hibrid|hierro|wedge|putter|\biron · Bolas=\bbolas?\b|\bballs?\b · Tees=\btees?\b · Guante=guante|glove · Bolsa=bolsa de golf|bolsa de palos|stand bag|cart bag · Carro=carro|trolley · Zapatos=zapato|shoe · Medidor=telemetro|rangefinder|\bgps · Red / práctica=\bred\b|net\b|alfombr|putting
     ${D_GEN}`,
@@ -326,6 +328,7 @@
     GoTo (busca solo los objetos) ? | goto|nexstar|motorizad|\bavx\b
     Ideal para + | Luna y planetas=planet|luna · Cielo profundo=cielo profundo|deep sky · Astrofotografía=astrofoto · Uso terrestre=terrestre
     Nivel | Iniciación / niños=iniciacion|infantil|nin[oa]s · Aficionado=- · Avanzado=-
+    Material del tubo | Aluminio=tubo de aluminio · Acero=tubo de acero · Carbono=carbon
     Wifi / app ? | wi-?fi|\bapp\b|starsense
     Peso total #kg! | 5 · 10 · 15 · 25`};
   DETAILS['Monturas de telescopio']={'*':String.raw`
@@ -340,9 +343,10 @@
     Barrilete + | 1,25" (31,8 mm)=1[.,]25|31[.,][78] · 2" (50,8 mm)=\b2 ?("|''|pulg)|50[.,]8
     Marca compatible | Celestron=celestron|nexstar · Sky-Watcher=sky-?watcher · Universal`,
     'Oculares y portaoculares':String.raw`
-    Diseño | Plössl=plossl · Kellner=kellner · Ortoscópico=ortoscopic · Gran angular=gran angular|wide|x-?cel|\blx\b · Ultra gran angular=nagler|ultra ?wide|\b82\b · Zoom=zoom
+    Diseño | Súper Plössl=super ?-?plossl · Plössl=plossl · Extra gran angular (100°)=\bxwa\b|\b1[01]0 ?° · Planetario=planetari · Con retículo=reticul · Juego de oculares=juego|\bkit\b|\bset\b · Kellner=kellner · Ortoscópico=ortoscopic · Gran angular=gran angular|wide|x-?cel|\blx\b · Ultra gran angular=nagler|ultra ?wide|\b82\b · Zoom=zoom
     Focal #mm! | 6 · 10 · 15 · 25
     Campo aparente #° | 45 · 55 · 65 · 80 ~ (\d{2,3}) ?(?:°|º|grados)
+    Distancia ocular (extracción) #mm | 10 · 15 · 20
     Distancia ocular larga (gafas) ? | gafas|long eye|larga extraccion`,
     'Lentes Barlow':String.raw`
     Multiplica | 1,5x=1[.,]5 ?x · 2x=\b2 ?x · 2,5x=2[.,]5 ?x · 3x=\b3 ?x · 5x=\b5 ?x
@@ -417,7 +421,7 @@
 
   // ==================== RADIO ====================
   DETAILS['Radio']={'*':String.raw`
-    Artículo | Walkie=walkie|uv-?\d|baofeng (uv|bf)|\buv-?5r · Emisora=emisora|transceiver|movil · Antena=antena|antenna · Batería=bateria|\bbl-?\d · Cargador=cargador|charger · Auricular / micro=auricular|microfono|ptt|headset|laringof · Cable de programación=programacion|programming · Receptor=receptor|sdr|scanner
+    Artículo | Walkie=walkie|uv-?\d|baofeng (uv|bf)|\buv-?5r · Emisora=emisora|transceiver|movil · Antena=antena|antenna · Batería=bateria|\bbl-?\d · Cargador=cargador|charger · Auricular / micro=auricular|microfono|ptt|headset|laringof · Cable de programación=programacion|programming · Receptor=receptor|sdr|scanner · Bolsa / funda=\bbolsa|funda|\bbag\b · Otro=-
     Modelo compatible + | UV-82=uv-?82 · UV-5R=uv-?5r · UV-9R=uv-?9r · BF-888S=888 · Kenwood 2 pin=kenwood|k1 · Yaesu=yaesu · Midland=midland
     Conector | SMA hembra (SMA-F)=sma-?f|sma hembra · SMA macho=sma-?m|sma macho · BNC=\bbnc · PL / SO-239=\bpl\b|so-?239 · USB-C=usb-?c`,
     'Walkies;Emisoras':String.raw`

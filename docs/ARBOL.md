@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-18 departamentos · 124 categorías · 1075 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+19 departamentos · 134 categorías · 1205 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -129,26 +129,140 @@ Calzado
 │  [en todas]
 │   ├─► Para ★
 │   ├─► Material ★
-│   ├─► Tacón
+│   ├─► Altura del tacón
 │   ├─► Cierre
+│   ├─► Ancho
 │   ├─► Impermeable
 │   ├─► Plantilla extraíble
 │   ├─► Talla
 │   ├─► Color
-├─► Botines
-├─► Botas
-├─► Playeras
-├─► Zapatillas deportivas
+├─► Zapatos de salón
+│   ├─► Forma del tacón ★
+│   ├─► Puntera ★
+│   ├─► Talón ★
+│   ├─► Altura del tacón ★
 ├─► Tacones
-├─► Bailarinas
+│   ├─► Forma del tacón ★
+│   ├─► Puntera ★
+│   ├─► Talón ★
+│   ├─► Altura del tacón ★
+├─► Manoletinas y bailarinas
+│   ├─► Puntera ★
+│   ├─► Adorno
+│   ├─► Plegables (para el bolso)
+├─► Merceditas
+│   ├─► Puntera
+│   ├─► Adorno
+│   ├─► Plegables (para el bolso)
+├─► Botines
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas de media caña
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas altas
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas mosqueteras
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas camperas
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas moteras y militares
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Botas de agua
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota
+│   ├─► Forro ★
+│   ├─► Caña ancha
+├─► Botas de nieve
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota
+│   ├─► Forro ★
+│   ├─► Caña ancha
+├─► Botas
+│   ├─► Forma del tacón
+│   ├─► Puntera
+│   ├─► Caña ★
+│   ├─► Tipo de bota ★
+│   ├─► Forro ★
+│   ├─► Caña ancha
+│   ├─► Altura del tacón ★
+├─► Zapatos de vestir
+│   ├─► Puntera
+│   ├─► Modelo ★
+│   ├─► Suela
 ├─► Mocasines
-├─► Sandalias
-├─► Chanclas
-├─► Zapatillas de casa
+│   ├─► Puntera
+│   ├─► Modelo ★
+│   ├─► Suela
 ├─► Náuticos
+│   ├─► Puntera
+│   ├─► Modelo
+│   ├─► Suela
+├─► Alpargatas
+│   ├─► Forma del tacón
+│   ├─► Tipo
+├─► Sandalias
+│   ├─► Forma del tacón
+│   ├─► Tipo
+├─► Zuecos y mules
+│   ├─► Forma del tacón
+│   ├─► Tipo
+├─► Chanclas
+├─► Playeras
+│   ├─► Caña
+│   ├─► Uso
+├─► Zapatillas deportivas
+│   ├─► Caña
+│   ├─► Uso
+├─► Zapatillas de casa
+├─► Zapatos de novia y fiesta
+│   ├─► Forma del tacón ★
+│   ├─► Puntera ★
+│   ├─► Talón ★
+│   ├─► Altura del tacón ★
 ├─► Calzado infantil
 ├─► Calzado de trabajo
 ├─► Plantillas y cordones
+│   ├─► Para
+│   ├─► Material
 
 Complementos
 │  [en todas]
@@ -209,6 +323,7 @@ Complementos
 ├─► Llaveros y pines
 │   ├─► Tipo
 │   ├─► Tema
+│   ├─► Material
 
 ```
 
@@ -600,6 +715,8 @@ Juegos
 │   ├─► Producto ★
 │   ├─► Idioma ★
 ├─► Rol y miniaturas
+├─► Wargames (Warhammer)
+├─► Escape room y party games
 ├─► Ajedrez y clásicos
 │   ├─► Material
 │   ├─► Electrónico
@@ -912,6 +1029,7 @@ Telescopios
 │   │    └─ si es Ecuatorial / Altazimutal / Dobson ──► GoTo (busca solo los objetos) ★
 │   ├─► Ideal para
 │   ├─► Nivel
+│   ├─► Material del tubo
 │   ├─► Wifi / app
 │   ├─► Peso total ★
 ├─► Ecuatoriales (giran con el cielo)
@@ -972,6 +1090,7 @@ Accesorios de telescopio
 │   ├─► Diseño
 │   ├─► Focal ★
 │   ├─► Campo aparente ★
+│   ├─► Distancia ocular (extracción)
 │   ├─► Distancia ocular larga (gafas)
 │   ├─► Barrilete ★
 ├─► Lentes Barlow
@@ -1330,8 +1449,9 @@ Radio
 │   ├─► Plegable
 │   ├─► Conector ★
 ├─► Baterías y cargadores de radio
-│   ├─► Capacidad ★
 │   ├─► Carga por USB-C
+│   ├─► Artículo ★
+│   │    └─ si es Batería ──► Capacidad ★
 │   ├─► Modelo compatible ★
 ├─► Micrófonos y auriculares
 │   ├─► Tipo
@@ -1904,9 +2024,21 @@ Vinos
 │   ├─► Uva
 │   ├─► Añada ★
 │   ├─► Botella ★
-│   ├─► Puntuación (Parker, Peñín…)
+│   ├─► Bodega de referencia
 │   ├─► Ecológico
 │   ├─► Botellas de la caja
+│   ├─► Puntuación más alta
+│   ├─► Puntos Parker ★ (basta una)
+│   ├─► Puntos Peñín ★ (basta una)
+│   ├─► Puntos Tim Atkin ★ (basta una)
+│   ├─► Puntos James Suckling ★ (basta una)
+│   ├─► Puntos Wine Spectator
+│   ├─► Puntos Wine Enthusiast
+│   ├─► Puntos Decanter
+│   ├─► Puntos Vinous
+│   ├─► Puntos Falstaff
+│   ├─► Puntos otra guía ★ (basta una)
+│   ├─► Vivino (sobre 5)
 │   ├─► Gama (por precio)
 │   ├─► Edición limitada / numerada
 │   ├─► Estuche / caja de regalo
@@ -1921,19 +2053,36 @@ Vinos
 │   ├─► Millésimé (con añada)
 │   ├─► Tipo
 │   ├─► Añada
+│   ├─► Puntos Parker
+│   ├─► Puntos Peñín
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling
+│   ├─► Puntos otra guía
 ├─► Generosos y dulces
 │   ├─► Estilo ★
 │   ├─► Vejez certificada
 │   ├─► Tipo
 │   ├─► Añada
+│   ├─► Puntos Parker
+│   ├─► Puntos Peñín
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling
+│   ├─► Puntos otra guía
 ├─► Vinos de guarda y colección
 │   ├─► Crianza ★
 │   ├─► Uva ★
+├─► Naturales y orange wine
+├─► Vinos sin alcohol
 ├─► Estuches y lotes de vino
 │   ├─► Denominación
 │   ├─► Añada
 │   ├─► Botella
 │   ├─► Botellas de la caja ★
+│   ├─► Puntos Parker
+│   ├─► Puntos Peñín
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling
+│   ├─► Puntos otra guía
 
 Whisky
 │  [en todas]
@@ -1944,6 +2093,11 @@ Whisky
 │   │    └─ si es Escocia ──► Región escocesa ★
 │   │    └─ si es Escocia / Japón / Irlanda ──► Ahumado (turba) ★
 │   ├─► Tipo de whisky ★
+│   ├─► Puntuación más alta
+│   ├─► Puntos Whisky Bible
+│   ├─► Puntos Whisky Advocate
+│   ├─► Puntos Whiskybase
+│   ├─► Puntos Wine Enthusiast
 │   ├─► Botella ★
 │   ├─► Gama (por precio)
 │   ├─► Edición limitada / numerada
@@ -2662,6 +2816,8 @@ Golf
 │   ├─► Material de la varilla ★
 │   ├─► Flex ★
 │   ├─► Nivel
+│   ├─► Velocidad de swing
+│   ├─► Estatura del jugador
 │   ├─► Loft ★
 │   ├─► Volumen de la cabeza
 │   ├─► Cabeza ajustable
@@ -2673,6 +2829,8 @@ Golf
 │   ├─► Material de la varilla ★
 │   ├─► Flex ★
 │   ├─► Nivel
+│   ├─► Velocidad de swing
+│   ├─► Estatura del jugador
 │   ├─► Número ★
 │   ├─► Loft ★
 │   ├─► Cabeza ajustable
@@ -2682,6 +2840,8 @@ Golf
 │   ├─► Material de la varilla ★
 │   ├─► Flex ★
 │   ├─► Nivel
+│   ├─► Velocidad de swing
+│   ├─► Estatura del jugador
 │   ├─► Número ★
 │   ├─► Loft ★
 │   ├─► Cabeza ajustable
@@ -2691,6 +2851,8 @@ Golf
 │   ├─► Material de la varilla ★
 │   ├─► Flex ★
 │   ├─► Nivel
+│   ├─► Velocidad de swing
+│   ├─► Estatura del jugador
 │   ├─► Tipo de hierro ★
 │   ├─► Juego ★
 │   ├─► Fabricación
@@ -2722,6 +2884,8 @@ Golf
 │   ├─► Material de la varilla ★
 │   ├─► Flex ★
 │   ├─► Nivel
+│   ├─► Velocidad de swing
+│   ├─► Estatura del jugador
 │   ├─► Número de palos ★
 │   ├─► Bolsa incluida
 ├─► Bolas
@@ -3188,70 +3352,6 @@ Coleccionismo
 │   ├─► Plato
 ├─► Álbumes, cápsulas y vitrinas
 
-Modelismo y radiocontrol
-│  [en todas]
-│   ├─► Escala
-│   ├─► Nivel
-├─► Aeromodelismo
-│   ├─► Tipo de avión ★
-│   ├─► Envergadura ★
-│   ├─► Motor ★
-│   │    └─ si es Eléctrico brushless ──► Batería (celdas) ★
-│   ├─► Estabilizador (giróscopo) ★
-│   ├─► Canales ★
-│   ├─► Material ★
-│   ├─► Tren de aterrizaje
-│   ├─► Peso en vuelo
-│   ├─► Nivel ★
-├─► Helicópteros RC
-│   ├─► Tamaño ★
-│   ├─► Rotor ★
-│   ├─► Motor ★
-│   ├─► Flybarless (con giróscopo)
-│   ├─► Canales ★
-│   ├─► Nivel ★
-├─► Drones y FPV
-│   ├─► Tamaño ★
-│   ├─► Vídeo ★
-│   ├─► Receptor ★
-├─► Coches RC
-│   ├─► Tipo de coche ★
-│   ├─► Motor ★
-│   ├─► Tracción ★
-│   ├─► Canales
-│   ├─► Velocidad
-│   ├─► Escala ★
-│   ├─► Nivel ★
-├─► Barcos RC
-│   ├─► Tipo de barco ★
-│   ├─► Motor ★
-│   ├─► Eslora ★
-│   ├─► Velocidad
-│   ├─► Se endereza solo
-│   ├─► Nivel ★
-├─► Trenes y maquetas ferroviarias
-│   ├─► Escala ★
-│   ├─► Corriente ★
-│   ├─► Digital
-│   ├─► Sonido
-├─► Maquetas para montar
-│   ├─► Escala ★
-├─► Emisoras y receptores RC
-│   ├─► Protocolo ★
-│   ├─► Canales ★
-├─► Motores, variadores y servos
-│   ├─► Pieza ★
-│   ├─► KV
-│   ├─► Corriente
-│   ├─► Celdas
-│   ├─► Par del servo
-│   ├─► Engranajes metálicos
-├─► Baterías y cargadores RC
-│   ├─► Celdas ★
-│   ├─► Capacidad ★
-│   ├─► Conector ★
-├─► Pinturas y herramientas de modelismo
-
 Papelería y oficina
 │  [en todas]
 │   ├─► Tamaño
@@ -3398,14 +3498,305 @@ Tarjetas regalo
 
 ```
 
+## 🏁 Modelismo y hobbies
+
+```text
+Slot (Scalextric)
+│  [en todas]
+│   ├─► Sistema ★
+│   ├─► Escala
+│   ├─► Tecnología
+├─► Circuitos completos
+│   ├─► Escala ★
+│   ├─► Tecnología ★
+│   ├─► Longitud de la pista ★
+│   ├─► Carriles
+│   ├─► Coches incluidos ★
+│   ├─► Alimentación
+│   ├─► Cuentavueltas
+│   ├─► Mandos inalámbricos
+├─► Coches de slot
+│   ├─► Escala ★
+│   ├─► Tecnología ★
+│   ├─► Tipo de coche ★
+│   ├─► Posición del motor
+│   ├─► Tracción
+│   ├─► Luces
+│   ├─► Digitalizable
+│   ├─► Presentación
+│   ├─► Estado ★
+├─► Pistas y accesorios de pista
+│   ├─► Escala ★
+│   ├─► Pieza ★
+├─► Mandos y fuentes
+│   ├─► Tecnología ★
+│   ├─► Pieza ★
+│   ├─► Mando
+│   ├─► Resistencia
+│   ├─► Inalámbrico
+├─► Digital y cronometraje
+│   ├─► Sistema
+├─► Motores, coronas y piñones
+│   ├─► Pieza ★
+│   │    └─ si es Motor ──► Revoluciones ★
+│   │    └─ si es Corona / Piñón ──► Dientes ★
+│   ├─► Caja del motor
+│   ├─► Sistema
+├─► Chasis, guías y trencillas
+│   ├─► Pieza ★
+│   ├─► Sistema
+├─► Neumáticos y llantas
+│   ├─► Pieza ★
+│   ├─► Compuesto
+│   ├─► Medida
+│   ├─► Sistema
+├─► Carrocerías y decoración
+│   ├─► Sistema
+├─► Herramientas y mantenimiento
+│   ├─► Sistema
+
+Maquetas
+│  [en todas]
+│   ├─► Escala ★
+│   ├─► Material ★
+│   ├─► Se monta ★
+│   ├─► Nivel
+│   ├─► Piezas
+│   ├─► Pinturas y pegamento incluidos
+│   ├─► Marca de la maqueta
+├─► Aviones
+│   ├─► Época
+│   ├─► Fotograbados incluidos
+├─► Helicópteros
+│   ├─► Época
+│   ├─► Fotograbados incluidos
+├─► Tanques y vehículos militares
+│   ├─► Época
+│   ├─► Fotograbados incluidos
+├─► Barcos y submarinos
+│   ├─► Época
+│   ├─► Fotograbados incluidos
+├─► Coches
+├─► Motos
+├─► Camiones
+├─► Ciencia ficción y espacio
+├─► Gunpla y mechas
+│   ├─► Grado ★
+│   ├─► Serie
+│   ├─► Peana incluida
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Se monta
+├─► Maquetas de madera
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Nivel ★
+│   ├─► Con luz
+│   ├─► Mecánica (se mueve)
+├─► Maquetas de metal
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Nivel ★
+├─► Maquetas de cartón
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Nivel ★
+├─► Book nook, casas y edificios
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Nivel ★
+│   ├─► Con luz
+│   ├─► Mecánica (se mueve)
+├─► Figuras y soldados
+│   ├─► Época
+│   ├─► Postura
+├─► Dioramas y vegetación
+│   ├─► Pieza ★
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Se monta
+├─► Calcas, fotograbados y mejoras
+│   ├─► Pieza ★
+│   ├─► Escala ★
+│   ├─► Material
+│   ├─► Se monta
+├─► Vitrinas
+│   ├─► Escala
+│   ├─► Material
+│   ├─► Se monta
+
+Pinturas y herramientas de modelismo
+│  [en todas]
+│   ├─► Producto ★
+├─► Pinturas acrílicas
+│   ├─► Marca
+│   ├─► Acabado ★
+│   ├─► Base
+│   ├─► Contenido ★
+│   ├─► Unidades del set
+├─► Esmaltes y lacas
+│   ├─► Marca
+│   ├─► Acabado ★
+│   ├─► Base
+│   ├─► Contenido ★
+│   ├─► Unidades del set
+├─► Sprays e imprimaciones
+│   ├─► Marca
+│   ├─► Acabado ★
+│   ├─► Base
+│   ├─► Contenido ★
+│   ├─► Unidades del set
+├─► Lavados, pigmentos y envejecido
+├─► Barnices
+│   ├─► Marca
+│   ├─► Acabado
+│   ├─► Base
+│   ├─► Contenido
+│   ├─► Unidades del set
+├─► Rotuladores
+├─► Aerógrafos y compresores
+│   ├─► Aparato ★
+│   │    └─ si es Compresor ──► Boquilla ★
+│   ├─► Acción
+│   ├─► Alimentación
+│   ├─► Calderín
+│   ├─► Producto
+├─► Pinceles
+│   ├─► Pelo ★
+│   ├─► Tamaño ★
+│   ├─► Producto
+├─► Pegamentos y masillas
+│   ├─► Tipo ★
+│   ├─► Densidad
+│   ├─► Producto
+├─► Herramientas de corte
+├─► Lijas y abrasivos
+├─► Lupas y soportes
+
+Miniaturas a escala
+│  [en todas]
+│   ├─► Escala ★
+│   ├─► Material ★
+│   ├─► Marca del fabricante
+│   ├─► Se abre (puertas, capó)
+│   ├─► Edición limitada
+│   ├─► Vitrina o urna incluida
+├─► Coches en miniatura
+├─► Motos en miniatura
+├─► Camiones y autobuses
+├─► Aviones en miniatura
+├─► Tractores y maquinaria
+├─► Fórmula 1 y competición
+
+Trenes y maquetas ferroviarias
+│  [en todas]
+│   ├─► Escala ★
+│   ├─► Corriente
+│   ├─► Digital
+│   ├─► Sonido
+│   ├─► Época
+├─► Cajas de iniciación
+│   ├─► Corriente ★
+│   ├─► Digital ★
+├─► Locomotoras
+│   ├─► Tracción
+│   ├─► Corriente ★
+│   ├─► Digital ★
+├─► Vagones
+│   ├─► Tipo
+├─► Vías y desvíos
+│   ├─► Pieza
+├─► Control digital y transformadores
+├─► Edificios y paisaje
+├─► Recambios de tren
+
+Modelismo y radiocontrol
+│  [en todas]
+│   ├─► Escala
+│   ├─► Nivel
+├─► Aeromodelismo
+│   ├─► Tipo de avión ★
+│   ├─► Envergadura ★
+│   ├─► Motor ★
+│   │    └─ si es Eléctrico brushless ──► Batería (celdas) ★
+│   ├─► Estabilizador (giróscopo) ★
+│   ├─► Canales ★
+│   ├─► Material ★
+│   ├─► Tren de aterrizaje
+│   ├─► Peso en vuelo
+│   ├─► Nivel ★
+├─► Helicópteros RC
+│   ├─► Tamaño ★
+│   ├─► Rotor ★
+│   ├─► Motor ★
+│   ├─► Flybarless (con giróscopo)
+│   ├─► Canales ★
+│   ├─► Nivel ★
+├─► Drones y FPV
+│   ├─► Tamaño ★
+│   ├─► Vídeo ★
+│   ├─► Receptor ★
+├─► Coches RC
+│   ├─► Tipo de coche ★
+│   ├─► Motor ★
+│   ├─► Tracción ★
+│   ├─► Canales
+│   ├─► Velocidad
+│   ├─► Escala ★
+│   ├─► Nivel ★
+├─► Barcos RC
+│   ├─► Tipo de barco ★
+│   ├─► Motor ★
+│   ├─► Eslora ★
+│   ├─► Velocidad
+│   ├─► Se endereza solo
+│   ├─► Nivel ★
+├─► Emisoras y receptores RC
+│   ├─► Protocolo ★
+│   ├─► Canales ★
+├─► Motores, variadores y servos
+│   ├─► Pieza ★
+│   ├─► KV
+│   ├─► Corriente
+│   ├─► Celdas
+│   ├─► Par del servo
+│   ├─► Engranajes metálicos
+├─► Baterías y cargadores RC
+│   ├─► Celdas ★
+│   ├─► Capacidad ★
+│   ├─► Conector ★
+
+```
+
 ## 🚗 Motor
 
 ```text
-Coche y moto
+Coches
 │  [en todas]
-│   ├─► Vehículo
 │   ├─► Marca compatible
 │   ├─► Original (OEM)
+├─► Coches nuevos y de ocasión
+│   ├─► Estado ★
+│   │    └─ si es Segunda mano ──► Kilómetros ★
+│   ├─► Año ★
+│   ├─► Carrocería ★
+│   ├─► Combustible ★
+│   ├─► Cambio ★
+│   ├─► Etiqueta DGT ★
+│   ├─► Potencia ★
+│   ├─► Plazas
+│   ├─► Tracción
+├─► Coches clásicos
+│   ├─► Estado ★
+│   │    └─ si es Segunda mano ──► Kilómetros ★
+│   ├─► Año ★
+│   ├─► Carrocería ★
+│   ├─► Combustible ★
+│   ├─► Cambio ★
+│   ├─► Etiqueta DGT ★
+│   ├─► Potencia ★
+│   ├─► Plazas
+│   ├─► Tracción
 ├─► Accesorios de coche
 ├─► Recambios y piezas
 │   ├─► Pieza
@@ -3428,19 +3819,301 @@ Coche y moto
 │   ├─► Viscosidad
 │   ├─► Producto ★
 │   ├─► Contenido ★
-├─► Cascos de moto
+
+Motos
+│  [en todas]
+│   ├─► Motor ★
+│   │    └─ si es Gasolina 4 tiempos / Gasolina 2 tiempos ──► Cilindrada ★
+│   ├─► Carnet ★
+│   ├─► Potencia
+│   ├─► Altura del asiento ★
+│   ├─► Peso
+│   ├─► ABS
+│   ├─► Cambio
+│   ├─► Estado ★
+│   │    └─ si es Segunda mano ──► Kilómetros ★
+│   ├─► Año ★
+├─► Naked y streetfighter
+├─► Sport (R)
+├─► Sport turismo
+├─► Gran turismo
+├─► Trail y adventure
+│   ├─► Uso
+│   ├─► Rueda delantera
+│   ├─► Maletas incluidas
+├─► Enduro
+│   ├─► Homologada para calle ★
+│   ├─► Arranque ★
+│   ├─► Suspensión delantera
+│   ├─► Rueda trasera
+├─► Motocross (cross)
+│   ├─► Homologada para calle ★
+│   ├─► Arranque ★
+│   ├─► Suspensión delantera
+│   ├─► Rueda trasera
+├─► Trial
+│   ├─► Homologada para calle ★
+│   ├─► Arranque ★
+│   ├─► Suspensión delantera
+│   ├─► Rueda trasera
+├─► Supermotard
+│   ├─► Homologada para calle ★
+│   ├─► Arranque ★
+│   ├─► Suspensión delantera
+│   ├─► Rueda trasera
+├─► Scrambler
+├─► Chopper
+│   ├─► Estilo custom
+│   ├─► Plazas
+├─► Bobber
+│   ├─► Estilo custom
+│   ├─► Plazas
+├─► Custom y cruiser
+│   ├─► Estilo custom
+│   ├─► Plazas
+├─► Café racer y clásicas
+├─► Scooter
+│   ├─► Formato de scooter
+│   ├─► Cabe un casco bajo el asiento
+├─► Ciclomotores
+│   ├─► Formato de scooter
+│   ├─► Cabe un casco bajo el asiento
+├─► Eléctricas
+│   ├─► Autonomía ★
+│   ├─► Batería extraíble
+│   ├─► Equivale a ★
+├─► Minimotos e infantiles
+│   ├─► Edad desde ★
+│   ├─► Con limitador de velocidad
+│   ├─► Motor ★
+│   ├─► Cilindrada
+│   ├─► Carnet
+│   ├─► Altura del asiento
+│   ├─► Estado ★
+│   ├─► Año
+│   ├─► Kilómetros
+
+Equipación de moto
+│  [en todas]
 │   ├─► Para
+├─► Cascos de moto
 │   ├─► Tipo de casco ★
 │   ├─► Homologación ★
-│   ├─► Prenda
+│   ├─► Calota ★
+│   ├─► Visor solar interior
+│   ├─► Pinlock (antivaho)
+│   ├─► Cierre
+│   ├─► Intercomunicador
+├─► Accesorios de casco
+│   ├─► Pieza ★
+│   │    └─ si es Pantalla ──► Color de la pantalla ★
+├─► Chaquetas de moto
+│   ├─► Para ★
+│   ├─► Estilo
+│   ├─► Material ★
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable
+│   ├─► Temporada ★
+│   ├─► Forro desmontable
+│   ├─► Piezas del mono
 │   ├─► Airbag
-├─► Ropa de moto
+├─► Pantalones de moto
+│   ├─► Para ★
+│   ├─► Estilo
+│   ├─► Material ★
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable
+│   ├─► Temporada ★
+│   ├─► Forro desmontable
+│   ├─► Piezas del mono
+│   ├─► Airbag
+├─► Vaqueros de moto
+│   ├─► Para ★
+│   ├─► Estilo
+│   ├─► Material ★
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable
+│   ├─► Temporada ★
+│   ├─► Forro desmontable
+│   ├─► Piezas del mono
+│   ├─► Airbag
+├─► Monos de moto
+│   ├─► Para ★
+│   ├─► Estilo
+│   ├─► Material ★
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable
+│   ├─► Temporada
+│   ├─► Forro desmontable
+│   ├─► Piezas del mono ★
+│   ├─► Airbag
+├─► Guantes de moto
+│   ├─► Para ★
+│   ├─► Estilo
+│   ├─► Material ★
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable
+│   ├─► Temporada ★
+│   ├─► Calefactables
+├─► Botas y calzado de moto
+│   ├─► Para ★
+│   ├─► Estilo ★
+│   ├─► Material
+│   ├─► Clase de protección (EN 17092)
+│   ├─► Impermeable ★
+│   ├─► Temporada
+│   ├─► Caña ★
+├─► Protecciones
+│   ├─► Protección ★
+│   │    └─ si es Faja / Deslizaderas ──► Nivel CE ★
+├─► Airbags
+│   ├─► Airbag se dispara ★
+│   ├─► Se lleva ★
+│   ├─► Se recarga
+├─► Impermeables
+│   ├─► Prenda ★
+├─► Térmicos y cubrecuellos
+│   ├─► Prenda ★
+├─► Equipación off-road
+│   ├─► Para ★
+│   ├─► Prenda ★
+│   ├─► Disciplina
+├─► Gafas off-road
+│   ├─► Lente
 │   ├─► Para
-│   ├─► Tipo de casco
+│   ├─► Vale con gafas graduadas
+├─► Bolsas y mochilas de moto
+│   ├─► Tipo ★
+│   ├─► Capacidad ★
+│   ├─► Impermeable
+├─► Ropa casual
+├─► Limpieza de cascos y ropa
+
+Accesorios de moto
+│  [en todas]
+│   ├─► Vale para
+├─► Maletas y baúles
+│   ├─► Tipo ★
+│   ├─► Capacidad ★
+│   ├─► Material ★
+│   ├─► Cabe
+│   ├─► Anclaje incluido
+├─► Alforjas y bolsas de depósito
+│   ├─► Tipo ★
+│   ├─► Capacidad ★
+│   ├─► Material ★
+│   ├─► Cabe
+│   ├─► Anclaje incluido
+├─► Anclajes y herrajes
+├─► Antirrobos
+│   ├─► Tipo ★
 │   ├─► Homologación
-│   ├─► Prenda
-│   ├─► Airbag
-├─► Accesorios de moto
+│   ├─► Con alarma
+├─► Intercomunicadores
+│   ├─► Alcance ★
+│   ├─► Conexión en grupo
+│   ├─► Unidades ★
+├─► GPS y soportes de móvil
+│   ├─► Tipo ★
+│   ├─► Carga el móvil
+│   ├─► Antivibración
+├─► Cúpulas y protección de la moto
+│   ├─► Pieza ★
+│   ├─► Vale para ★
+├─► Puños calefactables, manoplas y cubrepiernas
+│   ├─► Pieza ★
+│   ├─► Vale para ★
+├─► Caballetes, herramientas y manómetros
+│   ├─► Pieza
+│   ├─► Rueda
+├─► Fundas de moto
+├─► Pulpos y redes
+├─► Adhesivos
+├─► Limpieza de moto
+
+Recambios de moto
+│  [en todas]
+│   ├─► Vale para ★
+│   ├─► Montaje
+├─► Neumáticos de moto
+│   ├─► Uso ★
+│   ├─► Llanta ★
+│   ├─► Vale para
+│   ├─► Montaje ★
+├─► Escapes y colectores
+│   ├─► Tipo de escape ★
+│   ├─► Homologado ★
+│   ├─► Material
+├─► Aceites, líquidos y filtros
+│   ├─► Producto ★
+│   ├─► Para motor
+│   ├─► Contenido
+│   ├─► Vale para
+├─► Frenos
+│   ├─► Pieza ★
+│   ├─► Compuesto
+├─► Transmisión y arrastre
+│   ├─► Pieza ★
+│   ├─► Paso de cadena
+├─► Suspensión y dirección
+│   ├─► Pieza ★
+├─► Baterías
+├─► Bujías
+├─► Manillares, puños y mandos
+│   ├─► Pieza ★
+│   ├─► Homologado
+├─► Luces e intermitentes
+│   ├─► Pieza ★
+│   ├─► Homologado
+├─► Retrovisores, asientos y estriberas
+│   ├─► Pieza ★
+│   ├─► Homologado
+
+Quads y buggies
+│  [en todas]
+│   ├─► Motor ★
+│   │    └─ si es Gasolina / Diésel ──► Cilindrada ★
+│   ├─► Tracción ★
+│   ├─► Cambio ★
+│   ├─► Matrícula ★
+│   ├─► Plazas ★
+│   ├─► Estado ★
+│   ├─► Año
+│   ├─► Kilómetros
+├─► Quad deportivo
+├─► Quad utilitario (ATV)
+│   ├─► Reductora
+│   ├─► Cabestrante
+│   ├─► Bola de remolque
+│   ├─► Caja de carga
+│   ├─► Cabina o techo
+├─► Buggy y side by side (UTV)
+│   ├─► Reductora
+│   ├─► Cabestrante
+│   ├─► Bola de remolque
+│   ├─► Caja de carga
+│   ├─► Cabina o techo
+├─► Quad infantil
+│   ├─► Edad desde ★
+│   ├─► Mando de parada a distancia
+│   ├─► Con limitador de velocidad ★
+│   ├─► Motor ★
+│   ├─► Cilindrada
+│   ├─► Tracción
+│   ├─► Cambio
+│   ├─► Matrícula
+│   ├─► Plazas
+│   ├─► Estado
+├─► Quad eléctrico
+├─► Recambios y accesorios de quad
+│   ├─► Pieza ★
+│   ├─► Motor
+│   ├─► Cilindrada
+│   ├─► Tracción
+│   ├─► Cambio
+│   ├─► Matrícula
+│   ├─► Plazas
+│   ├─► Estado
 
 Movilidad
 │  [en todas]
@@ -3559,10 +4232,10 @@ Rifles
 Cargadores
 │  [en todas]
 │   ├─► Para arma ★
-│   ├─► Funciona con ★
 │   ├─► Tipo ★
-│   ├─► Bolas ★
-│   ├─► Calibre ★
+│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Funciona con ★
+│   │    └─ si es Cargador rápido / Vainas / cartuchos / Depósito de gas / Válvula o recambio ──► Bolas ★
+│   │    └─ si es Depósito de gas / Válvula o recambio ──► Calibre ★
 │   ├─► Material
 │   ├─► Pack
 ├─► Pistola
@@ -3575,19 +4248,21 @@ Munición
 │  [en todas]
 │   ├─► Calibre ★
 │   ├─► Presentación
+│   │    └─ si es Cartuchos / vainas ──► Peso de cada BB ★
+│   │    └─ si es Cartuchos / vainas ──► BBs biodegradables ★
+│   │    └─ si es Cartuchos / vainas ──► Bolas por bolsa ★
 │   ├─► Precisión
-│   ├─► Bolas por bolsa ★
-│   ├─► Peso de cada BB ★
-│   ├─► BBs biodegradables ★
 ├─► BBs 6 mm
 ├─► Balines 4,5 mm
 │   ├─► Forma ★
 │   ├─► Material ★
 │   ├─► Calibre
+│   ├─► Presentación
 │   ├─► Bolas por bolsa
 ├─► Granadas y cartuchos
 │   ├─► Carga
 │   ├─► Bolas
+│   ├─► Presentación
 │   ├─► Bolas por bolsa
 
 Gas y baterías

@@ -2254,7 +2254,7 @@ async def p_datos_imprescindibles(a):
         if(s!=='*'&&!['Réplica decorativa (no dispara)','Vainas','Tees'].includes(s)&&TAXONOMY[c]&&!cs.split(';').some(x=>(TAXONOMY[x]||[]).some(y=>norm(y)===norm(s))))bad.push('sub '+c+'>'+s);
         String(t).replace(/^=/,'').split(' · ').map(clean).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?) <(.+)=(.+)>$/);const fs=detailsFor(c,s==='*'?'':s);
           (m?m[1]:x).split(' || ').forEach(l=>{const f=l[0]==='@'?xField(l):fs.find(f=>f.label===l);if(!f)bad.push(c+'>'+s+': '+l);});
-          if(m){const f=fs.find(f=>f.label===m[2]);if(!f)bad.push('cond '+c+'>'+s+': '+m[2]);else{const o=(fiOpts(f)||[]).concat(['Gas','CO₂','Eléctrica','Muelle','HPA']);m[3].split('|').forEach(v=>{if(!o.includes(v))bad.push('valor '+c+': '+v);});}}});}))));
+          if(m){m[2]=m[2].replace(/!$/,'');const f=fs.find(f=>f.label===m[2]);if(!f)bad.push('cond '+c+'>'+s+': '+m[2]);else{const o=(fiOpts(f)||[]).concat(['Gas','CO₂','Eléctrica','Muelle','HPA']);m[3].split('|').forEach(v=>{if(!o.includes(v))bad.push('valor '+c+': '+v);});}}});}))));
       return [bad,Object.keys(TAXONOMY).filter(c=>!R_IDX.has(norm(c)))];}""")
     comprobar(not r[0], f'imprescindibles mal: {r[0]}')
     comprobar(set(r[1]) == {'Chorradas', 'Bodas y celebraciones', 'Regalos personalizados', 'Pegatinas y vinilos'}, f'categorías sin decidir: {r[1]}')
@@ -2305,6 +2305,44 @@ async def p_ficha_incompleta(a):
     # Una detrás de otra
     await a.pg.evaluate("()=>{const q=['velero rc','objetivo nikon'];openFicha(q[0],q.slice(1));}"); await a.pg.click('#fiSkip'); await a.pg.wait_for_timeout(200)
     comprobar('Objetivo Nikon' in await a.pg.inner_text('#fiBody'), 'saltar no pasa a la siguiente')
+
+
+async def p_motor_hobbies_calzado(a):
+    """Motor separado (coches, motos, equipación, accesorios, recambios, quads), slot y maquetas, y calzado: subcategoría y filtros salen del nombre."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,sub:s||'',status:'pending',price:1,specs:{}};return [xSubOf(c,i.sub,xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {z:f('Calzado','Zapato de salón de piel con tacón de aguja y puntera almendrada'),m:f('Calzado','Manoletinas de charol negras'),b:f('Calzado','Botas mosqueteras de ante tacón bloque'),c:f('Calzado','Botín chelsea de piel'),
+        cr:f('Motos','Moto cross 250 cc 4T'),ch:f('Motos','Chopper bicilíndrica 750 cc'),q:f('Quads y buggies','Quad ATV 500 cc 4x4 matrícula agrícola'),k:f('Equipación de moto','Casco integral carbono ECE 22.06 Pinlock'),ab:f('Equipación de moto','Chaleco airbag electrónico'),
+        s:f('Slot (Scalextric)','Porsche 911 GT3 slot 1/32 digital Scalextric'),ci:f('Slot (Scalextric)','Circuito Carrera Go 1:43 5,3 m'),t:f('Maquetas','Maqueta tanque Tiger I 1/35 Tamiya'),g:f('Maquetas','Gunpla MG 1/100 Freedom'),
+        sec:['Motos','Quads y buggies','Slot (Scalextric)','Maquetas','Calzado'].map(secOf),ic:catIcon('Motos'),
+        mun:[fiMissing([{category:'Munición',product:'Cartuchos 6 mm para revólver',specs:{}}]).map(fiLbl),fiMissing([{category:'Munición',product:'Bolsa de bolas 6 mm',specs:{}}]).map(fiLbl)],
+        car:[fiMissing([{category:'Cargadores',product:'Válvula de cargador para P08',specs:{}}]).map(fiLbl),fiMissing([{category:'Cargadores',product:'Cargador de pistola',specs:{}}]).map(fiLbl)],
+        gas:f('Cargadores','Cargador GBB de gas para Glock 6 mm')};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('z', 'zapatos de salon', 'Material=Piel', 'Forma del tacón=Aguja', 'Puntera=Almendrada', 'Altura del tacón=Alto (más de 7 cm)')
+    tiene('m', 'manoletinas y bailarinas', 'Material=Charol'); tiene('b', 'botas mosqueteras', 'Caña=Por encima de la rodilla', 'Forma del tacón=Bloque / ancho')
+    tiene('c', 'botines', 'Tipo de bota=Chelsea (elásticos)', 'Caña=Tobillo (botín)')
+    tiene('cr', 'motocross (cross)', 'Cilindrada=250 cc', 'Motor=Gasolina 4 tiempos'); tiene('ch', 'chopper', 'Estilo custom=Chopper')
+    tiene('q', 'Cilindrada=500 cc', 'Tracción=4x4 conectable', 'Matrícula=Agrícola'); tiene('k', 'cascos de moto', 'Tipo de casco=Integral', 'Calota=Carbono', 'Homologación=ECE 22.06', 'Pinlock (antivaho)=Sí')
+    tiene('ab', 'airbags', 'Airbag se dispara=Electrónico'); tiene('s', 'coches de slot', 'Sistema=Scalextric / SCX', 'Escala=1:32', 'Tecnología=Digital', 'Tipo de coche=GT / resistencia')
+    tiene('ci', 'circuitos completos', 'Sistema=Carrera', 'Escala=1:43 (Compact / Go)'); tiene('t', 'tanques y vehiculos militares', 'Escala=1:35', 'Marca de la maqueta=Tamiya', 'Época=Segunda Guerra Mundial'); tiene('g', 'gunpla y mechas', 'Grado=MG (1/100)')
+    comprobar(r['sec'][:4] == ['Motor', 'Motor', 'Modelismo y hobbies', 'Modelismo y hobbies'] and r['sec'][4] == 'Ropa y calzado' and r['ic'] == 'moto', f'secciones o icono mal: {r["sec"]} {r["ic"]}')
+    comprobar(r['mun'][0] == [] and 'Peso de cada BB' in r['mun'][1], f'a un cartucho no se le pide peso ni bio: {r["mun"]}')
+    comprobar(not {'Bolas', 'Calibre', 'Funciona con'} & set(r['car'][0]) and {'Bolas', 'Calibre'} <= set(r['car'][1]), f'condición «salvo» mal: {r["car"]}')
+    tiene('gas', 'Tipo=Normal (gas / CO₂)')
+
+
+async def p_puntuaciones_vino(a):
+    """Vinos: puntos de cada crítico escritos de varias formas, mejor nota, bodega de referencia; un año o los cl no son una nota."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(p,s,c)=>{const i={category:c||'Vinos',product:p,status:'pending',price:90,specs:s||{}};return [...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'));};
+      return [f('Viña Tondonia Reserva 2013 tinto 97 Tim Atkin'),f('Aalto 2023 Magnum 94+ puntos Parker, Peñín 95'),f('Tinto Ribera 2019 75 cl RP 98'),f('Rioja reserva 2017 91 puntos'),f('Vino sin nota 2020 75 cl'),f('Pingus 2020',{x_puntos_parker:'100'}),f('Rioja 2018',{x_puntos_parker:'Desconocido'}),f('Lagavulin 16 años 43 % Whisky Bible 95',null,'Whisky'),fiMissing([{category:'Vinos',product:'Rioja tinto 2018 magnum 93 Peñín',specs:{}}]).map(fiLbl),fiMissing([{category:'Vinos',product:'Rioja tinto 2018 magnum',specs:{}}]).map(fiLbl)];}""")
+    def t(n, *v): comprobar(set(v) <= set(r[n]), f'{n}: faltan {set(v) - set(r[n])} en {r[n]}')
+    t(0, 'Puntos Tim Atkin=97', 'Puntuación más alta=95–97 (extraordinario)', 'Bodega de referencia=López de Heredia (Tondonia)', 'Añada=2013')
+    t(1, 'Puntos Parker=94', 'Puntos Peñín=95', 'Bodega de referencia=Aalto'); t(2, 'Puntos Parker=98', 'Puntuación más alta=98–100 (excepcional)'); t(3, 'Puntos otra guía=91')
+    comprobar(not any(x.startswith('Punt') for x in r[4] + r[6]), f'inventa una nota: {r[4]} {r[6]}')
+    t(5, 'Puntuación más alta=98–100 (excepcional)'); t(7, 'Puntos Whisky Bible=95', 'Edad=16 años')
+    comprobar(not any('Parker' in x for x in r[8]) and any('Parker' in x for x in r[9]), f'pide la nota mal: {r[8]} {r[9]}')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

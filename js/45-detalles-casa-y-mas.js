@@ -52,12 +52,6 @@
     'Ropa interior;Sujetadores;Calcetines y medias;Pijamas;Batas':String.raw`
     Unidades del pack # | 1 · 3 · 5 ~ pack (?:de )?(\d+)
     Aro ? | con aro`};
-  DETAILS['Calzado']={'*':D_GEN+String.raw`
-    Material | Piel=\bpiel\b|leather|cuero · Ante / serraje=\bante\b|serraje|suede · Sintético=sintetic · Lona=lona|canvas
-    Tacón | Plano=plan[oa]|sin tacon · Bajo (hasta 4 cm)=tacon bajo · Medio (4–7 cm)=tacon medio · Alto (más de 7 cm)=tacon alto|stiletto · Cuña / plataforma=cuna|plataforma
-    Cierre | Cordones=cordon|lace · Cremallera=cremallera · Hebilla=hebilla · Velcro=velcro · Sin cierre=slip-?on|mocasin|bailarina
-    Impermeable ? | impermeable|waterproof|gore
-    Plantilla extraíble ? | plantilla extraible`};
   DETAILS['Complementos']={'*':D_GEN+String.raw`
     Material | Piel=\bpiel\b|leather|cuero · Plata=plata|silver · Oro=\boro\b|gold · Acero=acero|steel · Seda=seda · Lana=lana · Textil=lona|algodon|textil · Sintético=polipiel|sintetic`,
     'Bolsos;Mochilas;Bolsos de fiesta;Riñoneras':String.raw`
@@ -734,6 +728,13 @@ Momento &momento | Día · Noche · Día y noche
     Prenda | Chaquetilla=chaquetilla · Delantal=delantal · Pantalón=pantalon · Gorro=gorro · Zuecos=zueco
     ${D_GEN}`};
   // ==================== BODEGA ====================
+  // Puntuaciones de los críticos (como Bodeboca, Lavinia y Vinoselección). Se leen igual «94 Parker», «Parker 94», «RP 94» o «94+ puntos Parker».
+  const xPts=n=>String.raw`(?<!\d)(\d{2,3})(?!\d)(?:(?=\+? ?(?:puntos? |pts\.? |points? )?(?:de |en )?(?:la |el )?(?:guia |robert |james )?(?:${n}))|(?<=(?:${n})(?: ?20\d\d)?[ :(-]{0,3}\d{2,3}))`;
+  const D_PTS=n=>'\n    Puntuación más alta &puntos | 98–100 (excepcional) · 95–97 (extraordinario) · 92–94 (excelente) · 90–91 (muy bueno) · Menos de 90\n'+n.map(([l,r])=>`    Puntos ${l} # | 89 · 91 · 94 · 97 ~ ${xPts(r)}`).join('\n');
+  const D_PTS_VINO=D_PTS([['Parker','parker|\\brp|wine advocate'],['Peñín','penin'],['Tim Atkin','(?:tim )?atkin'],['James Suckling','suckling|\\bjs'],['Wine Spectator','(?:wine )?spectator|\\bws'],['Wine Enthusiast','(?:wine )?enthusiast|\\bwe\\b'],['Decanter','decanter'],['Vinous','vinous|galloni'],['Falstaff','falstaff']])+String.raw`
+    Puntos otra guía # | 89 · 91 · 94 · 97 ~ (?<!\d)(\d{2,3})\+? ?(?:puntos|pts|points)\b(?! ?(?:de |en )?(?:la |el )?(?:guia |robert |james )?(?:parker|penin|tim|atkin|suckling|wine|decanter|vinous|falstaff))
+    Vivino (sobre 5) # | 3,8 · 4 · 4,3 · 4,5 ~ (?:vivino[ :]{0,2})([1-5][.,]\d)`;
+  const D_PTS_WHISKY=D_PTS([['Whisky Bible','whisky bible|jim murray|murray'],['Whisky Advocate','whisky advocate'],['Whiskybase','whiskybase'],['Wine Enthusiast','(?:wine )?enthusiast']]);
   const D_GAMA=String.raw`
     Gama (por precio) &gama | De diario · Premium · Alta gama · Colección
     Edición limitada / numerada ? | limitad|limited|numerad|single cask|cask strength|vintage|small batch
@@ -750,9 +751,9 @@ Momento &momento | Día · Noche · Día y noche
     Crianza | Joven=joven · Crianza=crianza · Reserva=(?<!gran )reserva · Gran reserva=gran reserva · De autor / parcela=de autor|parcela|vinedo singular
     Uva + | Tempranillo=tempranillo|tinta fina · Garnacha=garnacha · Monastrell=monastrell · Cabernet Sauvignon=cabernet · Merlot=merlot · Syrah=syrah · Pinot Noir=pinot noir · Nebbiolo=nebbiolo|barolo · Mencía=mencia · Verdejo=verdejo · Albariño=albarino · Godello=godello · Chardonnay=chardonnay · Palomino=palomino
     Añada # | 1990 · 2005 · 2015 · 2020 ~ \b((?:19|20)\d{2})\b${D_BOT}
-    Puntuación (Parker, Peñín…) # | 90 · 93 · 96 ~ (\d{2,3}) ?(?:puntos|pts|points)
+    Bodega de referencia | Vega Sicilia=vega sicilia|valbuena · Pingus=pingus|\bpsi\b · Alión=\balion · Pintia=pintia · Pago de Carraovejas=carraovejas|ossian · Aalto=\baalto · Emilio Moro=emilio moro|malleolus · Abadía Retuerta=abadia retuerta · Numanthia=numanthia|termanthia · La Rioja Alta=rioja alta|ardanza|\b904\b|\b890\b · López de Heredia (Tondonia)=tondonia|lopez de heredia · CVNE=\bcvne|\bcune\b|imperial · Marqués de Murrieta=murrieta|ygay · Marqués de Riscal=riscal · Contino=contino · Muga=\bmuga|prado enea|torre muga · Artadi=artadi · Contador=contador|benjamin romeo · Remelluri=remelluri · Macán=\bmacan · Álvaro Palacios=alvaro palacios|l'?ermita|finca dofi · Rafael Palacios=rafael palacios|louro|as sortes|\bsorte · Comando G=comando g · Familia Torres=\btorres|mas la plana · Gramona=gramona · Recaredo=recaredo · Juvé & Camps=juve · Equipo Navazos=navazos|bota de · Dom Pérignon=dom perignon · Krug=\bkrug · Louis Roederer (Cristal)=roederer · Bollinger=bollinger · Ruinart=ruinart · Moët & Chandon=\bmoet · Petrus=petrus · Lafite=lafite · Latour=\blatour · Mouton Rothschild=mouton · Margaux=chateau margaux · Haut-Brion=haut-?brion · Cheval Blanc=cheval blanc · Romanée-Conti=romanee|\bdrc\b · Sassicaia=sassicaia · Ornellaia / Masseto=ornellaia|masseto · Tignanello / Antinori=tignanello|antinori|solaia · Otra=-
     Ecológico ? | ecologic|organic|biodinamic
-    Botellas de la caja # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b${D_GAMA}`,
+    Botellas de la caja # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b${D_PTS_VINO}${D_GAMA}`,
     'Espumosos y champán':String.raw`
     Dulzor | Brut nature=brut nature|zero · Extra brut=extra brut · Brut=\bbrut\b · Seco / semiseco=semi ?seco|\bseco\b|demi-?sec · Dulce=dulce
     Método | Tradicional=tradicional|champen|ancestral · Granvás=granvas|charmat|prosecco
@@ -764,7 +765,7 @@ Momento &momento | Día · Noche · Día y noche
     Origen | Escocia=escoc|scotch|macallan|lagavulin|ardbeg|glen|highland park|talisker · Irlanda=irland|irish|redbreast|midleton · Japón=japon|japan|yamazaki|hibiki|hakushu|nikka · EE. UU.=bourbon|\brye\b|tennessee|kentucky|pappy|blanton · España=espan|navazos|lepanto · Taiwán=taiwan|kavalan · Otro=-
     Región escocesa | Speyside=speyside|macallan|glenfiddich|balvenie · Islay=islay|lagavulin|laphroaig|ardbeg|bowmore|bruichladdich · Highlands=highland|dalmore|oban|glenmorangie · Islas=talisker|highland park|jura|arran · Lowlands=lowland|auchentoshan · Campbeltown=campbeltown|springbank
     Tipo de whisky | Single malt=single malt|pure malt · Blended malt=blended malt · Blended=\bblend(ed)?\b(?! malt) · Single grain=grain · Single pot still=pot still · Bourbon=bourbon · Rye (centeno)=\brye\b|centeno
-    Ahumado (turba) | Sin humo=unpeated|sin turba · Suave=- · Intenso=peated|turbad|ahumad|islay|laphroaig|lagavulin|ardbeg|octomore${D_BOT}${D_GAMA}`};
+    Ahumado (turba) | Sin humo=unpeated|sin turba · Suave=- · Intenso=peated|turbad|ahumad|islay|laphroaig|lagavulin|ardbeg|octomore${D_PTS_WHISKY}${D_BOT}${D_GAMA}`};
   DETAILS['Ron']={'*':D_DEST+String.raw`
     Origen | Venezuela=venezuel|diplomatico|santa teresa · Guatemala=guatemal|zacapa|botran · Cuba=\bcuba|havana|santiago de cuba · Rep. Dominicana=dominican|brugal|barcelo|matusalem · Panamá=panama|abuelo · Jamaica=jamaic|appleton|hampden · Barbados=barbados|foursquare|mount gay · Martinica / Guadalupe=martini|guadalup|clement|\bjm\b · Nicaragua=nicaragu|flor de cana · España=canari|granada|motril · Otro=-
     Estilo | Solera=solera · Añejo=anejo|\baged|\bxo\b · Agrícola=agricol · Blanco=\bblanco|silver · Especiado=especiad|spiced
@@ -1186,11 +1187,6 @@ Momento &momento | Día · Noche · Día y noche
     Celdas | 1S · 2S · 3S · 4S · 6S
     Capacidad #mAh! | 1000 · 2200 · 5000
     Conector | XT30 · XT60 · Deans=deans · Tamiya=tamiya · EC5`,
-    'Trenes y maquetas ferroviarias':String.raw`
-    Escala | H0=\bh0\b|\bho\b|1[:/]87 · N=escala n|1[:/]160 · TT · G=escala g
-    Corriente | Continua (2 raíles)=continua|\bdc\b · Alterna (Märklin)=alterna|marklin
-    Digital ? | digital|\bdcc
-    Sonido ? | sonido|sound`,
     'Emisoras y receptores RC':String.raw`
     Protocolo | ELRS=elrs · FrSky=frsky · FlySky=flysky · Spektrum=spektrum|dsm · Futaba=futaba
     Canales # | 6 · 10 · 16 ~ (\d{1,2}) ?(?:canales|ch)`};
@@ -1235,32 +1231,6 @@ Momento &momento | Día · Noche · Día y noche
     Caduca ? | caduc|validez`};
 
   // ==================== MOTOR ====================
-  DETAILS['Coche y moto']={'*':String.raw`
-    Vehículo | Coche=coche|\bauto|\bcar\b · Moto=\bmoto · Furgoneta=furgon|camper
-    Marca compatible | Mercedes=mercedes|\bgls\b · Universal=universal · Otra=-
-    Original (OEM) ? | \boem|original`,
-    'Neumáticos':String.raw`
-    Temporada | Verano=verano|summer · Invierno=invierno|winter · Todo tiempo=4 estaciones|all ?season|cross ?climate
-    Llanta | R15 · R16 · R17 · R18 · R19 · R20 · R21 · R22
-    Antipinchazos (run flat) ? | run ?flat|\brft|\bzp\b
-    Consumo | A · B · C · D`,
-    'Aceites y líquidos':String.raw`
-    Viscosidad | 0W-20=0w-?20 · 0W-30=0w-?30 · 5W-30=5w-?30 · 5W-40=5w-?40 · 10W-40=10w-?40
-    Producto | Aceite de motor=aceite|\bdw-?\d · Anticongelante=anticongel|refrigerante · AdBlue=adblue · Frenos=dot ?[45]|frenos
-    Contenido #L! | 1 · 5 · 10`,
-    'Electrónica de coche;Audio y GPS de coche':String.raw`
-    Aparato | Dashcam=dashcam|camara · Pantalla / radio=pantalla|radio|carplay|android auto · Arrancador=arrancador|jump · Diagnosis OBD=\bobd · GPS=\bgps · Cargador=cargador
-    CarPlay / Android Auto ? | carplay|android auto
-    Doble cámara ? | doble|dual|trasera`,
-    'Cascos de moto;Ropa de moto':String.raw`
-    ${D_GEN}
-    Tipo de casco | Integral=integral · Modular=modular · Jet=\bjet\b · Off-road=cross|off-?road|enduro
-    Homologación | ECE 22.06=22[.-]0?6 · ECE 22.05=22[.-]0?5
-    Prenda | Chaqueta=chaqueta · Guantes=guante · Botas=botas · Pantalón=pantalon
-    Airbag ? | airbag`,
-    'Recambios y piezas':String.raw`
-    Pieza | Frenos=freno|pastilla · Filtro=filtro · Batería=bateria · Escobillas=escobilla|limpiaparabrisas · Bombilla=bombilla|faro · Suspensión=amortiguador|suspension
-    Eje | Delantero=delanter · Trasero=traser`};
   DETAILS['Movilidad']={'*':String.raw`
     Vehículo | Patinete=patinete|scooter · Bici eléctrica=bici|e-?bike
     Autonomía #km! | 25 · 45 · 70 · 100
