@@ -106,5 +106,9 @@
     const word=l.find(c=>norm(c).split(' ').some(w=>w.length>4&&t.includes(w.replace(/(es|s)$/,''))));
     for(const s of [clean(sub),xSubOf(o,'',t)].filter(Boolean)){const hit=l.filter(c=>has(c,s)||norm(c)===norm(s));if(hit.length){const c=hit.find(c=>norm(c)===norm(s))||(hit.includes(word)?word:hit[0]);return {c,s:has(c,s)||''};}}
     return {c:word||l[0],s:''};}
-  async function catSplitRecat(){let n=0;for(const i of items.filter(i=>!i._owner&&CAT_SPLIT[clean(i.category)]&&!TAXONOMY[clean(i.category)])){
+  // Lo que no dispara no es airsoft (Carlos, 1 ene 2027): una Denix o una réplica decorativa guardada como arma de airsoft pasa a Armas históricas.
+  const DECO_FROM=['Pistolas','Réplicas','Rifles','Fusiles de asalto','Subfusiles','Ametralladoras','Rifles de francotirador'];
+  const isDeco=i=>DECO_FROM.includes(clean(i.category))&&(/decorativ|no dispara/.test(norm(i.sub))||/\bdenix\b|replica decorativa/.test(norm([i.brand,i.product].join(' '))));
+  async function catSplitRecat(){let n=0;for(const i of items.filter(i=>!i._owner&&isDeco(i))){i.category='Armas históricas';i.sub='Réplicas decorativas';await put('items',i);n++;}
+    for(const i of items.filter(i=>!i._owner&&CAT_SPLIT[clean(i.category)]&&!TAXONOMY[clean(i.category)])){
       const r=catNewFor(clean(i.category),i.sub,[i.product,i.variant].join(' '));i.category=r.c;i.sub=r.s||(norm(i.sub)===norm(r.c)?'':clean(i.sub));await put('items',i);n++;}return n;}

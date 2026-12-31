@@ -87,9 +87,9 @@
     Con vaina ? | con vaina|con funda
     Marcajes o punzones ? | punzon|marcaje|toledo|solingen
     Longitud de la hoja #cm! | 15 · 25 · 40 · 75`,
-    'Armas inutilizadas y réplicas decorativas':String.raw`
+    'Réplicas decorativas;Armas inutilizadas':String.raw`
     Situación | Inutilizada con certificado=inutilizad · Avancarga / antigua=avancarga|chispa|piston · Réplica que no dispara=replica|denix|decorativ
-    Tipo | Pistola=pistola · Revólver=revolver · Fusil=fusil|carabina|mosqueton · Subfusil=subfusil`,
+    Tipo | Pistola=pistola|luger|parabellum|\bp-?08\b|\bc-?96\b|\b1911\b · Revólver=revolver · Fusil=fusil|carabina|mosqueton · Subfusil=subfusil`,
     'Vainas y munición inerte':String.raw`
     Pieza | Vaina=vaina|casquillo · Cartucho inerte=cartucho|inerte · Proyectil inerte=proyectil|obus · Granada inerte=granada · Peine o cinta=peine|cinta
     Declarada inerte ? | inerte|inutilizad`,

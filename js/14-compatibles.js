@@ -40,7 +40,7 @@
   function isRadioBase(it){if(!RADIO_CAT.test((catOf(it)||'')+' '+(it.sub||'')))return false;
     const t=[it.product,it.variant].map(clean).join(' ');const head=t.split(/\s(?:con|incluye|incluido|\+|y\s+(?:su|sus))\s/i)[0];
     if(RADIO_ACC.test(head)&&!/walkie|emisora|transceptor/i.test(head))return false;return RADIO_BASE.test(t);}
-  const isBase=it=>WEAPON_RE.test(catOf(it)||'')||isRadioBase(it);
+  const isBase=it=>(WEAPON_RE.test(catOf(it)||'')&&!/hist[oó]ric/i.test(catOf(it)))||isRadioBase(it);
   const GENERAL_RE=/\b(tod[oa]s|universal|cualquier|gen[eé]ric)/i;
   // exclusive: sirve para una sola base tuya · shared: para varias · general: «todas / universal» · none: sin «Aplica a»
   function accKind(acc){const es=compatOf(acc);if(!es.length)return {k:'none'};if(es.some(e=>GENERAL_RE.test(e)))return {k:'general'};

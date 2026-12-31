@@ -2499,6 +2499,16 @@ async def p_categorias_separadas(a):
     comprobar(r['prompt'] < 16000, f"la lista para Claude vuelve a ser enorme: {r['prompt']}")
 
 
+async def p_replica_decorativa(a):
+    """Lo que no dispara (Denix, réplica decorativa) no es airsoft: pasa solo a Armas históricas; una pistola de airsoft no se mueve."""
+    await a.abrir()
+    r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],price:9,store:'T',category:'Pistolas'};
+      [{product:'Denix Parabellum P08',sub:'Réplica decorativa (no dispara)'},{product:'Pistola C96',brand:'Denix',sub:''},{product:'WE P08 GBB 6 mm',brand:'WE',sub:'GBB'}].forEach((x,i)=>items.push({...b,...x,id:'dc'+i}));await catSplitRecat();
+      const g=[0,1,2].map(i=>items.find(y=>y.id==='dc'+i));return {c:g.map(i=>i.category+'|'+i.sub),sec:secOf('Armas históricas'),base:isBase(g[0]),falta:fiMissing([g[0]]).map(fiLbl),fac:[...facetsOf(g[0])].map(([k,v])=>k+'='+[...v].join('+'))};}""")
+    comprobar(r['c'] == ['Armas históricas|Réplicas decorativas'] * 2 + ['Pistolas|GBB'] and r['sec'] == 'Armas' and not r['base'], str(r))
+    comprobar('Situación=Réplica que no dispara' in r['fac'] and r['falta'] == [], str(r))
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

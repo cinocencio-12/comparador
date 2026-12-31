@@ -550,7 +550,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Uniformes y prendas:** Prenda, Con insignias
 - **Cascos:** Modelo de casco, Con interior (guarnición)
 - **Armas blancas:** Pieza, Con vaina, Marcajes o punzones, Longitud de la hoja
-- **Armas inutilizadas y réplicas decorativas:** Situación, Tipo
+- **Réplicas decorativas / Armas inutilizadas:** Situación, Tipo
 - **Vainas y munición inerte:** Pieza, Declarada inerte
 - **Documentos, fotos y propaganda:** Pieza
 

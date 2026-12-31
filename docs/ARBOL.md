@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-46 departamentos · 407 categorías · 2759 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+46 departamentos · 407 categorías · 2760 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -7845,7 +7845,14 @@ Armas históricas
 │   ├─► Época ★
 │   ├─► País ★
 │   ├─► Cuerpo
-├─► Armas inutilizadas y réplicas decorativas
+├─► Réplicas decorativas
+│   ├─► Autenticidad
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País
+│   ├─► Situación
+│   ├─► Tipo ★
+├─► Armas inutilizadas
 │   ├─► Autenticidad
 │   ├─► Conservación
 │   ├─► Época

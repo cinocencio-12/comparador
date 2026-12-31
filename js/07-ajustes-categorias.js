@@ -142,7 +142,7 @@
     'Medallas':['Medallas militares','Condecoraciones','Medallas conmemorativas','Medallas religiosas','Medallas deportivas','Estuches y expositores'],
     'Insignias':['Insignias y pins','Parches y emblemas'],
     'Efectos militares':['Uniformes y prendas','Cascos','Equipo de campaña y correajes','Cinturones y hebillas','Documentos, fotos y propaganda','Banderas y metopas'],
-    'Armas históricas':['Armas inutilizadas y réplicas decorativas','Armas blancas','Vainas y munición inerte','Avancarga','Armaduras','Soportes y vitrinas'],
+    'Armas históricas':['Réplicas decorativas','Armas inutilizadas','Armas blancas','Vainas y munición inerte','Avancarga','Armaduras','Soportes y vitrinas'],
     'Cartas Pokémon':['Cartas sueltas','Cartas graduadas (PSA, CGC…)','Sobres','Cajas de sobres (display)','Caja de Entrenador Élite (ETB)','Colecciones y cajas especiales','Mazos','Latas y minilatas','Lotes de cartas','Fundas, carpetas y cajas','Tapetes y accesorios'],
     'Otros juegos de cartas (TCG)':['Magic','Yu-Gi-Oh!','One Piece','Lorcana','Dragon Ball','Digimon','Star Wars Unlimited','Riftbound','Otros','Fundas, carpetas y tapetes'],
     'Cromos':['Álbumes','Cromos sueltos','Sobres y cajas de cromos','Colecciones completas','Fútbol (LaLiga, Mundial, Adrenalyn)','Dibujos y series','Cromos antiguos','Fundas, archivadores y cajas'],
