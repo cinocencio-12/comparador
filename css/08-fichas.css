@@ -1,0 +1,11 @@
+/* Comparador · 08-fichas.css — «Ficha incompleta» y la hoja para rellenarla (js/48-fichas-completas.js) */
+.fibox{display:grid;gap:6px}.fibox span{color:var(--muted)}
+.chip.fichip{background:rgba(217,119,6,.16);color:#d97706}
+.firow .fim{display:block;margin-top:2px;color:#d97706;font-weight:650}
+.linkb{border:0;background:none;padding:6px 2px;color:var(--accent);font:700 .86rem var(--f-body);cursor:pointer;text-decoration:underline}
+.fifld{padding:12px 0;border-top:1px solid var(--line)}.fifld h4{margin:0 0 8px;font:750 .98rem var(--f-body)}.fifld h4 small{color:var(--muted);font-weight:500}
+.fifld input{width:100%;box-sizing:border-box;font:500 1rem var(--f-body);padding:11px 14px;margin-bottom:8px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.fifld .fvals button.unk{color:var(--muted);box-shadow:none;border:1px dashed var(--line)}.fifld .fvals button.unk[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.fialt{border-top:1px solid var(--line)}.fialt .fifld{border:0;padding:4px 0 10px}
+#fiSheet .fifoot{position:sticky;bottom:calc(-1*(env(safe-area-inset-bottom,0px) + 16px));background:var(--surface);padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+#fiSheet .fifoot .primary{flex:1 1 100%;justify-content:center;text-align:center}

@@ -49,7 +49,7 @@
     prop(i,t){const sp=i.specs||{},a=t+' '+xTxt([sp.system,sp.gas,sp.battery].join(' '));const o=[];const co=/\bco2\b/.test(a),gr=/green ?gas|top gas|red gas|black gas|propano|gas o co2|gas\/co2/.test(a),el=/\b(aeg|aep|ebb|electric[ao]?|mosfet)\b/.test(a);
       if(gr||(!co&&!el&&/\b(gbbr?|nbb|gas)\b|blowback/.test(a)))o.push('Gas');if(co)o.push('CO₂');if(el)o.push('Eléctrica');if(/\bhpa\b/.test(a))o.push('HPA');
       if(!o.length&&/muelle|\bspring\b|cerrojo|bolt[- ]action|striker as/.test(a))o.push('Muelle');return o;},
-    blow(i,t){const sp=i.specs||{},s=norm(sp.blowback),y=xTxt(sp.system);if(/^n/.test(s)||/sin blowback|nbb/.test(y))return ['Sin blowback'];if(/^s/.test(s)||/con blowback|gbb/.test(y))return ['Con blowback'];
+    blow(i,t){const sp=i.specs||{},s=norm(sp.blowback),y=xTxt(sp.system);if(/^(desconocido|no aplica)$/.test(s))return [];if(/^n/.test(s)||/sin blowback|nbb/.test(y))return ['Sin blowback'];if(/^s/.test(s)||/con blowback|gbb/.test(y))return ['Con blowback'];
       if(/sin blowback|non[- ]?blowback|no blowback|\bnbb\b/.test(t))return ['Sin blowback'];return /blowback|\bgbbr?\b|\bebb\b/.test(t)?['Con blowback']:[];},
     magprop(i,t){if(/\bco2\b/.test(t))return ['CO₂'];if(/\bgas\b|\bgbb/.test(t))return ['Gas'];if(/striker|sniper|\bspring\b|muelle/.test(t))return ['Muelle (sin gas)'];return /\baeg\b|hi-?cap\b(?!a)|mid-?cap/.test(t)?['Eléctrico']:[];}};
   // ---------- valor de un detalle ----------
@@ -57,7 +57,7 @@
   function xBucket(f,n){if(isNaN(n))return '';const c=f.cuts||[];if(!c.length||(!f.unit&&Math.max(...c)<=30))return xU(n,f.unit);
     if(n<=c[0])return (n===c[0]&&c.length>1&&f.unit===''?'':'Hasta ')+xU(c[0],f.unit);for(let k=1;k<c.length;k++)if(n<=c[k])return xU(c[k-1],'')+'–'+xU(c[k],f.unit);return 'Más de '+xU(c[c.length-1],f.unit);}
   const xCap=v=>{v=clean(v);return v?v.charAt(0).toUpperCase()+v.slice(1):'';};
-  function xCanon(f,v){const n=xTxt(v);if(!n)return '';if(!f.opts)return xCap(v);const e=f.opts.find(x=>xTxt(x.o)===n);if(e)return e.o;const r=f.opts.find(x=>x.re&&x.re.source!=='.'&&x.re.test(n));if(r)return r.o;
+  function xCanon(f,v){const n=xTxt(v);if(!n)return '';if(!f.opts)return xCap(v);const e=f.opts.find(x=>xTxt(x.o)===n);if(e)return e.o;if(/^(desconocido|no aplica)$/.test(n))return xCap(v);const r=f.opts.find(x=>x.re&&x.re.source!=='.'&&x.re.test(n));if(r)return r.o;
     const p=f.opts.find(x=>{const o=xTxt(x.o).replace(/\(.*?\)/g,'').trim();return o.length>2&&n.length>2&&(n.startsWith(o)||o.startsWith(n));});return p?p.o:xCap(v);}
   const xRaw=(i,f)=>clean((i.specs||{})[f.key]||(f.key==='x_material'?(i.specs||{}).material:''));
   // Lo que se deduce del nombre (sin guardarlo)
@@ -67,6 +67,7 @@
     if(!f.opts)return [];const hit=f.opts.filter(x=>x.re&&x.re.test(t)).map(x=>x.o);return f.multi?hit:hit.slice(0,1);}
   function xVals(i,f,t){const raw=xRaw(i,f);
     if(!raw){const v=xInfer(i,f,t);return f.num?v.map(xN).filter(n=>!isNaN(n)):v;}
+    if(/^(desconocido|no aplica)$/i.test(raw))return [];// marcado a propósito: ni se filtra ni se deduce del nombre
     if(f.bool)return /^(s|con|yes|true)/.test(norm(raw))?['Sí']:[];
     if(f.num)return [xN(raw)].filter(n=>!isNaN(n));
     if(f.multi){const n=xTxt(raw),k=(f.opts||[]).filter(x=>n.includes(xTxt(x.o))).map(x=>x.o);return k.length?k:raw.split(/\s*[,;]\s+/).map(v=>xCanon(f,v)).filter(Boolean);}

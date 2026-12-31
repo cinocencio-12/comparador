@@ -183,5 +183,5 @@
   function cleanSpecs(o){const r={};if(!o||typeof o!=='object')return r;SPECS.forEach(([k])=>{let v=o[k];if(Array.isArray(v))v=v.map(x=>clean(String(x))).filter(Boolean).join(', ');if(typeof v==='boolean')v=v?'Sí':'No';v=clean(v==null?'':String(v));if(v&&!/^(n\/?a|-|—|null|undefined)$/i.test(v))r[k]=v;});Object.keys(o).forEach(k=>{if(isXKey(k)&&(typeof o[k]==='string'||typeof o[k]==='number')&&clean(o[k]))r[k]=clean(o[k]).slice(0,200);});if(r.fps)r.fps=normRange(r.fps,'fps');if(r.ms)r.ms=normRange(r.ms,'m/s');if(r.joules)r.joules=normRange(r.joules,'J');return r;}
   const hasSpecs=it=>!!(it&&it.specs&&Object.keys(it.specs).length);
   function specsHtml(it){if(!hasSpecs(it))return '';return `<details class="desc"><summary>Ficha técnica</summary><table class="specs">${specDefs(it.specs).map(([k,l])=>`<tr><th>${esc(l)}</th><td>${esc(it.specs[k])}</td></tr>`).join('')}</table></details>`;}
-  function mergeSpecs(dst,src){const a=cleanSpecs(dst),b=cleanSpecs(src);Object.keys(b).forEach(k=>{if(!a[k])a[k]=b[k];});return a;}
+  function mergeSpecs(dst,src){const a=cleanSpecs(dst),b=cleanSpecs(src);Object.keys(b).forEach(k=>{if(!a[k]||(a[k]==='Desconocido'&&b[k]!=='Desconocido'))a[k]=b[k];});return a;}/* un dato leído gana a «Desconocido» */
 

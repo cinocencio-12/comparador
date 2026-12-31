@@ -20,7 +20,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Baterías y alimentación:** Capacidad, Salida
 
 ## Ametralladoras
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
 ## Arte
 - **Todas:** Técnica, Calidad, Piezas del set
@@ -186,7 +186,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Mochilas tácticas:** Capacidad
 
 ## Escopetas
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Bolas por disparo, Funcionamiento, Culata
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Bolas por disparo, Funcionamiento, Culata
 
 ## Espectrografía y fotometría
 - **Todas:** Conexión, Automatizable, Diámetro
@@ -214,16 +214,19 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Filtros de agua:** Tipo
 
 ## Fotografía
-- **Todas:** Montura / marca, Estado
-- **Cámaras réflex y sin espejo / Cámaras compactas:** Sensor, Megapíxeles, Vídeo, Objetivo incluido
+- **Todas:** Sistema (marca de cámara), Estado
+- **Cámaras réflex y sin espejo / Cámaras compactas:** Tipo de cámara, Montura, Estabilizador en el cuerpo, Sensor, Megapíxeles, Vídeo, Objetivo incluido
 - **Cámaras de acción:** Resolución, 360°, Sumergible sin carcasa
-- **Objetivos:** Tipo, Focal, Apertura, Estabilizado
+- **Objetivos:** Montura, Enfoque, Motor de enfoque, Cubre sensor, Diámetro de filtro, Tipo, Focal, Apertura, Estabilizado
 - **Trípodes y estabilizadores:** Tipo, Material, Carga máxima
 - **Tarjetas de memoria:** Formato, Capacidad, Clase de vídeo
-- **Filtros:** Diámetro, Filtro
+- **Filtros:** Diámetro, Montaje del filtro, Filtro
+- **Flashes e iluminación:** Tipo, Mide solo (TTL), Número guía, Alimentación
+- **Bolsas y mochilas:** Tipo, Cabe portátil, Impermeable
+- **Baterías y cargadores:** Modelo de batería, Original o compatible
 
 ## Fusiles de asalto
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
 ## Gas y baterías
 - **Todas:** Tipo
@@ -336,10 +339,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Telas:** Tejido, Se vende por
 
 ## Lanzacohetes
-- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
+- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
 
 ## Lanzagranadas
-- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
+- **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
 
 ## Libros y cómics
 - **Todas:** Formato, Idioma, Estado, Edición especial / integral, Tomo
@@ -368,7 +371,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Modelismo y radiocontrol
 - **Todas:** Escala, Nivel
-- **Coches RC / Barcos RC / Aeromodelismo / Helicópteros RC:** Motor, Tracción, Canales, Velocidad
+- **Aeromodelismo:** Tipo de avión, Envergadura, Motor, Estabilizador (giróscopo), Canales, Material, Batería (celdas), Tren de aterrizaje, Peso en vuelo
+- **Helicópteros RC:** Tamaño, Rotor, Motor, Flybarless (con giróscopo), Canales
+- **Motores, variadores y servos:** Pieza, KV, Corriente, Celdas, Par del servo, Engranajes metálicos
+- **Barcos RC:** Tipo de barco, Motor, Eslora, Velocidad, Se endereza solo
+- **Coches RC:** Tipo de coche, Motor, Tracción, Canales, Velocidad
 - **Drones y FPV:** Tamaño, Vídeo, Receptor
 - **Baterías y cargadores RC:** Celdas, Capacidad, Conector
 - **Trenes y maquetas ferroviarias:** Escala, Corriente, Digital, Sonido
@@ -499,7 +506,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Lijas:** Grano
 
 ## Pistolas
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
 
 ## Plantas y flores
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Segura para mascotas, Maceta incluida, Tamaño de maceta
@@ -543,19 +550,19 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Formato, Edad, Idioma
 
 ## Réplicas
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
 
 ## Revólveres
-- **Todas:** Propulsión, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Cañón, Acción, Casquillos
+- **Todas:** Propulsión, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Cañón, Acción, Casquillos
 
 ## Rifles
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Tipo, Culata, Tipo de raíl
-- **AEG / Subfusiles:** Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Tipo, Culata, Tipo de raíl
+- **AEG / Subfusiles:** Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 - **Francotirador:** Mecanismo, Plataforma, Cañón estriado, Visor incluido
 - **Escopetas:** Bolas por disparo, Funcionamiento, Culata
 
 ## Rifles de francotirador
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Mecanismo, Plataforma, Cañón estriado, Visor incluido
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Mecanismo, Plataforma, Cañón estriado, Visor incluido
 
 ## Ropa
 - **Todas:** Para, Material, Temporada, Estampado
@@ -585,18 +592,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Formato
 
 ## Subfusiles
-- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Cuerpo, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Batería: tipo, Batería: conector, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+- **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
 ## Tarjetas regalo
 - **Todas:** Importe, Formato, Caduca
 
 ## Telescopios
-- **Todas:** Óptica, Apertura, Distancia focal, Relación focal, Montura, Ideal para, Nivel, Wifi / app, Peso total
+- **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Wifi / app, Peso total
 
 ## Trazadores
-- **Todas:** Calibre, Presentación, Precisión, Bolas por bolsa
-- **Balines 4,5 mm:** Forma, Material
-- **Granadas y cartuchos:** Carga, Bolas
+- **Todas:** Rosca, Alimentación, Ilumina, Formato, Longitud, Material
 
 ## Vainas
 - **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack, Potencia

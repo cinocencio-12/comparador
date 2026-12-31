@@ -2224,6 +2224,66 @@ async def p_detalles_editor(a):
     await a.pg.evaluate("()=>{F('fCategory').value='Golf';F('fSub').value='Drivers';specVis();$('#specBox').scrollIntoView();}"); await a.foto('detalles-editor')
 
 
+async def p_datos_imprescindibles(a):
+    """Lista de datos imprescindibles: cada uno existe en los detalles de su categoría, se puede rellenar y las condiciones tienen sentido."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const bad=[];Object.entries(REQ).forEach(([cs,d])=>cs.split(';').forEach(c=>Object.entries(d).forEach(([ss,t])=>ss.split(';').forEach(s=>{
+        if(s!=='*'&&!['Réplica decorativa (no dispara)','Vainas','Tees'].includes(s)&&TAXONOMY[c]&&!cs.split(';').some(x=>(TAXONOMY[x]||[]).some(y=>norm(y)===norm(s))))bad.push('sub '+c+'>'+s);
+        String(t).replace(/^=/,'').split(' · ').map(clean).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?) <(.+)=(.+)>$/);const fs=detailsFor(c,s==='*'?'':s);
+          (m?m[1]:x).split(' || ').forEach(l=>{const f=l[0]==='@'?xField(l):fs.find(f=>f.label===l);if(!f)bad.push(c+'>'+s+': '+l);});
+          if(m){const f=fs.find(f=>f.label===m[2]);if(!f)bad.push('cond '+c+'>'+s+': '+m[2]);else{const o=(fiOpts(f)||[]).concat(['Gas','CO₂','Eléctrica','Muelle','HPA']);m[3].split('|').forEach(v=>{if(!o.includes(v))bad.push('valor '+c+': '+v);});}}});}))));
+      return [bad,Object.keys(TAXONOMY).filter(c=>!R_IDX.has(norm(c)))];}""")
+    comprobar(not r[0], f'imprescindibles mal: {r[0]}')
+    comprobar(set(r[1]) == {'Chorradas', 'Bodas y celebraciones', 'Regalos personalizados', 'Pegatinas y vinilos'}, f'categorías sin decidir: {r[1]}')
+
+
+async def p_ficha_incompleta(a):
+    """Ficha incompleta: qué falta (según lo que ya se sabe), rellenar, desconocido, ignorar, Revisión y una detrás de otra."""
+    b = {'price': 100, 'shipping': 0, 'discount': 0, 'discountType': 'eur', 'status': 'pending', 'images': [], 'url': 'https://t.example/x'}
+    X = [dict(b, id='fi1', product='Pistola Prueba', group='Pistola Prueba', category='Pistolas', store='T1'), dict(b, id='fi2', product='Pistola Prueba', group='Pistola Prueba', category='Pistolas', store='T2', url='https://t2.example/x', specs={'color': 'Negro'}),
+         dict(b, id='fi3', product='Objetivo Nikon AF-S 50mm f/1.8G FX', group='Objetivo Nikon', category='Fotografía', sub='Objetivos', store='T1', url='https://t.example/o'),
+         dict(b, id='fi4', product='Velero RC', group='Velero RC', category='Modelismo y radiocontrol', sub='Aeromodelismo', store='T1', url='https://t.example/v')]
+    await a.abrir(extra=X)
+    m = await a.pg.evaluate("""()=>{const f=(d,n)=>fiMissing(prodAll(key(n||'Pistola Prueba')),d).map(fiLbl);
+      return [f(),f({x_propulsion:'Gas'}),f({x_propulsion:'Eléctrica',battery:'LiPo'}),f({x_propulsion:'Eléctrica',battery:'Pilas'}),f({x_propulsion:'Muelle'}),f(null,'Objetivo Nikon'),f(null,'Velero RC')];}""")
+    comprobar('Propulsión' in m[0] and 'Calibre' in m[0] and 'Blowback' not in m[0], f'pistola sin datos mal: {m[0]}')
+    comprobar('Blowback' in m[1] and 'Gas compatible' in m[1] and 'Batería: tipo' not in m[1], f'de gas mal: {m[1]}')
+    comprobar('Batería: voltaje' in m[2] and 'Batería: conector' in m[2] and 'Pilas: tipo' not in m[2] and 'Gas compatible' not in m[2], f'con batería mal: {m[2]}')
+    comprobar('Pilas: tipo' in m[3] and 'Batería: voltaje' not in m[3], f'con pilas mal: {m[3]}')
+    comprobar('Blowback' not in m[4], f'de muelle no se pregunta el blowback: {m[4]}')
+    comprobar(not {'Montura', 'Enfoque', 'Focal', 'Apertura', 'Cubre sensor'} & set(m[5]) and 'Estado' in m[5], f'objetivo mal: {m[5]}')
+    comprobar({'Envergadura', 'Motor', 'Canales'} <= set(m[6]) and 'Tipo de avión' not in m[6], f'avión mal: {m[6]}')
+    v = await a.pg.evaluate("()=>[...facetsOf(items.find(i=>i.id==='fi3'))].map(([g,s])=>g+'='+[...s].join('+'))")
+    comprobar({'Sistema (marca de cámara)=Nikon', 'Montura=Nikon F', 'Enfoque=Automático (AF)', 'Focal=50 mm', 'Cubre sensor=Full frame (FX)'} <= set(v), f'fotografía mal: {v}')
+    # Revisión → rellenar
+    await a.pg.click('[data-nav=review]'); await a.pg.wait_for_timeout(300); await a.pg.click('[data-rv=ficha]'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('.firow') >= 3, 'Revisión no enseña las fichas incompletas'); await a.foto('fichas-incompletas')
+    await a.pg.click(".firow [data-fi='pistola prueba']"); await a.pg.wait_for_timeout(300)
+    await a.pg.click('[data-fik=x_propulsion][data-fiv=Gas]'); await a.pg.wait_for_timeout(150)
+    comprobar(await a.n('[data-fik=blowback]') == 4, 'al decir gas no pregunta el blowback')
+    await a.foto('ficha-rellenar')
+    await a.pg.click('[data-fik=blowback][data-fiv=No]'); await a.pg.click('[data-fik=caliber][data-fiv="6 mm BB"]'); await a.pg.wait_for_timeout(150)
+    ancho = await a.pg.evaluate("document.querySelector('#fiSheet').scrollWidth<=innerWidth"); comprobar(ancho, 'la hoja se desborda')
+    await a.pg.click('#fiUnk'); await a.pg.wait_for_timeout(500)
+    s1, s2 = (await a.item('fi1'))['specs'], (await a.item('fi2'))['specs']
+    comprobar(s1.get('x_propulsion') == 'Gas' and s1.get('blowback') == 'No' and s1.get('joules') == 'Desconocido' and s2.get('caliber') == '6 mm BB' and s2.get('color') == 'Negro', f'no se guarda en todas las tiendas: {s1} {s2}')
+    r = await a.pg.evaluate("()=>{const i=items.find(i=>i.id==='fi1');return [fiMissing(prodAll('pistola prueba')).length,[...(facetsOf(i).get('Blowback')||[])],facetsOf(i).has('Potencia máxima (J)'),mergeSpecs({joules:'Desconocido',gas:'x'},{joules:'1 J',gas:'y'})];}")
+    comprobar(r[0] == 0 and r[1] == ['Sin blowback'] and r[2] is False, f'tras rellenar sigue incompleta o filtra por «Desconocido»: {r}')
+    comprobar(r[3]['joules'].startswith('1') and r[3]['gas'] == 'x', f'lo leído debe ganar a Desconocido: {r[3]}')
+    # Ignorar y volver a pedir, desde la ficha; atrás cierra la hoja
+    await a.pg.evaluate("()=>{revOpen=false;setNav('home');openProd('velero rc');}"); await a.pg.wait_for_timeout(300)
+    comprobar(await a.n('.fibox') == 1, 'la ficha no avisa de que está incompleta')
+    await a.pg.click('.fibox [data-fi]'); await a.pg.wait_for_timeout(200); await a.pg.evaluate("history.back()"); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.evaluate("$('#fiSheet').hidden&&prodKey==='velero rc'"), 'atrás no cierra solo la hoja')
+    await a.pg.click('.fibox [data-fiign]'); await a.pg.wait_for_timeout(400)
+    comprobar(await a.n('.fibox') == 0 and (await a.item('fi4')).get('fichaIgn') == '1' and not await a.pg.evaluate("fiList().some(r=>r.k==='velero rc')"), 'ignorar no funciona')
+    await a.pg.click('.fiign [data-fiign]'); await a.pg.wait_for_timeout(400)
+    comprobar(await a.n('.fibox') == 1, 'no se puede deshacer el ignorar')
+    # Una detrás de otra
+    await a.pg.evaluate("()=>{const q=['velero rc','objetivo nikon'];openFicha(q[0],q.slice(1));}"); await a.pg.click('#fiSkip'); await a.pg.wait_for_timeout(200)
+    comprobar('Objetivo Nikon' in await a.pg.inner_text('#fiBody'), 'saltar no pasa a la siguiente')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

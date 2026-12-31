@@ -116,6 +116,7 @@
   function revData(nodup){const P=pendAll();
     return [
       {k:'missing',t:'Datos incompletos',d:'Sin leer, sin precio o sin portes. Releer enlaces y completar campos.',list:P.filter(i=>stIs(i,'missing'))},
+      {k:'ficha',t:'Fichas incompletas',d:'Faltan datos importantes de su categoría (gas o eléctrica, blowback, montura…). Rellénalos, márcalos como desconocidos o ignóralos.',list:fiList().map(r=>r.f)},
       {k:'nocat',t:'Sin clasificar',d:'Asignar categoría y subcategoría.',list:P.filter(i=>stIs(i,'nocat'))},
       {k:'catdiff',t:'Categorías distintas',d:'Un mismo artículo con categoría distinta según la tienda. Ábrelo y elige una.',list:(()=>{const G=new Map();P.forEach(i=>{const k=key(groupName(i));if(!G.has(k))G.set(k,[]);G.get(k).push(i);});return [...G.values()].filter(v=>new Set(v.map(i=>catOf(i)+'|'+clean(i.sub))).size>1).map(v=>v[0]);})()},
       {k:'nophoto',t:'Sin fotografías',d:'Buscar fotos y elegir portada.',list:P.filter(i=>stIs(i,'nophoto'))},
@@ -147,6 +148,7 @@
     const back=`<div class="pfback"><button class="iconbtn" type="button" id="rvBack" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="crumb">${revKind?'Centro de revisión':'Inicio'}</span></div>`;
     if(!revKind){return `<div class="pf">${back}<h2>Centro de revisión</h2><div class="psub">${(()=>{const t=revCount();return t>100?'Más de 100 cosas por revisar. Un huevo. Ve por partes 👇':t+' cosas por revisar, por tipo';})()}</div><div class="rvcards">${D.map(r=>`<button type="button" class="rvcard ${r.list.length?'':'ok'}" data-rv="${r.k}"><b>${r.list.length?`<span class="n">${r.list.length}</span> · `:''}${r.t}</b><small>${r.list.length?r.d:'Todo en orden'}</small></button>`).join('')}</div></div>`;}
     const r=D.find(x=>x.k===revKind);if(!r){revKind=null;return renderReview();}
+    if(r.k==='ficha'){const L=fiList();return `<div class="pf">${back}<h2>${r.t}</h2><div class="psub">${L.length} · ${r.d}</div>${L.length?fiReview(L):'<div class="rvlist"><div class="empty">Todo en orden.</div></div>'}</div>`;}
     const withUrl=r.list.filter&&r.k!=='dup'?r.list.filter(i=>safeUrl(i.url)).length:0;
     const acts={missing:`${$('#retryBtn').hidden?'':`<button class="btn primary" type="button" data-rva="retry">${esc($('#retryBtn').textContent)}</button>`}${withUrl?`<button class="btn" type="button" data-rva="check">Comprobar ${withUrl} con enlace</button>`:''}`,
       nocat:$('#classifyBtn').hidden?'<p class="hint">Para clasificar sola necesitas la clave de API en Ajustes. También puedes editar cada uno.</p>':`<button class="btn primary" type="button" data-rva="classify">${esc($('#classifyBtn').textContent||'Clasificar')}</button>`,

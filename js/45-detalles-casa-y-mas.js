@@ -184,10 +184,14 @@
     Memoria #GB! | 8 · 12 · 16 · 24`};
 
   // ==================== FOTO, SONIDO Y TECNOLOGÍA ====================
+  const D_MONTURA=String.raw`Montura | Nikon Z=\bnikkor z\b|nikon z|z-?mount|montura z · Nikon F=nikon f\b|af-?[sp]\b|\baf ?-?d\b|nikkor|montura f\b|\bnikon d\d · Canon RF=\brf(-s)?\b|eos r · Canon EF / EF-S=\bef(-s)?\b|\beos \d{1,4}d · Canon EF-M=ef-?m\b · Sony E / FE=\bfe\b|e-?mount|sony e\b|montura e\b|\bsel\d · Sony A=a-?mount|montura a\b|minolta · Fujifilm X=\bx[fc]\b|x-?mount|fuji(film)? x · Fujifilm GFX=\bgf[x]?\b · Micro 4/3=micro 4/3|\bmft|\bm43 · L-Mount=l-?mount · Pentax K=pentax · Leica M=leica m · M42 (rosca)=\bm42`;
   DETAILS['Fotografía']={'*':String.raw`
-    Montura / marca | Canon=canon · Nikon=nikon · Sony=sony · Fujifilm=fuji · Micro 4/3=micro 4/3|\bmft|olympus|lumix · GoPro=gopro · DJI=\bdji · Insta360=insta360
+    Sistema (marca de cámara) | Nikon=nikon|nikkor|\baf-?[sp] · Canon=canon|\b(ef|rf)(-[sm])? ?\d · Sony=\bsony|\bfe ?\d|e-mount · Fujifilm=fuji|\bx[fc] ?\d · Panasonic / Lumix=lumix|panasonic · OM System / Olympus=olympus|om system|zuiko · Leica=leica · Pentax=pentax · Hasselblad=hasselblad · GoPro=gopro · DJI=\bdji|osmo · Insta360=insta360
     Estado | Nuevo=nuev · Segunda mano=segunda mano|usad|reacondic`,
     'Cámaras réflex y sin espejo;Cámaras compactas':String.raw`
+    Tipo de cámara | Réflex (DSLR)=reflex|dslr|\bd\d{2,4}\b|\beos \d{1,4}d · Sin espejo (mirrorless)=sin espejo|mirrorless|\bz ?\d|\beos r|alpha|\ba[67]\d* · Compacta=compact · Analógica (carrete)=analogic|carrete|film · Bridge=bridge
+    ${D_MONTURA}
+    Estabilizador en el cuerpo ? | ibis|estabilizador en el cuerpo
     Sensor | Full frame=full ?frame · APS-C=aps-?c · Micro 4/3=micro 4/3|\bmft · 1 pulgada=1 ?("|pulg)
     Megapíxeles #MP! | 20 · 26 · 45
     Vídeo | 4K=\b4k · 6K=\b6k · 8K=\b8k
@@ -197,7 +201,12 @@
     360° ? | 360
     Sumergible sin carcasa ? | sumergible|waterproof`,
     'Objetivos':String.raw`
-    Tipo | Fijo=fijo|prime · Zoom=zoom|\d{2}-\d{2,3} ?mm · Macro=macro
+    ${D_MONTURA}
+    Enfoque | Automático (AF)=\baf\b|af-|autofo|autoenfoque|\busm\b|\bstm\b|\bhsm\b|\bvxd\b|\brxd\b|\bef\b|\brf\b|\bfe\b · Manual (MF)=\bmf\b|manual|samyang|laowa|7artisans|ttartisan
+    Motor de enfoque | AF-S / SWM=af-?s\b|\bswm · AF-P / STM (paso a paso)=af-?p\b|\bstm · AF / AF-D (necesita motor en la cámara)=\baf ?-?d\b|\baf nikkor · USM=\busm · HSM=\bhsm · Lineal=linear|\bvxd|\bvcm|\bxd\b
+    Cubre sensor | Full frame (FX)=\bfx\b|full ?frame|\bdg\b|\bfe\b|\bef ?\d · APS-C (DX)=\bdx\b|aps-?c|ef-?s|rf-?s|\bdc\b|\bxf\b · Micro 4/3=micro 4/3|\bmft
+    Diámetro de filtro #mm | 52 · 67 · 77 · 82 ~ (?:filtro|ø) ?(?:de )?(\d{2,3})
+    Tipo | Macro=macro|micro-?nikkor · Zoom=zoom|\d{2,3} ?- ?\d{2,3} ?(mm|f/|\b) · Fijo=fijo|prime|(?<![-\d])\d{2,3} ?mm
     Focal #mm! | 24 · 35 · 85 · 200
     Apertura | f/1.x=f/?1[.,] · f/2.x=f/?2[.,] · f/4 o más=f/?[4-9]
     Estabilizado ? | \bis\b|\bvr\b|\boss\b|estabiliz`,
@@ -210,8 +219,21 @@
     Capacidad | 64 GB=\b64 · 128 GB=128 · 256 GB=256 · 512 GB=512 · 1 TB=\b1 ?tb
     Clase de vídeo | V30 · V60 · V90`,
     'Filtros':String.raw`
-    Diámetro #mm! | 52 · 67 · 77
-    Filtro | UV=\buv\b · Polarizador=polariz|cpl · ND=\bnd`};
+    Diámetro #mm! | 52 · 58 · 67 · 77 · 82
+    Montaje del filtro | Rosca=rosca|slim · Magnético=magnet · Cuadrado (portafiltros)=100 ?x|cuadrad|portafiltro
+    Filtro | UV=\buv\b · Polarizador=polariz|cpl · ND=\bnd · Contaminación lumínica=contaminacion|night · Difusor=mist|difus`,
+    'Flashes e iluminación':String.raw`
+    Tipo | Flash de zapata=speedlite|speedlight|zapata|\bflash · Flash de estudio=estudio|strobe|monolight · Luz LED continua=\bled|continua · Anillo=anillo|ring
+    Mide solo (TTL) ? | \bttl
+    Número guía # | 36 · 50 · 60 ~ (?:ng|gn) ?(\d{2})
+    Alimentación | Pilas AA=\bpilas|\baa\b · Litio=litio|li-?ion · Red=2[23]0 ?v`,
+    'Bolsas y mochilas':String.raw`
+    Tipo | Mochila=mochila|backpack · Bandolera=bandolera|sling|messenger · Maleta rígida=maleta|peli|hard case
+    Cabe portátil ? | portatil|laptop
+    Impermeable ? | impermeable|waterproof|funda de lluvia`,
+    'Baterías y cargadores':String.raw`
+    Modelo de batería | EN-EL15=en-?el15 · EN-EL14=en-?el14 · EN-EL25=en-?el25 · LP-E6=lp-?e6 · LP-E17=lp-?e17 · NP-FZ100=fz100 · NP-W126=w126 · NP-W235=w235
+    Original o compatible | Original=original|genuin · Compatible=compatible|patona|newell`};
   DETAILS['Imagen y sonido']={'*':String.raw`
     Conexión + | Bluetooth=bluetooth · Wifi=wi-?fi · HDMI=hdmi · Cable / jack=jack|con cable · USB=\busb
     Estado | Nuevo=nuev · Reacondicionado=reacondic|segunda mano`,
@@ -798,7 +820,37 @@
   DETAILS['Modelismo y radiocontrol']={'*':String.raw`
     Escala | 1:8=1[:/]8\b · 1:10=1[:/]10 · 1:24=1[:/]24 · 1:35=1[:/]35 · 1:48=1[:/]48 · 1:72=1[:/]72 · 1:87 (H0)=1[:/]87|\bh0\b|\bho\b · 1:160 (N)=1[:/]160
     Nivel | Listo para usar (RTR / RTF)=\brtr|\brtf|listo · Para montar=\bkit|montar · Sin emisora (ARF / BNF)=\barf|\bbnf`,
-    'Coches RC;Barcos RC;Aeromodelismo;Helicópteros RC':String.raw`
+    'Aeromodelismo':String.raw`
+    Tipo de avión | Entrenador (ala alta)=trainer|entrenador|ala alta|apprentice · Acrobático (3D)=acrobat|\b3d\b|extra 300|edge 540 · Warbird=warbird|spitfire|mustang|p-?51|corsair|zero|stuka · Jet (EDF)=\bedf\b|\bjet\b|f-?1[4568]|turbina · Velero=velero|glider|planeador · Ala volante / FPV=ala volante|wing|fpv · Indoor / parkfly=indoor|parkfly|micro
+    Envergadura #mm! | 600 · 1000 · 1400 · 2000
+    Motor | Eléctrico brushless=brushless|electric|\bedf · Nitro (glow)=nitro|glow · Gasolina=gasolina|\d ?cc · Sin motor=sin motor|velero puro
+    Estabilizador (giróscopo) ? | giro|gyro|\bsafe\b|as3x|estabiliz
+    Canales # | 3 · 4 · 5 · 6 ~ (\d) ?(?:canales|ch)
+    Material | Espuma (EPO / EPP)=\bep[op]\b|espuma|foam · Balsa=balsa · Fibra / composite=fibra|composite|carbono
+    Batería (celdas) | 1S · 2S · 3S · 4S · 6S
+    Tren de aterrizaje | Fijo=fijo · Retráctil=retractil|retracts · Sin tren=sin tren|lanzamiento a mano
+    Peso en vuelo #g! | 250 · 1000 · 2500`,
+    'Helicópteros RC':String.raw`
+    Tamaño | Micro=micro|\bmini\b|\b1[05]0 · 250–300=\b(250|300)\b · 380–450=\b(380|420|450)\b · 500–600=\b(500|550|600)\b · 700 o más=\b(700|800)\b
+    Rotor | Paso fijo=paso fijo|fixed pitch · Paso colectivo (3D)=colectivo|\bcp\b|3d · Coaxial=coaxial
+    Motor | Eléctrico=electric|brushless · Nitro=nitro · Gasolina=gasolina
+    Flybarless (con giróscopo) ? | flybarless|\bfbl|gyro|giro
+    Canales # | 3 · 4 · 6 ~ (\d) ?(?:canales|ch)`,
+    'Motores, variadores y servos':String.raw`
+    Pieza | Motor=\bmotor · Variador (ESC)=variador|\besc\b · Servo=servo
+    KV # | 500 · 1000 · 2500 ~ (\d{3,5}) ?kv
+    Corriente #A! | 20 · 40 · 80
+    Celdas | 2S · 3S · 4S · 6S
+    Par del servo #kg | 3 · 10 · 25 ~ (\d+(?:[.,]\d)?) ?kg
+    Engranajes metálicos ? | metal gear|metalic|\bmg\b`,
+    'Barcos RC':String.raw`
+    Tipo de barco | Lancha rápida=lancha|speed|racing · Velero=velero|sail · Remolcador / trabajo=remolcador|tug · Submarino=submarin · Cebador (pesca)=cebador|bait
+    Motor | Eléctrico con escobillas=brushed|escobillas · Eléctrico brushless=brushless · Sin motor (vela)=velero|sail
+    Eslora #cm! | 30 · 60 · 100
+    Velocidad #km/h! | 20 · 40 · 60
+    Se endereza solo ? | autoadriz|self-?right`,
+    'Coches RC':String.raw`
+    Tipo de coche | Buggy=buggy · Monster truck=monster|stampede · Crawler=crawler|trx-?4 · Short course=short course|slash · Pista / drift=drift|touring|on-?road|pista
     Motor | Eléctrico con escobillas=brushed|escobillas · Eléctrico brushless=brushless · Nitro / gasolina=nitro|gasolina
     Tracción | 4x4=4x4|4wd · 2WD=2wd
     Canales # | 2 · 4 · 6 ~ (\d) ?(?:canales|ch)

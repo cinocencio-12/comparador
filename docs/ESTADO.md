@@ -2,7 +2,7 @@
 
 **Léeme primero.** Este documento resume qué es la app, qué hace, qué ha decidido Carlos y qué queda, para no tener que releer los chats. Se actualiza en cada publicación (qué cambió, decisiones nuevas, pendientes). El detalle técnico de cada función está en `CLAUDE.md`; el mapa del código, en `js/LEEME.md`; los filtros de cada categoría, en `docs/DETALLES.md`.
 
-*Última puesta al día: 31 de diciembre de 2026.*
+*Última puesta al día: 31 de diciembre de 2026 (tarde).* Árbol completo de categorías en `docs/ARBOL.md`.
 
 ## Qué es
 App personal (PWA) para guardar productos de tiendas online y comparar precio, portes, importación y descuentos antes de comprar. La usan Carlos y su familia, sobre todo en un móvil Android. Se publica en GitHub Pages desde este repositorio; los datos están en Firebase (`comparador12`) y en el propio aparato. Sin servidor ni IA obligatoria: la IA solo ayuda a leer webs.
@@ -25,7 +25,13 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 - El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
 - Filtros: dentro de un grupo se suma (Gas **o** CO₂); entre grupos se cruza (Gas **y** con blowback). Funcionan también en «Todo Airsoft» o «Todo Golf».
 - Los detalles se guardan en `specs` con clave `x_<nombre>` («Flex» → `x_flex`). El conector los admite tal cual en `ficha`.
-- Al tocar el catálogo: `python3 tests/run.py detalles_catalogo filtros_grupos detalles_editor` y `node tools/detalles_doc.js`.
+- Al tocar el catálogo: `python3 tests/run.py detalles_catalogo filtros_grupos detalles_editor` `datos_imprescindibles`, y `node tools/detalles_doc.js && python3 tools/arbol_doc.py`.
+
+## Fichas incompletas
+- Cada categoría tiene unos **datos imprescindibles** (`js/47-datos-imprescindibles.js`). Si falta alguno, el producto sale como «Ficha incompleta»: en su tarjeta, en su ficha y en Revisión › Fichas incompletas (pendientes y comprados).
+- Dependen unos de otros: si es eléctrica, pide batería o pilas; si es de gas, qué gas; si es de muelle, no pregunta el blowback.
+- Se rellenan tocando opciones, de una en una o seguidas, y se guardan en todas las tiendas del producto. Salidas: «Desconocido», «No aplica», «Ignorar esta ficha» (se puede deshacer) y «Leer la web y rellenar».
+- Un dato que diga el nombre cuenta como puesto. Un dato leído de la web sustituye a «Desconocido».
 
 ## Decisiones de Carlos (no volver a preguntar)
 - Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
@@ -44,7 +50,8 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 - Conector: desplegar solo en OVH (faltan los secretos del repositorio); hasta entonces se sube por FileZilla. La versión desplegada aún no tiene `mis_enlaces`.
 - Probar en móvil de verdad: aviso con la app cerrada y reservas con dos cuentas de Google.
 - Valorar una API gratuita de AliExpress, para que consulte la app y no Claude.
-- Artículos «Sin leer» y sin categoría: no tienen filtros hasta que se lean o se clasifiquen.
+- Artículos «Sin leer» y sin categoría: no tienen filtros ni piden datos hasta que se lean o se clasifiquen.
+- Decidir si Escopetas, Fusiles de asalto, Ametralladoras, Lanzagranadas, Granadas, Vainas y Trazadores pasan a la lista general de Airsoft (hoy existen solo porque Carlos las usa, y «Rifles» ya tiene Escopetas y AEG dentro).
 
 ## Cómo se trabaja
 1. Leer este documento y, si hace falta, la parte de `CLAUDE.md` que toque.
@@ -53,6 +60,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 4. Comprobar que la versión publicada ha cambiado y **actualizar este documento**.
 
 ## Últimos cambios
+- **31 dic 2026 (tarde):** fichas incompletas con datos imprescindibles por categoría; fotografía (montura, AF, sensor), aeromodelismo, astronomía (tubo, montura) y trazadores con detalles propios; árbol de categorías.
 - **31 dic 2026:** detalles propios en todas las categorías, filtros por grupos con recuento, editor que cambia con la categoría y este documento.
 - **30 dic 2026:** Astronomía con categorías propias, «Borrar» a la vista, cestas por tienda.
 - **29 dic 2026:** cestas (también compartidas), agencias y promociones, categorías generales y propias, aduana por país.

@@ -26,7 +26,11 @@
     @fps | 280 · 330 · 370 · 450
     @fireMode
     @hopup
+    @battery | Li-ion=li-?ion · LiFe=\blife\b · NiMH=ni-?mh · LiPo=li-?po · Pilas=\bpilas\b
+    @batVolt
+    @batPlug
     Cuerpo | Todo metal=full ?metal|todo metal · Corredera metálica=metal slide|corredera metal · Polímero=polimer|polymer|\babs\b|nylon · Madera y metal=madera|wood
+    @gas | Green gas=green gas · Top gas / Red gas=top gas|red gas · Black gas=black gas · Propano (con adaptador)=propano · CO₂ 12 g=\b12 ?g · CO₂ 88/90 g=\b(88|90) ?g · HPA=\bhpa\b
     @license | Sí (marcajes oficiales)=licencia oficial|licensed · No (sin licencia)=-
     Edición especial ? | edicion especial|limited|edition|biohazard
     @oem`;
@@ -35,8 +39,6 @@
   const A_ELEC=String.raw`
     Gearbox | V2=\bv\.?2\b|version 2 · V3=\bv\.?3\b|version 3 · V6=\bv\.?6\b · V7=\bv\.?7\b · Propia=-
     Mosfet / gatillo electrónico ? | mosfet|aster|titan|\betu\b|gatillo electronico
-    @battery
-    @batPlug
     @stock
     @railType
     Batería se guarda en | Culata=- · Guardamanos=- · Tubo de culata=buffer · Externa / PEQ=\bpeq
@@ -61,7 +63,7 @@
     @stock
     @railType`;
   DETAILS['Pistolas;Réplicas']={'*':A_BASE+A_CORTA};
-  DETAILS['Revólveres']={'*':A_BASE.replace(/\n.*(&blow|@hopup).*/g,'')+String.raw`
+  DETAILS['Revólveres']={'*':A_BASE.replace(/\n.*(&blow|@hopup|@bat).*/g,'')+String.raw`
     Cañón | 2"=\b2 ?("|pulg)|20ds · 2,5"=2[.,]5 ?("|pulg) · 4"=\b4 ?("|pulg)|40ds · 5"=50ds|\b5 ?("|pulg) · 6"=60ds|\b6 ?("|pulg) · 8"=\b8 ?("|pulg)
     Acción | Doble acción · Simple y doble acción=simple y doble|sa ?/ ?da
     Casquillos | Realistas (bala en el casquillo)=realist · Carga trasera=trasera|rear`};
@@ -69,7 +71,7 @@
   DETAILS['Rifles de francotirador']={'*':A_BASE+A_EYECTA+A_SNIPER};
   DETAILS['Fusiles de asalto;Subfusiles;Ametralladoras']={'*':A_BASE+A_ELEC};
   DETAILS['Escopetas']={'*':A_BASE+A_EYECTA+A_ESCOPETA};
-  DETAILS['Lanzagranadas;Lanzacohetes']={'*':A_BASE.replace(/\n.*(&blow|@hopup|@fps|@joules).*/g,'')+A_LANZA};
+  DETAILS['Lanzagranadas;Lanzacohetes']={'*':A_BASE.replace(/\n.*(&blow|@hopup|@fps|@joules|@bat).*/g,'')+A_LANZA};
   DETAILS['Cargadores']={'*':String.raw`
     Para arma | Revólver=revolver|dan wesson|rhino · Pistola=pistol|glock|p08|luger|beretta|m9\b|m92|m712|usp|1911|hi-?capa · Rifle=rifle|m4\b|striker|ak\b|amoeba · Escopeta=shotgun|escopeta|m870|m401 · Subfusil=mp5|thompson|mac-?1[01]
     Funciona con &magprop | Gas · CO₂ · Muelle (sin gas) · Eléctrico
@@ -100,7 +102,14 @@
     Química + | LiPo=li-?po · NiMH=ni-?mh · LiFe=\blife · Li-ion=li-?ion
     Pantalla ? | pantalla|digital|display
     Potencia #W! | 30 · 60 · 100`};
-  DETAILS['Munición;Trazadores']={'*':String.raw`
+  DETAILS['Trazadores']={'*':String.raw`
+    Rosca | 14 mm izquierda (CCW)=14 ?mm.*(ccw|izq)|ccw · 14 mm derecha (CW)=14 ?mm.*(\bcw|der) · 11 mm (con adaptador)=11 ?mm · 12 mm=12 ?mm · Para 40 mm=40 ?mm|volcano
+    Alimentación | USB recargable=usb|recargable|quark|lighter · Pilas=\bpilas|\baaa?\b|cr123
+    Ilumina + | Bolas verdes=verde|green · Bolas rojas=roj[ao]|\bred\b · Efecto fogonazo=bifrost|flash|fogonazo|flame
+    Formato | Compacto=quark|lighter|compact|mini · Silenciador=silenc|silencer|octagon|suppressor · Para lanzagranadas=volcano|40 ?mm
+    Longitud #mm! | 40 · 80 · 150
+    Material | Aluminio=alumin|cnc · Polímero=polimer|plastic`};
+  DETAILS['Munición']={'*':String.raw`
     Calibre | 6 mm=\b6 ?mm|airsoft bb · 8 mm=\b8 ?mm · 4,5 mm=4[.,]5 ?mm · 5,5 mm=5[.,]5 ?mm · 40 mm=\b40 ?mm
     Presentación | Bolsa=bolsa|bag|\d{4} ?(bbs|bolas|rds)|1 ?kg · Bote=bote|bottle · Cartuchos / vainas=cartucho|shell|vaina|cartridge
     Precisión | Estándar=- · Alta precisión=precision|ultimate|premium|sniper|perfect
@@ -311,8 +320,10 @@
     Óptica | Refractor=refractor|\bar-?\d|acromat · Refractor APO / ED=\bapo\b|\bed\b · Newton=newton|reflector · Schmidt-Cassegrain=schmidt|\bsct?\b|nexstar \d ?se|\bc[5689]\b|\bcpc\b · Maksutov=maksutov|\bmak · Ritchey-Chrétien=ritchey|\brc\b · Dobson=dobson · Inteligente=seestar|dwarf|vespera|unistellar|inteligente
     Apertura #mm! | 80 · 114 · 150 · 203 · 254
     Distancia focal #mm | 500 · 900 · 1500 · 2100
+    Longitud del tubo #cm | 35 · 60 · 100 ~ tubo (?:de )?(\d{2,3}) ?cm
     Relación focal | f/4 a f/5=f/[45](?![0-9]) · f/6 a f/7=f/[67] · f/8 a f/10=f/(8|9|10) · f/11 o más=f/1[1-5]
-    Montura | Altazimutal=altaz · Ecuatorial=ecuatorial|\beq-?\d · GoTo (motorizada)=goto|nexstar|avx|motorizad · Dobson=dobson · Sin montura (tubo)=tubo optico|\bota\b
+    Montura | Ecuatorial=ecuatorial|\bn?eq-?\d|\bavx\b|\bcg[ex] · Altazimutal=altaz|nexstar|astro ?fi|starsense · Dobson=dobson · Inteligente (todo en uno)=seestar|dwarf|vespera|unistellar · Sin montura (solo tubo)=tubo optico|\bota\b
+    GoTo (busca solo los objetos) ? | goto|nexstar|motorizad|\bavx\b
     Ideal para + | Luna y planetas=planet|luna · Cielo profundo=cielo profundo|deep sky · Astrofotografía=astrofoto · Uso terrestre=terrestre
     Nivel | Iniciación / niños=iniciacion|infantil|nin[oa]s · Aficionado=- · Avanzado=-
     Wifi / app ? | wi-?fi|\bapp\b|starsense

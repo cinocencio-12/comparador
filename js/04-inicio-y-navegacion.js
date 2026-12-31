@@ -3,7 +3,7 @@
   // ---------- botón «atrás» del móvil: vuelve un paso dentro de la app en vez de salir ----------
   const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden;};
   function navDeep(){return vis('linkSheet')||vis('shareSheet')||vis('form')||vis('settings')||vis('addSheet')||!!prodKey||revOpen||navTab!=='home'||selMode||cmpOpen||!!flt.sub||!!flt.cat||allMode||!!flt.q||!!flt.state||space!=='mine';}
-  function navLevel(){return [vis('lb'),vis('mcSheet'),vis('csSheet'),navTab==='lists'&&!listHome&&tab==='baskets'&&!!csCur,vis('ctSheet'),vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
+  function navLevel(){return [vis('lb'),vis('fiSheet'),vis('mcSheet'),vis('csSheet'),navTab==='lists'&&!listHome&&tab==='baskets'&&!!csCur,vis('ctSheet'),vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
   let hDepth=0;
   function navEnsure(){try{const d=navLevel()+1;while(hDepth<d){history.pushState({cmp:1,d:hDepth+1},'');hDepth++;}}catch(e){}}
   // Cada toque deja las entradas de «atrás» preparadas (con toque, Android no las salta)
@@ -12,6 +12,7 @@
   function navBack(){
     if(vis('lb')){$('#lb').hidden=true;return true;}
     if(vis('ctSheet')){closeCart();return true;}// la foto ampliada se cierra antes que la ficha
+    if(vis('fiSheet')){closeFicha();return true;}
     if(vis('mcSheet')){closeCatAsk();return true;}
     if(vis('csSheet')){closeCs();return true;}
     if(vis('cpSheet')){closeCopy();return true;}
@@ -124,7 +125,7 @@
     const up=unitPrice(lt);const lbl=(up?`<small class="upr">${upTxt(up)}</small>`:'')+(!valid.length?'<small class="est">sin precio</small>':noShip?'<small class="est">sin portes</small>':(inh(lt,'shipping')||inh(lt,'freeFrom'))?'<small class="est">portes supuestos</small>':outsideEU(lt)?'<small class="est">total estimado</small>':'<small>coste total</small>');
     const allOut=g.offers.every(o=>/agotad|sin stock|no disponible|out of stock/.test(norm(o.availability)));
     const sub=[lt.brand,lt.variant].map(clean).filter(Boolean).join(' · ');
-    return `<button type="button" class="ccard" data-open="${esc(key(g.name))}"><span class="ph">${img&&img[0]?imgTag(img[0],''):svgI(catIcon(g.cat))}</span><span class="bd"><h3>${esc(g.name)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}<span class="sub">${shops} ${shops===1?'tienda':'tiendas'}${shops>1?' · comparación activa':''}</span><span class="chips">${momentChip(moment(g.offers))}${allOut?'<span class="chip err">Agotado</span>':''}${prioChip({prio:groupPrio(g.offers)})}</span>${valid.length?priceTrio(lt,c):''}<span class="pr"><b>${valid.length?eur(c.total):'—'}</b>${lbl}</span><span class="go">Ver ofertas y evolución ›</span></span></button>`;}
+    return `<button type="button" class="ccard" data-open="${esc(key(g.name))}"><span class="ph">${img&&img[0]?imgTag(img[0],''):svgI(catIcon(g.cat))}</span><span class="bd"><h3>${esc(g.name)}</h3>${sub?`<span class="sub">${esc(sub)}</span>`:''}<span class="sub">${shops} ${shops===1?'tienda':'tiendas'}${shops>1?' · comparación activa':''}</span><span class="chips">${momentChip(moment(g.offers))}${allOut?'<span class="chip err">Agotado</span>':''}${prioChip({prio:groupPrio(g.offers)})}${typeof fiChip==='function'?fiChip(g.offers):''}</span>${valid.length?priceTrio(lt,c):''}<span class="pr"><b>${valid.length?eur(c.total):'—'}</b>${lbl}</span><span class="go">Ver ofertas y evolución ›</span></span></button>`;}
 
 
 
