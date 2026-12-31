@@ -54,10 +54,6 @@
     Aro ? | con aro`};
   DETAILS['Complementos']={'*':D_GEN+String.raw`
     Material | Piel=\bpiel\b|leather|cuero · Plata=plata|silver · Oro=\boro\b|gold · Acero=acero|steel · Seda=seda · Lana=lana · Textil=lona|algodon|textil · Sintético=polipiel|sintetic`,
-    'Bolsos;Mochilas;Bolsos de fiesta;Riñoneras':String.raw`
-    Forma | Bandolera=bandolera|crossbody · Tote / shopper=tote|shopper · Mochila=mochila|backpack · De mano=clutch|mano · Hobo=hobo · Riñonera=rinonera
-    Tamaño | Pequeño=mini|pequen · Mediano=median · Grande=grande|maxi
-    Cabe portátil ? | portatil|laptop`,
     'Gafas de sol':String.raw`
     Polarizadas ? | polariz
     Forma | Aviador=aviador|aviator · Cuadrada=cuadrad|wayfarer · Redonda=redond · Ojo de gato=gato|cat eye
@@ -563,10 +559,6 @@ Momento &momento | Día · Noche · Día y noche
   const D_COL_MAT=String.raw`
     Material | Madera=madera|roble|pino · Metal=metal|acero|hierro · Cristal=cristal|vidrio · Plástico=plastic · Cerámica=ceramic|porcelana · Textil=algodon|lino|textil|poliester · Mimbre / fibra=mimbre|ratan|yute`;
   DETAILS['Hogar']={'*':D_COL_MAT,
-    'Muebles':D_COL_MAT+String.raw`
-    Mueble | Mesa=\bmesa · Silla=silla · Estantería=estanteria · Armario=armario · Sofá=sofa · Cama=\bcama · Cómoda=comoda
-    Ancho #cm | 60 · 100 · 160 · 220 ~ (\d{2,3}) ?(?:x|cm)
-    Viene montado ? | montado`,
     'Colchones y descanso':String.raw`
     Medida | 90 cm=\b90 ?x · 105 cm=105 ?x · 135 cm=135 ?x · 150 cm=150 ?x · 160 cm=160 ?x · 180 cm=180 ?x
     Núcleo | Muelles ensacados=ensacad|muelle · Viscoelástica=visco · Látex=latex · Espuma=espuma|hr\b
@@ -1064,7 +1056,7 @@ Momento &momento | Día · Noche · Día y noche
     Técnica | Óleo=oleo · Acrílico=acrilic · Acuarela=acuarela · Gouache=gouache · Lápiz=lapic|lapiz|grafito · Pastel=pastel · Rotulador=rotulador|marker · Carboncillo=carbon
     Calidad | Estudio=estudio|student · Profesional=profesional|artist
     Piezas del set # | 12 · 24 · 48 · 72 ~ (\d+) ?(?:colores|piezas|uds|lapices|tubos)`,
-    'Lienzos y caballetes;Papel y blocs;Láminas y pósteres;Marcos':String.raw`
+    'Lienzos y caballetes;Papel y blocs;Marcos':String.raw`
     Tamaño | A5 · A4 · A3 · A2 · 50×70=50 ?x ?70 · 30×40=30 ?x ?40 · Otro=-
     Gramaje #g! | 120 · 200 · 300`};
   DETAILS['Manualidades']={'*':D_EDAD+String.raw`

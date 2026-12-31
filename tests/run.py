@@ -2381,6 +2381,21 @@ async def p_cultura_y_joyeria(a):
     comprobar(r['sec'] == ['Libros, música y cine', 'Joyería y relojes', 'Arte, papelería y ocio'], f'departamentos mal: {r["sec"]}')
 
 
+async def p_deporte_y_etsy(a):
+    """Deporte por categorías (Decathlon) y árbol de Etsy (bolsos, muebles, arte, regalos): subcategoría y filtros salen del nombre."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {r:f('Running y atletismo','Zapatillas running mujer asfalto neutra placa de carbono drop 8 mm'),p:f('Pádel, tenis y raqueta','Pala de pádel diamante carbono 12k 365 g'),f:f('Fútbol','Botas de fútbol FG niño sin cordones'),c:f('Fitness, cardio y musculación','Cinta de correr plegable 16 km/h bluetooth'),
+        e:f('Esquí y nieve','Esquís all mountain 165 cm con fijación'),b:f('Boxeo y artes marciales','Guantes de boxeo cuero 14 oz'),bo:f('Bolsos y carteras','Bolso bandolera piel pequeño'),m:f('Muebles','Sofá 3 plazas tapizado gris'),k:f('Ciclismo','Bicicletas eléctricas MTB 29" motor central 625 Wh'),
+        v:f('Decoración','Vela de soja aroma lavanda 40 horas','' ),g:f('Regalos','Taza para profesores con nombre'),sec:['Fútbol','Recuperación y sujeciones','Bolsos y carteras','Muebles','Golf'].map(secOf),n:DEPTS.find(d=>d[1]==='Deporte')[2].length};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('r', 'zapatillas de running', 'Pisada=Neutra', 'Terreno=Asfalto', 'Placa de carbono=Sí', 'Drop=8 mm', 'Para=Mujer'); tiene('p', 'Artículo=Pala', 'Forma de la pala=Diamante (potencia)', 'Cara=Carbono', 'Peso=365 g')
+    tiene('f', 'botas de futbol', 'Suela (terreno)=FG (césped natural seco)', 'Sin cordones=Sí'); tiene('c', 'maquinas de cardio', 'Máquina=Cinta de correr', 'Plegable=Sí', 'Velocidad máxima=16 km/h')
+    tiene('e', 'esquis y fijaciones', 'Modalidad=All mountain', 'Longitud=165 cm', 'Fijaciones incluidas=Sí'); tiene('b', 'Disciplina=Boxeo', 'Artículo=Guantes', 'Peso de los guantes=14 oz', 'Material=Cuero')
+    tiene('bo', 'Forma=Bandolera', 'Material=Piel', 'Tamaño=Pequeño'); tiene('m', 'salon', 'Mueble=Sofá', 'Plazas=3', 'Material=Tela'); tiene('k', 'Batería=625 Wh', 'Motor=Central'); tiene('g', 'Para=Profesores', 'Se puede personalizar=Sí')
+    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 24, f'departamentos mal: {r["sec"]} {r["n"]}')
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

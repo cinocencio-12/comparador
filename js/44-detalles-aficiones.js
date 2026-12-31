@@ -502,58 +502,11 @@
     Largo #cm! | 30 · 60 · 100 · 200`};
 
   // ==================== DEPORTE Y MONTAÑA ====================
-  DETAILS['Deportes']={'*':String.raw`
-    ${D_GEN}
-    Tipo de artículo | Balón / pelota=balon|pelota · Pala / raqueta=\bpala\b|raqueta · Calzado=zapatilla|bota|botin · Ropa=camiseta|pantalon|equipacion|kimono · Protección=espiniller|casco|guante|protector · Accesorio=grip|funda|red\b
-    Nivel | Iniciación=iniciacion|principiante · Intermedio=intermedi · Avanzado=avanzad|competicion|\bpro\b`,
-    'Pádel':String.raw`
-    Forma de la pala | Redonda (control)=redonda|control · Lágrima=lagrima|hibrida · Diamante (potencia)=diamante|power|potencia
-    Núcleo | EVA blanda=soft · EVA media=- · EVA dura=hard · Foam=foam
-    Cara | Fibra de vidrio=vidrio|glass · Carbono=carbon|\d{1,2}k`,
-    'Tenis;Bádminton;Squash y frontón':String.raw`
-    Peso de la raqueta #g! | 260 · 285 · 300
-    Tamaño de cabeza #cm² | 630 · 645 · 680
-    Encordada ? | encordada|strung`,
-    'Tiro con arco':String.raw`
-    Tipo de arco | Recurvo=recurv · Compuesto=compuesto|compound · Tradicional=tradicional|longbow · Ballesta=ballesta
-    Potencia #lb! | 20 · 30 · 45
-    Mano | Diestro=diestr|right · Zurdo=zurd|left`,
-    'Dardos':String.raw`
-    Punta | Acero=acero|steel · Plástico=plastic|soft
-    Tungsteno ? | tungst|wolfram`,
-    'Patinaje;Skate y longboard':String.raw`
-    Tipo | En línea=linea|inline · Cuatro ruedas=quad|cuatro ruedas · Hielo=hielo · Skate=skate · Longboard=longboard · Surfskate=surfskate
-    Ajustable ? | ajustable|extensible`,
-    'Nieve y esquí':String.raw`
-    Material de nieve | Esquís=esqui[es]?s?\b · Snowboard=snow · Botas=botas · Casco=casco · Gafas=gafas · Ropa=chaqueta|pantalon
-    Impermeable #mm | 10000 · 15000 · 20000 ~ (\d{4,5}) ?mm`,
-    'Tiro deportivo':A_BASE.split('\n').filter(l=>/&prop|@caliber|@joules/.test(l)).join('\n')};
   DETAILS['Baile y danza']={'*':String.raw`
     ${D_GEN}
     Suela | Partida=partida|split · Completa=completa|full
     Tacón #cm! | 3 · 5 · 7
     Material | Lona=lona|canvas · Piel=\bpiel|leather · Satén=saten|satin · Lycra=lycra`};
-  DETAILS['Fitness y running']={'*':D_GEN,
-    'Zapatillas de running':String.raw`
-    ${D_GEN}
-    Pisada | Neutra=neutr · Pronador=pronad|estabilidad
-    Terreno | Asfalto=asfalto|road · Montaña / trail=trail|montana · Mixto=mixto
-    Placa de carbono ? | placa de carbono|carbon plate
-    Drop #mm! | 4 · 8 · 10
-    Impermeable ? | gore|impermeable|gtx`,
-    'Pesas y mancuernas':String.raw`
-    Tipo | Mancuernas=mancuerna · Kettlebell=kettlebell|pesa rusa · Barra=\bbarra · Discos=disco · Chaleco lastrado=chaleco
-    Peso #kg! | 5 · 10 · 20 · 40
-    Ajustable ? | ajustable|regulable
-    Material | Hierro=hierro|acero · Goma=goma|caucho · Neopreno / vinilo=neopreno|vinilo`,
-    'Máquinas':String.raw`
-    Máquina | Cinta=cinta · Bici=bici|spinning · Elíptica=eliptic · Remo=\bremo · Banco=banco · Dominadas=dominada · Plataforma=plataforma
-    Plegable ? | plegable
-    Peso máximo de usuario #kg! | 100 · 120 · 150
-    Con app / Bluetooth ? | bluetooth|zwift|kinomap|\bapp\b`,
-    'Pulsómetros':String.raw`
-    Se lleva en | Pecho=pecho|banda · Brazo=brazo|braza · Muñeca=reloj|muneca
-    Conexión + | Bluetooth=bluetooth · ANT+=\bant\+`};
   DETAILS['Ciclismo']={'*':String.raw`
     Disciplina | Carretera=carretera|road · Montaña (MTB)=mtb|montana · Gravel=gravel · Urbana=urban|paseo · Infantil=infantil|nin[oa]s
     ${D_GEN}`,
@@ -572,17 +525,6 @@
     'Portabicis':String.raw`
     Se monta en | Bola=bola · Portón=porton · Techo=techo
     Bicis # | 2 · 3 · 4 ~ (\d) ?bicis`};
-  DETAILS['Natación y playa']={'*':D_GEN,
-    'Snorkel y buceo':String.raw`
-    ${D_GEN}
-    Pieza | Máscara=mascara|gafas · Tubo=\btubo · Aletas=aleta · Traje=traje|neopreno · Ordenador=ordenador|computer
-    Grosor del neopreno #mm! | 3 · 5 · 7`,
-    'Surf y paddle surf':String.raw`
-    Tabla | Paddle surf (SUP)=paddle|\bsup\b · Surf · Bodyboard=bodyboard
-    Hinchable ? | hinchable|inflatable
-    Peso máximo #kg! | 80 · 110 · 140`,
-    'Hinchables':String.raw`
-    Plazas # | 1 · 2 · 4 ~ (\d) ?(?:plazas|personas)`};
   const D_AGUA=String.raw`
     Impermeable ? | impermeable|waterproof|gore|gtx`;
   DETAILS['Montaña y senderismo']={'*':D_GEN+D_AGUA,

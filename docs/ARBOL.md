@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-22 departamentos · 150 categorías · 1341 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+23 departamentos · 172 categorías · 1578 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -264,49 +264,92 @@ Calzado
 │   ├─► Para
 │   ├─► Material
 
+Bolsos y carteras
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Forma ★
+│   ├─► Tamaño ★
+│   ├─► Material ★
+│   ├─► Cierre
+│   ├─► Cabe
+│   ├─► Asa o correa ajustable
+│   ├─► Impermeable
+│   ├─► Bloqueo RFID
+├─► Bolsos de mano
+├─► Bandoleras y messenger
+├─► Tote y shopper
+├─► Bolsos de fiesta
+├─► Mochilas
+├─► Riñoneras
+├─► Carteras
+├─► Tarjeteros
+├─► Monederos
+├─► Neceseres y bolsas de aseo
+│   ├─► Tipo de neceser ★
+│   ├─► Forma
+│   ├─► Tamaño
+│   ├─► Material
+├─► Bolsas de la compra
+│   ├─► Para
+│   ├─► Forma
+│   ├─► Tamaño
+│   ├─► Material
+├─► Bolsas térmicas y para comida
+│   ├─► Pieza ★
+│   ├─► Capacidad
+│   ├─► Para
+│   ├─► Forma
+│   ├─► Tamaño
+│   ├─► Material
+├─► Bolsas de gimnasio y playa
+├─► Fundas para portátil
+├─► Maletines
+├─► Correas y organizadores
+│   ├─► Para
+│   ├─► Forma
+│   ├─► Tamaño
+│   ├─► Material
+
 Complementos
 │  [en todas]
 │   ├─► Para
 │   ├─► Material ★
 │   ├─► Talla
 │   ├─► Color
-├─► Bolsos
-│   ├─► Forma
-│   ├─► Tamaño
-│   ├─► Cabe portátil
-├─► Mochilas
-│   ├─► Forma
-│   ├─► Tamaño
-│   ├─► Cabe portátil
-├─► Carteras y monederos
 ├─► Pañuelos
 ├─► Bufandas
 ├─► Fulares
 ├─► Gorros y sombreros
+│   ├─► Tipo
+│   ├─► Material ★
+│   ├─► Talla
 ├─► Guantes
-├─► Cinturones
+├─► Cinturones y tirantes
+│   ├─► Pieza
+│   ├─► Material ★
+│   ├─► Ancho
+│   ├─► Reversible
 ├─► Gafas de sol
 │   ├─► Polarizadas
 │   ├─► Forma
 │   ├─► Protección ★
 │   ├─► Para ★
 │   ├─► Material
+├─► Monturas y fundas de gafas
 ├─► Diademas
 ├─► Accesorios de pelo
+├─► Tocados y velos
 ├─► Paraguas
 ├─► Corbatas y pajaritas
-├─► Bolsos de fiesta
-│   ├─► Forma
-│   ├─► Tamaño
-│   ├─► Cabe portátil
-├─► Riñoneras
-│   ├─► Forma
-│   ├─► Tamaño
-│   ├─► Cabe portátil
+├─► Abanicos
 ├─► Llaveros y pines
 │   ├─► Tipo
 │   ├─► Tema
 │   ├─► Material
+├─► Lanyards y portatarjetas
+├─► Parches y apliques
+├─► Delantales
+├─► Mascarillas
 
 ```
 
@@ -663,6 +706,7 @@ Belleza
 │   ├─► Producto
 │   ├─► Tipo de pelo
 │   ├─► Contenido
+├─► Pelucas y extensiones
 ├─► Uñas
 ├─► Depilación
 │   ├─► Aparato ★
@@ -672,7 +716,31 @@ Belleza
 │   ├─► Aparato ★
 │   ├─► Potencia ★
 │   ├─► Iónico
+├─► Tatuajes y henna
 ├─► Espejos y neceseres
+
+Baño, jabones y spa
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Tipo de piel
+│   ├─► Ingrediente
+│   ├─► Natural o vegano
+│   ├─► Peso
+│   ├─► Contenido
+├─► Jabones
+├─► Geles de baño
+├─► Sales y bombas de baño
+├─► Exfoliantes y esponjas
+├─► Aceites esenciales y aromaterapia
+│   ├─► Aceite ★
+│   ├─► 100 % puro
+│   ├─► Ecológico
+│   ├─► Contenido ★
+│   ├─► Artículo
+├─► Desodorantes e higiene
+├─► Spa y relajación
+├─► Estuches de baño
 
 ```
 
@@ -1616,12 +1684,6 @@ Hogar
 │   ├─► Material
 ├─► Cocina
 ├─► Menaje y vajilla
-├─► Decoración
-├─► Muebles
-│   ├─► Material ★
-│   ├─► Mueble
-│   ├─► Ancho ★
-│   ├─► Viene montado
 ├─► Colchones y descanso
 │   ├─► Medida ★
 │   ├─► Núcleo ★
@@ -1630,6 +1692,7 @@ Hogar
 │   ├─► Medida ★
 │   ├─► Pieza
 │   ├─► Material ★
+├─► Mantas y cojines
 ├─► Baño y toallas
 │   ├─► Gramaje
 │   ├─► Tamaño
@@ -1639,7 +1702,97 @@ Hogar
 │   ├─► Opaca
 │   ├─► Largo
 ├─► Limpieza
+├─► Colada y plancha
 ├─► Organización
+├─► Basura y reciclaje
+├─► Escaleras
+
+Muebles
+│  [en todas]
+│   ├─► Material ★
+│   ├─► Color principal
+│   ├─► Hecho a mano
+│   ├─► Personalizable
+│   ├─► Estilo
+│   ├─► Ancho ★
+│   ├─► Alto
+│   ├─► Fondo
+│   ├─► Viene montado
+│   ├─► Peso máximo
+├─► Salón
+│   ├─► Mueble ★
+│   ├─► Plazas
+│   ├─► Con almacenaje
+├─► Dormitorio
+│   ├─► Mueble ★
+│   ├─► Medida de la cama
+│   ├─► Abatible
+│   ├─► Puertas
+├─► Comedor y cocina
+│   ├─► Mueble ★
+│   ├─► Extensible
+│   ├─► Comensales
+│   ├─► Unidades
+├─► Oficina
+│   ├─► Mueble ★
+│   ├─► Silla
+│   ├─► Reposacabezas
+│   ├─► Apoyo lumbar
+├─► Recibidor
+├─► Infantiles
+├─► Baño
+├─► Terraza y jardín
+├─► Muebles vintage
+├─► Tiradores y patas
+│   ├─► Ancho
+
+Decoración
+│  [en todas]
+│   ├─► Material ★
+│   ├─► Hecho a mano
+│   ├─► Personalizable
+│   ├─► Estilo
+│   ├─► Estancia
+│   ├─► Medidas
+├─► Cuadros y láminas
+├─► Espejos
+│   ├─► Forma ★
+│   ├─► Con luz
+├─► Relojes de pared y mesa
+│   ├─► Tipo ★
+│   ├─► Silencioso
+│   ├─► Diámetro
+├─► Velas y aromas
+│   ├─► Artículo ★
+│   ├─► Cera
+│   ├─► Aroma ★
+│   ├─► Duración
+│   ├─► Material
+├─► Jarrones y figuras
+├─► Flores y plantas artificiales
+├─► Marcos y expositores
+├─► Coronas y móviles
+├─► Navidad y temporada
+│   ├─► Época
+├─► Pared (papel, vinilos y tapices)
+
+Espiritualidad y religión
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Artículo ★
+│   ├─► Material
+│   ├─► Tamaño
+│   ├─► Bendecido o con certificado
+├─► Imágenes y estatuas
+├─► Rosarios y medallas
+├─► Cuadros e iconos
+├─► Velas e inciensos
+├─► Tarot y adivinación
+├─► Minerales y amuletos
+├─► Meditación y reiki
+├─► Altares
+├─► Belenes
+├─► Libros y textos
 
 Electrodomésticos
 │  [en todas]
@@ -1815,6 +1968,8 @@ Perros
 │   ├─► Resistente al agua
 │   ├─► Autonomía
 ├─► Bolsas y empapadores
+├─► Muebles y escaleras
+├─► Urnas y recuerdos
 
 Gatos
 ├─► Pienso y comida
@@ -1874,6 +2029,8 @@ Gatos
 │   ├─► Resistente al agua
 │   ├─► Autonomía
 ├─► Puertas y redes de seguridad
+├─► Muebles y escaleras
+├─► Urnas y recuerdos
 
 Aves
 ├─► Pienso y comida
@@ -2039,6 +2196,7 @@ Caballos y granja
 │   ├─► Material
 │   ├─► Exterior
 ├─► Cercados
+├─► Apicultura
 
 ```
 
@@ -2810,7 +2968,7 @@ Jardín y terraza
 
 ```
 
-## ⚽ Salud y deporte
+## 🩺 Salud
 
 ```text
 Salud y bienestar
@@ -2834,6 +2992,22 @@ Salud y bienestar
 ├─► Botiquín
 ├─► Gafas y lentillas
 ├─► Descanso
+
+Recuperación y sujeciones
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Zona
+│   ├─► Lado
+│   ├─► Sujeción
+├─► Pistolas de masaje
+├─► Rodillos y masaje
+├─► Rodilleras
+├─► Tobilleras
+├─► Muñequeras y coderas
+├─► Fajas y lumbares
+├─► Vendajes y kinesio
+├─► Compresión
+├─► Frío y calor
 
 Electroestimulación (Compex)
 │  [en todas]
@@ -2866,86 +3040,385 @@ Nutrición deportiva
 ├─► Vitaminas y minerales
 ├─► Batidoras y botellas
 
-Deportes
+```
+
+## ⚽ Deporte
+
+```text
+Montaña y senderismo
 │  [en todas]
 │   ├─► Para
-│   ├─► Tipo de artículo
+│   ├─► Impermeable
+├─► Mochilas de montaña
+│   ├─► Capacidad ★
+│   ├─► Compatible con hidratación
+│   ├─► Funda de lluvia
+├─► Ropa de montaña
 │   ├─► Nivel
-├─► Fútbol
-├─► Fútbol sala
-├─► Baloncesto
-├─► Balonmano
-├─► Voleibol y vóley playa
-├─► Rugby y fútbol americano
-├─► Béisbol y softball
-├─► Hockey
-├─► Tenis
-│   ├─► Peso de la raqueta ★
-│   ├─► Tamaño de cabeza
-│   ├─► Encordada
-├─► Pádel
-│   ├─► Forma de la pala ★
-│   ├─► Núcleo
-│   ├─► Cara
-├─► Bádminton
-│   ├─► Peso de la raqueta
-│   ├─► Tamaño de cabeza
-│   ├─► Encordada
-├─► Squash y frontón
-│   ├─► Peso de la raqueta
-│   ├─► Tamaño de cabeza
-│   ├─► Encordada
-├─► Tenis de mesa
-├─► Pickleball
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Capa
+│   ├─► Impermeabilidad
+│   ├─► Relleno
+├─► Botas de montaña
+│   ├─► Para ★
+│   ├─► Impermeable ★
+│   ├─► Caña ★
+│   ├─► Suela
+├─► Zapatillas y sandalias de trekking
+├─► Bastones
+│   ├─► Material
+│   ├─► Plegado
+│   ├─► Unidades
+├─► Escalada
+│   ├─► Material de escalada
+│   ├─► Longitud
+├─► Alpinismo
+│   ├─► Nivel
+│   ├─► Material
+│   ├─► Fijación del crampón
+│   ├─► Compatible con
+├─► Barranquismo
+├─► Vivac
+│   ├─► Material
+│   ├─► Peso
+├─► GPS y brújulas
+│   ├─► Tipo
+│   ├─► Mapas
+├─► Frontales
+│   ├─► Lúmenes ★
+│   ├─► Alimentación ★
+│   ├─► Luz roja
+├─► Hidratación
+│   ├─► Capacidad
+│   ├─► Con filtro
+├─► Comida de montaña
+├─► Navajas y multiherramienta
+│   ├─► Tipo
+│   ├─► Hoja
+│   ├─► Acero
+├─► Supervivencia
+├─► Marcha nórdica
+
+Camping y acampada
+│  [en todas]
+│   ├─► Plazas
+│   ├─► Peso
+├─► Tiendas de campaña
+│   ├─► Plazas ★
+│   ├─► Tipo de tienda
+│   ├─► Estaciones ★
+│   ├─► Columna de agua ★
+│   ├─► Peso ★
+│   ├─► Oscura (fresh & black)
+├─► Sacos de dormir
+│   ├─► Temperatura de confort ★
+│   ├─► Relleno ★
+│   ├─► Forma
+├─► Esterillas y colchones
+│   ├─► Tipo
+│   ├─► Valor R (aísla)
+│   ├─► Plazas
+├─► Hornillos y cocina
+│   ├─► Combustible
+│   ├─► Fuegos
+│   ├─► Encendido piezo
+├─► Neveras portátiles
+│   ├─► Tipo de nevera ★
+│   ├─► Capacidad ★
+│   ├─► Enchufe
+├─► Mesas y sillas
+├─► Linternas y faroles
+├─► Toldos y avancés
+├─► Hamacas
+├─► Menaje de camping
+├─► Agua y aseo
+├─► Energía y baterías
+│   ├─► Capacidad ★
+│   ├─► Potencia ★
+│   ├─► Entrada solar
+├─► Caravana y furgoneta
+
+Ciclismo
+│  [en todas]
+│   ├─► Disciplina
+│   ├─► Para
+├─► Bicicletas
+│   ├─► Rueda ★
+│   ├─► Cuadro ★
+│   ├─► Frenos ★
+│   ├─► Eléctrica
+│   ├─► Doble suspensión
+│   ├─► Disciplina ★
+├─► Bicicletas eléctricas
+│   ├─► Rueda ★
+│   ├─► Cuadro
+│   ├─► Frenos
+│   ├─► Eléctrica
+│   ├─► Doble suspensión
+│   ├─► Batería ★
+│   ├─► Motor ★
+│   ├─► Par
+│   ├─► Autonomía
+│   ├─► Disciplina ★
+├─► Bicicletas infantiles
+├─► BMX
+├─► Cascos y gafas
+│   ├─► MIPS
+│   ├─► Luz trasera
+├─► Ropa de ciclismo
+│   ├─► Para ★
+│   ├─► Nivel
+│   ├─► Prenda ★
+│   ├─► Temporada
+│   ├─► Badana de gel
+├─► Zapatillas de ciclismo
+│   ├─► Para ★
+│   ├─► Cala ★
+│   ├─► Cierre
+├─► Ruedas y cubiertas
+│   ├─► Pieza ★
+│   ├─► Medida ★
+│   ├─► Tubeless
+│   ├─► Ancho
+├─► Componentes y transmisión
+│   ├─► Pieza ★
+│   ├─► Marca del grupo
+│   ├─► Velocidades
+├─► Luces y ciclocomputadores
+│   ├─► Lúmenes
+│   ├─► GPS
+├─► Rodillos
+│   ├─► Tipo de rodillo ★
+│   ├─► Interactivo (Zwift…)
+│   ├─► Pendiente simulada
+│   ├─► Potencia máxima
+├─► Herramientas y mantenimiento
+├─► Bolsas y bikepacking
+├─► Bidones y nutrición
+├─► Portabicis
+│   ├─► Se monta en
+│   ├─► Bicis
+├─► Remolques y sillas infantiles
+├─► Candados de bici
+
+Running y atletismo
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+├─► Zapatillas de running
+│   ├─► Para ★
+│   ├─► Pisada ★
+│   ├─► Terreno ★
+│   ├─► Amortiguación ★
+│   ├─► Placa de carbono
+│   ├─► Drop ★
+│   ├─► Peso
+│   ├─► Horma ancha
+│   ├─► Impermeable
+├─► Zapatillas de trail
+│   ├─► Para ★
+│   ├─► Pisada ★
+│   ├─► Terreno ★
+│   ├─► Amortiguación ★
+│   ├─► Placa de carbono
+│   ├─► Drop ★
+│   ├─► Peso
+│   ├─► Horma ancha
+│   ├─► Impermeable
+├─► Zapatillas de clavos
+│   ├─► Pisada
+│   ├─► Terreno
+│   ├─► Amortiguación
+│   ├─► Placa de carbono
+│   ├─► Drop
+│   ├─► Peso
+│   ├─► Horma ancha
+│   ├─► Impermeable
+├─► Ropa de running
+│   ├─► Para ★
+│   ├─► Prenda ★
+│   ├─► Temporada
+│   ├─► Reflectante
+├─► Relojes y pulsómetros
+│   ├─► Se lleva en ★
+│   ├─► Conexión
+│   ├─► GPS ★
+│   ├─► Autonomía
+├─► Mochilas, cinturones e hidratación
+│   ├─► Pieza
+│   ├─► Capacidad
+├─► Material de atletismo
+├─► Marcha nórdica
+
+Fitness, cardio y musculación
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+├─► Pesas y mancuernas
+│   ├─► Tipo ★
+│   ├─► Peso ★
+│   ├─► Ajustable
+│   ├─► Agujero
+│   ├─► Material ★
+│   ├─► Se vende por
+├─► Discos y barras
+│   ├─► Tipo ★
+│   ├─► Peso ★
+│   ├─► Ajustable
+│   ├─► Agujero
+│   ├─► Material ★
+│   ├─► Se vende por
+├─► Máquinas de cardio
+│   ├─► Máquina ★
+│   ├─► Plegable ★
+│   ├─► Resistencia
+│   ├─► Velocidad máxima
+│   ├─► Inclinación
+│   ├─► Peso máximo de usuario ★
+│   ├─► Con app / Bluetooth
+│   ├─► Uso
+├─► Bancos, jaulas y multiestación
+│   ├─► Máquina ★
+│   ├─► Plegable ★
+│   ├─► Resistencia
+│   ├─► Velocidad máxima
+│   ├─► Inclinación
+│   ├─► Peso máximo de usuario ★
+│   ├─► Con app / Bluetooth
+│   ├─► Uso
+├─► Gomas, combas y accesorios
+│   ├─► Pieza
+│   ├─► Resistencia
+├─► Cross training y calistenia
+├─► Ropa de fitness
+│   ├─► Prenda
+│   ├─► Temporada
+├─► Zapatillas de gimnasio
+├─► Suelos y organización
+├─► Recambios de máquinas
+
+Yoga, pilates y gimnasia
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Grosor de la esterilla
+│   ├─► Material
+├─► Yoga
+├─► Pilates
 ├─► Gimnasia rítmica
 ├─► Gimnasia deportiva (artística)
-├─► Atletismo
-├─► Esgrima
-├─► Boxeo
-├─► Judo y kárate
-├─► Taekwondo y otras artes marciales
-├─► Patinaje
-│   ├─► Tipo
-│   ├─► Ajustable
-├─► Skate y longboard
-│   ├─► Tipo
-│   ├─► Ajustable
-├─► Nieve y esquí
-│   ├─► Material de nieve
-│   ├─► Impermeable
-├─► Equitación
-├─► Tiro con arco
-│   ├─► Tipo de arco ★
-│   ├─► Potencia ★
-│   ├─► Mano ★
-├─► Tiro deportivo
-│   ├─► Propulsión
-│   ├─► Calibre
-│   ├─► Potencia máxima (J)
-├─► Dardos
-│   ├─► Punta
-│   ├─► Tungsteno
-├─► Billar
-├─► Bolos y petanca
-├─► Triatlón
-├─► Equipaciones y balones
-├─► Árbitro y entrenador
-├─► Otros deportes
+├─► Gimnasia escolar y psicomotricidad
+├─► Ropa y maillots
 
-Baile y danza
+Pádel, tenis y raqueta
 │  [en todas]
-│   ├─► Para ★
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+├─► Pádel
+│   ├─► Artículo ★
+│   │    └─ si es Pala ──► Forma de la pala ★
+│   │    └─ si es Pala ──► Núcleo ★
+│   │    └─ si es Pala ──► Peso ★
+│   ├─► Cara
+│   ├─► Superficie
 │   ├─► Suela
-│   ├─► Tacón
+├─► Tenis
+│   ├─► Artículo ★
+│   │    └─ si es Raqueta ──► Peso de la raqueta ★
+│   ├─► Tamaño de cabeza
+│   ├─► Patrón de cordaje
+│   ├─► Grip
+│   ├─► Encordada
+│   ├─► Superficie de la pista
+├─► Bádminton
+│   ├─► Artículo ★
+│   │    └─ si es Raqueta ──► Peso de la raqueta ★
+│   ├─► Tamaño de cabeza
+│   ├─► Patrón de cordaje
+│   ├─► Grip
+│   ├─► Encordada
+│   ├─► Superficie de la pista
+├─► Tenis de mesa
+│   ├─► Artículo ★
+│   │    └─ si es Mesa ──► Uso ★
+│   ├─► Plegable
+├─► Pickleball
+├─► Squash, frontón y otras
+│   ├─► Artículo ★
+│   │    └─ si es Raqueta ──► Peso de la raqueta ★
+│   ├─► Tamaño de cabeza
+│   ├─► Patrón de cordaje
+│   ├─► Grip
+│   ├─► Encordada
+│   ├─► Superficie de la pista
+├─► Pelota vasca
+├─► Calzado de raqueta
+├─► Paleteros y raqueteros
+
+Fútbol
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Talla del balón
+│   ├─► Uso
+│   ├─► Homologado
+├─► Botas de fútbol
+│   ├─► Para ★
+│   ├─► Nivel
+│   ├─► Suela (terreno) ★
 │   ├─► Material
-├─► Ballet
-├─► Flamenco y sevillanas
-├─► Baile de salón y latino
-├─► Danza moderna y contemporánea
-├─► Hip hop y urbano
-├─► Zapatillas y zapatos de baile
-├─► Maillots, tutús y ropa
-├─► Accesorios
+│   ├─► Con calcetín
+│   ├─► Sin cordones
+│   ├─► Artículo
+├─► Balones
+├─► Camisetas y equipaciones
+│   ├─► Para ★
+│   ├─► Equipo ★
+│   ├─► Competición
+│   ├─► Versión ★
+│   ├─► Temporada
+│   ├─► Con nombre y dorsal
+│   ├─► Artículo
+├─► Ropa y ropa térmica
+├─► Portero
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Corte de la palma
+│   ├─► Con varillas
+├─► Porterías
+│   ├─► Tamaño ★
+│   ├─► Material ★
+│   ├─► Plegable
+│   ├─► Artículo
+├─► Material de entrenamiento
+├─► Fútbol sala
+├─► Fútbol playa
+├─► Árbitro
+├─► Bolsas y mochilas
+
+Deportes de equipo
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo ★
+│   ├─► Talla del balón
+│   ├─► Uso
+│   ├─► Homologado
+├─► Baloncesto
+│   ├─► Canasta
+│   ├─► Altura regulable
+│   ├─► Material del balón
+├─► Balonmano
+├─► Voleibol y vóley playa
+├─► Rugby
+├─► Fútbol americano
+├─► Béisbol y softball
+├─► Hockey hierba
+├─► Hockey sobre patines y hielo
+├─► Floorball
+├─► Waterpolo
 
 Golf
 │  [en todas]
@@ -3092,148 +3565,101 @@ Golf
 │   ├─► Diámetro ★
 │   ├─► Doble capa (antiviento)
 
-Fitness y running
+Esquí y nieve
 │  [en todas]
 │   ├─► Para
-├─► Zapatillas de running
+│   ├─► Nivel
+│   ├─► Artículo ★
+├─► Esquís y fijaciones
 │   ├─► Para ★
-│   ├─► Pisada ★
-│   ├─► Terreno ★
-│   ├─► Placa de carbono
-│   ├─► Drop
-│   ├─► Impermeable
-├─► Ropa técnica
-├─► Pesas y mancuernas
-│   ├─► Tipo
-│   ├─► Peso
-│   ├─► Ajustable
-│   ├─► Material
-├─► Máquinas
-│   ├─► Máquina
-│   ├─► Plegable
-│   ├─► Peso máximo de usuario
-│   ├─► Con app / Bluetooth
-├─► Yoga y pilates
-├─► Pulsómetros
-│   ├─► Se lleva en
-│   ├─► Conexión
-├─► Accesorios de entrenamiento
-
-Ciclismo
-│  [en todas]
-│   ├─► Disciplina
-│   ├─► Para
-├─► Bicicletas
-│   ├─► Rueda ★
-│   ├─► Cuadro ★
-│   ├─► Frenos ★
-│   ├─► Eléctrica
-│   ├─► Doble suspensión
-│   ├─► Disciplina ★
-├─► Cascos y gafas
-│   ├─► MIPS
-│   ├─► Luz trasera
-├─► Ropa de ciclismo
-├─► Componentes
-├─► Luces y ciclocomputadores
-│   ├─► Lúmenes
-│   ├─► GPS
-├─► Herramientas y mantenimiento
-├─► Portabicis
-│   ├─► Se monta en
-│   ├─► Bicis
-
-Natación y playa
-│  [en todas]
-│   ├─► Para
-├─► Bañadores y gafas
-├─► Snorkel y buceo
-│   ├─► Pieza
-│   ├─► Grosor del neopreno
-├─► Surf y paddle surf
-│   ├─► Tabla ★
-│   ├─► Hinchable ★
-│   ├─► Peso máximo
-├─► Hinchables
-│   ├─► Plazas
-├─► Sombrillas y sillas de playa
-
-Montaña y senderismo
-│  [en todas]
-│   ├─► Para
-│   ├─► Impermeable
-├─► Mochilas de montaña
-│   ├─► Capacidad ★
-│   ├─► Compatible con hidratación
-│   ├─► Funda de lluvia
-├─► Ropa de montaña
-├─► Botas de montaña
+│   ├─► Modalidad ★
+│   ├─► Longitud ★
+│   ├─► Patín
+│   ├─► Radio
+│   ├─► Fijaciones incluidas
+│   ├─► Artículo
+├─► Botas de esquí
 │   ├─► Para ★
-│   ├─► Impermeable ★
-│   ├─► Caña ★
-│   ├─► Suela
-├─► Bastones
-│   ├─► Material
-│   ├─► Plegado
-│   ├─► Unidades
-├─► Escalada
-│   ├─► Material de escalada
+│   ├─► Flex ★
+│   ├─► Talla (mondopoint)
+│   ├─► Modalidad ★
+│   ├─► Artículo
+├─► Snowboard
+│   ├─► Pieza ★
 │   ├─► Longitud
-├─► Nieve y raquetas
-├─► GPS y brújulas
-│   ├─► Tipo
-│   ├─► Mapas
-├─► Frontales
-│   ├─► Lúmenes ★
-│   ├─► Alimentación ★
-│   ├─► Luz roja
-├─► Hidratación
-│   ├─► Capacidad
-│   ├─► Con filtro
-├─► Navajas y multiherramienta
-│   ├─► Tipo
-│   ├─► Hoja
-│   ├─► Acero
-├─► Supervivencia
+│   ├─► Perfil
+│   ├─► Artículo
+├─► Esquí de travesía y fondo
+├─► Ropa de esquí
+│   ├─► Para ★
+│   ├─► Prenda ★
+│   ├─► Temporada
+│   ├─► Impermeabilidad ★
+│   ├─► Artículo
+├─► Cascos y gafas de nieve
+│   ├─► Pieza ★
+│   ├─► Categoría del cristal
+│   ├─► MIPS
+│   ├─► Vale con gafas graduadas
+│   ├─► Artículo
+├─► Bastones y protecciones
+├─► Seguridad en nieve
+├─► Raquetas de nieve
+├─► Trineos
+├─► Fundas y portaesquís
+├─► Après-ski
 
-Camping y acampada
+Natación y piscina
 │  [en todas]
-│   ├─► Plazas
-│   ├─► Peso
-├─► Tiendas de campaña
-│   ├─► Plazas ★
-│   ├─► Tipo de tienda
-│   ├─► Estaciones ★
-│   ├─► Columna de agua ★
-│   ├─► Peso ★
-│   ├─► Oscura (fresh & black)
-├─► Sacos de dormir
-│   ├─► Temperatura de confort ★
-│   ├─► Relleno ★
-│   ├─► Forma
-├─► Esterillas y colchones
-│   ├─► Tipo
-│   ├─► Valor R (aísla)
-│   ├─► Plazas
-├─► Hornillos y cocina
-│   ├─► Combustible
-│   ├─► Fuegos
-│   ├─► Encendido piezo
-├─► Neveras portátiles
-│   ├─► Tipo de nevera ★
-│   ├─► Capacidad ★
-│   ├─► Enchufe
-├─► Mesas y sillas
-├─► Linternas y faroles
-├─► Toldos y avancés
-├─► Hamacas
-├─► Menaje de camping
-├─► Agua y aseo
-├─► Energía y baterías
-│   ├─► Capacidad ★
-│   ├─► Potencia ★
-│   ├─► Entrada solar
-├─► Caravana y furgoneta
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Uso
+│   ├─► Resistente al cloro
+│   ├─► Graduadas
+├─► Bañadores
+├─► Gafas de natación
+├─► Gorros y accesorios
+├─► Material de entrenamiento
+├─► Aguas abiertas y neopreno
+├─► Natación infantil y bebé
+├─► Aquagym
+├─► Chanclas y escarpines
+├─► Toallas y albornoces
+├─► Hinchables y piscina
+│   ├─► Artículo ★
+│   ├─► Medidas
+
+Surf y deportes de agua
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Neopreno
+├─► Surf y bodyboard
+│   ├─► Artículo ★
+│   ├─► Tipo de tabla
+│   ├─► Volumen
+├─► Paddle surf
+│   ├─► Construcción ★
+│   ├─► Longitud (pies)
+│   ├─► Volumen
+│   ├─► Peso máximo ★
+│   ├─► Kit completo
+├─► Kitesurf y windsurf
+│   ├─► Artículo ★
+│   ├─► Superficie
+├─► Wakeboard y esquí acuático
+├─► Snorkel, buceo y apnea
+│   ├─► Artículo ★
+│   ├─► Graduada
+├─► Pesca submarina
+│   ├─► Artículo ★
+│   ├─► Propulsión
+│   ├─► Longitud del fusil
+├─► Neoprenos y licras
+│   ├─► Para ★
+│   ├─► Neopreno ★
+├─► Sombrillas y sillas de playa
 
 Náutica y kayak
 │  [en todas]
@@ -3285,6 +3711,176 @@ Pesca
 │   ├─► Metros
 ├─► Cajas y accesorios
 ├─► Ropa de pesca
+
+Caza
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Artículo ★
+│   ├─► Modalidad
+│   ├─► Color de seguridad
+│   ├─► Impermeable
+│   ├─► Silencioso
+├─► Ropa de caza
+├─► Botas de caza
+├─► Óptica de caza
+├─► Fundas y cartucheras
+├─► Reclamos y señuelos
+├─► Puestos y camuflaje
+├─► Cuchillos
+├─► Perros de caza
+├─► Protección auditiva
+
+Boxeo y artes marciales
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Disciplina ★
+│   ├─► Artículo ★
+│   │    └─ si es Guantes ──► Peso de los guantes ★
+│   ├─► Material
+│   ├─► Gramaje del kimono
+├─► Boxeo
+├─► Kickboxing y muay thai
+├─► MMA
+├─► Judo
+├─► Kárate
+├─► Taekwondo
+├─► Jiu jitsu
+├─► Aikido y kendo
+├─► Esgrima
+├─► Sacos y protecciones
+├─► Defensa personal
+
+Patinaje, skate y scooter
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Tipo ★
+│   ├─► Artículo ★
+│   ├─► Ajustable
+│   ├─► Ruedas
+│   ├─► Rodamientos
+├─► Patines en línea
+├─► Patines de cuatro ruedas
+├─► Patinaje sobre hielo
+├─► Skate
+├─► Longboard y surfskate
+├─► Scooters y patinetes infantiles
+├─► Cascos y protecciones
+├─► Ruedas y recambios
+
+Tiro, dardos y juegos de precisión
+│  [en todas]
+│   ├─► Nivel
+├─► Tiro con arco
+│   ├─► Artículo ★
+│   │    └─ si es Arco ──► Tipo de arco ★
+│   │    └─ si es Arco ──► Potencia ★
+│   │    └─ si es Arco ──► Mano ★
+├─► Tiro deportivo
+│   ├─► Propulsión
+│   ├─► Calibre
+│   ├─► Potencia máxima (J)
+├─► Dardos
+│   ├─► Artículo ★
+│   │    └─ si es Dardos ──► Punta ★
+│   ├─► Tungsteno
+│   ├─► Peso
+├─► Billar
+│   ├─► Artículo ★
+│   ├─► Modalidad
+├─► Bolos y petanca
+│   ├─► Artículo ★
+│   ├─► Uso
+├─► Cometas y juegos al aire libre
+
+Equitación
+│  [en todas]
+│   ├─► Para
+│   ├─► Nivel
+│   ├─► Para quien ★
+│   ├─► Artículo ★
+│   ├─► Disciplina
+│   ├─► Talla del caballo
+│   ├─► Material
+├─► Sillas y mantillas
+├─► Cabezadas y riendas
+├─► Mantas y protectores
+├─► Ropa del jinete
+├─► Cascos y seguridad
+├─► Botas y polainas
+├─► Cuidado del caballo
+├─► Doma y salto
+
+Baile y danza
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Suela
+│   ├─► Tacón
+│   ├─► Material
+├─► Ballet
+├─► Flamenco y sevillanas
+├─► Baile de salón y latino
+├─► Danza moderna y contemporánea
+├─► Hip hop y urbano
+├─► Zapatillas y zapatos de baile
+├─► Maillots, tutús y ropa
+├─► Accesorios
+
+Ropa y calzado deportivo
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Nivel
+│   ├─► Prenda
+│   ├─► Temporada
+├─► Zapatillas deportivas
+│   ├─► Uso ★
+│   ├─► Horma ancha
+│   ├─► Material
+│   ├─► Impermeable
+├─► Zapatillas para caminar
+│   ├─► Uso ★
+│   ├─► Horma ancha
+│   ├─► Material
+│   ├─► Impermeable
+├─► Camisetas y tops
+├─► Pantalones y mallas
+├─► Sudaderas y chaquetas
+├─► Ropa interior y térmica
+├─► Ropa deportiva infantil
+├─► Bolsas y mochilas de deporte
+├─► Gorras y gafas deportivas
+
+Electrónica deportiva
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► GPS
+│   ├─► Resistente al agua
+│   ├─► Autonomía ★
+│   ├─► Deportes para los que vale
+├─► Relojes deportivos
+├─► Pulsómetros
+├─► GPS
+├─► Auriculares deportivos
+├─► Cámaras de acción
+├─► Frontales y linternas
+├─► Básculas
+├─► Energía y carga
+
+Deportes
+│  [en todas]
+│   ├─► Para
+│   ├─► Artículo
+├─► Triatlón
+│   ├─► Nivel
+│   ├─► Neopreno
+│   ├─► Pieza ★
+├─► Deporte adaptado
+├─► Circo y malabares
+├─► Árbitro y entrenador
+├─► Trofeos y medallas
+├─► Otros deportes
 
 ```
 
@@ -3561,6 +4157,7 @@ Arte
 │   ├─► Técnica ★
 ├─► Dibujo y lápices
 │   ├─► Técnica ★
+├─► Rotuladores y caligrafía
 ├─► Pinceles y espátulas
 ├─► Lienzos y caballetes
 │   ├─► Tamaño ★
@@ -3569,12 +4166,32 @@ Arte
 │   ├─► Tamaño ★
 │   ├─► Gramaje
 ├─► Escultura y modelado
-├─► Láminas y pósteres
-│   ├─► Tamaño
-│   ├─► Gramaje
+├─► Grabado y serigrafía
 ├─► Marcos
 │   ├─► Tamaño
 │   ├─► Gramaje
+
+Obras de arte
+│  [en todas]
+│   ├─► Técnica ★
+│   ├─► Tema
+│   ├─► Tamaño ★
+│   ├─► Original o reproducción ★
+│   ├─► Enmarcada
+│   ├─► Firmada
+│   ├─► Autor
+│   ├─► Orientación
+├─► Pintura
+├─► Dibujos e ilustraciones
+├─► Láminas y pósteres
+├─► Grabados y serigrafías
+├─► Fotografía artística
+├─► Escultura
+├─► Vidrio y mosaico
+├─► Cerámica artística
+├─► Arte textil y tapices
+├─► Collage y técnica mixta
+├─► Muñecas y figuras artísticas
 
 Manualidades
 │  [en todas]
@@ -3610,10 +4227,18 @@ Manualidades
 ├─► Mosaico
 ├─► Pirograbado
 ├─► Macramé
+├─► Cestería
+├─► Tintes y estampación
+├─► Encuadernación
+├─► Flores secas y prensadas
+├─► Metal y esmaltado
+├─► Vidrio y vitral
 ├─► Miniaturas y casitas
 │   ├─► Escala
 │   ├─► Con luz
+├─► Manualidades infantiles
 ├─► Kits creativos
+├─► Moldes y sellos
 ├─► Pegamentos y herramientas
 
 Labores y costura
@@ -3643,6 +4268,9 @@ Labores y costura
 │   ├─► Puntadas
 ├─► Patchwork
 ├─► Fieltro
+├─► Telar e hilado
+├─► Tapizado
+├─► Botones, cremalleras y parches
 ├─► Patrones y libros
 ├─► Costureros y accesorios
 
@@ -3706,11 +4334,25 @@ Fiestas y disfraces
 ├─► Disfraces
 │   ├─► Para ★
 │   ├─► Ocasión ★
+├─► Máscaras, pelucas y accesorios
+│   ├─► Pieza
+│   ├─► Material
+├─► Maquillaje de fiesta
+│   ├─► Producto
+│   ├─► Al agua
 ├─► Globos y decoración
 ├─► Cumpleaños
 ├─► Halloween
 ├─► Carnaval
 ├─► Vajilla de fiesta
+├─► Tartas y repostería creativa
+├─► Invitaciones y papelería de fiesta
+│   ├─► Pieza
+│   ├─► Formato
+│   ├─► Unidades
+├─► Papel de regalo y envoltorios
+│   ├─► Pieza
+├─► Juegos y piñatas
 
 Bodas y celebraciones
 │  [en todas]
@@ -3751,6 +4393,30 @@ Chorradas
 ├─► Artículos de broma
 ├─► Regalos tontos
 ├─► Llaveros y pines
+
+Regalos
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Ocasión ★
+│   ├─► Tipo
+│   ├─► Se puede personalizar
+│   ├─► Listo para regalar (envuelto)
+├─► Para ella
+├─► Para él
+├─► Para niños
+├─► Para parejas
+├─► Para amigos
+├─► Para profesores
+├─► Para mascotas
+├─► Cumpleaños
+├─► Aniversario
+├─► Navidad y Reyes
+├─► San Valentín
+├─► Día de la Madre
+├─► Día del Padre
+├─► Casa nueva
+├─► Cestas y lotes
+├─► Regalos de última hora
 
 Regalos personalizados
 │  [en todas]

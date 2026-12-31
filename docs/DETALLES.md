@@ -1,6 +1,6 @@
 # Filtros y detalles de cada categoría
 
-Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js`, `js/45c-detalles-hobbies.js`, `js/45d-detalles-coleccionismo.js` y `js/45e-detalles-cultura-y-joyeria.js`: no se edita a mano.
+Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js`, `js/45c-detalles-hobbies.js`, `js/45d-detalles-coleccionismo.js`, `js/45e-detalles-cultura-y-joyeria.js`, `js/45f-detalles-deporte.js` y `js/45g-detalles-bolsos-casa-y-regalos.js`: no se edita a mano.
 Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquetas. LEGO tiene los suyos en `js/35-lego.js`; la munición añade bio, trazadora y peso.
 
 ## Accesorios
@@ -52,7 +52,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Arte
 - **Todas:** Técnica, Calidad, Piezas del set
-- **Lienzos y caballetes / Papel y blocs / Láminas y pósteres / Marcos:** Tamaño, Gramaje
+- **Lienzos y caballetes / Papel y blocs / Marcos:** Tamaño, Gramaje
 
 ## Astrofotografía
 - **Todas:** Marca compatible, Rosca
@@ -84,6 +84,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Baile y danza
 - **Todas:** Para, Suela, Tacón, Material
 
+## Baño, jabones y spa
+- **Todas:** Para, Artículo, Tipo de piel, Ingrediente, Natural o vegano, Peso, Contenido
+- **Aceites esenciales y aromaterapia:** Aceite, 100 % puro, Ecológico, Contenido
+
 ## Bebés
 - **Todas:** Etapa, Para
 - **Sillas de coche:** Grupo, Isofix, A contramarcha, Gira 360°
@@ -111,8 +115,16 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Capacidad, Peso, Vale como equipaje de, Compartimento para portátil, Impermeable, Para, Material, Ruedas
 - **Neceseres:** Se cuelga, Transparente (avión), Para
 
+## Bolsos y carteras
+- **Todas:** Para, Forma, Tamaño, Material, Cierre, Cabe, Asa o correa ajustable, Impermeable, Bloqueo RFID
+- **Bolsas térmicas y para comida:** Pieza, Capacidad
+- **Neceseres y bolsas de aseo:** Para, Tipo de neceser, Impermeable
+
 ## Bonsái
 - **Todas:** Especie, Dónde, Edad, Material, Herramienta
+
+## Boxeo y artes marciales
+- **Todas:** Para, Nivel, Disciplina, Artículo, Peso de los guantes, Material, Gramaje del kimono
 
 ## Brandy, coñac y armañac
 - **Todas:** Edad, Graduación, Barrica, Categoría, Zona, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
@@ -159,6 +171,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Cargadores
 - **Todas:** Para arma, Funciona con, Tipo, Bolas, Calibre, Material, Pack
 
+## Caza
+- **Todas:** Para, Nivel, Artículo, Modalidad, Color de seguridad, Impermeable, Silencioso
+
 ## Cerveza artesana
 - **Todas:** Estilo, Graduación, Formato, Unidades, Envejecida en barrica, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
@@ -176,6 +191,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cascos y gafas:** MIPS, Luz trasera
 - **Luces y ciclocomputadores:** Lúmenes, GPS
 - **Portabicis:** Se monta en, Bicis
+- **Bicicletas eléctricas:** Rueda, Cuadro, Frenos, Eléctrica, Doble suspensión, Batería, Motor, Par, Autonomía
+- **Ruedas y cubiertas:** Pieza, Medida, Tubeless, Ancho
+- **Componentes y transmisión:** Pieza, Marca del grupo, Velocidades
+- **Rodillos:** Tipo de rodillo, Interactivo (Zwift…), Pendiente simulada, Potencia máxima
+- **Ropa de ciclismo:** Para, Nivel, Prenda, Temporada, Badana de gel
+- **Zapatillas de ciclismo:** Para, Cala, Cierre
 
 ## Coches
 - **Todas:** Marca compatible, Original (OEM)
@@ -209,9 +230,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Complementos
 - **Todas:** Para, Material
-- **Bolsos / Mochilas / Bolsos de fiesta / Riñoneras:** Forma, Tamaño, Cabe portátil
 - **Gafas de sol:** Polarizadas, Forma, Protección
 - **Llaveros y pines:** Tipo, Tema
+- **Gorros y sombreros:** Para, Tipo, Material, Talla
+- **Cinturones y tirantes:** Para, Pieza, Material, Ancho, Reversible
 
 ## Cosmética y cremas
 - **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
@@ -229,15 +251,20 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Facial de hombre:** Producto, Factor de protección
 - **Cuerpo y desodorante:** Producto, Formato, Sin aluminio
 
+## Decoración
+- **Todas:** Material, Hecho a mano, Personalizable, Estilo, Estancia, Medidas
+- **Velas y aromas:** Artículo, Cera, Aroma, Duración
+- **Relojes de pared y mesa:** Material, Tipo, Silencioso, Diámetro
+- **Espejos:** Material, Hecho a mano, Personalizable, Estilo, Forma, Con luz
+- **Navidad y temporada:** Material, Época
+
 ## Deportes
-- **Todas:** Para, Tipo de artículo, Nivel
-- **Pádel:** Forma de la pala, Núcleo, Cara
-- **Tenis / Bádminton / Squash y frontón:** Peso de la raqueta, Tamaño de cabeza, Encordada
-- **Tiro con arco:** Tipo de arco, Potencia, Mano
-- **Dardos:** Punta, Tungsteno
-- **Patinaje / Skate y longboard:** Tipo, Ajustable
-- **Nieve y esquí:** Material de nieve, Impermeable
-- **Tiro deportivo:** Propulsión, Calibre, Potencia máxima (J)
+- **Todas:** Para, Artículo
+- **Triatlón:** Para, Nivel, Neopreno, Pieza
+
+## Deportes de equipo
+- **Todas:** Para, Artículo, Talla del balón, Uso, Homologado
+- **Baloncesto:** Para, Artículo, Talla del balón, Uso, Homologado, Canasta, Altura regulable, Material del balón
 
 ## Domótica
 - **Todas:** Protocolo, Funciona sin nube (local), Compatible con, Alimentación
@@ -294,6 +321,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Drones:** Peso, Cámara, GPS, Autonomía
 - **Soldadura y herramientas:** Herramienta, Potencia
 
+## Electrónica deportiva
+- **Todas:** Aparato, GPS, Resistente al agua, Autonomía, Deportes para los que vale
+
 ## Equipación de moto
 - **Todas:** Para
 - **Cascos de moto:** Para, Tipo de casco, Homologación, Estilo, Calota, Tamaños de calota, Peso, Visor solar interior, Pinlock (antivaho), Cierre, Interior desmontable, Extracción de emergencia, Tecnología MIPS, Intercomunicador
@@ -317,11 +347,25 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Botas tácticas:** Caña, Impermeable
 - **Mochilas tácticas:** Capacidad
 
+## Equitación
+- **Todas:** Para, Nivel, Para quien, Artículo, Disciplina, Talla del caballo, Material
+
 ## Escopetas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Eyecta casquillo, Bolas por disparo, Funcionamiento, Culata
 
 ## Espectrografía y fotometría
 - **Todas:** Conexión, Automatizable, Diámetro
+
+## Espiritualidad y religión
+- **Todas:** Para, Artículo, Material, Tamaño, Bendecido o con certificado
+
+## Esquí y nieve
+- **Todas:** Para, Nivel, Artículo
+- **Esquís y fijaciones:** Para, Nivel, Modalidad, Longitud, Patín, Radio, Fijaciones incluidas
+- **Snowboard:** Para, Nivel, Pieza, Longitud, Perfil
+- **Botas de esquí:** Para, Nivel, Flex, Talla (mondopoint), Modalidad
+- **Ropa de esquí:** Para, Nivel, Prenda, Temporada, Impermeabilidad
+- **Cascos y gafas de nieve:** Para, Nivel, Pieza, Categoría del cristal, MIPS, Vale con gafas graduadas
 
 ## Ferretería
 - **Todas:** Material, Unidades
@@ -331,6 +375,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Fiestas y disfraces
 - **Todas:** Para, Ocasión, Tema
+- **Máscaras, pelucas y accesorios:** Pieza, Para, Material
+- **Maquillaje de fiesta:** Producto, Al agua
+- **Invitaciones y papelería de fiesta:** Pieza, Formato, Unidades
+- **Papel de regalo y envoltorios:** Pieza
 
 ## Figuras de colección
 - **Todas:** Licencia, Altura, Escala, Fabricante, Material, Articulada, Edición limitada o numerada, Estado
@@ -338,12 +386,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Filatelia
 - **Todas:** País, Estado del sello, Periodo, Formato, Año, Número de catálogo Edifil, Con certificado
 
-## Fitness y running
-- **Todas:** Para
-- **Zapatillas de running:** Para, Pisada, Terreno, Placa de carbono, Drop, Impermeable
-- **Pesas y mancuernas:** Tipo, Peso, Ajustable, Material
-- **Máquinas:** Máquina, Plegable, Peso máximo de usuario, Con app / Bluetooth
-- **Pulsómetros:** Se lleva en, Conexión
+## Fitness, cardio y musculación
+- **Todas:** Para, Nivel
+- **Pesas y mancuernas / Discos y barras:** Tipo, Peso, Ajustable, Agujero, Material, Se vende por
+- **Máquinas de cardio / Bancos, jaulas y multiestación:** Máquina, Plegable, Resistencia, Velocidad máxima, Inclinación, Peso máximo de usuario, Con app / Bluetooth, Uso
+- **Gomas, combas y accesorios:** Pieza, Resistencia
+- **Ropa de fitness:** Para, Nivel, Prenda, Temporada
 
 ## Fontanería
 - **Todas:** Medida, Material
@@ -368,6 +416,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Fusiles de asalto
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+
+## Fútbol
+- **Todas:** Para, Artículo, Talla del balón, Uso, Homologado
+- **Botas de fútbol:** Para, Nivel, Suela (terreno), Material, Con calcetín, Sin cordones
+- **Camisetas y equipaciones:** Para, Equipo, Competición, Versión, Temporada, Con nombre y dorsal
+- **Portero:** Para, Nivel, Artículo, Corte de la palma, Con varillas
+- **Porterías:** Tamaño, Material, Plegable
 
 ## Gas y baterías
 - **Todas:** Tipo
@@ -443,7 +498,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Hogar
 - **Todas:** Material
-- **Muebles:** Material, Mueble, Ancho, Viene montado
 - **Colchones y descanso:** Medida, Núcleo, Firmeza
 - **Ropa de cama:** Medida, Pieza, Material
 - **Baño y toallas:** Gramaje, Tamaño
@@ -616,6 +670,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Escalada:** Material de escalada, Longitud
 - **Navajas y multiherramienta:** Tipo, Hoja, Acero
 - **Hidratación:** Capacidad, Con filtro
+- **Alpinismo:** Para, Nivel, Material, Fijación del crampón, Compatible con
+- **Ropa de montaña:** Para, Nivel, Prenda, Temporada, Capa, Impermeabilidad, Relleno
+- **Vivac:** Material, Peso
 
 ## Monturas de telescopio
 - **Todas:** Tipo de montura, Motor / GoTo, Carga máxima, Cola de milano, Compatible
@@ -639,6 +696,13 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Movilidad
 - **Todas:** Vehículo, Autonomía, Potencia, Peso, Homologado DGT, Suspensión, Rueda
 
+## Muebles
+- **Todas:** Material, Color principal, Hecho a mano, Personalizable, Estilo, Ancho, Alto, Fondo, Viene montado, Peso máximo
+- **Salón:** Material, Color principal, Hecho a mano, Personalizable, Estilo, Mueble, Plazas, Ancho, Con almacenaje
+- **Dormitorio:** Material, Color principal, Hecho a mano, Personalizable, Estilo, Mueble, Medida de la cama, Abatible, Puertas
+- **Comedor y cocina:** Material, Color principal, Hecho a mano, Personalizable, Estilo, Mueble, Extensible, Comensales, Unidades
+- **Oficina:** Material, Color principal, Hecho a mano, Personalizable, Estilo, Mueble, Silla, Reposacabezas, Apoyo lumbar
+
 ## Munición
 - **Todas:** Calibre, Presentación, Precisión, Bolas por bolsa
 - **Balines 4,5 mm:** Forma, Material
@@ -648,11 +712,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Soporte, Género, Artista, Discos, Año, Edición, Estado
 - **Tocadiscos y accesorios:** Pieza, Transmisión, Bluetooth, Previo de phono incluido
 
-## Natación y playa
-- **Todas:** Para
-- **Snorkel y buceo:** Para, Pieza, Grosor del neopreno
-- **Surf y paddle surf:** Tabla, Hinchable, Peso máximo
-- **Hinchables:** Plazas
+## Natación y piscina
+- **Todas:** Para, Nivel, Artículo, Uso, Resistente al cloro, Graduadas
+- **Hinchables y piscina:** Artículo, Medidas
 
 ## Náutica y kayak
 - **Todas:** Para
@@ -685,6 +747,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Nutrición deportiva
 - **Todas:** Producto, Formato, Sabor, Sello Creapure, Cantidad, Sin lactosa / isolate, Vegano
 
+## Obras de arte
+- **Todas:** Técnica, Tema, Tamaño, Original o reproducción, Enmarcada, Firmada, Autor, Orientación
+
 ## Observación solar
 - **Todas:** Tipo, Certificado ISO 12312-2, Para apertura, Para
 
@@ -698,12 +763,21 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Linternas:** Lúmenes, Alimentación, Interruptor remoto
 - **Láser:** Color del láser, Uso
 
+## Pádel, tenis y raqueta
+- **Todas:** Para, Nivel, Artículo
+- **Pádel:** Para, Nivel, Artículo, Forma de la pala, Núcleo, Cara, Superficie, Peso, Suela
+- **Tenis / Bádminton / Squash, frontón y otras:** Para, Nivel, Artículo, Peso de la raqueta, Tamaño de cabeza, Patrón de cordaje, Grip, Encordada, Superficie de la pista
+- **Tenis de mesa:** Para, Nivel, Artículo, Uso, Plegable
+
 ## Papelería y oficina
 - **Todas:** Tamaño, Unidades
 - **Bolígrafos y plumas:** Tipo, Punto, Recargable
 - **Impresión y tinta:** Consumible, Color del tóner / tinta, Marca de impresora, Original o compatible, Alta capacidad, Páginas
 - **Sillas y mesas de oficina:** Mueble, Regulable en altura, Apoyo lumbar
 - **Mochilas escolares:** Con ruedas, Capacidad
+
+## Patinaje, skate y scooter
+- **Todas:** Para, Nivel, Tipo, Artículo, Ajustable, Ruedas, Rodamientos
 
 ## PC gaming
 - **Todas:** Artículo, Formato, Plataforma, Género, PEGI, Estado, Edición especial
@@ -853,6 +927,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Suspensión y dirección:** Pieza
 - **Manillares, puños y mandos / Luces e intermitentes / Retrovisores, asientos y estriberas:** Pieza, Homologado
 
+## Recuperación y sujeciones
+- **Todas:** Artículo, Zona, Lado, Sujeción
+
+## Regalos
+- **Todas:** Para, Ocasión, Tipo, Se puede personalizar, Listo para regalar (envuelto)
+
 ## Regalos personalizados
 - **Todas:** Tema, Para regalar a, Personalizable, Material
 
@@ -936,6 +1016,17 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Ropa de baño:** Tipo
 - **Ropa interior / Sujetadores / Calcetines y medias / Pijamas / Batas:** Unidades del pack, Aro
 
+## Ropa y calzado deportivo
+- **Todas:** Para, Nivel, Prenda, Temporada
+- **Zapatillas deportivas / Zapatillas para caminar:** Para, Uso, Horma ancha, Material, Impermeable
+
+## Running y atletismo
+- **Todas:** Para, Nivel
+- **Zapatillas de running / Zapatillas de trail / Zapatillas de clavos:** Para, Nivel, Pisada, Terreno, Amortiguación, Placa de carbono, Drop, Peso, Horma ancha, Impermeable
+- **Ropa de running:** Para, Nivel, Prenda, Temporada, Reflectante
+- **Relojes y pulsómetros:** Se lleva en, Conexión, GPS, Autonomía
+- **Mochilas, cinturones e hidratación:** Pieza, Capacidad
+
 ## Salud y bienestar
 - **Todas:** Para
 - **Tensiómetros y termómetros:** Aparato, Bluetooth / app, Validado clínicamente
@@ -967,6 +1058,14 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Subfusiles
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
 
+## Surf y deportes de agua
+- **Todas:** Para, Nivel, Neopreno
+- **Surf y bodyboard:** Para, Nivel, Neopreno, Artículo, Tipo de tabla, Volumen
+- **Paddle surf:** Para, Nivel, Construcción, Longitud (pies), Volumen, Peso máximo, Kit completo
+- **Snorkel, buceo y apnea:** Para, Nivel, Neopreno, Artículo, Graduada
+- **Pesca submarina:** Para, Nivel, Neopreno, Artículo, Propulsión, Longitud del fusil
+- **Kitesurf y windsurf:** Para, Nivel, Artículo, Superficie
+
 ## Tarjetas regalo
 - **Todas:** Importe, Formato, Caduca
 
@@ -975,6 +1074,14 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Tequila y mezcal
 - **Todas:** Destilado, Reposo, 100 % agave, Agave, Región, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
+
+## Tiro, dardos y juegos de precisión
+- **Todas:** Nivel
+- **Tiro con arco:** Artículo, Tipo de arco, Potencia, Mano
+- **Dardos:** Artículo, Punta, Tungsteno, Peso
+- **Tiro deportivo:** Propulsión, Calibre, Potencia máxima (J)
+- **Billar:** Artículo, Modalidad
+- **Bolos y petanca:** Artículo, Uso
 
 ## Trazadores
 - **Todas:** Rosca, Alimentación, Ilumina, Formato, Longitud, Material
@@ -1013,3 +1120,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Volantes y simulación:** Force feedback, Pedales, Compatible
 - **Monitores gaming:** Pulgadas, Resolución, Refresco
 - **Tarjetas gráficas:** Chip, Memoria
+
+## Yoga, pilates y gimnasia
+- **Todas:** Para, Nivel, Artículo, Grosor de la esterilla, Material
