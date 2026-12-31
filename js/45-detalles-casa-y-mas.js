@@ -58,18 +58,10 @@
     Forma | Bandolera=bandolera|crossbody · Tote / shopper=tote|shopper · Mochila=mochila|backpack · De mano=clutch|mano · Hobo=hobo · Riñonera=rinonera
     Tamaño | Pequeño=mini|pequen · Mediano=median · Grande=grande|maxi
     Cabe portátil ? | portatil|laptop`,
-    'Relojes':String.raw`
-    Movimiento | Automático=automatic · Cuarzo=cuarzo|quartz · Solar=solar|eco-?drive · Inteligente=smart|garmin|apple watch
-    Caja #mm! | 36 · 40 · 44
-    Resistencia al agua | 30 m=\b30 ?m|3 ?atm · 50 m=\b50 ?m|5 ?atm · 100 m=100 ?m|10 ?atm · 200 m=200 ?m|20 ?atm
-    Correa | Acero=acero · Cuero=cuero|piel · Silicona=silicona|caucho · Nato=nato`,
     'Gafas de sol':String.raw`
     Polarizadas ? | polariz
     Forma | Aviador=aviador|aviator · Cuadrada=cuadrad|wayfarer · Redonda=redond · Ojo de gato=gato|cat eye
     Protección | Categoría 2=cat\w* ?2 · Categoría 3=cat\w* ?3 · Categoría 4=cat\w* ?4`,
-    'Colgantes y collares;Pendientes;Pulseras;Anillos':String.raw`
-    Metal | Oro=\boro\b|gold · Plata=plata|silver · Chapado=chapad|banad|plated · Acero=acero
-    Piedra | Diamante=diamant · Circonita=circonit · Perla=perla · Sin piedra=-`,
     'Llaveros y pines':String.raw`
     Tipo | Llavero=llavero|keychain · Pin=\bpins?\b
     Tema | Airsoft / militar=militar|airsoft|granada|rifle|pistola · Cine y series=marvel|star wars|batman · Otro=-`};
@@ -731,7 +723,7 @@ Momento &momento | Día · Noche · Día y noche
   // Puntuaciones de los críticos (como Bodeboca, Lavinia y Vinoselección). Se leen igual «94 Parker», «Parker 94», «RP 94» o «94+ puntos Parker».
   const xPts=n=>String.raw`(?<!\d)(\d{2,3})(?!\d)(?:(?=\+? ?(?:puntos? |pts\.? |points? )?(?:de |en )?(?:la |el )?(?:guia |robert |james )?(?:${n}))|(?<=(?:${n})(?: ?20\d\d)?[ :(-]{0,3}\d{2,3}))`;
   const D_PTS=n=>'\n    Puntuación más alta &puntos | 98–100 (excepcional) · 95–97 (extraordinario) · 92–94 (excelente) · 90–91 (muy bueno) · Menos de 90\n'+n.map(([l,r])=>`    Puntos ${l} # | 89 · 91 · 94 · 97 ~ ${xPts(r)}`).join('\n');
-  const D_PTS_VINO=D_PTS([['Parker','parker|\\brp|wine advocate'],['Peñín','penin'],['Tim Atkin','(?:tim )?atkin'],['James Suckling','suckling|\\bjs'],['Wine Spectator','(?:wine )?spectator|\\bws'],['Wine Enthusiast','(?:wine )?enthusiast|\\bwe\\b'],['Decanter','decanter'],['Vinous','vinous|galloni'],['Falstaff','falstaff']])+String.raw`
+  const D_PTS_VINO=D_PTS([['Parker','parker|\\brp|wine advocate'],['Peñín','penin'],['Tim Atkin','(?:tim )?atkin'],['James Suckling','suckling|\\bjs'],['Wine Spectator','(?:wine )?spectator|\\bws'],['Wine Enthusiast','(?:wine )?enthusiast|\\bwe\\b'],['Decanter','decanter'],['Vinous','vinous|galloni'],['Falstaff','falstaff'],['Revue du Vin de France','revue|\\brvf']])+String.raw`
     Puntos otra guía # | 89 · 91 · 94 · 97 ~ (?<!\d)(\d{2,3})\+? ?(?:puntos|pts|points)\b(?! ?(?:de |en )?(?:la |el )?(?:guia |robert |james )?(?:parker|penin|tim|atkin|suckling|wine|decanter|vinous|falstaff))
     Vivino (sobre 5) # | 3,8 · 4 · 4,3 · 4,5 ~ (?:vivino[ :]{0,2})([1-5][.,]\d)`;
   const D_PTS_WHISKY=D_PTS([['Whisky Bible','whisky bible|jim murray|murray'],['Whisky Advocate','whisky advocate'],['Whiskybase','whiskybase'],['Wine Enthusiast','(?:wine )?enthusiast']]);
@@ -745,22 +737,41 @@ Momento &momento | Día · Noche · Día y noche
     Edad #años | 3 · 8 · 12 · 18 · 25 ~ (\d{1,2}) ?(?:anos|years?|yo\b|y\.o)
     Graduación #% | 38 · 43 · 50 · 60 ~ (\d{2}(?:[.,]\d)?) ?%
     Barrica + | Jerez (sherry)=sherry|jerez|oloroso|\bpx\b|pedro ximenez · Bourbon=bourbon cask|barrica de bourbon|ex-?bourbon · Oporto=\bport\b|oporto · Vino=wine cask|barrica de vino|sauternes · Ron=rum cask · Roble nuevo=virgin oak|roble nuevo · Mizunara=mizunara`;
-  DETAILS['Vinos']={'*':String.raw`
+  const V_BASE=String.raw`
     Tipo | Tinto=tinto · Blanco=\bblanco · Rosado=rosado · Espumoso=\bcava|espumos|champagn|champan|prosecco|corpinnat · Generoso / dulce=jerez|\bpx\b|oporto|moscatel|dulce|amontillado|fino\b|manzanilla|oloroso
-    Denominación | Rioja=rioja · Ribera del Duero=ribera|vega sicilia|pingus|pesquera · Rueda=\brueda · Rías Baixas=rias baixas|albarino · Priorat=priorat|priorato · Bierzo=bierzo · Toro=\btoro\b · Jumilla / Yecla / Bullas=jumilla|yecla|bullas · Madrid=vinos de madrid · Jerez=jerez|sanlucar · Penedès / Cava=penedes|\bcava|corpinnat · Champagne=champagn|champan · Burdeos=burdeos|bordeaux|pauillac|margaux|pomerol · Borgoña=borgona|bourgogne|burgundy · Toscana=toscana|chianti|brunello|bolgheri · Piamonte=piamonte|barolo|barbaresco · Oporto / Douro=oporto|douro · Otra=-
+    Denominación | Rioja=rioja · Ribera del Duero=ribera|vega sicilia|pingus|pesquera · Rueda=\brueda · Rías Baixas=rias baixas|albarino · Priorat=priorat|priorato · Bierzo=bierzo · Toro=\btoro\b · Navarra=navarra · Somontano=somontano · Montsant=montsant · Valdeorras=valdeorras · Ribeiro / Ribeira Sacra=ribeiro|ribeira sacra · Cigales=cigales · Cebreros / Gredos=cebreros|gredos · Campo de Borja / Cariñena / Calatayud=campo de borja|carinena|calatayud · Utiel-Requena / Valencia=utiel|valencia · Alicante=alicante · La Mancha / Manchuela=mancha|manchuela · VT Castilla y León=castilla y leon|\bvt\b · Jumilla / Yecla / Bullas=jumilla|yecla|bullas · Madrid=vinos de madrid · Jerez=jerez|sanlucar · Penedès / Cava=penedes|\bcava|corpinnat · Champagne=champagn|champan · Burdeos=burdeos|bordeaux|pauillac|margaux|pomerol · Borgoña=borgona|bourgogne|burgundy · Toscana=toscana|chianti|brunello|bolgheri · Piamonte=piamonte|barolo|barbaresco · Oporto / Douro=oporto|douro · Otra=-
     Crianza | Joven=joven · Crianza=crianza · Reserva=(?<!gran )reserva · Gran reserva=gran reserva · De autor / parcela=de autor|parcela|vinedo singular
     Uva + | Tempranillo=tempranillo|tinta fina · Garnacha=garnacha · Monastrell=monastrell · Cabernet Sauvignon=cabernet · Merlot=merlot · Syrah=syrah · Pinot Noir=pinot noir · Nebbiolo=nebbiolo|barolo · Mencía=mencia · Verdejo=verdejo · Albariño=albarino · Godello=godello · Chardonnay=chardonnay · Palomino=palomino
     Añada # | 1990 · 2005 · 2015 · 2020 ~ \b((?:19|20)\d{2})\b${D_BOT}
     Bodega de referencia | Vega Sicilia=vega sicilia|valbuena · Pingus=pingus|\bpsi\b · Alión=\balion · Pintia=pintia · Pago de Carraovejas=carraovejas|ossian · Aalto=\baalto · Emilio Moro=emilio moro|malleolus · Abadía Retuerta=abadia retuerta · Numanthia=numanthia|termanthia · La Rioja Alta=rioja alta|ardanza|\b904\b|\b890\b · López de Heredia (Tondonia)=tondonia|lopez de heredia · CVNE=\bcvne|\bcune\b|imperial · Marqués de Murrieta=murrieta|ygay · Marqués de Riscal=riscal · Contino=contino · Muga=\bmuga|prado enea|torre muga · Artadi=artadi · Contador=contador|benjamin romeo · Remelluri=remelluri · Macán=\bmacan · Álvaro Palacios=alvaro palacios|l'?ermita|finca dofi · Rafael Palacios=rafael palacios|louro|as sortes|\bsorte · Comando G=comando g · Familia Torres=\btorres|mas la plana · Gramona=gramona · Recaredo=recaredo · Juvé & Camps=juve · Equipo Navazos=navazos|bota de · Dom Pérignon=dom perignon · Krug=\bkrug · Louis Roederer (Cristal)=roederer · Bollinger=bollinger · Ruinart=ruinart · Moët & Chandon=\bmoet · Petrus=petrus · Lafite=lafite · Latour=\blatour · Mouton Rothschild=mouton · Margaux=chateau margaux · Haut-Brion=haut-?brion · Cheval Blanc=cheval blanc · Romanée-Conti=romanee|\bdrc\b · Sassicaia=sassicaia · Ornellaia / Masseto=ornellaia|masseto · Tignanello / Antinori=tignanello|antinori|solaia · Otra=-
     Ecológico ? | ecologic|organic|biodinamic
-    Botellas de la caja # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b${D_PTS_VINO}${D_GAMA}`,
-    'Espumosos y champán':String.raw`
-    Dulzor | Brut nature=brut nature|zero · Extra brut=extra brut · Brut=\bbrut\b · Seco / semiseco=semi ?seco|\bseco\b|demi-?sec · Dulce=dulce
-    Método | Tradicional=tradicional|champen|ancestral · Granvás=granvas|charmat|prosecco
-    Millésimé (con añada) ? | millesim|vintage`,
+    Botellas de la caja # | 1 · 3 · 6 · 12 ~ (?:caja de |x ?)(\d{1,2})\b${D_PTS_VINO}${D_GAMA}
+    País | España=espan|rioja|ribera|rueda|bierzo|priorat|\bcava|jerez · Francia=franc|champagn|borgona|bourgogne|burdeos|bordeaux|chablis|rhone|loire · Italia=ital|barolo|chianti|brunello|prosecco|toscana|asti · Portugal=portug|oporto|douro · Alemania=aleman|riesling|rheinhessen|mosel · EE. UU.=napa|california|\busa\b · Argentina=argentin|mendoza · Chile=\bchile|maipo · Otro=-
+    Graduación #% | 12 · 13,5 · 14,5 ~ (\d{1,2}(?:[.,]\d)?) ?%
+    Agricultura | Tradicional=tradicional · Ecológica=ecologic|organic|\bbio\b · Biodinámica=biodinamic · Natural (sin sulfitos)=natural|sin sulfitos
+    Meses en barrica # | 6 · 12 · 18 · 24 ~ (\d{1,2}) ?meses
+    Tipo de barrica | Roble francés=roble frances · Roble americano=roble american · Roble francés y americano=frances y american · Sin barrica=sin barrica|inox|deposito · Tinaja u hormigón=tinaja|hormigon|anfora
+    Edad del viñedo #años | 20 · 40 · 60 · 80 ~ vin(?:as|edos?) de (\d{2,3}) ?anos
+    Consumo óptimo &libre
+    Temperatura de servicio #°C | 6 · 10 · 14 · 17 ~ (\d{1,2}) ?[°º] ?c\b
+    Maridaje + | Carnes rojas=carne roja|cordero|buey|chuleton · Carnes blancas y aves=ave\b|pollo|carne blanca · Caza y guisos=caza|guiso|estofad · Embutidos y jamón=embutid|jamon|iberic · Quesos=queso · Pescado=pescad · Marisco=marisc · Arroces y pasta=arroz|pasta · Postres=postre|chocolate
+    Producción (botellas) # | 2000 · 10000 · 50000 · 200000 ~ (\d[\d.]*) ?botellas
+    Enólogo &libre`;
+  DETAILS['Vinos']={'*':V_BASE,
     'Generosos y dulces':String.raw`
     Estilo | Fino=\bfino\b · Manzanilla=manzanilla · Amontillado=amontillado · Palo cortado=palo cortado · Oloroso=oloroso · Pedro Ximénez=\bpx\b|ximenez · Oporto=oporto|\bport\b|tawny|ruby · Moscatel=moscatel · Tokaj / Sauternes=tokaj|sauternes
     Vejez certificada | VOS (20 años)=\bvos\b · VORS (30 años)=\bvors\b`};
+  DETAILS['Champagne y espumosos']={'*':V_BASE+String.raw`
+    Color | Blanco=\bblanc · Rosado=rosad|\brose\b
+    Dulzor | Brut nature (0–3 g/l)=brut nature|\bzero\b|pas dose · Extra brut (0–6 g/l)=extra brut · Brut (6–12 g/l)=\bbrut\b · Seco (17–32 g/l)=(?<!semi)(?<!semi )\bseco\b|\bsec\b · Semiseco (32–50 g/l)=semi ?seco|demi-?sec · Dulce=dulce|\bdoux
+    Método | Tradicional=tradicional|champen · Ancestral=ancestral|pet-?nat · Granvás=granvas|charmat|prosecco
+    Meses en rima # | 9 · 18 · 36 · 60 ~ (\d{1,3}) ?meses`,
+    'Champagne':String.raw`
+    Tipo de champagne | Blanc de blancs=blanc de blancs · Blanc de noirs=blanc de noirs · Rosé=\brose\b|rosad · Millésimé (con añada)=millesim|vintage · Cuvée de prestigio=dom perignon|cristal|krug|comtes|prestige · Brut sin añada=-
+    Clasificación | Grand cru=grand cru · Premier cru=premier cru|1er cru · Otra=-
+    Productor | Gran casa=moet|bollinger|ruinart|krug|roederer|pol roger|taittinger|veuve · Viticultor (RM)=vigneron|recoltant|\brm\b · Cooperativa=coopera`,
+    'Cava':String.raw`
+    Categoría del cava | De guarda=guarda(?! superior) · Reserva=(?<!gran )reserva · Gran reserva=gran reserva · Paraje calificado=paraje`};
   DETAILS['Whisky']={'*':D_DEST+String.raw`
     Origen | Escocia=escoc|scotch|macallan|lagavulin|ardbeg|glen|highland park|talisker · Irlanda=irland|irish|redbreast|midleton · Japón=japon|japan|yamazaki|hibiki|hakushu|nikka · EE. UU.=bourbon|\brye\b|tennessee|kentucky|pappy|blanton · España=espan|navazos|lepanto · Taiwán=taiwan|kavalan · Otro=-
     Región escocesa | Speyside=speyside|macallan|glenfiddich|balvenie · Islay=islay|lagavulin|laphroaig|ardbeg|bowmore|bruichladdich · Highlands=highland|dalmore|oban|glenmorangie · Islas=talisker|highland park|jura|arran · Lowlands=lowland|auchentoshan · Campbeltown=campbeltown|springbank
@@ -1049,32 +1060,6 @@ Momento &momento | Día · Noche · Día y noche
     Lado | Derecho=derech · Izquierdo=izquierd · Ambos=ambidiest|ambos`};
 
   // ==================== CULTURA Y OCIO ====================
-  DETAILS['Libros y cómics']={'*':String.raw`
-    Formato | Tapa dura=tapa dura|hardcover|cartone · Tapa blanda=tapa blanda|paperback|rustica · Bolsillo=bolsillo · Digital=ebook|kindle|epub · Audiolibro=audiolibro
-    Idioma | Español=espanol|castellano · Inglés=ingles|english · Italiano=italian · Francés=frances · Japonés=japones
-    Estado | Nuevo=nuev · Segunda mano=segunda mano|usad
-    Edición especial / integral ? | integral|coleccionista|deluxe|omnibus
-    Tomo # | 1 · 5 · 10 · 20 ~ (?:tomo|vol\.?|volumen|n[ºo°]) ?(\d{1,3})`};
-  DETAILS['Música e instrumentos']={'*':String.raw`
-    Nivel | Iniciación=iniciacion|principiante|\bkit · Intermedio=- · Profesional=profesional|\bpro\b
-    Estado | Nuevo=nuev · Segunda mano=segunda mano|usad`,
-    'Guitarras y bajos;Ukeleles':String.raw`
-    Tipo | Española / clásica=espanola|clasica|classical · Acústica=acustic · Eléctrica=electric · Bajo=\bbajo|bass · Ukelele=ukelele|ukulele
-    Mano | Diestro=- · Zurdo=zurd|left
-    Tamaño | 1/2=1/2 · 3/4=3/4 · 4/4=4/4
-    Previo (se enchufa) ? | electroacust|previo|pickup`,
-    'Teclados y pianos':String.raw`
-    Teclas | 25=\b25 · 49=\b49 · 61=\b61 · 76=\b76 · 88=\b88
-    Contrapesadas ? | contrapes|weighted|hammer
-    Tipo | Piano digital=piano digital · Teclado=teclado · Controlador MIDI=midi · Sintetizador=sintetiz|synth`,
-    'Vinilos y CD':String.raw`
-    Soporte | Vinilo LP=vinilo|\blp\b|vinyl · CD=\bcd\b · Casete=casete|cassette
-    Edición limitada / color ? | limitad|color|picture`};
-  DETAILS['Cine y series']={'*':String.raw`
-    Formato | 4K UHD=\b4k|uhd · Blu-ray=blu-?ray · DVD=\bdvd
-    Steelbook ? | steelbook
-    Audio en español ? | espanol|castellano
-    Zona | Zona 2 / B=zona 2|region (2|b)\b · Libre=region free|zona libre`};
   DETAILS['Arte']={'*':String.raw`
     Técnica | Óleo=oleo · Acrílico=acrilic · Acuarela=acuarela · Gouache=gouache · Lápiz=lapic|lapiz|grafito · Pastel=pastel · Rotulador=rotulador|marker · Carboncillo=carbon
     Calidad | Estudio=estudio|student · Profesional=profesional|artist
@@ -1118,29 +1103,6 @@ Momento &momento | Día · Noche · Día y noche
     ${D_GEN}
     Ocasión | Cumpleaños=cumple · Halloween=halloween|terror · Carnaval=carnaval · Navidad=navid|papa noel|reyes
     Tema | Superhéroes=marvel|spider|batman|super ?heroe · Princesas=princesa|frozen · Terror=terror|zombi|bruja · Histórico=romano|medieval|pirata`};
-  DETAILS['Coleccionismo']={'*':String.raw`
-    Licencia | Marvel=marvel|spider-?man|vengadores|avengers · DC=batman|superman|\bdc\b|joker · Star Wars=star wars · Harry Potter=harry potter · Dragon Ball=dragon ball|goku · One Piece=one piece · Naruto=naruto · Música=queen|freddie|ac/?dc|metallica|rocks · Disney=disney
-    Exclusiva / edición limitada ? | exclusiv|limitad|limited|chase
-    Estado | Nuevo en caja=nuev|precintad|mint · Sin caja=sin caja|loose · Usado=usad|segunda mano`,
-    'Funko Pop':String.raw`
-    Número # | 100 · 500 · 1000 ~ (?:#|n[ºo°] ?)(\d{1,4})
-    Tamaño | Normal=- · Jumbo / 6"=jumbo|super sized|6 ?("|pulg) · 10"=\b10 ?("|pulg) · Llavero=llavero|keychain
-    Tipo | Figura=- · Pack / Moment=pack|moment|deluxe|ride|album
-    Brilla / metalizado ? | glow|brilla|metallic|flocked|diamond`,
-    'Figuras de manga y anime;Figuras de cine y cómic':String.raw`
-    Altura #cm! | 10 · 18 · 25 · 40
-    Escala | 1/6=1[:/]6\b · 1/7=1[:/]7 · 1/8=1[:/]8 · 1/10=1[:/]10 · 1/12=1[:/]12
-    Marca de figura | Bandai=bandai|s\.?h\.? figuarts · Banpresto=banpresto · Hot Toys=hot toys · Good Smile / Nendoroid=nendoroid|good smile · NECA=\bneca · Hasbro=hasbro|black series|legends
-    Articulada ? | articulad|figuarts|figma`,
-    'Numismática (monedas y billetes)':String.raw`
-    Pieza | Moneda=moneda|coin · Billete=billete · Set=\bset|cartera
-    Metal | Oro=\boro\b|gold · Plata=plata|silver · Cobre=cobre · Bimetálica=2 euros|bimetal
-    Conservación | SC=\bsc\b|sin circular|\bunc · EBC=\bebc · MBC=\bmbc · Proof=proof
-    Año # | 1900 · 1950 · 2000 · 2020 ~ \b(1[5-9]\d{2}|20\d{2})\b`,
-    'Detectores de metales':String.raw`
-    Sumergible ? | sumergible|waterproof|submar
-    Multifrecuencia ? | multi-?frec|multi-?iq|simultane
-    Plato #cm! | 22 · 28 · 33`};
   DETAILS['Modelismo y radiocontrol']={'*':String.raw`
     Escala | 1:8=1[:/]8\b · 1:10=1[:/]10 · 1:24=1[:/]24 · 1:35=1[:/]35 · 1:48=1[:/]48 · 1:72=1[:/]72 · 1:87 (H0)=1[:/]87|\bh0\b|\bho\b · 1:160 (N)=1[:/]160
     Nivel | Listo para usar (RTR / RTF)=\brtr|\brtf|listo · Para montar=\bkit|montar · Sin emisora (ARF / BNF)=\barf|\bbnf`,

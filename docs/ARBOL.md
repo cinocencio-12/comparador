@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-19 departamentos · 134 categorías · 1205 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+22 departamentos · 150 categorías · 1341 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -291,23 +291,6 @@ Complementos
 │   ├─► Protección ★
 │   ├─► Para ★
 │   ├─► Material
-├─► Relojes
-│   ├─► Movimiento ★
-│   ├─► Caja ★
-│   ├─► Resistencia al agua ★
-│   ├─► Correa
-├─► Colgantes y collares
-│   ├─► Metal
-│   ├─► Piedra
-├─► Pendientes
-│   ├─► Metal
-│   ├─► Piedra
-├─► Pulseras
-│   ├─► Metal
-│   ├─► Piedra
-├─► Anillos
-│   ├─► Metal
-│   ├─► Piedra
 ├─► Diademas
 ├─► Accesorios de pelo
 ├─► Paraguas
@@ -324,6 +307,107 @@ Complementos
 │   ├─► Tipo
 │   ├─► Tema
 │   ├─► Material
+
+```
+
+## 💎 Joyería y relojes
+
+```text
+Joyería y bisutería
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Metal ★
+│   │    └─ si es Oro amarillo / Oro blanco / Oro rosa ──► Ley del oro ★
+│   ├─► Piedra ★
+│   │    └─ si es Diamante / Moissanita ──► Quilates de la piedra ★
+│   ├─► Diamante de laboratorio
+│   ├─► Peso
+│   ├─► Tema
+│   ├─► Estilo
+│   ├─► Se puede personalizar (grabado)
+│   ├─► Hecho a mano
+│   ├─► Hipoalergénico
+│   ├─► Certificado o contraste
+├─► Anillos
+│   ├─► Tipo de anillo ★
+│   ├─► Talla del anillo ★
+│   ├─► Talla de la piedra
+│   ├─► Confort (interior redondeado)
+├─► Alianzas y compromiso
+│   ├─► Tipo de anillo ★
+│   ├─► Talla del anillo ★
+│   ├─► Talla de la piedra
+│   ├─► Confort (interior redondeado)
+├─► Collares y colgantes
+│   ├─► Tipo de collar ★
+│   ├─► Longitud ★
+│   ├─► Eslabón
+├─► Pendientes
+│   ├─► Tipo de pendiente ★
+│   ├─► Cierre ★
+│   ├─► Unidades
+├─► Pulseras y tobilleras
+│   ├─► Tipo de pulsera ★
+│   ├─► Longitud ★
+├─► Conjuntos
+├─► Broches y pines
+├─► Gemelos y pisacorbatas
+├─► Piercings y joyería corporal
+│   ├─► Grosor
+├─► Joyería infantil y de comunión
+├─► Joyería de recuerdo
+├─► Joyería personalizada
+├─► Joyeros y limpieza
+│   ├─► Pieza ★
+│   ├─► Con cerradura
+│   ├─► Para
+│   ├─► Metal
+│   ├─► Ley del oro
+│   ├─► Piedra
+│   ├─► Quilates de la piedra
+
+Relojes
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Movimiento ★
+│   ├─► Tipo de reloj
+│   ├─► Caja ★
+│   ├─► Grosor
+│   ├─► Cristal ★
+│   ├─► Resistencia al agua ★
+│   ├─► Material de la caja
+│   ├─► Correa ★
+│   ├─► Calibre
+│   ├─► Reserva de marcha
+│   ├─► Estado
+│   ├─► Con caja y papeles
+├─► Relojes de hombre
+├─► Relojes de mujer
+├─► Relojes infantiles
+├─► Relojes de lujo
+├─► Smartwatches y pulseras de actividad
+│   ├─► Sistema ★
+│   ├─► GPS ★
+│   ├─► Autonomía ★
+│   ├─► Llamadas o eSIM
+│   ├─► Para
+│   ├─► Movimiento
+│   ├─► Caja
+│   ├─► Cristal
+│   ├─► Resistencia al agua
+│   ├─► Correa
+├─► Relojes de segunda mano
+│   ├─► Estado ★
+│   ├─► Con caja y papeles ★
+├─► Correas y accesorios de reloj
+│   ├─► Pieza ★
+│   │    └─ si es Correa ──► Ancho entre asas ★
+│   ├─► Para
+│   ├─► Movimiento
+│   ├─► Caja
+│   ├─► Cristal
+│   ├─► Resistencia al agua
+│   ├─► Correa
 
 ```
 
@@ -2037,27 +2121,30 @@ Vinos
 │   ├─► Puntos Decanter
 │   ├─► Puntos Vinous
 │   ├─► Puntos Falstaff
+│   ├─► Puntos Revue du Vin de France
 │   ├─► Puntos otra guía ★ (basta una)
 │   ├─► Vivino (sobre 5)
 │   ├─► Gama (por precio)
 │   ├─► Edición limitada / numerada
 │   ├─► Estuche / caja de regalo
+│   ├─► País
+│   ├─► Graduación
+│   ├─► Agricultura
+│   ├─► Meses en barrica
+│   ├─► Tipo de barrica
+│   ├─► Edad del viñedo
+│   ├─► Consumo óptimo
+│   ├─► Temperatura de servicio
+│   ├─► Maridaje
+│   ├─► Producción (botellas)
+│   ├─► Enólogo
 ├─► Tintos
 │   ├─► Crianza ★
 │   ├─► Uva ★
+│   ├─► Graduación ★
+│   ├─► Consumo óptimo ★
 ├─► Blancos
 ├─► Rosados
-├─► Espumosos y champán
-│   ├─► Dulzor ★
-│   ├─► Método
-│   ├─► Millésimé (con añada)
-│   ├─► Tipo
-│   ├─► Añada
-│   ├─► Puntos Parker
-│   ├─► Puntos Peñín
-│   ├─► Puntos Tim Atkin
-│   ├─► Puntos James Suckling
-│   ├─► Puntos otra guía
 ├─► Generosos y dulces
 │   ├─► Estilo ★
 │   ├─► Vejez certificada
@@ -2071,6 +2158,8 @@ Vinos
 ├─► Vinos de guarda y colección
 │   ├─► Crianza ★
 │   ├─► Uva ★
+│   ├─► Graduación ★
+│   ├─► Consumo óptimo ★
 ├─► Naturales y orange wine
 ├─► Vinos sin alcohol
 ├─► Estuches y lotes de vino
@@ -2083,6 +2172,58 @@ Vinos
 │   ├─► Puntos Tim Atkin
 │   ├─► Puntos James Suckling
 │   ├─► Puntos otra guía
+
+Champagne y espumosos
+│  [en todas]
+│   ├─► Tipo
+│   ├─► Denominación ★
+│   ├─► Crianza
+│   ├─► Uva
+│   ├─► Añada
+│   ├─► Botella ★
+│   ├─► Bodega de referencia
+│   ├─► Ecológico
+│   ├─► Botellas de la caja
+│   ├─► Puntuación más alta
+│   ├─► Puntos Parker ★ (basta una)
+│   ├─► Puntos Peñín ★ (basta una)
+│   ├─► Puntos Tim Atkin
+│   ├─► Puntos James Suckling ★ (basta una)
+│   ├─► Puntos Wine Spectator
+│   ├─► Puntos Wine Enthusiast
+│   ├─► Puntos Decanter ★ (basta una)
+│   ├─► Puntos Vinous
+│   ├─► Puntos Falstaff
+│   ├─► Puntos Revue du Vin de France
+│   ├─► Puntos otra guía ★ (basta una)
+│   ├─► Vivino (sobre 5)
+│   ├─► Gama (por precio)
+│   ├─► Edición limitada / numerada
+│   ├─► Estuche / caja de regalo
+│   ├─► País
+│   ├─► Graduación
+│   ├─► Agricultura
+│   ├─► Meses en barrica
+│   ├─► Tipo de barrica
+│   ├─► Edad del viñedo
+│   ├─► Consumo óptimo
+│   ├─► Temperatura de servicio
+│   ├─► Maridaje
+│   ├─► Producción (botellas)
+│   ├─► Enólogo
+│   ├─► Color ★
+│   ├─► Dulzor ★
+│   ├─► Método
+│   ├─► Meses en rima
+├─► Champagne
+│   ├─► Tipo de champagne ★
+│   ├─► Clasificación
+│   ├─► Productor
+├─► Cava
+│   ├─► Categoría del cava
+├─► Corpinnat
+├─► Prosecco
+├─► Otros espumosos
 
 Whisky
 │  [en todas]
@@ -3147,72 +3288,268 @@ Pesca
 
 ```
 
-## 📚 Cultura y ocio
+## 📚 Libros, música y cine
 
 ```text
-Libros y cómics
+Libros de ficción
 │  [en todas]
 │   ├─► Formato ★
 │   ├─► Idioma ★
-│   ├─► Estado
-│   ├─► Edición especial / integral
+│   ├─► Autor ★
+│   ├─► Editorial ★
+│   ├─► Colección o saga
 │   ├─► Tomo
-├─► Novela
-├─► Infantil y juvenil
-├─► Manga
-├─► Cómic
-├─► Técnicos y estudio
-├─► Historia
-├─► Ensayo y divulgación
-├─► Cocina
-├─► Viajes
-├─► Idiomas
-├─► Arte y fotografía
-├─► Libros electrónicos
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+├─► Novela contemporánea
+├─► Novela histórica
+├─► Novela negra y suspense
+│   ├─► Subgénero
+├─► Romántica y erótica
+│   ├─► Subgénero
+├─► Fantasía
+│   ├─► Subgénero
+├─► Ciencia ficción
+├─► Terror
+├─► Humor
+├─► Clásicos
+├─► Relatos y cuentos
+├─► Poesía
+├─► Teatro
+├─► Sagas y estuches
+│   ├─► Trilogía o pack completo ★
+├─► Ficción en otros idiomas
 
-Música e instrumentos
+Libros de no ficción
+│  [en todas]
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Autor ★
+│   ├─► Editorial ★
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+├─► Historia
+├─► Biografías y memorias
+├─► Ciencia y divulgación
+├─► Informática y tecnología
+├─► Economía y empresa
+├─► Autoayuda y espiritualidad
+├─► Psicología
+├─► Filosofía y ensayo
+├─► Política y sociedad
+├─► Derecho
+├─► Medicina y salud
+├─► Cocina
+│   ├─► Trata de
+├─► Guías de viaje y mapas
+│   ├─► Formato
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Año de edición ★
+│   ├─► Destino ★
+│   ├─► Serie de guías
+├─► Arte, cine y fotografía
+├─► Arquitectura y diseño
+├─► Deportes
+├─► Militar y estrategia
+├─► Huerto, jardín y naturaleza
+├─► Manualidades y aficiones
+├─► Pasatiempos y acertijos
+
+Libros infantiles y juveniles
+│  [en todas]
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Edad ★
+│   ├─► Tipo de libro
+│   ├─► Personaje
+├─► 0 a 2 años
+├─► 3 a 4 años
+├─► 5 a 6 años
+├─► 7 a 9 años
+├─► 10 a 12 años
+├─► Juvenil
+├─► Romantasy y fantasía juvenil
+├─► Cuentos clásicos
+├─► Actividades, pegatinas y colorear
+│   ├─► Formato
+│   ├─► Idioma
+├─► Aprender a leer
+│   ├─► Formato
+│   ├─► Idioma
+├─► En inglés y otros idiomas
+
+Cómic y manga
+│  [en todas]
+│   ├─► Formato ★
+│   ├─► Idioma ★
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Editorial de cómic ★
+│   ├─► Serie completa
+├─► Manga
+│   ├─► Formato
+│   ├─► Idioma
+│   ├─► Tomo ★
+│   ├─► Demografía ★
+│   ├─► Serie ★
+│   ├─► Edición ★
+│   ├─► Editorial de cómic
+├─► Superhéroes
+│   ├─► Formato
+│   ├─► Universo ★
+│   ├─► Presentación ★
+│   ├─► Editorial de cómic
+├─► Novela gráfica
+├─► Cómic europeo
+├─► Cómic de humor
+├─► Cómic infantil y juvenil
+├─► Tebeos clásicos
+├─► Libros de ilustración
+
+Libros de texto, idiomas y formación
+│  [en todas]
+│   ├─► Formato
+│   ├─► Idioma
+│   ├─► Autor
+│   ├─► Editorial
+│   ├─► Colección o saga
+│   ├─► Tomo
+│   ├─► Año de edición
+│   ├─► Páginas
+│   ├─► Estado
+│   ├─► Edición especial
+│   ├─► Trilogía o pack completo
+│   ├─► Etapa ★
+│   ├─► Nivel de idioma
+│   ├─► Con soluciones o audio
+├─► Libros de texto
+├─► Idiomas
+│   ├─► Nivel de idioma ★
+├─► Oposiciones
+├─► Universidad y FP
+├─► Cuadernos y refuerzo
+├─► Diccionarios
+
+Música (CD y vinilo)
+│  [en todas]
+│   ├─► Soporte ★
+│   ├─► Género ★
+│   ├─► Artista ★
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Edición
+│   ├─► Estado ★
+├─► Vinilos
+├─► CD
+├─► Cajas y ediciones especiales
+├─► DVD y Blu-ray musicales
+├─► Casetes
+├─► Tocadiscos y accesorios
+│   ├─► Pieza ★
+│   ├─► Transmisión
+│   ├─► Bluetooth
+│   ├─► Previo de phono incluido
+│   ├─► Soporte
+│   ├─► Género
+│   ├─► Artista
+│   ├─► Estado
+
+Instrumentos musicales
 │  [en todas]
 │   ├─► Nivel
 │   ├─► Estado
 ├─► Guitarras y bajos
 │   ├─► Tipo ★
 │   ├─► Mano ★
-│   ├─► Tamaño
+│   ├─► Tamaño ★
+│   ├─► Tapa
+│   ├─► Cuerdas
 │   ├─► Previo (se enchufa)
 ├─► Teclados y pianos
 │   ├─► Teclas ★
-│   ├─► Contrapesadas
+│   ├─► Contrapesadas ★
 │   ├─► Tipo
 ├─► Percusión y baterías
+│   ├─► Tipo ★
+│   ├─► Parches de malla
 ├─► Viento
+│   ├─► Instrumento ★
+│   ├─► Afinación
 ├─► Violines y cuerda
 ├─► Ukeleles
 │   ├─► Tipo
 │   ├─► Mano
 │   ├─► Tamaño
+│   ├─► Tapa
+│   ├─► Cuerdas
 │   ├─► Previo (se enchufa)
 ├─► Amplificadores y efectos
+│   ├─► Potencia
+│   ├─► Tecnología
+│   ├─► Pieza ★
 ├─► DJ y producción
 ├─► Micrófonos y grabación
 ├─► Cuerdas, púas y accesorios
 ├─► Partituras y métodos
-├─► Vinilos y CD
-│   ├─► Soporte ★
-│   ├─► Edición limitada / color
 
-Cine y series
+Películas y series
 │  [en todas]
-│   ├─► Formato
-│   ├─► Steelbook
-│   ├─► Audio en español
-│   ├─► Zona
-├─► Blu-ray y DVD
 │   ├─► Formato ★
+│   ├─► Género ★
 │   ├─► Audio en español ★
-├─► Ediciones coleccionista
-├─► Merchandising
-├─► Pósteres
+│   ├─► Subtítulos en español
+│   ├─► Zona
+│   ├─► Edición
+│   ├─► Discos
+│   ├─► Año
+│   ├─► Estado
+├─► Películas
+├─► Series de TV
+│   ├─► Temporadas ★
+│   ├─► Origen
+├─► Infantil y animación
+├─► Anime
+├─► Cine clásico y de autor
+├─► Steelbooks y coleccionista
+├─► Packs y sagas
+├─► Documentales
+├─► Merchandising y pósteres
+│   ├─► Artículo ★
+│   ├─► Licencia ★
+│   ├─► Formato
+│   ├─► Género
+│   ├─► Audio en español
 
+```
+
+## 🎨 Arte, papelería y ocio
+
+```text
 Arte
 │  [en todas]
 │   ├─► Técnica
@@ -3308,49 +3645,6 @@ Labores y costura
 ├─► Fieltro
 ├─► Patrones y libros
 ├─► Costureros y accesorios
-
-Coleccionismo
-│  [en todas]
-│   ├─► Licencia
-│   ├─► Exclusiva / edición limitada
-│   ├─► Estado
-├─► Numismática (monedas y billetes)
-│   ├─► Pieza ★
-│   ├─► Metal ★
-│   ├─► Conservación ★
-│   ├─► Año ★
-├─► Filatelia (sellos)
-├─► Medallas y pins
-├─► Funko Pop
-│   ├─► Número ★
-│   ├─► Tamaño
-│   ├─► Tipo
-│   ├─► Brilla / metalizado
-│   ├─► Licencia ★
-├─► Figuras de manga y anime
-│   ├─► Altura ★
-│   ├─► Escala
-│   ├─► Marca de figura ★
-│   ├─► Articulada
-│   ├─► Licencia ★
-├─► Figuras de cine y cómic
-│   ├─► Altura ★
-│   ├─► Escala
-│   ├─► Marca de figura ★
-│   ├─► Articulada
-│   ├─► Licencia ★
-├─► Cromos y cartas
-├─► Miniaturas
-├─► Antigüedades
-├─► Militaria
-├─► Minerales y fósiles
-├─► Relojes de colección
-├─► Plumas y mecheros
-├─► Detectores de metales
-│   ├─► Sumergible
-│   ├─► Multifrecuencia
-│   ├─► Plato
-├─► Álbumes, cápsulas y vitrinas
 
 Papelería y oficina
 │  [en todas]
@@ -3506,6 +3800,8 @@ Slot (Scalextric)
 │   ├─► Sistema ★
 │   ├─► Escala
 │   ├─► Tecnología
+│   ├─► Línea
+│   ├─► Licencia
 ├─► Circuitos completos
 │   ├─► Escala ★
 │   ├─► Tecnología ★
@@ -3561,7 +3857,9 @@ Maquetas
 │   ├─► Material ★
 │   ├─► Se monta ★
 │   ├─► Nivel
-│   ├─► Piezas
+│   ├─► Piezas ★
+│   ├─► Edad desde
+│   ├─► Medidas montada
 │   ├─► Pinturas y pegamento incluidos
 │   ├─► Marca de la maqueta
 ├─► Aviones
@@ -3587,24 +3885,29 @@ Maquetas
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Se monta
+│   ├─► Piezas
 ├─► Maquetas de madera
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Nivel ★
+│   ├─► Piezas
 │   ├─► Con luz
 │   ├─► Mecánica (se mueve)
 ├─► Maquetas de metal
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Nivel ★
+│   ├─► Piezas
 ├─► Maquetas de cartón
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Nivel ★
+│   ├─► Piezas
 ├─► Book nook, casas y edificios
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Nivel ★
+│   ├─► Piezas
 │   ├─► Con luz
 │   ├─► Mecánica (se mueve)
 ├─► Figuras y soldados
@@ -3615,15 +3918,18 @@ Maquetas
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Se monta
+│   ├─► Piezas
 ├─► Calcas, fotograbados y mejoras
 │   ├─► Pieza ★
 │   ├─► Escala ★
 │   ├─► Material
 │   ├─► Se monta
+│   ├─► Piezas
 ├─► Vitrinas
 │   ├─► Escala
 │   ├─► Material
 │   ├─► Se monta
+│   ├─► Piezas
 
 Pinturas y herramientas de modelismo
 │  [en todas]
@@ -3766,6 +4072,257 @@ Modelismo y radiocontrol
 │   ├─► Capacidad ★
 │   ├─► Conector ★
 
+Funko Pop
+│  [en todas]
+│   ├─► Licencia ★
+│   ├─► Número ★
+│   ├─► Tamaño
+│   ├─► Formato
+│   ├─► Chase
+│   ├─► Exclusivo de tienda
+│   ├─► Acabado especial
+│   ├─► Retirado (vaulted)
+│   ├─► Estado de la caja ★
+│   ├─► Con protector
+├─► Marvel
+├─► DC
+├─► Star Wars
+├─► Disney
+├─► Harry Potter
+├─► Manga y anime
+├─► Cine y series
+├─► Videojuegos
+├─► Música
+├─► Deportes
+├─► Packs, Moments y Deluxe
+├─► Llaveros y mini
+│   ├─► Número
+│   ├─► Estado de la caja
+├─► Protectores y vitrinas
+│   ├─► Licencia
+│   ├─► Número
+│   ├─► Estado de la caja
+
+Figuras de colección
+│  [en todas]
+│   ├─► Licencia ★
+│   ├─► Altura ★ (basta una)
+│   ├─► Escala ★ (basta una)
+│   ├─► Fabricante ★
+│   ├─► Material
+│   ├─► Articulada
+│   ├─► Edición limitada o numerada
+│   ├─► Estado ★
+├─► Manga y anime
+├─► Cine y series
+├─► Marvel y DC
+├─► Videojuegos
+├─► Figuras de acción
+├─► Estatuas y bustos
+├─► Escala real
+├─► Peluches de colección
+├─► Katanas y réplicas de atrezo
+
+```
+
+## 🏺 Coleccionismo
+
+```text
+Numismática
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Metal ★
+│   ├─► Ley
+│   ├─► Peso
+│   ├─► Año ★
+│   ├─► Conservación ★
+│   ├─► País ★
+│   ├─► Tirada
+│   ├─► Certificada (NGC / PCGS)
+│   ├─► Nota de certificación
+│   ├─► Incluye
+├─► Monedas españolas
+│   ├─► Periodo ★
+│   ├─► Ceca
+│   ├─► Valor facial ★
+│   ├─► Variedad o error
+├─► Euros y ecus
+│   ├─► Valor facial ★
+│   ├─► Conmemorativa
+│   ├─► Rollo o cartucho
+│   ├─► Pieza
+│   ├─► Metal
+├─► Monedas del mundo
+├─► Monedas antiguas (romanas, medievales)
+├─► Colección moderna y temáticas
+│   ├─► Tema
+│   ├─► Forma
+│   ├─► Efectos
+│   ├─► Pieza
+│   ├─► Ley ★
+│   ├─► Peso ★
+│   ├─► País
+│   ├─► Tirada ★
+├─► Oro y plata de inversión
+│   ├─► Ley ★
+│   ├─► Peso ★
+│   ├─► Conservación
+│   ├─► País
+├─► Billetes
+│   ├─► Emisor ★
+│   ├─► Estado del billete ★
+│   ├─► Serie y número especiales
+│   ├─► Pieza
+│   ├─► Metal
+│   ├─► Conservación
+│   ├─► País
+├─► Sets y carteras oficiales
+├─► Álbumes, cápsulas y material
+│   ├─► Pieza ★
+│   ├─► Metal
+│   ├─► Año
+│   ├─► Conservación
+│   ├─► País
+
+Filatelia
+│  [en todas]
+│   ├─► País ★
+│   ├─► Estado del sello ★
+│   ├─► Periodo
+│   ├─► Formato ★
+│   ├─► Año ★
+│   ├─► Número de catálogo Edifil
+│   ├─► Con certificado
+├─► Sellos de España
+├─► Sellos del mundo
+├─► Hojitas y minipliegos
+├─► Sobres primer día e historia postal
+├─► Colecciones y lotes de sellos
+├─► Tarjetas postales
+│   ├─► País
+│   ├─► Estado del sello
+│   ├─► Formato
+│   ├─► Año
+├─► Álbumes y material
+│   ├─► País
+│   ├─► Estado del sello
+│   ├─► Formato
+│   ├─► Año
+
+Medallas e insignias
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Tema
+│   ├─► Distintivo
+│   ├─► Metal
+│   ├─► Con estuche o diploma
+│   ├─► Autenticidad ★
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País ★
+├─► Medallas militares
+├─► Condecoraciones
+├─► Medallas conmemorativas
+├─► Medallas religiosas
+├─► Medallas deportivas
+├─► Insignias y pins
+├─► Parches y emblemas
+├─► Estuches y expositores
+│   ├─► Pieza
+│   ├─► Autenticidad
+│   ├─► País
+
+Efectos militares
+│  [en todas]
+│   ├─► Autenticidad ★
+│   ├─► Conservación ★
+│   ├─► Época ★
+│   ├─► País ★
+│   ├─► Cuerpo
+├─► Uniformes y prendas
+│   ├─► Prenda ★
+│   ├─► Con insignias
+├─► Cascos
+│   ├─► Modelo de casco ★
+│   ├─► Con interior (guarnición)
+├─► Armas blancas
+│   ├─► Pieza ★
+│   ├─► Con vaina ★
+│   ├─► Marcajes o punzones
+│   ├─► Longitud de la hoja
+├─► Armas inutilizadas y réplicas decorativas
+│   ├─► Situación ★
+│   ├─► Tipo ★
+│   ├─► Autenticidad
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País
+├─► Vainas y munición inerte
+│   ├─► Pieza ★
+│   ├─► Declarada inerte ★
+│   ├─► Autenticidad
+│   ├─► Conservación
+│   ├─► Época
+│   ├─► País
+├─► Equipo de campaña y correajes
+├─► Cinturones y hebillas
+├─► Documentos, fotos y propaganda
+│   ├─► Pieza
+├─► Banderas y metopas
+
+Cromos y cartas coleccionables
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Colección ★
+│   ├─► Producto
+│   ├─► Graduada
+│   ├─► Nota
+│   ├─► Idioma
+├─► Cromos y álbumes
+├─► Trading cards
+├─► Pokémon
+├─► Magic
+├─► Yu-Gi-Oh! y otros TCG
+├─► Fundas, carpetas y cajas
+│   ├─► Tipo
+│   ├─► Colección
+
+Antigüedades
+│  [en todas]
+│   ├─► Autenticidad
+│   ├─► Conservación ★
+│   ├─► Objeto ★
+│   ├─► Siglo ★
+├─► Muebles
+├─► Porcelana y cerámica
+├─► Relojes antiguos
+├─► Religiosas
+├─► Técnicas y científicas
+├─► Pintura y escultura
+├─► Lámparas
+├─► Cristal y plata
+├─► Documentos y carteles
+
+Coleccionismo
+│  [en todas]
+│   ├─► Autenticidad
+│   ├─► Conservación
+├─► Minerales y fósiles
+│   ├─► Pieza ★
+│   ├─► Procedencia indicada
+├─► Relojes de colección
+│   ├─► Movimiento ★
+│   ├─► Tipo ★
+│   ├─► Funciona
+├─► Plumas y mecheros
+│   ├─► Pieza ★
+│   ├─► Plumín de oro
+├─► Detectores de metales
+│   ├─► Sumergible ★
+│   ├─► Multifrecuencia
+│   ├─► Plato
+├─► Vitrinas y expositores
+
 ```
 
 ## 🚗 Motor
@@ -3897,72 +4454,101 @@ Equipación de moto
 │  [en todas]
 │   ├─► Para
 ├─► Cascos de moto
+│   ├─► Para ★
 │   ├─► Tipo de casco ★
 │   ├─► Homologación ★
+│   ├─► Estilo ★
 │   ├─► Calota ★
+│   ├─► Tamaños de calota
+│   ├─► Peso ★
 │   ├─► Visor solar interior
 │   ├─► Pinlock (antivaho)
-│   ├─► Cierre
+│   ├─► Cierre ★
+│   ├─► Interior desmontable
+│   ├─► Extracción de emergencia
+│   ├─► Tecnología MIPS
 │   ├─► Intercomunicador
 ├─► Accesorios de casco
 │   ├─► Pieza ★
 │   │    └─ si es Pantalla ──► Color de la pantalla ★
 ├─► Chaquetas de moto
 │   ├─► Para ★
-│   ├─► Estilo
+│   ├─► Estilo ★
 │   ├─► Material ★
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
-│   ├─► Impermeable
+│   ├─► Impermeable ★
 │   ├─► Temporada ★
 │   ├─► Forro desmontable
+│   ├─► Cremallera de conexión (chaqueta y pantalón)
+│   ├─► Mangas desmontables
 │   ├─► Piezas del mono
 │   ├─► Airbag
 ├─► Pantalones de moto
 │   ├─► Para ★
-│   ├─► Estilo
+│   ├─► Estilo ★
 │   ├─► Material ★
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
-│   ├─► Impermeable
+│   ├─► Impermeable ★
 │   ├─► Temporada ★
 │   ├─► Forro desmontable
+│   ├─► Cremallera de conexión (chaqueta y pantalón)
+│   ├─► Mangas desmontables
 │   ├─► Piezas del mono
 │   ├─► Airbag
 ├─► Vaqueros de moto
 │   ├─► Para ★
-│   ├─► Estilo
+│   ├─► Estilo ★
 │   ├─► Material ★
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
-│   ├─► Impermeable
+│   ├─► Impermeable ★
 │   ├─► Temporada ★
 │   ├─► Forro desmontable
+│   ├─► Cremallera de conexión (chaqueta y pantalón)
+│   ├─► Mangas desmontables
 │   ├─► Piezas del mono
 │   ├─► Airbag
 ├─► Monos de moto
 │   ├─► Para ★
 │   ├─► Estilo
 │   ├─► Material ★
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
 │   ├─► Impermeable
 │   ├─► Temporada
 │   ├─► Forro desmontable
+│   ├─► Cremallera de conexión (chaqueta y pantalón)
+│   ├─► Mangas desmontables
 │   ├─► Piezas del mono ★
 │   ├─► Airbag
 ├─► Guantes de moto
 │   ├─► Para ★
-│   ├─► Estilo
+│   ├─► Estilo ★
 │   ├─► Material ★
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
-│   ├─► Impermeable
+│   ├─► Impermeable ★
 │   ├─► Temporada ★
 │   ├─► Calefactables
+│   ├─► Certificación (EN 13594)
 ├─► Botas y calzado de moto
 │   ├─► Para ★
 │   ├─► Estilo ★
 │   ├─► Material
+│   ├─► Membrana
+│   ├─► Ventilada
 │   ├─► Clase de protección (EN 17092)
 │   ├─► Impermeable ★
 │   ├─► Temporada
 │   ├─► Caña ★
+│   ├─► Deslizaderas cambiables
 ├─► Protecciones
 │   ├─► Protección ★
 │   │    └─ si es Faja / Deslizaderas ──► Nivel CE ★

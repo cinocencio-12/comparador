@@ -1,6 +1,6 @@
 # Filtros y detalles de cada categoría
 
-Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js` y `js/45c-detalles-hobbies.js`: no se edita a mano.
+Generado con `node tools/detalles_doc.js` desde `js/44-detalles-aficiones.js` `js/45-detalles-casa-y-mas.js`, `js/45b-detalles-motor-y-calzado.js`, `js/45c-detalles-hobbies.js`, `js/45d-detalles-coleccionismo.js` y `js/45e-detalles-cultura-y-joyeria.js`: no se edita a mano.
 Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquetas. LEGO tiene los suyos en `js/35-lego.js`; la munición añade bio, trazadora y peso.
 
 ## Accesorios
@@ -46,6 +46,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Ametralladoras
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
+
+## Antigüedades
+- **Todas:** Autenticidad, Conservación, Objeto, Siglo
 
 ## Arte
 - **Todas:** Técnica, Calidad, Piezas del set
@@ -159,6 +162,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Cerveza artesana
 - **Todas:** Estilo, Graduación, Formato, Unidades, Envejecida en barrica, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
 
+## Champagne y espumosos
+- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Bodega de referencia, Ecológico, Botellas de la caja, Puntuación más alta, Puntos Parker, Puntos Peñín, Puntos Tim Atkin, Puntos James Suckling, Puntos Wine Spectator, Puntos Wine Enthusiast, Puntos Decanter, Puntos Vinous, Puntos Falstaff, Puntos Revue du Vin de France, Puntos otra guía, Vivino (sobre 5), Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo, País, Graduación, Agricultura, Meses en barrica, Tipo de barrica, Edad del viñedo, Consumo óptimo, Temperatura de servicio, Maridaje, Producción (botellas), Enólogo, Color, Dulzor, Método, Meses en rima
+- **Champagne:** Tipo de champagne, Clasificación, Productor
+- **Cava:** Categoría del cava
+
 ## Chorradas
 - **Todas:** Tema, Para regalar a, Personalizable, Material
 
@@ -168,9 +176,6 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cascos y gafas:** MIPS, Luz trasera
 - **Luces y ciclocomputadores:** Lúmenes, GPS
 - **Portabicis:** Se monta en, Bicis
-
-## Cine y series
-- **Todas:** Formato, Steelbook, Audio en español, Zona
 
 ## Coches
 - **Todas:** Marca compatible, Original (OEM)
@@ -191,22 +196,28 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Ropa de cocinero:** Prenda, Para
 
 ## Coleccionismo
-- **Todas:** Licencia, Exclusiva / edición limitada, Estado
-- **Funko Pop:** Número, Tamaño, Tipo, Brilla / metalizado
-- **Figuras de manga y anime / Figuras de cine y cómic:** Altura, Escala, Marca de figura, Articulada
-- **Numismática (monedas y billetes):** Pieza, Metal, Conservación, Año
+- **Todas:** Autenticidad, Conservación
 - **Detectores de metales:** Sumergible, Multifrecuencia, Plato
+- **Relojes de colección:** Movimiento, Tipo, Funciona
+- **Plumas y mecheros:** Pieza, Plumín de oro
+- **Minerales y fósiles:** Pieza, Procedencia indicada
+
+## Cómic y manga
+- **Todas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Editorial de cómic, Serie completa
+- **Manga:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Demografía, Serie, Edición
+- **Superhéroes:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Universo, Presentación
 
 ## Complementos
 - **Todas:** Para, Material
 - **Bolsos / Mochilas / Bolsos de fiesta / Riñoneras:** Forma, Tamaño, Cabe portátil
-- **Relojes:** Movimiento, Caja, Resistencia al agua, Correa
 - **Gafas de sol:** Polarizadas, Forma, Protección
-- **Colgantes y collares / Pendientes / Pulseras / Anillos:** Metal, Piedra
 - **Llaveros y pines:** Tipo, Tema
 
 ## Cosmética y cremas
 - **Todas:** Para, Tipo de piel, Activo, Contenido, Factor de protección, Vegano, Sin perfume
+
+## Cromos y cartas coleccionables
+- **Todas:** Tipo, Colección, Producto, Graduada, Nota, Idioma
 
 ## Cuidado masculino
 - **Todas:** Contenido, Tipo de piel, Aroma, Natural / vegano
@@ -238,6 +249,15 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Cámaras:** Resolución, Dónde, RTSP / ONVIF, Sin cables
 - **Termostatos y válvulas:** Para
 - **Timbres y cerraduras inteligentes:** Tipo, Abre con
+
+## Efectos militares
+- **Todas:** Autenticidad, Conservación, Época, País, Cuerpo
+- **Uniformes y prendas:** Prenda, Con insignias
+- **Cascos:** Modelo de casco, Con interior (guarnición)
+- **Armas blancas:** Pieza, Con vaina, Marcajes o punzones, Longitud de la hoja
+- **Armas inutilizadas y réplicas decorativas:** Situación, Tipo
+- **Vainas y munición inerte:** Pieza, Declarada inerte
+- **Documentos, fotos y propaganda:** Pieza
 
 ## Electricidad
 - **Todas:** Marca de mecanismo / sistema, Montaje
@@ -276,10 +296,10 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Equipación de moto
 - **Todas:** Para
-- **Cascos de moto:** Para, Tipo de casco, Homologación, Calota, Visor solar interior, Pinlock (antivaho), Cierre, Intercomunicador
-- **Chaquetas de moto / Monos de moto / Pantalones de moto / Vaqueros de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Forro desmontable, Piezas del mono, Airbag
-- **Guantes de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Calefactables
-- **Botas y calzado de moto:** Para, Estilo, Material, Clase de protección (EN 17092), Impermeable, Temporada, Caña
+- **Cascos de moto:** Para, Tipo de casco, Homologación, Estilo, Calota, Tamaños de calota, Peso, Visor solar interior, Pinlock (antivaho), Cierre, Interior desmontable, Extracción de emergencia, Tecnología MIPS, Intercomunicador
+- **Chaquetas de moto / Monos de moto / Pantalones de moto / Vaqueros de moto:** Para, Estilo, Material, Membrana, Ventilada, Clase de protección (EN 17092), Impermeable, Temporada, Forro desmontable, Cremallera de conexión (chaqueta y pantalón), Mangas desmontables, Piezas del mono, Airbag
+- **Guantes de moto:** Para, Estilo, Material, Membrana, Ventilada, Clase de protección (EN 17092), Impermeable, Temporada, Calefactables, Certificación (EN 13594)
+- **Botas y calzado de moto:** Para, Estilo, Material, Membrana, Ventilada, Clase de protección (EN 17092), Impermeable, Temporada, Caña, Deslizaderas cambiables
 - **Protecciones:** Para, Protección, Nivel CE
 - **Airbags:** Para, Airbag se dispara, Se lleva, Se recarga
 - **Accesorios de casco:** Pieza, Color de la pantalla
@@ -312,6 +332,12 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Fiestas y disfraces
 - **Todas:** Para, Ocasión, Tema
 
+## Figuras de colección
+- **Todas:** Licencia, Altura, Escala, Fabricante, Material, Articulada, Edición limitada o numerada, Estado
+
+## Filatelia
+- **Todas:** País, Estado del sello, Periodo, Formato, Año, Número de catálogo Edifil, Con certificado
+
 ## Fitness y running
 - **Todas:** Para
 - **Zapatillas de running:** Para, Pisada, Terreno, Placa de carbono, Drop, Impermeable
@@ -336,6 +362,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Flashes e iluminación:** Tipo, Mide solo (TTL), Número guía, Alimentación
 - **Bolsas y mochilas:** Tipo, Cabe portátil, Impermeable
 - **Baterías y cargadores:** Modelo de batería, Original o compatible
+
+## Funko Pop
+- **Todas:** Licencia, Número, Tamaño, Formato, Chase, Exclusivo de tienda, Acabado especial, Retirado (vaulted), Estado de la caja, Con protector
 
 ## Fusiles de asalto
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Gearbox, Mosfet / gatillo electrónico, Culata, Tipo de raíl, Batería se guarda en, Batería incluida
@@ -449,12 +478,29 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Teclados y ratones:** Tipo, Mecánico, Inalámbrico, Distribución
 - **Impresión 3D:** Artículo, Filamento, Diámetro, Multicolor
 
+## Instrumentos musicales
+- **Todas:** Nivel, Estado
+- **Guitarras y bajos / Ukeleles:** Tipo, Mano, Tamaño, Tapa, Cuerdas, Previo (se enchufa)
+- **Teclados y pianos:** Teclas, Contrapesadas, Tipo
+- **Percusión y baterías:** Tipo, Parches de malla
+- **Viento:** Instrumento, Afinación
+- **Amplificadores y efectos:** Potencia, Tecnología, Pieza
+
 ## Jardín y terraza
 - **Todas:** Material, A batería
 - **Barbacoas:** Combustible, Quemadores, Con tapa
 - **Piscinas y spa:** Artículo, Diámetro / largo
 - **Cortacéspedes y maquinaria:** Máquina, Motor, Ancho de corte
 - **Sombrillas y toldos:** Medida, Con manivela
+
+## Joyería y bisutería
+- **Todas:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste
+- **Anillos / Alianzas y compromiso:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste, Tipo de anillo, Talla del anillo, Talla de la piedra, Confort (interior redondeado)
+- **Collares y colgantes:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste, Tipo de collar, Longitud, Eslabón
+- **Pendientes:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste, Tipo de pendiente, Cierre, Unidades
+- **Pulseras y tobilleras:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste, Tipo de pulsera, Longitud
+- **Piercings y joyería corporal:** Para, Metal, Ley del oro, Piedra, Diamante de laboratorio, Quilates de la piedra, Peso, Tema, Estilo, Se puede personalizar (grabado), Hecho a mano, Hipoalergénico, Certificado o contraste, Grosor
+- **Joyeros y limpieza:** Pieza, Con cerradura
 
 ## Juegos
 - **Todas:** Edad desde, Jugadores, Idioma, Duración
@@ -483,8 +529,22 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Lanzagranadas
 - **Todas:** Propulsión, Calibre, Modo de disparo, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Capacidad (granadas), Material del cuerpo
 
-## Libros y cómics
-- **Todas:** Formato, Idioma, Estado, Edición especial / integral, Tomo
+## Libros de ficción
+- **Todas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo
+- **Fantasía:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Subgénero
+- **Romántica y erótica:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Subgénero
+- **Novela negra y suspense:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Subgénero
+
+## Libros de no ficción
+- **Todas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo
+- **Cocina:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Trata de
+- **Guías de viaje y mapas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Destino, Serie de guías
+
+## Libros de texto, idiomas y formación
+- **Todas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Etapa, Nivel de idioma, Con soluciones o audio
+
+## Libros infantiles y juveniles
+- **Todas:** Formato, Idioma, Autor, Editorial, Colección o saga, Tomo, Año de edición, Páginas, Estado, Edición especial, Trilogía o pack completo, Edad, Tipo de libro, Personaje
 
 ## Licores, vermut y aperitivos
 - **Todas:** Tipo, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
@@ -502,11 +562,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Miniaturas y casitas / Marquetería:** Escala, Con luz
 
 ## Maquetas
-- **Todas:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta
-- **Aviones / Tanques y vehículos militares / Barcos y submarinos / Helicópteros:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Fotograbados incluidos
-- **Figuras y soldados:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Postura
+- **Todas:** Escala, Material, Se monta, Nivel, Piezas, Edad desde, Medidas montada, Pinturas y pegamento incluidos, Marca de la maqueta
+- **Aviones / Tanques y vehículos militares / Barcos y submarinos / Helicópteros:** Escala, Material, Se monta, Nivel, Piezas, Edad desde, Medidas montada, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Fotograbados incluidos
+- **Figuras y soldados:** Escala, Material, Se monta, Nivel, Piezas, Edad desde, Medidas montada, Pinturas y pegamento incluidos, Marca de la maqueta, Época, Postura
 - **Gunpla y mechas:** Grado, Serie, Peana incluida
-- **Maquetas de madera / Book nook, casas y edificios:** Escala, Material, Se monta, Nivel, Piezas, Pinturas y pegamento incluidos, Marca de la maqueta, Con luz, Mecánica (se mueve)
+- **Maquetas de madera / Book nook, casas y edificios:** Escala, Material, Se monta, Nivel, Piezas, Edad desde, Medidas montada, Pinturas y pegamento incluidos, Marca de la maqueta, Con luz, Mecánica (se mueve)
 - **Calcas, fotograbados y mejoras:** Pieza, Escala
 - **Dioramas y vegetación:** Pieza
 
@@ -525,6 +585,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Brumas fijadoras:** Efecto, Con alcohol, Tipo de piel
 - **Pestañas postizas:** Tipo, Pegamento incluido
 - **Brochas y esponjas:** Artículo, Para, Cerdas
+
+## Medallas e insignias
+- **Todas:** Pieza, Tema, Distintivo, Metal, Con estuche o diploma, Autenticidad, Conservación, Época, País
 
 ## Microscopía
 - **Todas:** Tipo, Cabezal, Aumentos máximos, Iluminación, Cámara incluida
@@ -581,11 +644,9 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Balines 4,5 mm:** Forma, Material
 - **Granadas y cartuchos:** Carga, Bolas
 
-## Música e instrumentos
-- **Todas:** Nivel, Estado
-- **Guitarras y bajos / Ukeleles:** Tipo, Mano, Tamaño, Previo (se enchufa)
-- **Teclados y pianos:** Teclas, Contrapesadas, Tipo
-- **Vinilos y CD:** Soporte, Edición limitada / color
+## Música (CD y vinilo)
+- **Todas:** Soporte, Género, Artista, Discos, Año, Edición, Estado
+- **Tocadiscos y accesorios:** Pieza, Transmisión, Bluetooth, Previo de phono incluido
 
 ## Natación y playa
 - **Todas:** Para
@@ -612,6 +673,14 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Volantes y simulación:** Force feedback, Pedales, Compatible
 - **Monitores gaming:** Pulgadas, Resolución, Refresco
 - **Tarjetas gráficas:** Chip, Memoria
+
+## Numismática
+- **Todas:** Pieza, Metal, Ley, Peso, Año, Conservación, País, Tirada, Certificada (NGC / PCGS), Nota de certificación, Incluye
+- **Monedas españolas:** Periodo, Ceca, Valor facial, Variedad o error
+- **Euros y ecus:** Valor facial, Conmemorativa, Rollo o cartucho
+- **Colección moderna y temáticas:** Tema, Forma, Efectos
+- **Billetes:** Emisor, Estado del billete, Serie y número especiales
+- **Álbumes, cápsulas y material:** Pieza
 
 ## Nutrición deportiva
 - **Todas:** Producto, Formato, Sabor, Sello Creapure, Cantidad, Sin lactosa / isolate, Vegano
@@ -667,6 +736,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Pegatinas y vinilos
 - **Todas:** Tema, Para regalar a, Personalizable, Material
+
+## Películas y series
+- **Todas:** Formato, Género, Audio en español, Subtítulos en español, Zona, Edición, Discos, Año, Estado
+- **Series de TV:** Temporadas, Origen
+- **Merchandising y pósteres:** Artículo, Licencia
 
 ## Perfumes
 - **Todas:** Para, Concentración, Contenido, Momento, Familia, Color del frasco, Estación, Duración, Tester, Estuche, Recargable
@@ -785,6 +859,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 ## Regalos y libros de astronomía
 - **Todas:** Formato, Edad, Idioma
 
+## Relojes
+- **Todas:** Para, Movimiento, Tipo de reloj, Caja, Grosor, Cristal, Resistencia al agua, Material de la caja, Correa, Calibre, Reserva de marcha, Estado, Con caja y papeles
+- **Smartwatches y pulseras de actividad:** Sistema, GPS, Autonomía, Llamadas o eSIM
+- **Correas y accesorios de reloj:** Pieza, Ancho entre asas
+
 ## Réplicas
 - **Todas:** Propulsión, Blowback, Calibre, Potencia máxima (J), Velocidad (FPS), Modo de disparo, Hop-up, Batería: tipo, Batería: voltaje, Batería: conector, Cuerpo, Gas compatible, Licencia oficial, Edición especial, Fabricado por, Tamaño, Rosca para silenciador
 
@@ -876,11 +955,11 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Sol, Riego, Ciclo, Dónde, Dificultad, Siembra (meses), Trasplante (meses), Resiste heladas, Porte, Uso, Exótica, Ecológico, Variedad, Altura adulta (cm), Formato
 
 ## Slot (Scalextric)
-- **Todas:** Sistema, Escala, Tecnología
-- **Circuitos completos:** Sistema, Escala, Tecnología, Longitud de la pista, Carriles, Coches incluidos, Alimentación, Cuentavueltas, Mandos inalámbricos
-- **Coches de slot:** Sistema, Escala, Tecnología, Tipo de coche, Posición del motor, Tracción, Luces, Digitalizable, Presentación, Estado
-- **Pistas y accesorios de pista:** Sistema, Escala, Tecnología, Pieza
-- **Mandos y fuentes:** Sistema, Escala, Tecnología, Pieza, Mando, Resistencia, Inalámbrico
+- **Todas:** Sistema, Escala, Tecnología, Línea, Licencia
+- **Circuitos completos:** Sistema, Escala, Tecnología, Línea, Licencia, Longitud de la pista, Carriles, Coches incluidos, Alimentación, Cuentavueltas, Mandos inalámbricos
+- **Coches de slot:** Sistema, Escala, Tecnología, Línea, Licencia, Tipo de coche, Posición del motor, Tracción, Luces, Digitalizable, Presentación, Estado
+- **Pistas y accesorios de pista:** Sistema, Escala, Tecnología, Línea, Licencia, Pieza
+- **Mandos y fuentes:** Sistema, Escala, Tecnología, Línea, Licencia, Pieza, Mando, Resistencia, Inalámbrico
 - **Motores, coronas y piñones:** Pieza, Caja del motor, Revoluciones, Dientes
 - **Chasis, guías y trencillas:** Pieza
 - **Neumáticos y llantas:** Pieza, Compuesto, Medida
@@ -918,8 +997,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Tarjetas gráficas:** Chip, Memoria
 
 ## Vinos
-- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Bodega de referencia, Ecológico, Botellas de la caja, Puntuación más alta, Puntos Parker, Puntos Peñín, Puntos Tim Atkin, Puntos James Suckling, Puntos Wine Spectator, Puntos Wine Enthusiast, Puntos Decanter, Puntos Vinous, Puntos Falstaff, Puntos otra guía, Vivino (sobre 5), Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo
-- **Espumosos y champán:** Dulzor, Método, Millésimé (con añada)
+- **Todas:** Tipo, Denominación, Crianza, Uva, Añada, Botella, Bodega de referencia, Ecológico, Botellas de la caja, Puntuación más alta, Puntos Parker, Puntos Peñín, Puntos Tim Atkin, Puntos James Suckling, Puntos Wine Spectator, Puntos Wine Enthusiast, Puntos Decanter, Puntos Vinous, Puntos Falstaff, Puntos Revue du Vin de France, Puntos otra guía, Vivino (sobre 5), Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo, País, Graduación, Agricultura, Meses en barrica, Tipo de barrica, Edad del viñedo, Consumo óptimo, Temperatura de servicio, Maridaje, Producción (botellas), Enólogo
 - **Generosos y dulces:** Estilo, Vejez certificada
 
 ## Vodka

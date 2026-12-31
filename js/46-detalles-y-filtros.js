@@ -14,7 +14,7 @@
   // ---------- leer el catálogo ----------
   function xParse(line){let [lab,...rest]=line.split(' | ');let opts=rest.join(' | '),cap=null;const f={};lab=clean(lab);
     {const i=opts.lastIndexOf(' ~ ');if(i>=0){cap=opts.slice(i+3).trim();opts=opts.slice(0,i);}else if(/^~ /.test(opts)){cap=opts.slice(2).trim();opts='';}}
-    let m;if((m=lab.match(/^(.*) &(\w+)$/))){lab=m[1];f.calc=m[2];}
+    let m;if((m=lab.match(/^(.*) &(\w+)$/))){lab=m[1];if(m[2]==='libre')f.free=true;else f.calc=m[2];}
     if((m=lab.match(/^(.*) \?$/))){lab=m[1];f.bool=true;}
     else if((m=lab.match(/^(.*) #(.*?)( ?!)?$/))){lab=m[1];f.num=true;f.unit=clean(m[2]);f.auto=!!m[3];}
     else if((m=lab.match(/^(.*) \+$/))){lab=m[1];f.multi=true;}
@@ -44,6 +44,13 @@
     'equipacion de moto':[['accesorios de casco',/(pantalla|visera|pinlock|funda).*casco/],['cascos de moto',/\bcascos?\b/],['airbags',/airbag/],['gafas off-road',/\bgafas/],['guantes de moto',/guante/],['botas y calzado de moto',/\bbota|zapatilla/],['chaquetas de moto',/chaqueta|cazadora/],['vaqueros de moto',/vaquero|\bjean/],['pantalones de moto',/pantalon/],['monos de moto',/\bmonos?\b/],['protecciones',/espalder|\bpeto|rodiller|codera|collarin|\bfaja/]],
     'accesorios de moto':[['maletas y baules',/baul|maleta|top ?case/],['alforjas y bolsas de deposito',/alforja|sobredeposito/],['antirrobos',/candado|antirrobo|alarma/],['intercomunicadores',/intercom/]],
     'recambios de moto':[['neumaticos de moto',/neumatic|cubierta/],['escapes y colectores',/escape|colector/],['aceites, liquidos y filtros',/aceite|filtro/],['frenos',/pastilla|\bfreno/]],
+    'joyeria y bisuteria':[['alianzas y compromiso',/alianza|compromiso|solitario|pedida/],['anillos',/anillo|sortija/],['collares y colgantes',/collar|colgante|gargantilla|\bcadena/],['pendientes',/pendiente|\baros\b/],['pulseras y tobilleras',/pulsera|brazalete|tobillera/],['gemelos y pisacorbatas',/gemelo|pisacorbata/]],
+    'relojes':[['correas y accesorios de reloj',/\bcorrea para|winder/],['smartwatches y pulseras de actividad',/smartwatch|garmin|apple watch|amazfit|pulsera de actividad/]],
+    'comic y manga':[['manga',/manga|one piece|dragon ball|naruto|shonen/],['superheroes',/marvel|batman|spider-?man|x-?men|superman/]],
+    'peliculas y series':[['series de tv',/temporada|serie completa/]],
+    'champagne y espumosos':[['champagne',/champagn|champan|dom perignon|krug|bollinger|ruinart/],['cava',/\bcava\b/],['corpinnat',/corpinnat|gramona|recaredo/],['prosecco',/prosecco/]],
+    'numismatica':[['billetes',/billete/],['euros y ecus',/\beuros?\b|\becus?\b/],['monedas espanolas',/peseta|maraved|\breales?\b|\bduro|alfonso|isabel ii|juan carlos/],['coleccion moderna y tematicas',/proof|year of the|francs|dollars/]],
+    'efectos militares':[['cascos',/\bcasco/],['armas blancas',/\bsable|espada|bayoneta|machete|\bdaga/],['uniformes y prendas',/uniforme|guerrera|gorra|boina|capote|tricornio/],['documentos, fotos y propaganda',/foto|cartilla|cartel/]],
     'slot (scalextric)':[['circuitos completos',/circuito|\bset\b|pista completa/],['mandos y fuentes',/\bmando|transformador|fuente/],['neumaticos y llantas',/neumatic|llanta/],['chasis, guias y trencillas',/chasis|trencilla|\bguia/],['motores, coronas y pinones',/\bmotor\b|corona|pinon/],['pistas y accesorios de pista',/\b(recta|curva|pista|peralte)s?\b/],['coches de slot',/\bcoche|rally|\bgt3?\b|porsche|ferrari|audi|seat/]],
     'maquetas':[['gunpla y mechas',/gunpla|gundam|mecha|evangelion/],['tanques y vehiculos militares',/tanque|\btank\b|panzer|tiger|sherman|leopard/],['aviones',/\bavion|spitfire|messerschmitt|mustang|\bf-?\d{1,2}\b/],['barcos y submarinos',/\bbarco|submarin|acorazad|portaavion|titanic/],['calcas, fotograbados y mejoras',/\bcalca|fotograbad/]],
     'motos':[['naked y streetfighter',/naked/],['trail y adventure',/\btrail|adventure/],['motocross (cross)',/\bcross|motocross|\bmx\b/],['custom y cruiser',/custom|cruiser/],['cafe racer y clasicas',/cafe racer|clasica/],['sport (r)',/deportiva|sport\b/]]};

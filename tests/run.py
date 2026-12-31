@@ -2153,7 +2153,7 @@ async def p_detalles_catalogo(a):
     """Catálogo de detalles: todas las categorías tienen los suyos, las subcategorías existen y cada línea se entiende."""
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const all=Object.keys(TAXONOMY),mal=[],subs=[];const sin=all.filter(c=>c!=='LEGO'&&!X_IDX.has(norm(c)));
-      X_IDX.forEach((d,c)=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(l=>{const f=xField(l);if(!f||(!f.bool&&!f.num&&!f.opts&&!f.at&&!f.calc)||!/^[a-zA-Z_0-9]+$/.test(f.key))mal.push(c+': '+l);})));
+      X_IDX.forEach((d,c)=>[d.base,...d.subs.values()].forEach(t=>xLines(t).forEach(l=>{const f=xField(l);if(!f||(!f.bool&&!f.num&&!f.opts&&!f.at&&!f.calc&&!f.free)||!/^[a-zA-Z_0-9]+$/.test(f.key))mal.push(c+': '+l);})));
       Object.entries(DETAILS).forEach(([cs,d])=>Object.keys(d).filter(k=>k!=='*').forEach(k=>k.split(';').forEach(s=>{const c=cs.split(';').filter(c=>TAXONOMY[c]);if(c.length&&!c.some(x=>TAXONOMY[x].some(y=>norm(y)===norm(s)))&&!['Tees','Ebb'].includes(s))subs.push(cs+' > '+s);})));
       return {sin,mal,subs,n:X_LABEL.size};}""")
     comprobar(not r['sin'] and not r['mal'] and not r['subs'] and r['n'] > 500, f'catálogo mal: {r}')
@@ -2343,6 +2343,42 @@ async def p_puntuaciones_vino(a):
     comprobar(not any(x.startswith('Punt') for x in r[4] + r[6]), f'inventa una nota: {r[4]} {r[6]}')
     t(5, 'Puntuación más alta=98–100 (excepcional)'); t(7, 'Puntos Whisky Bible=95', 'Edad=16 años')
     comprobar(not any('Parker' in x for x in r[8]) and any('Parker' in x for x in r[9]), f'pide la nota mal: {r[8]} {r[9]}')
+
+
+async def p_coleccionismo_y_fichas(a):
+    """Coleccionismo por categorías (Funko, monedas, sellos, militaria…) y fichas como las de las tiendas de referencia (vino, casco, maqueta)."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {fu:f('Funko Pop','Funko Pop Batman #144 Chase glow in the dark'),mo:f('Numismática','Moneda 5 pesetas 1949 plata Estado Español MBC'),mc:f('Numismática','Year of the Goat 2027 silver 999 1/2 oz proof tirada 500'),
+        se:f('Filatelia','Serie completa sellos España 1935 República nuevos sin fijasellos Edifil 690'),mi:f('Efectos militares','Casco alemán M40 segunda guerra original de época con guarnición'),sa:f('Efectos militares','Sable de caballería 1880 Toledo con vaina reproducción'),
+        me:f('Medallas e insignias','Cruz al mérito militar distintivo blanco con estuche'),cr:f('Cromos y cartas coleccionables','Charizard Pokémon PSA 9 japonés'),
+        ca:f('Champagne y espumosos','Bollinger La Grande Année 2014 champagne brut 96 Parker'),v:f('Vinos','Tinto Rioja 2013 13% 24 meses en barrica'),vt:f('Vinos','Viña X',{x_enologo:'Ana Pérez',x_consumo_optimo:'2026-2032'}),
+        k:f('Equipación de moto','Casco modular touring fibra cierre micrométrico 1.390 g'),q:f('Maquetas','Maqueta barco 1/700 370 piezas 14+ para montar y pintar'),
+        sec:['Funko Pop','Numismática','Efectos militares','Champagne y espumosos'].map(secOf)};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('fu', 'Licencia=DC', 'Número=144', 'Chase=Sí', 'Acabado especial=Brilla en la oscuridad'); tiene('mo', 'monedas espanolas', 'Metal=Plata', 'Año=1949', 'Conservación=MBC', 'Periodo=Estado Español (Franco)', 'Valor facial=Pesetas')
+    tiene('mc', 'coleccion moderna y tematicas', 'Ley=999', 'Peso=1/2 oz', 'Conservación=Proof', 'Tirada=500', 'Tema=Zodiaco lunar'); tiene('se', 'Estado del sello=Nuevo sin fijasellos', 'Periodo=República', 'Número de catálogo Edifil=690')
+    tiene('mi', 'cascos', 'Modelo de casco=M35 / M40 / M42 (alemán)', 'Época=Segunda Guerra Mundial', 'Autenticidad=Original de época'); tiene('sa', 'armas blancas', 'Pieza=Sable', 'Con vaina=Sí', 'Autenticidad=Reproducción')
+    tiene('me', 'Pieza=Medalla', 'Tema=Militar', 'Distintivo=Blanco'); tiene('cr', 'Graduada=PSA', 'Nota=9', 'Idioma=Japonés')
+    tiene('ca', 'champagne', 'Dulzor=Brut (6–12 g/l)', 'Puntos Parker=96', 'Bodega de referencia=Bollinger', 'País=Francia'); tiene('v', 'Graduación=13%', 'Meses en barrica=24', 'País=España'); tiene('vt', 'Enólogo=Ana Pérez')
+    tiene('k', 'Tipo de casco=Modular', 'Estilo=Touring', 'Calota=Fibra', 'Cierre=Micrométrico', 'Peso=1390 g'); tiene('q', 'Escala=1:700', 'Piezas=370', 'Edad desde=14 años', 'Se monta=Para montar y pintar')
+    comprobar(r['sec'] == ['Modelismo y hobbies', 'Coleccionismo', 'Coleccionismo', 'Bodega'], f'departamentos mal: {r["sec"]}')
+
+
+async def p_cultura_y_joyeria(a):
+    """Libros, cómic, música, cine y joyería: subcategoría y filtros salen del nombre; el oro pide ley y el diamante, quilates."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};const m=(c,p)=>fiMissing([{category:c,product:p,specs:{}}]).map(fiLbl);
+      return {l:f('Libros de ficción','Novela tapa dura 544 páginas 2026 cantos pintados',{x_autor:'Autora Inventada'}),mg:f('Cómic y manga','Manga One Piece tomo 104 shonen'),v:f('Música (CD y vinilo)','Queen Greatest Hits 2 LP vinilo 180g remasterizado'),p:f('Películas y series','Star Wars 4K UHD steelbook castellano'),
+        a:f('Joyería y bisutería','Anillo solitario oro blanco 18k diamante 0,5 ct talla 14'),c:f('Joyería y bisutería','Collar plata 925 circonita 45 cm grabado'),r:f('Relojes','Reloj automático diver 41 mm zafiro 200 m correa caucho'),
+        m1:m('Joyería y bisutería','Pulsera de oro amarillo'),m2:m('Joyería y bisutería','Pulsera de plata'),sec:['Cómic y manga','Relojes','Arte'].map(secOf)};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('l', 'Formato=Tapa dura', 'Páginas=544', 'Año de edición=2026', 'Edición especial=Cantos pintados', 'Autor=Autora Inventada'); tiene('mg', 'manga', 'Serie=One Piece', 'Tomo=104', 'Demografía=Shonen')
+    tiene('v', 'Soporte=Vinilo LP', 'Discos=2', 'Edición=180 gramos+Remasterizada'); tiene('p', 'Formato=4K UHD', 'Edición=Steelbook', 'Audio en español=Sí')
+    tiene('a', 'alianzas y compromiso', 'Metal=Oro blanco', 'Ley del oro=18 k (750)', 'Piedra=Diamante', 'Quilates de la piedra=0,5 ct', 'Talla del anillo=14'); tiene('c', 'collares y colgantes', 'Metal=Plata de ley', 'Longitud=45 cm')
+    tiene('r', 'Movimiento=Automático', 'Tipo de reloj=Buceo (diver)', 'Caja=41 mm', 'Cristal=Zafiro', 'Resistencia al agua=200 m')
+    comprobar('Ley del oro' in r['m1'] and 'Ley del oro' not in r['m2'], f'la ley solo se pide en oro: {r["m1"]} {r["m2"]}')
+    comprobar(r['sec'] == ['Libros, música y cine', 'Joyería y relojes', 'Arte, papelería y ocio'], f'departamentos mal: {r["sec"]}')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

@@ -91,8 +91,10 @@
     'Recambios y accesorios de quad':String.raw`
     Pieza | Neumáticos=neumatic|tyre · Maletas y soportes=maleta|cofre|soporte · Defensas y cubrecárter=defensa|cubrecarter|bumper · Cabestrante=cabestrante|winch · Quitanieves / aperos=quitanieve|apero|pala · Transmisión=transmision|correa|variador · Frenos=freno|pastilla · Escape=escape · Funda=funda`};
   const M_ROPA=String.raw`
-    Estilo | Carretera / racing=racing|sport · Touring / viaje=touring|viaje|adventure · Urbano=urban|ciudad · Off-road=cross|enduro|off-?road|mx\b · Trial=\btrial\b · Custom / retro=custom|retro|vintage
+    Estilo + | Sport / racing=racing|sport(?!-?tour) · Touring=touring|viaje · Trail / adventure=trail|adventure · Scooter / urbano=urban|scooter|ciudad · Café racer / retro=cafe racer|vintage|retro|custom · Motocross / enduro=cross|enduro|off-?road|\bmx\b · Trial=\btrial\b
     Material | Cuero=cuero|leather|\bpiel\b · Textil=textil|cordura|gore · Malla (verano)=malla|mesh|air\b · Vaquero con refuerzo=vaquer|kevlar|jean
+    Membrana | Gore-Tex=gore · Drystar=drystar · D-Dry=d-?dry · Otra=waterproof|impermeable|h2out · Sin membrana=-
+    Ventilada ? | ventilad|perforad|\bair\b
     Clase de protección (EN 17092) | AAA=\baaa\b · AA=\baa\b · A=clase a\b · B / C=clase [bc]\b
     Impermeable ? | impermeable|waterproof|gore|d-?dry|h2out
     Temporada | Verano=verano|summer|air\b|mesh · Invierno=invierno|winter · Todo el año=4 estaciones|todo el ano|3 capas`;
@@ -100,19 +102,29 @@
     'Cascos de moto':D_GEN+String.raw`
     Tipo de casco | Integral=integral|full ?face · Modular=modular|flip · Jet=\bjet\b|open ?face · Off-road (cross / enduro)=cross|off-?road|enduro|\bmx\b · Trail / dual=\bdual\b|adventure|trail · Trial=\btrial\b · Infantil=infantil|junior|kids?
     Homologación | ECE 22.06=22[.-]?0?6 · ECE 22.05=22[.-]?0?5 · FIM / competición=\bfim\b
-    Calota | Policarbonato=policarbonat|abs|termoplastic · Fibra=fibra(?! de carbono)|fiber · Carbono=carbon
+    Estilo + | Sport / racing=racing|sport(?!-?tour) · Touring=touring|viaje · Trail / adventure=trail|adventure · Scooter / urbano=urban|scooter|ciudad · Café racer / retro=cafe racer|vintage|retro|custom · Motocross / enduro=cross|enduro|off-?road|\bmx\b · Trial=\btrial\b
+    Calota | Resina termoplástica / policarbonato=policarbonat|\babs\b|termoplastic · Fibra=fibra(?! de carbono)|fiber · Carbono=carbon
+    Tamaños de calota # | 1 · 2 · 3 · 4 ~ (\d) ?(?:tamanos de )?calotas?
+    Peso #g! | 1200 · 1400 · 1600 · 1800
     Visor solar interior ? | visor solar|sun ?visor|parasol
     Pinlock (antivaho) ? | pinlock|antivaho
-    Cierre | Doble D=doble (?:d|anilla)|double d · Micrométrico=micrometric
+    Cierre | Doble hebilla (doble D)=doble (?:d\b|anilla|hebilla)|double d · Micrométrico=micrometric · Rápido=cierre rapido
+    Interior desmontable ? | interior desmontable
+    Extracción de emergencia ? | extraccion de emergencia|emergency
+    Tecnología MIPS ? | \bmips\b
     Intercomunicador | Preparado=preparad|ready · Incluido=con intercom|integrad`,
     'Chaquetas de moto;Monos de moto;Pantalones de moto;Vaqueros de moto':D_GEN+M_ROPA+String.raw`
     Forro desmontable ? | forro desmontable|removable liner
+    Cremallera de conexión (chaqueta y pantalón) ? | cremallera de conexion
+    Mangas desmontables ? | mangas desmontables
     Piezas del mono | 1 pieza=\b1 ?pieza|one ?piece · 2 piezas=\b2 ?piezas|two ?piece
     Airbag | Integrado=con airbag · Compatible=airbag ready|compatible airbag`,
     'Guantes de moto':D_GEN+M_ROPA+String.raw`
-    Calefactables ? | calefact|heated`,
+    Calefactables ? | calefact|heated
+    Certificación (EN 13594) | Nivel 1=nivel 1|level 1 · Nivel 1 KP=1 ?kp · Nivel 2=nivel 2|level 2`,
     'Botas y calzado de moto':D_GEN+M_ROPA+String.raw`
-    Caña | Corta=corta|sneaker|zapatilla|botin · Media=media · Alta=alta|enduro|cross`,
+    Caña | Corta=corta|sneaker|zapatilla|botin · Media=media · Alta=alta|enduro|cross
+    Deslizaderas cambiables ? | slider|deslizadera`,
     'Protecciones':D_GEN+String.raw`
     Protección | Espaldera=espalder|back protector · Peto=\bpeto|chest · Chaleco integral=chaleco · Coderas=codera · Rodilleras=rodiller|knee · Cuello (collarín)=cuello|neck|collarin · Faja=\bfajas?\b · Pantalón protector=pantalon|short · Deslizaderas=deslizadera|slider
     Nivel CE | Nivel 1=nivel 1|level 1 · Nivel 2=nivel 2|level 2`,

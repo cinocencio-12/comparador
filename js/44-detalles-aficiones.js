@@ -11,6 +11,7 @@
 //   Etiqueta #mm | 50 · 70                  número con unidad y cortes de los tramos (sin cortes: cada valor)
 //   Etiqueta #mm! | 50 · 70                 igual, y además lo saca del nombre («70 mm»); « ~ regex(con un grupo)» para otra forma
 //   Etiqueta &calculo                       lo calcula el motor (X_CALC)
+//   Etiqueta &libre                         texto libre, sin opciones (solo sale de la ficha)
 //   @clave                                  dato que ya existía en la ficha técnica (SPECS); admite opciones o cortes
 //   opción=-                                opción que nunca se busca en el nombre
   const DETAILS={};

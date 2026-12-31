@@ -8,7 +8,9 @@
   const S_BASE=String.raw`
     Sistema | Scalextric / SCX=scalextric|\bscx\b|exin|tecnitoys · Superslot (Scalextric UK)=superslot|hornby · Carrera=carrera · Ninco=ninco · Slot.it / Policar=slot\.it|policar · Universal=universal|compatible con tod · Otro=-
     Escala | 1:24=1[:/]24 · 1:32=1[:/]32 · 1:43 (Compact / Go)=1[:/]43|\bcompact\b|carrera go · 1:64 (HO)=1[:/]64|1[:/]87|\bho\b
-    Tecnología | Analógico=analogic · Digital=digital|advance|evolution`;
+    Tecnología | Analógico=analogic · Digital=digital|advance
+    Línea | Carrera Go!!!=carrera go|\bgo!* · Carrera Digital 132=digital 132 · Carrera Digital 143=digital 143 · Carrera Evolution=evolution · Scalextric Compact=compact · Scalextric Original=original · Scalextric Advance=advance · Otra=-
+    Licencia | Mario Kart / Sonic=mario|sonic · Patrulla Canina=patrulla canina|paw patrol · Disney Cars=disney|\bcars\b · Fórmula 1=formula|\bf1\b|red bull|mclaren|ferrari · Sin licencia=-`;
   DETAILS['Slot (Scalextric)']={'*':S_BASE,
     'Circuitos completos':S_BASE+String.raw`
     Longitud de la pista #m! | 3 · 5 · 8
@@ -48,9 +50,11 @@
   const Q_BASE=String.raw`
     Escala | 1:6=1[:/]6\b · 1:12=1[:/]12\b · 1:16=1[:/]16 · 1:20=1[:/]20\b · 1:24=1[:/]24 · 1:32=1[:/]32 · 1:35=1[:/]35\b · 1:43=1[:/]43 · 1:48=1[:/]48 · 1:72=1[:/]72\b · 1:87 (H0)=1[:/]87|\bh0\b · 1:100=1[:/]100 · 1:144=1[:/]144 · 1:200=1[:/]200 · 1:350=1[:/]350 · 1:700=1[:/]700
     Material | Plástico=plastic|poliestireno · Madera=madera|wood · Metal=metal|laton · Cartón / papel=carton|papel|paper · Resina=resin
-    Se monta | Con pegamento=pegar|pegamento|glue · Sin pegamento (a presión)=sin pegamento|snap|easy ?click|a presion · Ya montada=montada|built
+    Se monta | Para montar y pintar=montar y pintar|para pintar · Con pegamento=pegar|glue · Sin pegamento (a presión)=sin pegamento|snap|easy ?click|a presion · Ya montada=montada|built
     Nivel | Principiante=principiante|starter|easy|nivel [12]\b · Medio=nivel 3\b · Experto=experto|nivel [45]\b
     Piezas # | 50 · 150 · 300 · 600 ~ (\d{2,4}) ?(?:piezas|pcs)
+    Edad desde #años | 8 · 10 · 14 ~ (?<!\d)(\d{1,2})(?= ?\+| anos)
+    Medidas montada #mm | 100 · 200 · 400 · 700 ~ (\d{3,4}) ?mm
     Pinturas y pegamento incluidos ? | con pinturas|model set|gift ?set|starter ?set|incluye pintura
     Marca de la maqueta | Tamiya=tamiya · Revell=revell · Airfix=airfix · Italeri=italeri · Trumpeter / Hobby Boss=trumpeter|hobby ?boss · Academy=academy · Hasegawa=hasegawa · Eduard=eduard · Heller=heller · Zvezda=zvezda · Bandai=bandai · Otra=-`;
   const Q_EPOCA=String.raw`

@@ -20,7 +20,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Categorías, detalles y filtros
 - 115 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
-- **Cada categoría y subcategoría tiene sus detalles** (`js/44…`, `js/45…`, `js/45b…` motor y calzado, `js/45c…` hobbies; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
+- **Cada categoría y subcategoría tiene sus detalles** (`js/44…`, `js/45…`, `js/45b…` motor y calzado, `js/45c…` hobbies, `js/45d…` coleccionismo, `js/45e…` libros, música, cine y joyería; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
 - De ese catálogo salen **los filtros, los campos del editor y lo que se pide al leer una web**. Para añadir un filtro basta una línea en el catálogo.
 - El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
 - Filtros: dentro de un grupo se suma (Gas **o** CO₂); entre grupos se cruza (Gas **y** con blowback). Funcionan también en «Todo Airsoft» o «Todo Golf».
@@ -64,7 +64,12 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 4. Comprobar que la versión publicada ha cambiado y **actualizar este documento**.
 5. Carlos va dictando categorías y filtros sueltos: se juntan en una tanda y salen en la versión siguiente, con el árbol al día (no una publicación por cada idea).
 
+## Webs de referencia (menús, categorías, filtros y datos de cada ficha; elegidas por Carlos)
+- Moto: motocard.com, autoserviciomotorista.com. Hobbies: 1001hobbies.es, super-hobby.es. Vino: lavinia.com (la principal), bodeboca.com, vinoseleccion.com. Monedas: topworldcoins.com. Coleccionismo: todocoleccion.net. Libros: casadellibro.com y fnac.es (también música, cine y cómic). Joyería: etsy.com.
+
 ## Últimos cambios
+- **31 dic 2026 (tarde, 9.ª):** «Libros, música y cine» (ficción, no ficción, infantil y juvenil, cómic y manga, texto e idiomas, música, instrumentos, películas y series) y «Joyería y relojes», con la ficha técnica de Casa del Libro, Fnac y Etsy.
+- **31 dic 2026 (tarde, 8.ª):** departamento «Coleccionismo» (Numismática, Filatelia, Medallas e insignias, Efectos militares, Cromos y cartas, Antigüedades, Coleccionismo); «Funko Pop» y «Figuras de colección» como categorías de Hobbies; «Champagne y espumosos» aparte de Vinos; fichas de vino, casco y ropa de moto, moneda y maqueta con los mismos datos que enseñan las webs de referencia.
 - **31 dic 2026 (tarde, 7.ª):** Motor separado en Coches, Motos (enduro, cross, trial, chopper, sport…), Equipación, Accesorios y Recambios de moto (como Motocard y Autoservicio del Motorista) y Quads y buggies; departamento «Modelismo y hobbies» con Slot (Scalextric), Maquetas, Pinturas y herramientas, Miniaturas y Trenes (como 1001hobbies y super-hobby); Calzado con zapato de salón, manoletinas y botas por caña y tipo; filtro «Modelo de réplica» en airsoft. Las fichas dejan de pedir lo que no viene a cuento (bolas a una válvula, peso a un cartucho, material a un llavero). Vinos y whisky con puntuaciones por crítico (Parker, Peñín, Tim Atkin, Suckling…), «Puntuación más alta» y «Bodega de referencia».
 - **31 dic 2026 (tarde, 6.ª):** «Bodega» propia y de gama alta, para la lista de deseos (vinos, whisky, ron, ginebra, vodka, tequila y mezcal, brandy y coñac, licores, cerveza artesana y accesorios), con «Gama» según el precio; «Mascotas» como departamento por animal; tronas y cunas también portátiles.
 - **31 dic 2026 (tarde, 5.ª):** en Bebés, «Cambiadores» (fijos y portátiles, con datos distintos) y «Bolsos de bebé».
