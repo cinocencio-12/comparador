@@ -55,7 +55,7 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `41-cestas-compartidas.js`: cestas entre varias personas (cada una publica sus líneas en su cuenta y lee las de las demás).
 - `42-mis-categorias.js`: categorías propias aparte de las generales y pregunta de categoría al guardar algo no reconocido.
 - `43-astronomia.js`: ordena las cosas de telescopio en sus categorías (Telescopios, Accesorios de telescopio, Astrofotografía…).
-- `44-detalles-aficiones.js`, `45-detalles-casa-y-mas.js`, `45b-detalles-motor-y-calzado.js`, `45c-detalles-hobbies.js`, `45d-detalles-coleccionismo.js`, `45e-detalles-cultura-y-joyeria.js`, `45f-detalles-deporte.js` y `45g-detalles-bolsos-casa-y-regalos.js`: catálogo de detalles de cada categoría y subcategoría (solo datos; el formato se explica en el 44).
+- `44-detalles-aficiones.js`, `45-detalles-casa-y-mas.js`, `45b-detalles-motor-y-calzado.js`, `45c-detalles-hobbies.js`, `45d-detalles-coleccionismo.js`, `45e-detalles-cultura-y-joyeria.js`, `45f-detalles-deporte.js`, `45g-detalles-bolsos-casa-y-regalos.js` y `45h-detalles-musica-ciclismo-y-movilidad.js`: catálogo de detalles de cada categoría y subcategoría (solo datos; el formato se explica en el 44).
 - `46-detalles-y-filtros.js`: reconoce los detalles en el nombre, filtros por grupos con recuento, campos del editor y lo que se pide a Claude al leer; estilos en `css/07-filtros.css`.
 - `47-datos-imprescindibles.js`: qué datos no pueden faltar en cada categoría (solo datos).
 - `48-fichas-completas.js`: «Ficha incompleta»: avisos, apartado de Revisión y hoja para rellenar, marcar desconocido o ignorar; estilos en `css/08-fichas.css`.

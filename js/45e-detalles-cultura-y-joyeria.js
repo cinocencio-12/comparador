@@ -64,30 +64,6 @@
     Transmisión | Correa=correa|belt · Directa=directa|direct drive
     Bluetooth ? | bluetooth
     Previo de phono incluido ? | previo|preamp`};
-  DETAILS['Instrumentos musicales']={'*':String.raw`
-    Nivel | Iniciación=iniciacion|principiante|\bkit · Intermedio=- · Profesional=profesional|\bpro\b
-    Estado | Nuevo=nuev · Segunda mano=segunda mano|usad`,
-    'Guitarras y bajos;Ukeleles':String.raw`
-    Tipo | Española / clásica=espanola|clasica|classical · Acústica=acustic · Eléctrica=electric · Bajo=\bbajo|bass · Ukelele=ukelele|ukulele
-    Mano | Diestro=- · Zurdo=zurd|left
-    Tamaño | 1/2=1/2 · 3/4=3/4 · 4/4=4/4
-    Tapa | Maciza=maciza|solid · Laminada=laminad
-    Cuerdas # | 4 · 6 · 7 · 12 ~ (\d{1,2}) ?cuerdas
-    Previo (se enchufa) ? | electroacust|previo|pickup`,
-    'Teclados y pianos':String.raw`
-    Teclas | 25=\b25 · 49=\b49 · 61=\b61 · 76=\b76 · 88=\b88
-    Contrapesadas ? | contrapes|weighted|hammer
-    Tipo | Piano digital=piano digital · Teclado=teclado · Controlador MIDI=midi · Sintetizador=sintetiz|synth · Piano acústico=acustic|vertical|de cola`,
-    'Percusión y baterías':String.raw`
-    Tipo | Batería acústica=acustic · Batería electrónica=electronic · Cajón=cajon · Platos=plato|cymbal · Percusión de mano=bongo|conga|djembe|pandere
-    Parches de malla ? | malla|mesh`,
-    'Viento':String.raw`
-    Instrumento | Flauta=flauta · Clarinete=clarinete · Saxofón=saxo · Trompeta=trompeta · Trombón=trombon · Armónica=armonica · Gaita / dulzaina=gaita|dulzaina · Otro=-
-    Afinación | Do=en do\b · Si bemol=si bemol|\bbb\b · Mi bemol=mi bemol|\beb\b`,
-    'Amplificadores y efectos':String.raw`
-    Potencia #W! | 10 · 30 · 60 · 100
-    Tecnología | Válvulas=valvula|tube · Transistor=transistor · Modelado digital=modelad|digital|modeling
-    Pieza | Amplificador=amplif|combo|cabezal · Pedal=pedal\b|distors|delay|reverb · Multiefectos=multiefecto|pedalera`};
   DETAILS['Películas y series']={'*':String.raw`
     Formato | 4K UHD=\b4k|uhd · Blu-ray=blu-?ray · DVD=\bdvd · VHS=\bvhs
     Género | Acción=accion · Aventuras=aventura · Fantástico y ciencia ficción=fantastic|ciencia ficcion|star wars|star trek · Terror=terror · Suspense=suspense|thriller · Drama=drama · Comedia=comedia · Animación=animacion|pixar|disney|ghibli · Anime=anime|dragon ball|one piece · Bélico=belic · Western=western · Histórico=historic · Musical=musical · Documental=documental

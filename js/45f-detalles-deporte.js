@@ -2,7 +2,7 @@
 // Detalles propios de cada deporte: running, fitness, raqueta, fútbol, equipo, nieve, piscina, mar, combate, patines, caza, equitación…
 // Solo datos; se carga después del 45e y antes del 46 (formato en la cabecera de 44-detalles-aficiones.js).
 // Se carga como script normal: comparte el ámbito global con el resto (ver js/LEEME.md).
-  // Estructura según el menú de decathlon.es (31 dic 2026). El golf sigue en el 44; ciclismo, montaña y camping se amplían aquí.
+  // Estructura según el menú de decathlon.es (31 dic 2026). El golf sigue en el 44; la montaña se amplía aquí y el ciclismo está en el 45h.
   const DP_TALLA=D_GEN+String.raw`
     Nivel | Iniciación=iniciacion|principiante|iniciante · Intermedio=intermedi · Avanzado=avanzad|expert · Competición=competicion|\bpro\b|elite|race`;
   const DP_ROPA=String.raw`
@@ -231,33 +231,6 @@
     'Triatlón':DP_TALLA+DP_NEO+String.raw`
     Pieza | Tritraje=trimono|tritraje|\btri ?suit · Neopreno=neopreno · Porta dorsal=dorsal · Boya=\bboya · Zapatillas=zapatilla`};
   // ---------- se amplían las que ya había ----------
-  Object.assign(DETAILS['Ciclismo'],{
-    'Bicicletas eléctricas':DETAILS['Ciclismo']['Bicicletas']+String.raw`
-    Batería #Wh! | 400 · 500 · 625 · 750
-    Motor | Central=central|bosch|shimano steps|\bep8 · Rueda trasera=trasera · Rueda delantera=delantera
-    Par #Nm! | 40 · 60 · 85
-    Autonomía #km! | 40 · 80 · 120`,
-    'Ruedas y cubiertas':String.raw`
-    Pieza | Cubierta=cubierta|neumatic · Cámara=camara · Rueda=\brueda · Líquido tubeless=liquido|sellante · Llanta=llanta
-    Medida | 20"=\b20("| ?x) · 26"=\b26("| ?x) · 27,5"=27[.,]5 · 29"=\b29("| ?x) · 700c=\b700
-    Tubeless ? | tubeless|\btlr?\b
-    Ancho | 25 mm=x ?25c?\b · 28 mm=x ?28c?\b · 32 mm=x ?32c?\b · 40 mm=x ?40c?\b · 2,3"=2[.,]3 · 2,5"=2[.,]5 · Otro=-`,
-    'Componentes y transmisión':String.raw`
-    Pieza | Cambio=\bcambio|desviador · Cassette=cassette|casete · Cadena=cadena · Platos y bielas=\bplato|biela · Pedales y calas=pedal|\bcala · Frenos=freno|pastilla|disco · Sillín=sillin · Tija=\btija · Manillar y potencia=manillar|potencia|\bpunos? · Horquilla o amortiguador=horquilla|amortiguador
-    Marca del grupo | Shimano=shimano · SRAM=\bsram · Campagnolo=campagnolo · Otra=-
-    Velocidades | 8 v=\b8 ?v · 9 v=\b9 ?v · 10 v=\b10 ?v · 11 v=\b11 ?v · 12 v=\b12 ?v · 13 v=\b13 ?v`,
-    'Rodillos':String.raw`
-    Tipo de rodillo | Transmisión directa=directa|direct · Rueda sobre rodillo=- · Equilibrio=equilibrio
-    Interactivo (Zwift…) ? | zwift|interactiv|smart
-    Pendiente simulada #% | 5 · 10 · 16 · 20 ~ (\d{1,2}) ?%
-    Potencia máxima #W! | 500 · 1000 · 2000`,
-    'Ropa de ciclismo':DP_TALLA+String.raw`
-    Prenda | Maillot=maillot · Culotte=culott?e · Chaqueta=chaqueta|cortaviento · Chaleco=chaleco · Guantes=guante · Manguitos y perneras=manguito|pernera · Calcetines=calcetin · Cubrebotas=cubrebota
-    Temporada | Verano=verano|corto · Invierno=invierno|termic|largo · Entretiempo=entretiempo
-    Badana de gel ? | \bgel\b|badana`,
-    'Zapatillas de ciclismo':D_GEN+String.raw`
-    Cala | SPD (2 tornillos)=\bspd\b(?!-)|mtb · Look / SPD-SL (3 tornillos)=look|spd-?sl|road · Sin cala=flat|plana
-    Cierre | BOA=\bboa · Velcro=velcro · Cordones=cordon`});
   Object.assign(DETAILS['Montaña y senderismo'],{
     'Alpinismo':DP_TALLA+String.raw`
     Material | Piolet=piolet · Crampones=crampon · Botas=\bbotas?\b · Tornillos de hielo=tornillo · Casco=casco · Arnés=arnes · Cuerda=cuerda|cordino · Tienda=tienda

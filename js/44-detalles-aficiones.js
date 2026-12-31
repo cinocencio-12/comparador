@@ -471,11 +471,55 @@
     Maceta incluida ? | con maceta|maceta incluid
     Tamaño de maceta #cm! | 12 · 17 · 24`};
   DETAILS['Bonsái']={'*':String.raw`
-    Especie | Olivo=olivo|olea · Ficus=ficus · Arce=arce|acer · Junípero=juniper|sabina · Pino=pino|pinus · Olmo=olmo|ulmus|zelkova · Carmona=carmona · Granado=granado|punica · Azalea=azalea
+    Especie | Olivo=olivo|olea · Ficus=ficus · Arce=arce|acer · Junípero=juniper|sabina · Pino=pino|pinus · Olmo=olmo|ulmus|zelkova · Carmona=carmona · Granado=granado|punica · Azalea=azalea · Syzygium=syz[iy]gium · Ligustro=ligustr · Pimentero=pimentero|zanthoxylum · Serissa=serissa · Portulacaria=portulacaria · Otra=-
     @plEnv | Exterior=exterior · Interior=interior
     Edad #años | 5 · 10 · 20 ~ (\d{1,2}) ?anos
     Material | Cerámica=ceramic · Plástico=plastic · Acero=acero|steel
+    Estilo de bonsái | Formal recto (chokkan)=chokkan|formal · Informal (moyogi)=moyogi|informal · Inclinado (shakan)=shakan|inclinad · Cascada (kengai)=kengai|cascada · Azotado por el viento=fukinagashi|viento · Bosque (yose-ue)=yose|bosque · Sobre roca=roca|ishitsuki · Escoba (hokidachi)=hokidachi|escoba · Raíces expuestas=neagari|raices expuestas · Otro=-
+    Tamaño del árbol | Mame (hasta 15 cm)=\bmame · Shohin (hasta 25 cm)=shohin · Kifu (hasta 40 cm)=kifu · Chuhin (hasta 60 cm)=chuhin · Dai (más de 60 cm)=\bdai\b|omono
+    Altura #cm! | 15 · 25 · 40 · 60
+    Hoja | Perenne=perenne · Caduca=caduc
+    @plSun
+    @plWater
     Herramienta | Tijera=tijera · Alicate cóncavo=concav|alicate · Alambre=alambre · Kit=\bkit`};
+  // Ecosistemas en miniatura: terrarios cerrados (se riegan solos con su condensación) y kokedamas (bola de musgo).
+  DETAILS['Terrarios y ecosistemas cerrados']={'*':String.raw`
+    Tipo de terrario | Cerrado (ecosistema)=cerrad|hermetic|estanco|eterno|autosuficiente|ecosistema|biom · Abierto=abiert · Paludario (agua y tierra)=paludari · Musgario=musgari
+    Recipiente | Botella o garrafa=botella|garrafa|damajuana · Tarro con tapa=tarro|bote · Campana=campana|cupula|cloche · Urna o cubo=\burna|\bcubo|cuadrad · Esfera=esfera|\bbola · Geométrico=geometric
+    Tapa | Corcho=corcho · Cristal=tapa de (?:cristal|vidrio) · Hermética=hermetic · Sin tapa=sin tapa
+    Capacidad #L! | 1 · 3 · 8 · 20
+    Alto #cm! | 12 · 20 · 30 · 45
+    Plantas + | Musgo=musgo|moss · Fittonia=fittonia · Helecho=helecho · Pilea=pilea · Peperomia=peperomia · Selaginella=selaginella · Ficus=ficus · Orquídea mini=orquidea · Otra=-
+    Incluye + | Plantas=con plantas|plantas incluid · Sustrato=sustrato|tierra · Drenaje=drenaje|grava|arcilla · Carbón activo=carbon activ · Herramientas=herramienta|pinza · Microfauna=colembol|isopod|springtail · Luz LED=\bled\b
+    Con luz ? | \bled\b|con luz
+    Dificultad | Fácil=facil|principiante · Media=- · Alta=avanzad`,
+    'Musgos;Plantas para terrario':String.raw`
+    Especie | Musgo de cojín (Leucobryum)=leucobryum|cojin · Musgo plano (Hypnum)=hypnum|plano · Sphagnum=sphagnum|esfagno · Fittonia=fittonia · Helecho=helecho · Pilea=pilea · Peperomia=peperomia · Selaginella=selaginella · Otra=-
+    Estado | Vivo=\bviv[oa] · Preservado=preservad|estabilizad · Seco=\bsec[oa]\b
+    Superficie o cantidad &libre`,
+    'Sustratos, drenaje y carbón activo':String.raw`
+    Material | Sustrato ABG o tropical=\babg\b|tropical · Akadama=akadama · Fibra de coco=coco · Arcilla expandida=arcilla|arlita|leca · Grava volcánica=volcanic|pumita|lava · Carbón activo=carbon · Malla separadora=malla · Esfagno=sphagnum|esfagno
+    Volumen #L! | 1 · 3 · 10`,
+    'Microfauna (colémbolos, isópodos)':String.raw`
+    Especie | Colémbolos=colembol|springtail|folsomia · Isópodos=isopod|cochinilla|porcellio|armadillidium|cubaris
+    Cantidad # | 10 · 25 · 50 · 100 ~ (\d{1,4}) ?(?:uds|unidades|ejemplares)`,
+    'Iluminación':String.raw`
+    Potencia #W! | 5 · 10 · 20
+    Temporizador ? | temporizador|timer
+    Alimentación | USB=\busb · Enchufe=enchufe|220 ?v · Pilas=\bpilas`};
+  DETAILS['Kokedamas']={'*':String.raw`
+    Planta | Helecho=helecho · Orquídea=orquidea|phalaenopsis · Ficus=ficus · Anthurium=anthurium|anturio · Espatifilo=espatifilo|spathiphyllum · Potus=\bpotus|pothos · Suculenta o cactus=suculent|cactus|crasa · Arce=\barce|\bacer\b · Bonsái=bonsai · Olivo=olivo · Aromática=romero|lavanda|menta · Otra=-
+    @plEnv | Exterior=exterior · Interior=interior
+    @plSun
+    @plWater
+    Se coloca | Colgante=colgante|\bcolgar · Sobre plato=plato|bandeja · Con soporte=soporte|peana
+    Diámetro de la bola #cm! | 8 · 12 · 18
+    Musgo | Vivo=musgo vivo · Preservado=preservad|estabilizad · Fibra de coco (sin musgo)=fibra de coco
+    Incluye + | Plato=con plato|plato incluid · Pulverizador=pulverizador · Guía de cuidados=guia
+    Segura para mascotas ? | pet friendly|no toxica`,
+    'Musgo, sustrato e hilo':String.raw`
+    Material | Musgo=musgo · Akadama=akadama · Sustrato para kokedama=sustrato|ketotsuchi|keto · Hilo=\bhilo|nailon|cuerda
+    Cantidad &libre`};
   DETAILS['Huerto']={'*':String.raw`
     Material | Metal=metal|acero|galvaniz · Plástico=plastic|polietileno · Madera=madera · Terracota / barro=barro|terracota · Textil=textil|fieltro
     Ecológico ? | ecologic|\bbio\b|organic`,
@@ -507,24 +551,6 @@
     Suela | Partida=partida|split · Completa=completa|full
     Tacón #cm! | 3 · 5 · 7
     Material | Lona=lona|canvas · Piel=\bpiel|leather · Satén=saten|satin · Lycra=lycra`};
-  DETAILS['Ciclismo']={'*':String.raw`
-    Disciplina | Carretera=carretera|road · Montaña (MTB)=mtb|montana · Gravel=gravel · Urbana=urban|paseo · Infantil=infantil|nin[oa]s
-    ${D_GEN}`,
-    'Bicicletas':String.raw`
-    Rueda | 26"=\b26("| ?pulg|\b) · 27,5"=27[.,]5 · 29"=\b29("|er| ?pulg|\b) · 700c=\b700
-    Cuadro | Aluminio=alumin · Carbono=carbon · Acero=acero
-    Frenos | Disco hidráulico=hidraulic · Disco mecánico=disco · Zapata=zapata|v-?brake
-    Eléctrica ? | electric|e-?bike
-    Doble suspensión ? | doble suspension|full suspension`,
-    'Cascos y gafas':String.raw`
-    MIPS ? | \bmips
-    Luz trasera ? | luz|\bled`,
-    'Luces y ciclocomputadores':String.raw`
-    Lúmenes # | 100 · 400 · 800 ~ (\d+) ?(?:lm|lumen)
-    GPS ? | \bgps`,
-    'Portabicis':String.raw`
-    Se monta en | Bola=bola · Portón=porton · Techo=techo
-    Bicis # | 2 · 3 · 4 ~ (\d) ?bicis`};
   const D_AGUA=String.raw`
     Impermeable ? | impermeable|waterproof|gore|gtx`;
   DETAILS['Montaña y senderismo']={'*':D_GEN+D_AGUA,

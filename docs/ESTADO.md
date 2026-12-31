@@ -20,7 +20,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Categorías, detalles y filtros
 - 115 categorías generales en `TAXONOMY` (`js/07-ajustes-categorias.js`), agrupadas en departamentos (`DEPTS`).
-- **Cada categoría y subcategoría tiene sus detalles** (`js/44…`, `js/45…`, `js/45b…` motor y calzado, `js/45c…` hobbies, `js/45d…` coleccionismo, `js/45e…` libros, música, cine y joyería, `js/45f…` deporte, `js/45g…` bolsos, muebles, decoración, arte y regalos; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
+- **Cada categoría y subcategoría tiene sus detalles** (`js/44…`, `js/45…`, `js/45b…` motor y calzado, `js/45c…` hobbies, `js/45d…` coleccionismo, `js/45e…` libros, música, cine y joyería, `js/45f…` deporte, `js/45g…` bolsos, muebles, decoración, arte y regalos, `js/45h…` música, ciclismo y movilidad; cómo se escriben, en la cabecera del 44). Ejemplos: un arma, propulsión y blowback; un hierro, tipo, varilla, flex, mano y juego; una bola, capas, cubierta y compresión.
 - De ese catálogo salen **los filtros, los campos del editor y lo que se pide al leer una web**. Para añadir un filtro basta una línea en el catálogo.
 - El dato sale del nombre del producto; si está escrito en la ficha, manda la ficha. Lo deducido no se guarda.
 - Filtros: dentro de un grupo se suma (Gas **o** CO₂); entre grupos se cruza (Gas **y** con blowback). Funcionan también en «Todo Airsoft» o «Todo Golf».
@@ -35,6 +35,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Decisiones de Carlos (no volver a preguntar)
 - Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
+- Si algo es dudoso, preguntarle; no adivinar (Carlos, 31 dic 2026).
 - Categorías: el árbol, completo aunque muchas ramas no se usen, y cada una con el mismo detalle fino que airsoft (dicho por Carlos el 31 dic 2026).
 - Nunca quitar ni simplificar funciones por estética. Nada de código monolítico.
 - Con las pruebas en verde se publica sin preguntar.
@@ -56,7 +57,6 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 - Probar en móvil de verdad: aviso con la app cerrada y reservas con dos cuentas de Google.
 - Valorar una API gratuita de AliExpress, para que consulte la app y no Claude.
 - Artículos «Sin leer» y sin categoría: no tienen filtros ni piden datos hasta que se lean o se clasifiquen.
-- Decidir si Escopetas, Fusiles de asalto, Ametralladoras, Lanzagranadas, Granadas, Vainas y Trazadores pasan a la lista general de Airsoft (hoy existen solo porque Carlos las usa, y «Rifles» ya tiene Escopetas y AEG dentro).
 
 ## Cómo se trabaja
 1. Leer este documento y, si hace falta, la parte de `CLAUDE.md` que toque.
@@ -66,9 +66,10 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 5. Carlos va dictando categorías y filtros sueltos: se juntan en una tanda y salen en la versión siguiente, con el árbol al día (no una publicación por cada idea).
 
 ## Webs de referencia (menús, categorías, filtros y datos de cada ficha; elegidas por Carlos)
-- Moto: motocard.com, autoserviciomotorista.com. Hobbies: 1001hobbies.es, super-hobby.es. Vino: lavinia.com (la principal), bodeboca.com, vinoseleccion.com. Monedas: topworldcoins.com. Coleccionismo: todocoleccion.net. Libros: casadellibro.com y fnac.es (también música, cine y cómic). Joyería, bolsos, arte, decoración, espiritualidad y regalos: etsy.com. Deporte: decathlon.es.
+- Moto: motocard.com, autoserviciomotorista.com. Hobbies: 1001hobbies.es, super-hobby.es. Vino: lavinia.com (la principal), bodeboca.com, vinoseleccion.com. Monedas: topworldcoins.com. Coleccionismo: todocoleccion.net. Libros: casadellibro.com y fnac.es (también música, cine y cómic). Joyería, bolsos, arte, decoración, espiritualidad y regalos: etsy.com. Deporte y ciclismo: decathlon.es. Instrumentos y sonido: thomann.es.
 
 ## Últimos cambios
+- **31 dic 2026 (tarde, 11.ª):** departamentos «Instrumentos y sonido» (17 categorías, como Thomann), «Ciclismo» (8) y «Movilidad personal» (patinetes, monociclos, sillas de ruedas, carga del coche eléctrico, recambios), con «Certificado para circular (DGT)»: desde el 22 ene 2027 un VMP sin certificar no puede circular. «Terrarios y ecosistemas cerrados» y «Kokedamas» en Huerto; bonsái con estilo y tamaño. Las categorías de airsoft que Carlos ya usaba (Escopetas, Granadas, Vainas, Trazadores…) entran en la lista general. Recolocados sus artículos mal clasificados. Arreglo: al abrir, «Plantas y flores» ya no se pasaba sola a Plantones.
 - **31 dic 2026 (datos):** rellenadas las 186 fichas incompletas de Carlos: 48 al dejar de pedir lo que no venía a cuento y 138 mirando las tiendas; lo que ninguna web decía quedó como «Desconocido» (73 datos; una lectura posterior los sustituye). Mal clasificados que él debe confirmar: parasol Celestron en Accesorios, cargador USB Baofeng y válvulas WE P08 en Cargadores, bonsái de 9 años en Macetas.
 - **31 dic 2026 (tarde, 10.ª):** «Deporte» con 24 categorías según Decathlon (antes, tres) y «Salud» aparte; de Etsy, «Bolsos y carteras», «Obras de arte», «Muebles», «Decoración», «Espiritualidad y religión», «Baño, jabones y spa» y «Regalos» (por persona y ocasión), y más subcategorías en complementos, fiestas, manualidades, labores y mascotas.
 - **31 dic 2026 (tarde, 9.ª):** «Libros, música y cine» (ficción, no ficción, infantil y juvenil, cómic y manga, texto e idiomas, música, instrumentos, películas y series) y «Joyería y relojes», con la ficha técnica de Casa del Libro, Fnac y Etsy.

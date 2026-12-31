@@ -2386,14 +2386,41 @@ async def p_deporte_y_etsy(a):
     await a.abrir()
     r = await a.pg.evaluate("""()=>{const f=(c,p,s)=>{const i={category:c,product:p,status:'pending',price:20,specs:s||{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
       return {r:f('Running y atletismo','Zapatillas running mujer asfalto neutra placa de carbono drop 8 mm'),p:f('Pádel, tenis y raqueta','Pala de pádel diamante carbono 12k 365 g'),f:f('Fútbol','Botas de fútbol FG niño sin cordones'),c:f('Fitness, cardio y musculación','Cinta de correr plegable 16 km/h bluetooth'),
-        e:f('Esquí y nieve','Esquís all mountain 165 cm con fijación'),b:f('Boxeo y artes marciales','Guantes de boxeo cuero 14 oz'),bo:f('Bolsos y carteras','Bolso bandolera piel pequeño'),m:f('Muebles','Sofá 3 plazas tapizado gris'),k:f('Ciclismo','Bicicletas eléctricas MTB 29" motor central 625 Wh'),
+        e:f('Esquí y nieve','Esquís all mountain 165 cm con fijación'),b:f('Boxeo y artes marciales','Guantes de boxeo cuero 14 oz'),bo:f('Bolsos y carteras','Bolso bandolera piel pequeño'),m:f('Muebles','Sofá 3 plazas tapizado gris'),k:f('Bicicletas eléctricas','Bicicleta eléctrica MTB 29" motor central Bosch 85 Nm 625 Wh'),
         v:f('Decoración','Vela de soja aroma lavanda 40 horas','' ),g:f('Regalos','Taza para profesores con nombre'),sec:['Fútbol','Recuperación y sujeciones','Bolsos y carteras','Muebles','Golf'].map(secOf),n:DEPTS.find(d=>d[1]==='Deporte')[2].length};}""")
     def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
     tiene('r', 'zapatillas de running', 'Pisada=Neutra', 'Terreno=Asfalto', 'Placa de carbono=Sí', 'Drop=8 mm', 'Para=Mujer'); tiene('p', 'Artículo=Pala', 'Forma de la pala=Diamante (potencia)', 'Cara=Carbono', 'Peso=365 g')
     tiene('f', 'botas de futbol', 'Suela (terreno)=FG (césped natural seco)', 'Sin cordones=Sí'); tiene('c', 'maquinas de cardio', 'Máquina=Cinta de correr', 'Plegable=Sí', 'Velocidad máxima=16 km/h')
     tiene('e', 'esquis y fijaciones', 'Modalidad=All mountain', 'Longitud=165 cm', 'Fijaciones incluidas=Sí'); tiene('b', 'Disciplina=Boxeo', 'Artículo=Guantes', 'Peso de los guantes=14 oz', 'Material=Cuero')
-    tiene('bo', 'Forma=Bandolera', 'Material=Piel', 'Tamaño=Pequeño'); tiene('m', 'salon', 'Mueble=Sofá', 'Plazas=3', 'Material=Tela'); tiene('k', 'Batería=625 Wh', 'Motor=Central'); tiene('g', 'Para=Profesores', 'Se puede personalizar=Sí')
-    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 24, f'departamentos mal: {r["sec"]} {r["n"]}')
+    tiene('bo', 'Forma=Bandolera', 'Material=Piel', 'Tamaño=Pequeño'); tiene('m', 'salon', 'Mueble=Sofá', 'Plazas=3', 'Material=Tela'); tiene('k', 'montana electrica', 'Batería=625 Wh', 'Motor=Central', 'Par=85 Nm'); tiene('g', 'Para=Profesores', 'Se puede personalizar=Sí')
+    comprobar(r['sec'] == ['Deporte', 'Salud', 'Moda', 'Casa', 'Golf'] and r['n'] == 23, f'departamentos mal: {r["sec"]} {r["n"]}')
+
+
+async def p_terrarios_y_kokedamas(a):
+    """Terrarios cerrados y kokedamas como categorías; el reparto de Huerto las reconoce y no saca nada de donde ya estaba bien."""
+    await a.abrir()
+    r = await a.pg.evaluate("""async()=>{const b={status:'pending',images:[],price:9,store:'T'};const L=[['Kokedama de helecho colgante','Huerto'],['Terrario cerrado en botella con musgo y fittonia','Huerto'],['Planta de interior 12 cm','Plantas y flores'],['Alambre de aluminio para bonsái','Bonsái']];
+      L.forEach(([p,c],i)=>items.push({...b,id:'tk'+i,product:p,group:p,category:c}));await plantRecat();const g=L.map((_,i)=>{const x=items.find(y=>y.id==='tk'+i);return x.category+'|'+(x.sub||'');});
+      const f=(c,p)=>[...facetsOf({category:c,product:p,status:'pending',price:20,specs:{}})].map(([g,v])=>g+'='+[...v].join('+'));
+      return {g,t:f('Terrarios y ecosistemas cerrados','Terrario cerrado en garrafa 8 L con musgo, fittonia y luz LED'),k:f('Kokedamas','Kokedama de orquídea con plato 12 cm'),b:f('Bonsái','Bonsái arce shohin estilo cascada 25 cm 12 años'),sec:[secOf('Kokedamas'),secOf('Terrarios y ecosistemas cerrados'),secOf('Escopetas')],q:mcGen('biom')};}""")
+    comprobar(r['g'] == ['Kokedamas|', 'Terrarios y ecosistemas cerrados|', 'Plantas y flores|', 'Bonsái|Alambre y modelado'], f'reparto mal: {r["g"]}')
+    comprobar({'Tipo de terrario=Cerrado (ecosistema)', 'Recipiente=Botella o garrafa', 'Capacidad=8 L', 'Plantas=Musgo+Fittonia', 'Con luz=Sí'} <= set(r['t']), f'terrario mal: {r["t"]}')
+    comprobar({'Planta=Orquídea', 'Se coloca=Sobre plato', 'Diámetro de la bola=12 cm'} <= set(r['k']), f'kokedama mal: {r["k"]}')
+    comprobar({'Especie=Arce', 'Tamaño del árbol=Shohin (hasta 25 cm)', 'Estilo de bonsái=Cascada (kengai)', 'Edad=12 años'} <= set(r['b']), f'bonsái mal: {r["b"]}')
+    comprobar(r['sec'][0] == r['sec'][1] == 'Huerto y jardín' and r['sec'][2] == 'Airsoft' and 'Terrarios y ecosistemas' in r['q'], f'sección o buscador mal: {r["sec"]}')
+
+
+async def p_musica_ciclismo_movilidad(a):
+    """Instrumentos (Thomann), ciclismo y movilidad personal: subcategoría y filtros salen del nombre, y no se ha perdido ninguna categoría vieja."""
+    await a.abrir()
+    r = await a.pg.evaluate("""()=>{const f=(c,p)=>{const i={category:c,product:p,status:'pending',price:20,specs:{}};return [xSubOf(c,'',xTxt(p)),...[...facetsOf(i)].map(([g,v])=>g+'='+[...v].join('+'))];};
+      return {g:f('Guitarras y bajos','Guitarra eléctrica tipo Stratocaster HSS para zurdos'),p:f('Teclados y pianos','Piano digital 88 teclas contrapesadas bluetooth'),m:f('Micrófonos','Micrófono dinámico cardioide USB podcast'),c:f('Componentes de bici','Cassette Shimano 12v 10-51 MTB'),b:f('Bicicletas','Bicicleta gravel carbono 700c frenos hidráulicos GRX'),
+        v:f('Patinetes eléctricos','Patinete eléctrico certificado DGT 25 km/h 350 W 10" plegable doble suspensión'),w:f('Carga del coche eléctrico','Wallbox tipo 2 trifásico 11 kW wifi'),sec:['Guitarras y bajos','Bicicletas','Patinetes eléctricos','Granadas','Motos'].map(secOf),viejas:['Ciclismo','Movilidad','Instrumentos musicales'].filter(c=>TAXONOMY[c]),dup:DEPTS.flatMap(d=>d[2]).filter((c,i,l)=>l.indexOf(c)!==i),sin:DEPTS.flatMap(d=>d[2]).filter(c=>!TAXONOMY[c]),fuera:Object.keys(TAXONOMY).filter(c=>!DEPT_OF.has(c))};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('g', 'guitarras electricas', 'Forma del cuerpo=Stratocaster', 'Pastillas=HSS', 'Para zurdos=Sí'); tiene('p', 'Tipo=Piano digital', 'Teclas=88', 'Mecánica=Contrapesada (martillo)', 'Bluetooth=Sí')
+    tiene('m', 'Cápsula=Dinámico', 'Patrón=Cardioide', 'Uso=Podcast o streaming', 'Conexión=USB'); tiene('c', 'transmision', 'Pieza=Cassette', 'Marca del grupo=Shimano', 'Rango del cassette=10-51 / 10-52'); tiene('b', 'gravel', 'Cuadro=Carbono', 'Rueda=700c', 'Frenos=Disco hidráulico', 'Grupo=Shimano')
+    tiene('v', 'Certificado para circular (DGT)=Sí', 'Velocidad máxima=25 km/h', 'Plegable=Sí', 'Suspensión=Doble'); tiene('w', 'Conector=Tipo 2 (Mennekes)', 'Potencia=11 kW', 'Fases=Trifásico')
+    comprobar(r['sec'] == ['Instrumentos y sonido', 'Ciclismo', 'Movilidad personal', 'Airsoft', 'Motor'] and not (r['viejas'] or r['dup'] or r['sin'] or r['fuera']), f'departamentos mal: {r["sec"]} {r["viejas"]} {r["dup"]} {r["sin"]} {r["fuera"]}')
 
 
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}

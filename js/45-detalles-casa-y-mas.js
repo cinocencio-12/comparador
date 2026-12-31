@@ -1185,11 +1185,3 @@ Momento &momento | Día · Noche · Día y noche
     Caduca ? | caduc|validez`};
 
   // ==================== MOTOR ====================
-  DETAILS['Movilidad']={'*':String.raw`
-    Vehículo | Patinete=patinete|scooter · Bici eléctrica=bici|e-?bike
-    Autonomía #km! | 25 · 45 · 70 · 100
-    Potencia #W! | 250 · 500 · 1000
-    Peso #kg! | 14 · 18 · 25
-    Homologado DGT ? | \bdgt|homologad|certificad
-    Suspensión ? | suspension
-    Rueda #" ! | 8,5 · 10 · 12 · 20`};

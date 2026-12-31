@@ -1,6 +1,6 @@
 # Árbol de categorías del Comparador
 
-23 departamentos · 172 categorías · 1578 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
+26 departamentos · 202 categorías · 1848 subcategorías. Generado con `python3 tools/arbol_doc.py`: no se edita a mano. Versión plegable con los valores: `docs/arbol.html`.
 
 `├─►` cuelga de · `★` dato imprescindible · `si es X ──► Y` Y solo se pide cuando el dato de arriba vale X. Todas filtran además por marca, color, talla, material, «Aplica a» y etiquetas.
 
@@ -2928,6 +2928,12 @@ Bonsái
 │   ├─► Dónde
 │   ├─► Edad
 │   ├─► Material
+│   ├─► Estilo de bonsái
+│   ├─► Tamaño del árbol
+│   ├─► Altura
+│   ├─► Hoja
+│   ├─► Sol
+│   ├─► Riego
 │   ├─► Herramienta
 ├─► Prebonsái y plantones
 │   ├─► Especie ★
@@ -2939,9 +2945,99 @@ Bonsái
 │   ├─► Edad ★
 ├─► Herramientas de bonsái
 │   ├─► Herramienta ★
+├─► Alambre y modelado
 ├─► Macetas y bandejas
 │   ├─► Material ★
 ├─► Sustratos y abonos
+├─► Mesas y expositores
+├─► Kits de bonsái
+├─► Libros de bonsái
+
+Terrarios y ecosistemas cerrados
+│  [en todas]
+│   ├─► Tipo de terrario
+│   ├─► Recipiente
+│   ├─► Tapa
+│   ├─► Capacidad
+│   ├─► Alto
+│   ├─► Plantas
+│   ├─► Incluye
+│   ├─► Con luz
+│   ├─► Dificultad
+├─► Terrarios cerrados montados
+│   ├─► Tipo de terrario ★
+│   ├─► Recipiente ★
+│   ├─► Capacidad ★ (basta una)
+│   ├─► Alto ★ (basta una)
+│   ├─► Plantas ★
+├─► Kits para montar
+│   ├─► Tipo de terrario ★
+│   ├─► Recipiente ★
+│   ├─► Capacidad ★ (basta una)
+│   ├─► Alto ★ (basta una)
+├─► Recipientes y campanas
+│   ├─► Tipo de terrario ★
+│   ├─► Recipiente ★
+│   ├─► Capacidad ★ (basta una)
+│   ├─► Alto ★ (basta una)
+├─► Musgos
+│   ├─► Especie ★
+│   ├─► Estado ★
+│   ├─► Superficie o cantidad
+├─► Plantas para terrario
+│   ├─► Especie ★
+│   ├─► Estado ★
+│   ├─► Superficie o cantidad
+├─► Sustratos, drenaje y carbón activo
+│   ├─► Material ★
+│   ├─► Volumen
+├─► Microfauna (colémbolos, isópodos)
+│   ├─► Especie ★
+│   ├─► Cantidad
+├─► Iluminación
+│   ├─► Potencia
+│   ├─► Temporizador
+│   ├─► Alimentación
+├─► Figuras y decoración
+├─► Herramientas de terrario
+├─► Paludarios y musgarios
+│   ├─► Tipo de terrario ★
+│   ├─► Recipiente ★
+│   ├─► Capacidad ★ (basta una)
+│   ├─► Alto ★ (basta una)
+
+Kokedamas
+│  [en todas]
+│   ├─► Planta
+│   ├─► Dónde
+│   ├─► Sol
+│   ├─► Riego
+│   ├─► Se coloca
+│   ├─► Diámetro de la bola
+│   ├─► Musgo
+│   ├─► Incluye
+│   ├─► Segura para mascotas
+├─► Kokedamas de interior
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kokedamas de exterior
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kokedamas colgantes
+│   ├─► Planta ★
+│   ├─► Sol ★
+│   ├─► Riego ★
+│   ├─► Se coloca ★
+├─► Kits para hacerlas
+├─► Musgo, sustrato e hilo
+│   ├─► Material ★
+│   ├─► Cantidad
+├─► Platos y soportes
+├─► Preservadas y artificiales
 
 Jardín y terraza
 │  [en todas]
@@ -3138,69 +3234,6 @@ Camping y acampada
 │   ├─► Potencia ★
 │   ├─► Entrada solar
 ├─► Caravana y furgoneta
-
-Ciclismo
-│  [en todas]
-│   ├─► Disciplina
-│   ├─► Para
-├─► Bicicletas
-│   ├─► Rueda ★
-│   ├─► Cuadro ★
-│   ├─► Frenos ★
-│   ├─► Eléctrica
-│   ├─► Doble suspensión
-│   ├─► Disciplina ★
-├─► Bicicletas eléctricas
-│   ├─► Rueda ★
-│   ├─► Cuadro
-│   ├─► Frenos
-│   ├─► Eléctrica
-│   ├─► Doble suspensión
-│   ├─► Batería ★
-│   ├─► Motor ★
-│   ├─► Par
-│   ├─► Autonomía
-│   ├─► Disciplina ★
-├─► Bicicletas infantiles
-├─► BMX
-├─► Cascos y gafas
-│   ├─► MIPS
-│   ├─► Luz trasera
-├─► Ropa de ciclismo
-│   ├─► Para ★
-│   ├─► Nivel
-│   ├─► Prenda ★
-│   ├─► Temporada
-│   ├─► Badana de gel
-├─► Zapatillas de ciclismo
-│   ├─► Para ★
-│   ├─► Cala ★
-│   ├─► Cierre
-├─► Ruedas y cubiertas
-│   ├─► Pieza ★
-│   ├─► Medida ★
-│   ├─► Tubeless
-│   ├─► Ancho
-├─► Componentes y transmisión
-│   ├─► Pieza ★
-│   ├─► Marca del grupo
-│   ├─► Velocidades
-├─► Luces y ciclocomputadores
-│   ├─► Lúmenes
-│   ├─► GPS
-├─► Rodillos
-│   ├─► Tipo de rodillo ★
-│   ├─► Interactivo (Zwift…)
-│   ├─► Pendiente simulada
-│   ├─► Potencia máxima
-├─► Herramientas y mantenimiento
-├─► Bolsas y bikepacking
-├─► Bidones y nutrición
-├─► Portabicis
-│   ├─► Se monta en
-│   ├─► Bicis
-├─► Remolques y sillas infantiles
-├─► Candados de bici
 
 Running y atletismo
 │  [en todas]
@@ -4075,44 +4108,6 @@ Música (CD y vinilo)
 │   ├─► Artista
 │   ├─► Estado
 
-Instrumentos musicales
-│  [en todas]
-│   ├─► Nivel
-│   ├─► Estado
-├─► Guitarras y bajos
-│   ├─► Tipo ★
-│   ├─► Mano ★
-│   ├─► Tamaño ★
-│   ├─► Tapa
-│   ├─► Cuerdas
-│   ├─► Previo (se enchufa)
-├─► Teclados y pianos
-│   ├─► Teclas ★
-│   ├─► Contrapesadas ★
-│   ├─► Tipo
-├─► Percusión y baterías
-│   ├─► Tipo ★
-│   ├─► Parches de malla
-├─► Viento
-│   ├─► Instrumento ★
-│   ├─► Afinación
-├─► Violines y cuerda
-├─► Ukeleles
-│   ├─► Tipo
-│   ├─► Mano
-│   ├─► Tamaño
-│   ├─► Tapa
-│   ├─► Cuerdas
-│   ├─► Previo (se enchufa)
-├─► Amplificadores y efectos
-│   ├─► Potencia
-│   ├─► Tecnología
-│   ├─► Pieza ★
-├─► DJ y producción
-├─► Micrófonos y grabación
-├─► Cuerdas, púas y accesorios
-├─► Partituras y métodos
-
 Películas y series
 │  [en todas]
 │   ├─► Formato ★
@@ -4140,6 +4135,416 @@ Películas y series
 │   ├─► Formato
 │   ├─► Género
 │   ├─► Audio en español
+
+```
+
+## 🎸 Instrumentos y sonido
+
+```text
+Guitarras y bajos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo
+│   ├─► Tamaño
+│   ├─► Cuerdas
+│   ├─► Zurdo o diestro
+├─► Guitarras eléctricas
+│   ├─► Forma del cuerpo ★
+│   ├─► Pastillas ★
+│   ├─► Puente
+│   ├─► Escala
+│   ├─► Cuerdas
+│   ├─► Pack completo (con ampli)
+│   ├─► Zurdo o diestro ★
+├─► Guitarras acústicas
+│   ├─► Forma del cuerpo ★
+│   ├─► Tapa ★
+│   ├─► Maciza ★
+│   ├─► Tamaño ★
+│   ├─► Se enchufa (previo)
+│   ├─► Cutaway
+├─► Guitarras clásicas y flamencas
+│   ├─► Forma del cuerpo ★
+│   ├─► Tapa ★
+│   ├─► Maciza ★
+│   ├─► Tamaño ★
+│   ├─► Se enchufa (previo)
+│   ├─► Cutaway
+├─► Bajos
+│   ├─► Modelo
+│   ├─► Cuerdas ★
+│   ├─► Electrónica ★
+│   ├─► Escala
+│   ├─► Sin trastes (fretless)
+├─► Ukeleles
+│   ├─► Tipo ★
+├─► Banjos, mandolinas y otros
+│   ├─► Tipo ★
+├─► Cuerdas
+│   ├─► Para ★
+│   ├─► Calibre ★
+│   ├─► Material
+├─► Pastillas y recambios
+│   ├─► Pieza ★
+│   ├─► Tipo de pastilla
+├─► Sistemas inalámbricos
+
+Baterías y percusión
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Artículo ★
+├─► Baterías acústicas
+│   ├─► Bombo ★
+│   ├─► Piezas ★
+│   ├─► Madera
+│   ├─► Platos incluidos ★
+│   ├─► Herrajes incluidos
+│   ├─► Artículo
+├─► Baterías electrónicas
+│   ├─► Parches de malla ★
+│   ├─► Platos de varias zonas
+│   ├─► Módulo
+│   ├─► Piezas ★
+│   ├─► Bluetooth
+│   ├─► Artículo
+├─► Platos
+│   ├─► Tipo ★
+│   ├─► Diámetro ★
+│   ├─► Aleación
+│   ├─► Artículo
+├─► Cajas y tambores
+├─► Baquetas y escobillas
+├─► Parches
+├─► Herrajes, pedales y soportes
+├─► Cajones y percusión de mano
+├─► Percusión de orquesta y Orff
+├─► Marcha y banda
+├─► Fundas y accesorios
+
+Teclados y pianos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Tipo ★
+│   ├─► Teclas
+│   ├─► Mecánica
+│   ├─► Polifonía
+│   ├─► Síntesis
+│   ├─► Altavoces incorporados
+│   ├─► Con mueble o soporte
+│   ├─► Bluetooth
+├─► Pianos digitales
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+├─► Pianos de escenario
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+├─► Teclados arreglistas
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+├─► Sintetizadores
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+├─► Teclados maestros MIDI
+│   ├─► Teclas ★
+│   ├─► Mecánica ★
+├─► Pianos verticales
+├─► Pianos de cola
+├─► Órganos
+├─► Acordeones
+├─► Amplificadores de teclado
+├─► Accesorios de piano
+
+Instrumentos de viento
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Instrumento ★
+│   ├─► Afinación ★
+│   ├─► Saxofón
+│   ├─► Acabado
+│   ├─► Artículo
+├─► Saxofones
+├─► Clarinetes
+├─► Flautas traveseras
+├─► Flautas de pico
+├─► Trompetas y fliscornos
+├─► Trombones
+├─► Trompas y tubas
+├─► Oboes y fagots
+├─► Armónicas y melódicas
+├─► Gaitas y dulzainas
+├─► Viento electrónico
+├─► Cañas y boquillas
+│   ├─► Afinación
+│   ├─► Artículo ★
+├─► Sordinas y accesorios
+│   ├─► Afinación
+│   ├─► Artículo ★
+
+Instrumentos de arco y tradicionales
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Instrumento ★
+│   ├─► Tamaño
+│   ├─► Material
+│   ├─► Conjunto con arco y estuche
+│   ├─► Eléctrico
+├─► Violines
+│   ├─► Tamaño ★
+├─► Violas
+│   ├─► Tamaño ★
+├─► Violonchelos
+│   ├─► Tamaño ★
+├─► Contrabajos
+│   ├─► Tamaño ★
+├─► Arcos y resinas
+├─► Bandurrias y laúdes
+├─► Arpas
+├─► Folclore
+├─► Cuencos, gongs y musicoterapia
+
+Amplificadores y efectos
+│  [en todas]
+│   ├─► Nivel
+│   ├─► Estado
+│   ├─► Para zurdos
+│   ├─► Potencia
+│   ├─► Artículo ★
+│   ├─► Para
+│   ├─► Tecnología
+│   ├─► Altavoz
+│   ├─► Efecto
+│   ├─► Batería integrada
+├─► Amplificadores de guitarra
+│   ├─► Potencia ★
+│   ├─► Tecnología ★
+├─► Amplificadores de bajo
+│   ├─► Potencia ★
+│   ├─► Tecnología ★
+├─► Amplificadores acústicos
+│   ├─► Potencia ★
+│   ├─► Tecnología ★
+├─► Pedales
+│   ├─► Artículo
+│   ├─► Efecto ★
+├─► Multiefectos
+├─► Pedaleras y alimentación
+├─► Pantallas
+
+Estudio y grabación
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Artículo ★
+├─► Interfaces de audio
+│   ├─► Conexión ★
+│   ├─► Entradas ★
+│   ├─► Salidas ★
+│   ├─► Previos de micro
+│   ├─► Frecuencia máxima
+│   ├─► Phantom 48 V
+│   ├─► Loopback
+│   ├─► Artículo
+├─► Monitores de estudio
+│   ├─► Potencia
+│   ├─► Woofer ★
+│   ├─► Activo
+│   ├─► Se vende por ★
+│   ├─► Artículo
+├─► Auriculares
+│   ├─► Diseño ★
+│   ├─► Impedancia ★
+│   ├─► Artículo
+├─► Preamplificadores
+├─► Grabadoras
+├─► Controladores y MIDI
+├─► Mezcladores
+├─► Procesadores y ecualizadores
+├─► Tratamiento acústico
+├─► Packs de estudio
+
+Micrófonos
+│  [en todas]
+│   ├─► Conexión ★
+│   ├─► Cápsula ★
+│   ├─► Patrón ★
+│   ├─► Uso ★
+│   ├─► Membrana
+│   ├─► Con soporte antivibración
+│   ├─► Phantom 48 V necesario
+├─► De voz
+├─► De instrumento
+├─► De gran membrana
+├─► USB y podcast
+├─► Inalámbricos
+├─► De diadema y solapa
+├─► De cámara
+├─► Juegos de batería
+├─► Soportes y accesorios
+│   ├─► Conexión
+│   ├─► Cápsula
+│   ├─► Patrón
+│   ├─► Uso
+
+Software musical
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Licencia ★
+│   ├─► Entrega
+│   ├─► Sistema
+├─► DAW y secuenciadores
+├─► Instrumentos virtuales
+├─► Efectos y plugins
+├─► Librerías de sonidos
+├─► Software de DJ
+├─► Notación
+├─► Educativo
+
+Sonido en directo (PA)
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Potencia
+│   ├─► Artículo ★
+│   ├─► Activo o pasivo
+│   ├─► Altavoz
+│   ├─► Canales
+│   ├─► Mezclador digital
+│   ├─► Con batería
+│   ├─► Bluetooth
+├─► Altavoces
+│   ├─► Potencia ★
+│   ├─► Activo o pasivo ★
+│   ├─► Altavoz ★
+├─► Sistemas completos
+│   ├─► Potencia ★
+│   ├─► Activo o pasivo ★
+│   ├─► Altavoz ★
+├─► Mesas de mezclas
+│   ├─► Canales ★
+├─► Etapas de potencia
+├─► Monitorización in-ear
+├─► Sistemas inalámbricos
+├─► Soportes y trípodes
+├─► Megafonía e instalación
+
+Iluminación y escenario
+│  [en todas]
+│   ├─► Potencia
+│   ├─► Artículo ★
+│   ├─► LED
+│   ├─► DMX
+│   ├─► Color
+│   ├─► A batería
+│   ├─► Exterior (IP65)
+├─► Focos y barras LED
+├─► Cabezas móviles
+├─► Efectos y láser
+├─► Humo y niebla
+├─► Controladores DMX
+├─► Estructuras y truss
+├─► Tarimas y telones
+├─► Lámparas y recambios
+
+DJ
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Artículo ★
+│   ├─► Canales
+│   ├─► Software
+│   ├─► Nivel
+├─► Controladoras
+│   ├─► Canales ★
+│   ├─► Software ★
+├─► Reproductores
+├─► Giradiscos
+├─► Mezcladores de DJ
+├─► Auriculares de DJ
+├─► Grooveboxes y samplers
+├─► Cápsulas y agujas
+├─► Maletas y muebles
+
+Vídeo y podcast
+│  [en todas]
+│   ├─► Conexión
+│   ├─► Artículo ★
+│   ├─► Resolución
+├─► Consolas de podcast
+├─► Capturadoras y mezcladores
+├─► Cámaras y streaming
+├─► Iluminación de vídeo
+├─► Packs de podcast
+├─► Accesorios de vídeo
+
+Partituras y métodos
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Tipo ★
+│   ├─► Nivel
+│   ├─► Idioma
+│   ├─► Con audio o vídeo
+├─► Piano y teclado
+├─► Guitarra y bajo
+├─► Cuerda
+├─► Viento
+├─► Batería y percusión
+├─► Canto y coro
+├─► Conjuntos
+├─► Educación infantil
+├─► Teoría y libros
+├─► Atriles
+│   ├─► Para
+│   ├─► Tipo
+
+Fundas, estuches y racks
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Para ★
+│   ├─► Unidades de rack
+│   ├─► Con ruedas
+├─► Fundas
+├─► Estuches rígidos
+├─► Flight cases
+├─► Racks
+├─► Muebles de estudio
+├─► Transporte
+
+Cables y conectores de audio
+│  [en todas]
+│   ├─► Tipo ★
+│   │    └─ si es Conector suelto ──► Longitud ★
+│   ├─► Extremos ★
+│   ├─► Conector acodado
+│   ├─► Marca del conector
+├─► De instrumento
+├─► De micrófono
+├─► De altavoz
+├─► De patch
+├─► MIDI y digitales
+├─► Mangueras y cajas de escenario
+├─► Conectores y adaptadores
+
+Accesorios de música
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Para
+│   ├─► Grosor de la púa
+├─► Soportes y pies
+├─► Afinadores y metrónomos
+├─► Púas y cejillas
+├─► Correas
+├─► Banquetas
+├─► Protección auditiva
+├─► Limpieza y cuidado
+├─► Fuentes de alimentación
+├─► Regalos para músicos
 
 ```
 
@@ -4991,6 +5396,373 @@ Coleccionismo
 
 ```
 
+## 🚲 Ciclismo
+
+```text
+Bicicletas
+│  [en todas]
+│   ├─► Disciplina ★
+│   ├─► Rueda ★
+│   ├─► Talla ★
+│   ├─► Cuadro ★
+│   ├─► Suspensión
+│   ├─► Recorrido
+│   ├─► Frenos ★
+│   ├─► Grupo ★
+│   ├─► Cambio electrónico
+│   ├─► Velocidades
+│   ├─► Peso
+│   ├─► Estado ★
+├─► Carretera
+├─► Montaña (MTB)
+├─► Gravel
+├─► Urbanas y paseo
+├─► Trekking y viaje
+├─► Plegables
+├─► Infantiles y de equilibrio
+│   ├─► Disciplina
+│   ├─► Talla
+│   ├─► Cuadro
+│   ├─► Frenos
+│   ├─► Grupo
+├─► BMX
+├─► Fixie y pista
+├─► Triatlón y crono
+├─► Segunda mano
+
+Bicicletas eléctricas
+│  [en todas]
+│   ├─► Disciplina ★
+│   ├─► Rueda ★
+│   ├─► Talla ★
+│   ├─► Cuadro
+│   ├─► Suspensión
+│   ├─► Recorrido
+│   ├─► Frenos
+│   ├─► Grupo
+│   ├─► Cambio electrónico
+│   ├─► Velocidades
+│   ├─► Peso
+│   ├─► Estado ★
+│   ├─► Motor ★
+│   ├─► Marca del motor
+│   ├─► Par ★
+│   ├─► Batería ★
+│   ├─► Batería extraíble
+│   ├─► Autonomía
+│   ├─► Legalmente ★
+├─► Montaña eléctrica
+├─► Urbanas eléctricas
+├─► Carretera y gravel eléctricas
+├─► Plegables eléctricas
+├─► De carga (cargo)
+├─► Infantiles eléctricas
+├─► Kits de conversión
+│   ├─► Disciplina
+│   ├─► Rueda
+│   ├─► Talla
+│   ├─► Estado
+│   ├─► Motor
+│   ├─► Marca del motor ★
+│   ├─► Par
+│   ├─► Batería
+│   ├─► Legalmente
+├─► Baterías y cargadores de e-bike
+│   ├─► Disciplina
+│   ├─► Rueda
+│   ├─► Talla
+│   ├─► Estado
+│   ├─► Motor
+│   ├─► Marca del motor ★
+│   ├─► Par
+│   ├─► Batería
+│   ├─► Legalmente
+
+Componentes de bici
+│  [en todas]
+│   ├─► Disciplina
+│   ├─► Marca del grupo
+├─► Transmisión
+│   ├─► Pieza ★
+│   ├─► Velocidades ★
+│   ├─► Rango del cassette
+│   ├─► Cambio electrónico
+│   ├─► Marca del grupo ★
+├─► Frenos
+│   ├─► Pieza ★
+│   ├─► Diámetro del disco
+│   ├─► Fijación
+│   ├─► Compuesto
+├─► Pedales y calas
+│   ├─► Tipo ★
+│   ├─► Con potenciómetro
+├─► Sillines y tijas
+│   ├─► Pieza ★
+│   ├─► Anchura
+│   ├─► Diámetro de la tija
+│   ├─► Material de los raíles
+│   ├─► Para
+├─► Manillares, potencias y puños
+│   ├─► Pieza ★
+│   ├─► Ancho
+│   ├─► Material
+├─► Horquillas y amortiguadores
+│   ├─► Pieza ★
+│   ├─► Recorrido ★
+│   ├─► Rueda ★
+│   ├─► Muelle
+│   ├─► Eje
+├─► Cuadros
+├─► Cables y fundas
+├─► Patillas y pequeños recambios
+
+Ruedas y cubiertas
+│  [en todas]
+│   ├─► Pieza ★
+│   ├─► Medida ★
+│   ├─► Ancho
+│   ├─► Tubeless
+│   ├─► Uso
+│   ├─► Válvula
+│   ├─► Perfil
+│   ├─► Eléctrica (reforzada)
+├─► Cubiertas
+│   ├─► Ancho ★
+│   ├─► Tubeless ★
+├─► Cámaras
+├─► Juegos de ruedas
+├─► Llantas y bujes
+├─► Tubeless y reparación
+│   ├─► Medida
+├─► Radios y herramientas
+│   ├─► Medida
+
+Ropa y calzado de ciclismo
+│  [en todas]
+│   ├─► Para ★
+│   ├─► Prenda
+│   ├─► Temporada
+│   ├─► Tirantes
+│   ├─► Reflectante
+├─► Cascos
+│   ├─► Tipo de casco ★
+│   ├─► Protección ★
+│   ├─► Peso
+│   ├─► Luz incorporada
+│   ├─► Visera o pantalla
+│   ├─► Válido para e-bike rápida (NTA 8776)
+├─► Gafas
+│   ├─► Lente ★
+│   ├─► Categoría
+├─► Maillots
+│   ├─► Temporada ★
+├─► Culottes
+│   ├─► Temporada ★
+├─► Chaquetas y chalecos
+│   ├─► Temporada ★
+├─► Guantes
+│   ├─► Temporada ★
+├─► Zapatillas de ciclismo
+│   ├─► Cala ★
+│   ├─► Cierre ★
+│   ├─► Suela
+├─► Manguitos, perneras y calcetines
+├─► Ropa de MTB
+├─► Protecciones
+├─► Ropa infantil
+
+Accesorios de bici
+│  [en todas]
+│   ├─► Artículo ★
+├─► Luces
+│   ├─► Posición ★
+│   ├─► Lúmenes ★
+│   ├─► Alimentación ★
+│   ├─► Con radar
+│   ├─► Artículo
+├─► Candados
+│   ├─► Tipo ★
+│   ├─► Nivel de seguridad ★
+│   ├─► Peso
+│   ├─► Alarma o GPS
+│   ├─► Artículo
+├─► Bolsas y bikepacking
+│   ├─► Se coloca en ★
+│   ├─► Capacidad ★
+│   ├─► Impermeable
+│   ├─► Artículo
+├─► Bidones y portabidones
+├─► Bombas
+├─► Guardabarros
+├─► Portabultos
+├─► Portabicis
+│   ├─► Se monta en ★
+│   ├─► Bicis ★
+│   ├─► Carga por bici
+│   ├─► Vale para e-bike
+│   ├─► Abatible (abre el maletero)
+│   ├─► Artículo
+├─► Remolques
+├─► Sillas infantiles
+├─► Timbres, espejos y soportes
+├─► Localizadores
+
+Electrónica de ciclismo
+│  [en todas]
+│   ├─► Aparato ★
+│   ├─► Conexión
+│   ├─► Mapas
+│   ├─► Pantalla táctil
+│   ├─► Autonomía
+├─► Ciclocomputadores GPS
+├─► Cuentakilómetros
+├─► Potenciómetros
+│   ├─► Se monta en ★
+│   ├─► Mide ★
+│   ├─► Precisión
+│   ├─► Aparato
+├─► Rodillos
+│   ├─► Tipo de rodillo ★
+│   ├─► Interactivo (Zwift…)
+│   ├─► Pendiente simulada
+│   ├─► Potencia máxima ★
+│   ├─► Precisión
+│   ├─► Cassette incluido
+│   ├─► Aparato
+├─► Sensores y pulsómetros
+├─► Radares y cámaras
+
+Taller de bici
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Lubricante
+│   ├─► Contenido
+│   ├─► Presión máxima
+├─► Herramientas
+├─► Multiherramientas
+├─► Lubricantes y grasas
+├─► Limpieza
+├─► Caballetes y soportes
+├─► Reparación de pinchazos
+├─► Almacenaje
+
+```
+
+## 🛴 Movilidad personal
+
+```text
+Patinetes eléctricos
+│  [en todas]
+│   ├─► Certificado para circular (DGT) ★
+│   ├─► Velocidad máxima ★
+│   ├─► Potencia nominal ★
+│   ├─► Batería ★
+│   ├─► Autonomía ★
+│   ├─► Peso ★
+│   ├─► Carga máxima
+│   ├─► Protección del agua
+│   ├─► Estado
+│   ├─► Rueda ★
+│   ├─► Tipo de rueda
+│   ├─► Suspensión
+│   ├─► Frenos
+│   ├─► Motor
+│   ├─► Plegable
+│   ├─► Intermitentes
+│   ├─► Con sillín
+│   ├─► App
+├─► Urbanos
+├─► De largo alcance
+├─► Todoterreno
+├─► Infantiles
+│   ├─► Certificado para circular (DGT)
+│   ├─► Velocidad máxima
+│   ├─► Potencia nominal
+│   ├─► Batería
+│   ├─► Peso
+│   ├─► Carga máxima ★
+│   ├─► Rueda
+├─► Con sillín
+├─► Segunda mano
+
+Monociclos, hoverboards y otros
+│  [en todas]
+│   ├─► Certificado para circular (DGT) ★
+│   ├─► Velocidad máxima
+│   ├─► Potencia nominal
+│   ├─► Batería
+│   ├─► Autonomía ★
+│   ├─► Peso
+│   ├─► Carga máxima
+│   ├─► Protección del agua
+│   ├─► Estado
+│   ├─► Vehículo ★
+│   ├─► Rueda
+├─► Monociclos eléctricos
+├─► Hoverboards
+├─► Segway y autoequilibrados
+├─► Skates eléctricos
+├─► Karts para hoverboard
+
+Sillas de ruedas y scooters de movilidad
+│  [en todas]
+│   ├─► Vehículo ★
+│   ├─► Plegable ★
+│   ├─► Cabe en el avión o el maletero
+│   ├─► Autonomía
+│   ├─► Peso
+│   ├─► Ancho del asiento
+│   ├─► Peso máximo del usuario ★
+│   ├─► Batería
+├─► Sillas manuales
+├─► Sillas eléctricas
+├─► Scooters de movilidad
+├─► Motores acoplables y handbikes
+├─► Andadores
+│   ├─► Vehículo
+│   ├─► Peso ★
+│   ├─► Peso máximo del usuario
+├─► Rampas
+│   ├─► Vehículo
+│   ├─► Plegable
+│   ├─► Peso máximo del usuario
+├─► Accesorios y baterías
+│   ├─► Vehículo
+│   ├─► Plegable
+│   ├─► Peso máximo del usuario
+
+Carga del coche eléctrico
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Conector ★
+│   ├─► Potencia ★
+│   ├─► Fases
+│   ├─► Longitud del cable
+│   ├─► Wifi / app
+│   ├─► Se integra con
+│   ├─► Protección incluida (diferencial)
+├─► Cargadores de pared (wallbox)
+├─► Cargadores portátiles
+├─► Cables
+├─► Adaptadores
+├─► Soportes y accesorios
+
+Recambios y accesorios de movilidad
+│  [en todas]
+│   ├─► Artículo ★
+│   ├─► Para ★
+│   ├─► Voltaje
+├─► Baterías y cargadores
+├─► Ruedas y cámaras
+├─► Frenos
+├─► Controladoras y pantallas
+├─► Cascos y chalecos
+├─► Candados y alarmas
+├─► Bolsas y soportes
+├─► Portaidentificador y certificación
+
+```
+
 ## 🚗 Motor
 
 ```text
@@ -5367,26 +6139,6 @@ Quads y buggies
 │   ├─► Plazas
 │   ├─► Estado
 
-Movilidad
-│  [en todas]
-│   ├─► Vehículo
-│   ├─► Autonomía
-│   ├─► Potencia
-│   ├─► Peso
-│   ├─► Homologado DGT
-│   ├─► Suspensión
-│   ├─► Rueda
-├─► Patinetes eléctricos
-│   ├─► Autonomía ★
-│   ├─► Potencia ★
-│   ├─► Homologado DGT ★
-├─► Bicis eléctricas
-│   ├─► Autonomía ★
-│   ├─► Potencia ★
-│   ├─► Homologado DGT ★
-├─► Recambios y accesorios
-├─► Candados
-
 ```
 
 ## 🎯 Airsoft
@@ -5481,6 +6233,152 @@ Rifles
 │   ├─► Batería se guarda en
 │   ├─► Batería incluida
 
+Fusiles de asalto
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► Gas (GBBR)
+├─► Muelle
+
+Subfusiles
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► Gas (GBBR)
+├─► Eléctricos (AEP)
+
+Escopetas
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Eyecta casquillo
+│   ├─► Bolas por disparo
+│   ├─► Funcionamiento ★
+│   ├─► Culata
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► Muelle
+├─► Gas
+├─► CO2
+├─► Eléctricas
+├─► De palanca y doble cañón
+
+Ametralladoras
+│  [en todas]
+│   ├─► Propulsión ★
+│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
+│   │    └─ si es Gas ──► Gas compatible ★
+│   │    └─ si es Eléctrica ──► Batería: tipo ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
+│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
+│   │         └─ si es Pilas ──► Pilas: tipo ★
+│   ├─► Calibre ★
+│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
+│   ├─► Potencia máxima (J) ★ (basta una)
+│   ├─► Velocidad (FPS) ★ (basta una)
+│   ├─► Modo de disparo ★
+│   ├─► Cuerpo
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Gearbox
+│   ├─► Mosfet / gatillo electrónico
+│   ├─► Culata
+│   ├─► Tipo de raíl
+│   ├─► Batería se guarda en
+│   ├─► Batería incluida
+│   ├─► Velocidad de salida (m/s) ★ (basta una)
+├─► AEG
+├─► De tambor rotativo (Minigun)
+├─► Gas
+
+Lanzagranadas
+│  [en todas]
+│   ├─► Propulsión
+│   ├─► Calibre ★
+│   ├─► Modo de disparo
+│   ├─► Cuerpo
+│   ├─► Gas compatible
+│   ├─► Licencia oficial
+│   ├─► Edición especial
+│   ├─► Fabricado por
+│   ├─► Capacidad (granadas) ★
+│   ├─► Material del cuerpo ★
+├─► De un disparo
+├─► De tambor (revólver)
+├─► Bajo cañón (M203, GP)
+├─► Pistola lanzagranadas
+
+Granadas
+│  [en todas]
+│   ├─► Tipo ★
+│   ├─► Funciona con ★
+│   ├─► Bolas ★
+│   ├─► Material
+│   ├─► Reutilizable
+├─► 40 mm de gas
+├─► De mano
+├─► Minas y Claymore
+├─► Humo y sonido
+├─► Recambios y tapones
+
 Cargadores
 │  [en todas]
 │   ├─► Para arma ★
@@ -5495,6 +6393,21 @@ Cargadores
 ├─► Hi-cap
 ├─► Mid-cap
 ├─► Low-cap
+
+Vainas
+│  [en todas]
+│   ├─► Para arma ★
+│   ├─► Funciona con
+│   ├─► Tipo
+│   ├─► Bolas
+│   ├─► Calibre ★
+│   ├─► Material
+│   ├─► Pack
+│   ├─► Potencia ★
+├─► Revólver
+├─► Rifle
+├─► Escopeta
+├─► Reductoras o aceleradoras
 
 Munición
 │  [en todas]
@@ -5516,6 +6429,19 @@ Munición
 │   ├─► Bolas
 │   ├─► Presentación
 │   ├─► Bolas por bolsa
+
+Trazadores
+│  [en todas]
+│   ├─► Rosca ★
+│   ├─► Alimentación ★
+│   ├─► Ilumina
+│   ├─► Formato
+│   ├─► Longitud
+│   ├─► Material
+├─► Rosca de pistola y rifle
+├─► Para escopeta
+├─► Para lanzagranadas
+├─► Con efecto fogonazo
 
 Gas y baterías
 │  [en todas]
@@ -5639,95 +6565,6 @@ Equipamiento
 ├─► Mochilas tácticas
 │   ├─► Capacidad ★
 
-Fusiles de asalto (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-
-Ametralladoras (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Gearbox
-│   ├─► Mosfet / gatillo electrónico
-│   ├─► Culata
-│   ├─► Tipo de raíl
-│   ├─► Batería se guarda en
-│   ├─► Batería incluida
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-
-Escopetas (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Propulsión ★
-│   │    └─ si es Gas / CO₂ / Eléctrica ──► Blowback ★
-│   │    └─ si es Gas ──► Gas compatible ★
-│   │    └─ si es Eléctrica ──► Batería: tipo ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: voltaje ★
-│   │         └─ si es LiPo / Li-ion / LiFe / NiMH ──► Batería: conector ★
-│   │         └─ si es Pilas ──► Pilas: tipo ★
-│   ├─► Calibre ★
-│   │    └─ si es 6 mm BB / 8 mm BB ──► Hop-up ★
-│   ├─► Potencia máxima (J) ★ (basta una)
-│   ├─► Velocidad (FPS) ★ (basta una)
-│   ├─► Modo de disparo ★
-│   ├─► Cuerpo
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Eyecta casquillo
-│   ├─► Bolas por disparo
-│   ├─► Funcionamiento ★
-│   ├─► Culata
-│   ├─► Velocidad de salida (m/s) ★ (basta una)
-
-Lanzagranadas (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Propulsión
-│   ├─► Calibre ★
-│   ├─► Modo de disparo
-│   ├─► Cuerpo
-│   ├─► Gas compatible
-│   ├─► Licencia oficial
-│   ├─► Edición especial
-│   ├─► Fabricado por
-│   ├─► Capacidad (granadas) ★
-│   ├─► Material del cuerpo ★
-
 Lanzacohetes (la usas tú; fuera de la lista general)
 │  [en todas]
 │   ├─► Propulsión
@@ -5740,34 +6577,6 @@ Lanzacohetes (la usas tú; fuera de la lista general)
 │   ├─► Fabricado por
 │   ├─► Capacidad (granadas) ★
 │   ├─► Material del cuerpo ★
-
-Vainas (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Para arma ★
-│   ├─► Funciona con
-│   ├─► Tipo
-│   ├─► Bolas
-│   ├─► Calibre ★
-│   ├─► Material
-│   ├─► Pack
-│   ├─► Potencia ★
-
-Trazadores (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Rosca ★
-│   ├─► Alimentación ★
-│   ├─► Ilumina
-│   ├─► Formato
-│   ├─► Longitud
-│   ├─► Material
-
-Granadas (la usas tú; fuera de la lista general)
-│  [en todas]
-│   ├─► Tipo ★
-│   ├─► Funciona con ★
-│   ├─► Bolas ★
-│   ├─► Material
-│   ├─► Reutilizable
 
 Accesorios (la usas tú; fuera de la lista general)
 │  [en todas]
