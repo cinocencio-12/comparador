@@ -3,7 +3,7 @@
   // ---------- arranque ----------
   (async()=>{
     // Versión nueva: al arrancar se actualiza sola; si estás usando la app, aviso con botón «Actualizar».
-    const APP_V='2027-01-01b';
+    const APP_V='2027-01-01c';
     async function hardUpdate(v){try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{});}catch(e){}
       try{if(window.caches){for(const k of await caches.keys())await caches.delete(k);}}catch(e){}
       location.replace(location.pathname+'?v='+encodeURIComponent(v||Date.now()));}
@@ -33,6 +33,7 @@
     if(typeof seedShopsGolf==='function'){const ng=await seedShopsGolf().catch(()=>0);if(ng)render();}
     if(typeof plantRecat==='function'){const np=await plantRecat().catch(()=>0);if(np)setStatus(`🌱 ${np} ${np===1?'producto de Huerto ordenado':'productos de Huerto ordenados'} en sus categorías y subcategorías (Plantones, Semillas, Bonsái…).`);}
     if(typeof astroRecat==='function'){const na=await astroRecat().catch(()=>0);if(na)setStatus(`🔭 ${na} ${na===1?'cosa':'cosas'} de astronomía en sus categorías (Telescopios, Accesorios…).`);}
+    if(typeof fixCharTags==='function'){const nt=await fixCharTags().catch(()=>0);if(nt)render();}
     if(typeof legoAutoFill==='function'){const nl=await legoAutoFill().catch(()=>0);if(nl)render();}
     if(typeof seedRec7==='function'){await seedRec7().catch(()=>{});}
     if(typeof shopImport==='function'){await shopImport().catch(()=>0);}

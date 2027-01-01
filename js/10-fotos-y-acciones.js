@@ -67,7 +67,7 @@
   function markMissing(){
     const empty=id=>!clean(F(id).value);
     F('fPrice').classList.toggle('missing',!(num(F('fPrice').value)>0));
-    F('fShip').classList.toggle('missing',!(num(F('fShip').value)>0)&&!(num(F('fFree').value)>0));
+    F('fShip').classList.toggle('missing',!(num(F('fShip').value)>0)&&!(num(F('fFree').value)>0)&&!(typeof shipShopCovers==='function'&&shipShopCovers()));if(typeof shipShopHint==='function'&&document.activeElement!==$('#shipShop'))shipShopHint();
     F('fCategory').classList.toggle('missing',empty('fCategory')||/^otros$/i.test(clean(F('fCategory').value)));
     ['fStore','fUrl','fDesc','fProduct'].forEach(id=>F(id).classList.toggle('missing',empty(id)));
     $('#imgEdit').classList.toggle('missing',!formImgs.length);
@@ -213,7 +213,7 @@
   // Lo escrito sirve solo para filtrar sugerencias: no se añade hasta que tocas una sugerencia, pulsas Intro o «+ Añadir».
   function drawChips(box,keepFocus){
     const inp=F(box.dataset.for);const vals=splitList(inp.value);const typed=box.querySelector('input.typ');const raw=typed?typed.value:'';const q=norm(raw);
-    const sug=chipSuggest(box.dataset.kind).filter(v=>!vals.some(x=>norm(x)===norm(v))&&(!q||norm(v).includes(q))).slice(0,q?25:10);
+    const sug=(!q&&box.dataset.kind!=='people'&&typeof chipRank==='function'?chipRank(box.dataset.kind):chipSuggest(box.dataset.kind)).filter(v=>!vals.some(x=>norm(x)===norm(v))&&(!q||norm(v).includes(q))).slice(0,q?25:10);
     const exact=q&&(vals.some(x=>norm(x)===q)||sug.some(v=>norm(v)===q));
     box.innerHTML=vals.map((v,i)=>`<button type="button" class="on" data-rm="${i}">${esc(v)} ×</button>`).join('')+
       `<input class="typ" placeholder="Escribe para buscar…" value="${esc(raw)}" enterkeyhint="done">`+

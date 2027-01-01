@@ -3,7 +3,7 @@
   // ---------- botón «atrás» del móvil: vuelve un paso dentro de la app en vez de salir ----------
   const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden;};
   function navDeep(){return vis('linkSheet')||vis('shareSheet')||vis('form')||vis('settings')||vis('addSheet')||!!prodKey||revOpen||navTab!=='home'||selMode||cmpOpen||!!flt.sub||!!flt.cat||allMode||!!flt.q||!!flt.state||space!=='mine';}
-  function navLevel(){return [vis('lb'),vis('fiSheet'),vis('mcSheet'),vis('csSheet'),navTab==='lists'&&!listHome&&tab==='baskets'&&!!csCur,vis('ctSheet'),vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
+  function navLevel(){return [vis('lb'),vis('etSheet'),vis('fiSheet'),vis('mcSheet'),vis('csSheet'),navTab==='lists'&&!listHome&&tab==='baskets'&&!!csCur,vis('ctSheet'),vis('mpSheet'),vis('cpSheet'),vis('bkSheet'),vis('tdSheet'),vis('cmSheet'),vis('addSheet'),vis('linkSheet'),vis('shareSheet'),vis('form'),!!prodKey,revOpen,vis('settings'),selMode,cmpOpen,!!flt.sub,!!flt.fac,!!(flt.cat||allMode),!!(flt.q||flt.state),space!=='mine',navTab==='lists'&&!listHome,navTab==='explore'&&flt.person===ME,navTab!=='home'].filter(Boolean).length;}
   let hDepth=0;
   function navEnsure(){try{const d=navLevel()+1;while(hDepth<d){history.pushState({cmp:1,d:hDepth+1},'');hDepth++;}}catch(e){}}
   // Cada toque deja las entradas de «atrás» preparadas (con toque, Android no las salta)
@@ -12,6 +12,7 @@
   function navBack(){
     if(vis('lb')){$('#lb').hidden=true;return true;}
     if(vis('ctSheet')){closeCart();return true;}// la foto ampliada se cierra antes que la ficha
+    if(vis('etSheet')){closeTags();return true;}
     if(vis('fiSheet')){closeFicha();return true;}
     if(vis('mcSheet')){closeCatAsk();return true;}
     if(vis('csSheet')){closeCs();return true;}

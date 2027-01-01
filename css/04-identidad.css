@@ -130,7 +130,7 @@ body.nav-home .hello{display:block}
 @media (prefers-reduced-motion:reduce){#status::before,.btn.working::before{animation:none}}
 /* Importes con moneda: la cifra siempre a la vista */
 .disc input{flex:1 1 auto;min-width:0}
-.disc select{width:64px!important;flex:none;padding-left:8px;padding-right:22px;text-align:center}
+.disc select{width:98px!important;flex:none;padding-left:8px;padding-right:22px;text-align:center}
 #form .f.c3:has(> .disc){grid-column:1/-1}
 /* Ficha técnica: casillas de opciones múltiples compactas */
 #specGrid .spchip,#tdBody .spchip{display:inline-flex!important;align-items:center;gap:6px;padding:6px 12px!important;min-height:0!important;width:auto!important;margin:0!important;text-align:left;line-height:1.2;white-space:nowrap;border-radius:999px}
@@ -248,3 +248,6 @@ body.nav-home .hello{display:block}
 .rvrow .a{flex-wrap:wrap}
 .btn.danger.delred{background:#C62828;color:#fff;border-color:transparent;box-shadow:none}
 .btn.danger.delred.armed{background:#8E1616;color:#fff;box-shadow:0 0 0 2px #FF8A80}
+
+/* Editor: etiqueta con botón al lado («Envío · De la tienda») */
+.lblrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}.lblrow label{margin:0}

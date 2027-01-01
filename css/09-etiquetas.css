@@ -1,0 +1,10 @@
+/* Comparador · 09-etiquetas.css — hoja «Corregir etiquetas y modelos» (js/50-etiquetas.js) */
+.etbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.etbar [aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
+#etList{min-height:30vh}
+.etrow{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
+.etck{display:flex;align-items:center;justify-content:center;width:44px;height:48px;flex:none}.etck input{width:20px;height:20px;accent-color:var(--accent)}
+.etname{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 4px;border:0;background:none;color:var(--fg);font:500 .98rem var(--f-body);text-align:left;cursor:pointer}
+.etname b{font-weight:600;overflow-wrap:anywhere}.etname small{color:var(--muted);white-space:nowrap}
+.eted{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 4px 12px 44px}
+.eted input{flex:1 1 160px;min-width:0;font:500 1rem var(--f-body);padding:11px 14px;border:0;border-radius:14px;background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line)}.eted .hint{flex:1 1 100%;margin:0}
+#etMsg:not(:empty){padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--fg)}#etMsg:empty{display:none}

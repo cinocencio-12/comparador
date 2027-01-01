@@ -2,7 +2,7 @@
 
 **Léeme primero.** Este documento resume qué es la app, qué hace, qué ha decidido Carlos y qué queda, para no tener que releer los chats. Se actualiza en cada publicación (qué cambió, decisiones nuevas, pendientes). El detalle técnico de cada función está en `CLAUDE.md`; el mapa del código, en `js/LEEME.md`; los filtros de cada categoría, en `docs/DETALLES.md`.
 
-*Última puesta al día: 1 de enero de 2027.* Árbol completo de categorías en `docs/ARBOL.md`.
+*Última puesta al día: 1 de enero de 2027 (madrugada).* Árbol completo de categorías en `docs/ARBOL.md`.
 
 ## Qué es
 App personal (PWA) para guardar productos de tiendas online y comparar precio, portes, importación y descuentos antes de comprar. La usan Carlos y su familia, sobre todo en un móvil Android. Se publica en GitHub Pages desde este repositorio; los datos están en Firebase (`comparador12`) y en el propio aparato. Sin servidor ni IA obligatoria: la IA solo ayuda a leer webs.
@@ -35,6 +35,8 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Decisiones de Carlos (no volver a preguntar)
 - Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
+- Editor, «Envío»: botón «De la tienda» (copia los portes de la ficha de la tienda; js/49). Si la ficha ya los tiene, el campo vacío no se marca en rojo (1 ene 2027).
+- Etiquetas y modelos («Aplica a») se corrigen en «Corregir lista» (editor) o Filtros y herramientas › «🏷️ Corregir etiquetas y modelos»: cambiar nombre, juntar, borrar varias y deshacer (js/50, 1 ene 2027). La fusión partía las etiquetas en letras: arreglado y recuperado.
 - «Sin fotografías»: una foto vertical de tienda (2:3) ya cuenta como foto; solo es «captura» la muy alta (1 ene 2027).
 - Lo que no dispara no es airsoft: las réplicas decorativas (Denix…) van a Armas históricas › Réplicas decorativas (1 ene 2027). Se mueve solo (`isDeco`, js/43b).
 - Si algo es dudoso, preguntarle; no adivinar (Carlos, 31 dic 2026).

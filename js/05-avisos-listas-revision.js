@@ -79,7 +79,7 @@
     if(clean(o.notes)&&!clean(k.notes||'').includes(clean(o.notes)))k.notes=[clean(k.notes),clean(o.notes)].filter(Boolean).join('\n');
     if(o.specs){k.specs=Object.assign({},o.specs,k.specs||{});}
     k.people=[...new Set([...(peopleList(k)),...(peopleList(o))])];if(!k.people.length)delete k.people;
-    if(o.tags&&o.tags.length)k.tags=[...new Set([...(k.tags||[]),...o.tags])];
+    if(tagList(o).length)k.tags=[...new Set([...tagList(k),...tagList(o)])].join(', ');// siempre como lista: «...texto» lo partía en letras
     const tg=[num(k.target),num(o.target)].filter(x=>x>0);if(tg.length)k.target=Math.min(...tg);if(o.alertStock)k.alertStock='1';
     if(!k.prio&&o.prio)k.prio=o.prio;
     o.status='discarded';o.discardedAt=new Date().toISOString();o.discardReason=`fusionado con la otra oferta de ${shopOf(k)}`;o.mergedInto=k.id;

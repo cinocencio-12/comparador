@@ -59,3 +59,5 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `46-detalles-y-filtros.js`: reconoce los detalles en el nombre, filtros por grupos con recuento, campos del editor y lo que se pide a Claude al leer; estilos en `css/07-filtros.css`.
 - `47-datos-imprescindibles.js`: qué datos no pueden faltar en cada categoría (solo datos).
 - `48-fichas-completas.js`: «Ficha incompleta»: avisos, apartado de Revisión y hoja para rellenar, marcar desconocido o ignorar; estilos en `css/08-fichas.css`.
+- `49-portes-de-la-tienda.js`: editor, botón «De la tienda» en «Envío» (copia los portes de la ficha de la tienda).
+- `50-etiquetas.js`: hoja para corregir etiquetas y modelos, sugerencias del editor y arreglo de etiquetas partidas en letras; estilos en `css/09-etiquetas.css`.

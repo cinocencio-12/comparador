@@ -1719,6 +1719,52 @@ async def p_foto_vertical(a):
     comprobar(r == [False, False, False, True, True], f'foto vertical o captura mal: {r}')
 
 
+async def p_portes_de_la_tienda(a):
+    """Editor: «De la tienda» copia los portes de la ficha; si la ficha ya los tiene, el campo vacío no sale en rojo; la moneda se lee entera."""
+    await a.abrir(extra=EXTRA)
+    await a.pg.evaluate("""()=>{const t={updatedAt:1};shops.fija={...t,name:'Fija',shipping:'75,66',country:'TW'};shops.peso={...t,name:'Peso',shipMode:'weight',shipRates:[{name:'Z',countries:['ES'],bands:[{to:3,price:29},{to:10,price:32.8}]}]};shops.nada={...t,name:'Nada'};
+      openForm(null);document.querySelectorAll('#form details').forEach(d=>d.open=true);}""")
+    async def prueba(tienda, peso=''):
+        await a.pg.fill('#fShip', ''); await a.pg.fill('#fShipKg', peso); await a.pg.fill('#fStore', tienda); await a.pg.evaluate("F('fShipCur').value='TWD'")
+        antes = await a.pg.evaluate("[F('fShip').classList.contains('missing'),$('#shipShopHint').textContent]")
+        await a.pg.click('#shipShop')
+        return antes + await a.pg.evaluate("[F('fShip').value,F('fShipCur').value,$('#shipShopHint').textContent]")
+    r = await prueba('Fija')
+    comprobar(r[0] is False and '75,66' in r[1] and r[2] == '75,66' and r[3] == 'EUR' and 'Copiado' in r[4], f'portes fijos: {r}')
+    w = await a.pg.evaluate("""()=>{const s=F('fShipCur');s.value='TWD';const c=getComputedStyle(s),x=document.createElement('canvas').getContext('2d');x.font=c.font;return s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)-x.measureText('TWD').width;}""")
+    comprobar(w >= 0, f'la moneda sale cortada ({w})'); await a.foto('portes-de-la-tienda')
+    r = await prueba('Peso'); comprobar(r[0] is True and r[2] == '' and 'Peso para envío' in r[4], f'sin peso: {r}')
+    r = await prueba('Peso', '4'); comprobar(r[2].startswith('32,8') and 'tramo' in r[4], f'con peso: {r}')
+    r = await prueba('Nada'); comprobar(r[0] is True and r[2] == '' and 'no tiene portes' in r[4], f'sin portes: {r}')
+
+
+async def p_etiquetas(a):
+    """Etiquetas: la fusión no las parte en letras, lo roto se recupera, sugerencias sin números sueltos y hoja para cambiar, juntar, borrar y deshacer."""
+    b = {"price": 9, "status": "pending", "images": [], "category": "Cargadores", "store": "T"}
+    await a.abrir(extra=[{**b, "id": "et1", "product": "Trazadora Uno", "url": "https://t.es/1", "tags": ["T", "r", "a", "z", "d", "o"]},
+        {**b, "id": "et2", "product": "Trazadora Uno", "url": "https://t.es/1b", "tags": "Trazador, luz", "status": "discarded", "mergedInto": "et1"},
+        {**b, "id": "et3", "product": "Vaina Dos", "url": "https://t.es/3", "tags": "vaina latón, 1100mm, 0, Otra", "compat": "Rhino Zeta, 123499"},
+        {**b, "id": "et4", "product": "Vaina Tres", "url": "https://t.es/4", "tags": "vaina laton mal", "compat": "Rhino Zeta"},
+        {**b, "id": "et5", "product": "Vaina Cuatro", "url": "https://t.es/5", "tags": "roja"}])
+    comprobar((await a.item('et1'))['tags'] == 'Trazador, luz', f"no recupera las etiquetas: {(await a.item('et1'))['tags']}")
+    r = await a.pg.evaluate("async()=>{const g=i=>items.find(x=>x.id===i);const k=await fuseItems({...g('et3'),id:'z1'},{...g('et5'),id:'z2'});return k.tags;}")
+    comprobar(set(r.split(', ')) == {'vaina latón', '1100mm', '0', 'Otra', 'roja'}, f'la fusión rompe las etiquetas: {r}')
+    await a.pg.evaluate("()=>{items=items.filter(i=>!['z1','z2'].includes(i.id));openForm(items.find(i=>i.id==='et5'));}"); await a.pg.wait_for_timeout(300); await a.pg.evaluate("document.querySelectorAll('#form details').forEach(d=>d.open=true)")
+    s = await a.pg.evaluate("['fTags','fCompat'].map(f=>[...document.querySelectorAll(`.chipbox[data-for=${f}] .sug`)].map(b=>b.dataset.add))")
+    comprobar('vaina latón' in s[0] and not {'0', '1100mm'} & set(s[0]) and s[1][0] == 'Rhino Zeta' and '123499' not in s[1], f'sugerencias malas: {s}')
+    await a.pg.click('.lblrow [data-ettags=tags]'); await a.pg.wait_for_timeout(200); await a.foto('etiquetas')
+    await a.pg.click('[data-etopen="vaina laton mal"]'); await a.pg.fill('#etNew', 'vaina latón'); await a.pg.click('[data-etsave]'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('et4'))['tags'] == 'vaina latón', 'no cambia el nombre')
+    await a.pg.check('[data-etsel="0"]'); await a.pg.check('[data-etsel="1100mm"]'); await a.pg.click('#etDel'); await a.pg.click('#etDel'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('et3'))['tags'] == 'vaina latón, Otra', f"no borra: {(await a.item('et3'))['tags']}")
+    await a.pg.click('#etUndo'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('et3'))['tags'] == 'vaina latón, 1100mm, 0, Otra', 'no deshace')
+    await a.pg.click('[data-etk=applies]'); await a.pg.check('[data-etsel="123499"]'); await a.pg.click('#etDel'); await a.pg.click('#etDel'); await a.pg.wait_for_timeout(300)
+    comprobar((await a.item('et3'))['compat'] == 'Rhino Zeta', 'no borra el modelo erróneo')
+    await a.pg.go_back(); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.evaluate("$('#etSheet').hidden&&!$('#form').hidden"), 'Atrás no cierra la hoja dejando el editor')
+
+
 async def p_precio_portes_total(a):
     # Tarjeta: precio del artículo, portes y total por separado (pedido por Carlos, 19 dic 2026).
     await a.abrir()
