@@ -831,6 +831,17 @@ Aparatos de belleza
 │   ├─► Para
 │   ├─► Número de LED ★
 │   ├─► Irradiancia ★
+│   ├─► Irradiancia medida por terceros
+│   ├─► Longitudes de onda ★
+│   ├─► Tipos de LED
+│   ├─► Protocolo de tratamiento ★
+│   ├─► Modos predefinidos ★
+│   ├─► Qué modos trae
+│   ├─► App
+│   ├─► Aprobación FDA ★
+│   ├─► FDA: número y para qué
+│   ├─► Otras certificaciones
+│   ├─► Estudio clínico
 │   ├─► Minutos por sesión
 │   ├─► Protección para los ojos
 │   ├─► Zona
@@ -861,6 +872,17 @@ Aparatos de belleza
 │   ├─► Para
 │   ├─► Número de LED
 │   ├─► Irradiancia
+│   ├─► Irradiancia medida por terceros
+│   ├─► Longitudes de onda
+│   ├─► Tipos de LED
+│   ├─► Protocolo de tratamiento
+│   ├─► Modos predefinidos
+│   ├─► Qué modos trae
+│   ├─► App
+│   ├─► Aprobación FDA
+│   ├─► FDA: número y para qué
+│   ├─► Otras certificaciones
+│   ├─► Estudio clínico
 │   ├─► Minutos por sesión
 │   ├─► Protección para los ojos
 ├─► Efecto frío
@@ -4199,9 +4221,30 @@ Electrodomésticos
 │   ├─► Autonomía
 ├─► Cafeteras
 │   ├─► Tipo ★
-│   ├─► Presión
+│   │    └─ si es Superautomática / Automática / Espresso manual / Cápsulas ──► Presión ★
+│   │    └─ si es Cápsulas ──► Sistema de cápsula ★
+│   │    └─ si es Superautomática / Automática / Espresso manual ──► Sistema de leche ★
+│   ├─► Tipo de café ★
 │   ├─► Con molinillo
+│   ├─► Molinillo de
+│   ├─► Niveles de molienda
+│   ├─► Compartimento para café molido
 │   ├─► Espuma leche
+│   ├─► Bebidas distintas
+│   ├─► Dos tazas a la vez
+│   ├─► Depósito de agua ★
+│   ├─► Depósito de grano
+│   ├─► Potencia
+│   ├─► Calienta en
+│   ├─► Calentamiento
+│   ├─► Grupo extraíble
+│   ├─► Limpieza automática
+│   ├─► Pantalla
+│   ├─► App
+│   ├─► Perfiles de usuario
+│   ├─► Ruido
+│   ├─► Ancho
+│   ├─► Garantía
 ├─► Freidoras de aire
 │   ├─► Capacidad ★
 │   ├─► Potencia

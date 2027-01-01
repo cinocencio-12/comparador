@@ -2623,6 +2623,28 @@ async def p_replica_decorativa(a):
     comprobar('Situación=Réplica que no dispara' in r['fac'] and r['falta'] == [], str(r))
 
 
+async def p_cafeteras_y_mascaras_led(a):
+    """Cafeteras con bares, tipo de café, cápsula, leche… y máscaras LED con longitudes de onda, protocolo, modos y FDA: filtros, datos que faltan y comparador entre modelos."""
+    b = {"images": [], "discount": 0, "shipping": 0, "status": "pending", "store": "T"}
+    c = {**b, "category": "Electrodomésticos", "sub": "Cafeteras"}; m = {**b, "category": "Aparatos de belleza", "sub": "Máscaras y paneles LED"}
+    await a.abrir(extra=[{**c, "id": "cf1", "product": "Cafetera superautomática Uno", "price": 400, "url": "https://t.es/c1", "specs": {"x_tipo_de_cafe": "Grano, Molido, Descafeinado", "x_presion": "15", "x_deposito_de_agua": "1,8", "x_sistema_de_leche": "Automático (jarra o tubo)"}},
+        {**c, "id": "cf2", "product": "Cafetera de cápsulas Dos Dolce Gusto 15 bar", "price": 60, "url": "https://t.es/c2", "specs": {"x_deposito_de_agua": "0,8"}},
+        {**m, "id": "ml1", "product": "Máscara LED Dos", "price": 400, "url": "https://t.es/m1", "specs": {"x_longitudes_de_onda": "633 nm (rojo), 830 nm (infrarrojo cercano)", "x_modos_predefinidos": "1", "x_aprobacion_fda": "Sí", "x_protocolo_de_tratamiento": "10 min, 3-5 veces por semana"}},
+        {**m, "id": "ml2", "product": "Máscara LED Tres", "price": 500, "url": "https://t.es/m2", "specs": {"x_longitudes_de_onda": "415 nm (azul), 633 nm (rojo)", "x_modos_predefinidos": "4", "x_aprobacion_fda": "No"}}])
+    r = await a.pg.evaluate("""()=>{const f=p=>[...facetsOf({category:'Electrodomésticos',sub:'Cafeteras',product:p,status:'pending',price:20,specs:{}})].map(([g,v])=>g+'='+[...v].join('+'));const g=id=>items.find(i=>i.id===id);
+      return {s:f('Cafetera superautomática 15 bar molinillo cerámico 1450 W depósito 1,8 L'),c:f('Cafetera Nespresso Vertuo Pop 1500 W'),e:f('Cafetera espresso 20 bares vaporizador'),d:f('Cafetera superautomática'),
+        falta:[fiMissing([g('cf1')]),fiMissing([g('cf2')]),fiMissing([{category:'Electrodomésticos',sub:'Cafeteras',product:'Cafetera italiana moka',specs:{},status:'pending'}])].map(l=>l.map(fiLbl)),fac:[...facetsOf(g('cf1')).get('Tipo de café')]};}""")
+    def tiene(k, *v): comprobar(set(v) <= set(r[k]), f'{k}: faltan {set(v) - set(r[k])} en {r[k]}')
+    tiene('s', 'Tipo=Superautomática', 'Tipo de café=Grano', 'Presión=15 bar', 'Con molinillo=Sí', 'Molinillo de=Cerámica', 'Potencia=1450 W'); tiene('c', 'Tipo=Cápsulas', 'Tipo de café=Cápsulas', 'Sistema de cápsula=Nespresso Vertuo')
+    tiene('e', 'Tipo=Espresso manual', 'Presión=20 bar', 'Sistema de leche=Vaporizador manual')
+    comprobar(r['falta'][0] == [] and r['falta'][1] == [] and 'Presión' not in r['falta'][2] and 'Depósito de agua' in r['falta'][2], f"faltan: {r['falta']}"); comprobar(r['fac'] == ['Grano', 'Molido', 'Descafeinado'], str(r['fac']))
+    for ids, filas in ((('cf1', 'cf2'), {'Presión': ['15 bar', '15 bar'], 'Tipo de café': ['Grano, Molido, Descafeinado', 'Cápsulas'], 'Depósito de agua': ['1,8 L*', '0,8 L']}), (('ml1', 'ml2'), {'Modos predefinidos': ['1', '4'], 'Aprobación FDA': ['Sí', 'No'], 'Longitudes de onda': ['633 nm (rojo), 830 nm (infrarrojo cercano)', '415 nm (azul), 633 nm (rojo)']})):
+        await a.pg.evaluate("l=>openModels(l.map(x=>key(groupName(items.find(i=>i.id===x)))))", list(ids)); await a.pg.wait_for_timeout(200)
+        t = await a.pg.evaluate("Object.fromEntries([...document.querySelectorAll('.mdt tbody tr')].map(t=>[t.cells[0].textContent,[...t.cells].slice(1).map(c=>c.textContent+(c.classList.contains('win')?'*':''))]))")
+        for k, v in filas.items(): comprobar(t.get(k) == v, f'{k}: {t.get(k)}')
+        await a.foto('comparar-' + ids[0])
+
+
 PRUEBAS = {k[2:]: v for k, v in globals().items() if k.startswith('p_')}
 
 

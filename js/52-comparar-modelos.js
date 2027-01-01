@@ -3,7 +3,7 @@
 // Se abre desde la ficha («⚖️ Comparar modelos») o desde su categoría en Explorar. Comparte el ámbito global (ver js/LEEME.md).
   const MD_MAX=4;let mdSel=[],mdOnly=false,mdPick=false;
   // Datos en los que más (1) o menos (-1) es claramente mejor: se marca el ganador. Lo demás depende del uso y no se marca.
-  const MD_BEST={'Apertura':1,'Magnitud límite':1,'Captación de luz (veces el ojo)':1,'Objetos en memoria':1,'Velocidades del motor':1,'Garantía':1,'Resolución (Dawes)':-1,'Obstrucción central (por área)':-1,'Peso total':-1};
+  const MD_BEST={'Apertura':1,'Magnitud límite':1,'Captación de luz (veces el ojo)':1,'Objetos en memoria':1,'Velocidades del motor':1,'Garantía':1,'Depósito de agua':1,'Ruido':-1,'Resolución (Dawes)':-1,'Obstrucción central (por área)':-1,'Peso total':-1};
   function mdProds(cat){const m=new Map();for(const i of items){if(i._owner||i.mergedInto||i.status==='discarded'||isUnread(i)||catOf(i)!==cat)continue;const k=key(groupName(i));if(!m.has(k))m.set(k,[]);m.get(k).push(i);}return m;}
   function mdProd(k){const v=items.filter(i=>!i._owner&&!i.mergedInto&&i.status!=='discarded'&&key(groupName(i))===k);if(!v.length)return null;
     const buy=v.filter(o=>(o.status||'pending')==='pending'&&num(o.price)>0),best=buy.length?buy.reduce((a,b)=>calc(b).total<calc(a).total?b:a):null,own=v.find(o=>o.status==='bought'),ref=best||own||v[0];

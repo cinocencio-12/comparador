@@ -74,7 +74,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 
 ## Aparatos de belleza
 - **Todas:** Tecnología, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
-- **Máscaras y paneles LED / Cascos y peines capilares (LED):** Formato, Luz, Para, Número de LED, Irradiancia, Minutos por sesión, Protección para los ojos, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
+- **Máscaras y paneles LED / Cascos y peines capilares (LED):** Formato, Luz, Para, Número de LED, Irradiancia, Irradiancia medida por terceros, Longitudes de onda, Tipos de LED, Protocolo de tratamiento, Modos predefinidos, Qué modos trae, App, Aprobación FDA, FDA: número y para qué, Otras certificaciones, Estudio clínico, Minutos por sesión, Protección para los ojos, Zona, Sin cable, Marcado médico (CE sanitario / FDA)
 - **Luz pulsada (IPL):** Disparos, Disparos ilimitados, Niveles de intensidad, Energía máxima, Sensor de tono de piel, Refrigeración, Zonas, Para, Con cable
 
 ## Armas blancas
@@ -569,7 +569,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Hornos y microondas:** Aparato, Capacidad, Grill, Limpieza pirolítica, Integrable
 - **Lavavajillas:** Ancho, Cubiertos, Ruido, Integrable
 - **Aspiradores y robots:** Tipo, Succión, Friega, Autovaciado, Autonomía
-- **Cafeteras:** Tipo, Presión, Con molinillo, Espuma leche
+- **Cafeteras:** Tipo, Tipo de café, Sistema de cápsula, Presión, Con molinillo, Molinillo de, Niveles de molienda, Compartimento para café molido, Espuma leche, Sistema de leche, Bebidas distintas, Dos tazas a la vez, Depósito de agua, Depósito de grano, Potencia, Calienta en, Calentamiento, Grupo extraíble, Limpieza automática, Pantalla, App, Perfiles de usuario, Ruido, Ancho, Garantía
 - **Freidoras de aire:** Capacidad, Potencia, Doble cesta
 - **Robots de cocina:** Capacidad, Cocina (calienta), Tipo
 - **Climatización:** Aparato, Frigorías, Potencia, Inverter

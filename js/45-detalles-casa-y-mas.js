@@ -551,10 +551,31 @@ Momento &momento | Día · Noche · Día y noche
     Autovaciado ? | autovaciado|auto-?empty|base de vaciado
     Autonomía #min! | 40 · 90 · 150`,
     'Cafeteras':String.raw`
-    Tipo | Superautomática=superautomatic · Espresso manual=espresso|express · Cápsulas=capsula|nespresso|dolce gusto · Italiana=italiana|moka · Goteo=goteo|filtro
-    Presión #bar! | 9 · 15 · 20
-    Con molinillo ? | molinillo|grinder
-    Espuma leche ? | leche|vaporizador|latte`,
+    Tipo | Superautomática=super ?-?automatic · Cápsulas=capsula|nespresso|dolce gusto|tassimo|senseo|vertuo · Automática=automatic · Espresso manual=espresso|express · Italiana=italiana|moka · Goteo=goteo|filtro · Émbolo=embolo|prensa francesa|french press
+    Tipo de café + | Grano=\bgranos?\b|super ?-?automatic|molinillo · Molido=molido|en polvo · Cápsulas=capsula|nespresso|dolce gusto|tassimo|vertuo · Monodosis (ESE)=monodosis|\bese\b|senseo · Descafeinado=descafeinad · Soluble=soluble
+    Sistema de cápsula + | Nespresso Original=nespresso(?!.*vertuo) · Nespresso Vertuo=vertuo · Dolce Gusto=dolce gusto · Tassimo=tassimo · Senseo=senseo · Otro=-
+    Presión #bar | 9 · 15 · 19 ~ (\d{1,2}(?:[.,]\d)?) ?bar(?:es|s)?\b
+    Con molinillo ? | molinillo|grinder|super ?-?automatic
+    Molinillo de | Cerámica=molinillo.*ceramic|ceramic.*molinillo · Acero=molinillo.*acero|acero.*molinillo
+    Niveles de molienda # | 5 · 10 · 15 ~ (\d{1,2}) ?(?:niveles|grados|ajustes) de mol
+    Compartimento para café molido ? | compartimento (?:de|para) (?:cafe )?molido|cafe en grano y molido
+    Espuma leche ? | leche|vaporizador|latte|cappuccino|capuchino
+    Sistema de leche | Automático (jarra o tubo)=jarra de leche|lattecrema|lattego|leche automatic · Vaporizador manual=vaporizador|panarello · Sin leche=-
+    Bebidas distintas # | 3 · 8 · 15 ~ (\d{1,2}) ?(?:bebidas|recetas|especialidades)
+    Dos tazas a la vez ? | (?:dos|2) tazas|doble taza
+    Depósito de agua #L! | 1 · 1,5 · 2
+    Depósito de grano #g | 200 · 300 · 500 ~ (\d{3}) ?g(?:r|ramos)?\b
+    Potencia #W! | 1000 · 1450 · 1900
+    Calienta en #s | 15 · 30 · 60 ~ (\d{1,2}) ?(?:s|seg|segundos)\b
+    Calentamiento | Termobloque=termobloque|thermoblock|thermojet · Caldera=\bcaldera(?! doble)|boiler · Doble caldera=doble caldera|dual boiler
+    Grupo extraíble ? | grupo (?:de cafe )?(?:extraible|desmontable)
+    Limpieza automática ? | autolimpieza|limpieza automatic
+    Pantalla ? | pantalla|display|\btft\b
+    App ? | \bapp\b|wi-?fi|bluetooth|connect
+    Perfiles de usuario # | 2 · 4 · 8 ~ (\d{1,2}) ?(?:perfiles|usuarios)
+    Ruido #dB! | 60 · 65 · 70
+    Ancho #cm | 20 · 25 · 30
+    Garantía #años | 2 · 3 · 5 ~ (\d) ?anos de garantia`,
     'Freidoras de aire':String.raw`
     Capacidad #L! | 3 · 5 · 7 · 10
     Potencia #W! | 1500 · 2000 · 2500

@@ -17,6 +17,17 @@
     Para | Arrugas=arruga|antiedad|anti-?aging · Acné=acne · Manchas=mancha · Caída del pelo=capilar|caida|cabello
     Número de LED # | 100 · 150 · 250 ~ (\d{2,4}) ?leds?\b
     Irradiancia #mW/cm² | 20 · 30 · 40 · 60 ~ (\d{1,3}) ?mw
+    Irradiancia medida por terceros #mW/cm² | 20 · 30 · 40 · 60
+    Longitudes de onda + | 415 nm (azul)=41\d ?nm · 532 nm (verde)=53\d ?nm · 590 nm (amarillo)=59\d ?nm · 633 nm (rojo)=63\d ?nm · 660 nm (rojo)=66\d ?nm · 830 nm (infrarrojo cercano)=83\d ?nm · 850 nm (infrarrojo cercano)=85\d ?nm · 1072 nm (infrarrojo profundo)=107\d ?nm
+    Tipos de LED &libre
+    Protocolo de tratamiento &libre
+    Modos predefinidos # | 1 · 4 · 7 ~ (\d{1,2}) ?modos
+    Qué modos trae &libre
+    App ? | \bapp\b|mydose
+    Aprobación FDA ? | \bfda\b
+    FDA: número y para qué &libre
+    Otras certificaciones + | Marcado CE=marcado ce · UKCA=\bukca\b · IEC 62471 (seguridad ocular)=62471 · IEC 60601 (equipo médico)=60601 · Veritace (control de la propia marca)=veritace
+    Estudio clínico | Independiente con placebo=- · Pagado por la marca=- · Solo datos internos=- · Ninguno de este modelo=-
     Minutos por sesión # | 3 · 10 · 15 ~ (\d{1,2}) ?min
     Protección para los ojos ? | proteccion ocular|protector(?:es)? (?:de|para los) ojos|gafas`+Z_BASE,
     'Luz pulsada (IPL)':String.raw`
