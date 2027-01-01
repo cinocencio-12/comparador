@@ -1765,6 +1765,65 @@ async def p_etiquetas(a):
     comprobar(await a.pg.evaluate("$('#etSheet').hidden&&!$('#form').hidden"), 'Atrás no cierra la hoja dejando el editor')
 
 
+async def p_recogida_y_vendedores(a):
+    """Recoger en la tienda quita los portes (por artículo o siempre en la tienda); ficha con favorita, vendedores y notas; «Mis tiendas» en Inicio y «Ficha» en el editor."""
+    b = {"price": 100, "images": [], "discount": 0, "category": "Telescopios", "store": "Tienda Cielo", "shipping": 20}
+    await a.abrir(extra=[{**b, "id": "rc1", "product": "Tubo Uno", "status": "pending", "url": "https://cielo.test/1"}, {**b, "id": "rc2", "product": "Tubo Dos", "status": "pending", "url": "https://cielo.test/2"},
+        {**b, "id": "rc3", "product": "Tubo Tres", "status": "bought", "url": "https://cielo.test/3"}])
+    tot = "['rc1','rc2','rc3'].map(i=>calc(items.find(x=>x.id===i)).total)"
+    await a.pg.evaluate("openForm(items.find(i=>i.id==='rc1'))"); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("document.querySelectorAll('#form details').forEach(d=>d.open=true)"); await a.pg.check('#fPick')
+    comprobar('recoges' in await a.pg.inner_text('#shipShopHint'), 'no dice que no se suman los portes'); await a.pg.locator('#fPick').scroll_into_view_if_needed(); await a.foto('recogida')
+    await a.pg.evaluate("$('#form').requestSubmit()"); await a.pg.wait_for_timeout(400)
+    r = await a.pg.evaluate(tot); comprobar(r == [100, 120, 120], f'recogida por artículo: {r}')
+    r = await a.pg.evaluate("[costBreak(items.find(i=>i.id==='rc1')),missingList(items.find(i=>i.id==='rc1')).some(m=>m[0]==='envío')]")
+    comprobar('lo recoges en la tienda' in r[0] and r[1] is False, str(r))
+    await a.pg.evaluate("openForm(items.find(i=>i.id==='rc2'))"); await a.pg.wait_for_timeout(300)
+    await a.pg.evaluate("document.querySelectorAll('#form details').forEach(d=>d.open=true)"); await a.pg.click('#fShopCard'); await a.pg.wait_for_timeout(200)
+    await a.pg.check('#td_fav'); await a.pg.select_option('#td_pickup', 'yo'); await a.pg.fill('#td_address', 'Calle Falsa 1, Madrid'); await a.pg.fill('#td_shipNotes', 'Pequeños 10 €')
+    await a.pg.click('#slAdd'); await a.pg.fill('.sl-name', 'Lola <img src=x onerror=window.__x=1>'); await a.pg.fill('.sl-contact', '600 000 000'); await a.pg.fill('.sl-note', 'Sabe de oculares')
+    await a.pg.locator('#sl_list').scroll_into_view_if_needed(); await a.foto('vendedores'); await a.pg.click('#tdSave'); await a.pg.wait_for_timeout(300)
+    comprobar(await a.pg.is_visible('#form'), 'guardar la ficha de la tienda cierra el editor'); await a.pg.evaluate("closeForm();setNav('home')"); await a.pg.wait_for_timeout(200)
+    r = await a.pg.evaluate(tot); comprobar(r == [100, 100, 120], f'recojo siempre en la tienda (lo comprado no cambia): {r}')
+    r = await a.pg.evaluate("[shops.tiendacielo.sellers,shopChips('tiendacielo'),document.querySelector('.shcard b').textContent,!!window.__x]")
+    comprobar(r[0][0]['note'] == 'Sabe de oculares' and 'Calle%20Falsa' in r[1] and '<img' not in r[1] and 'Pequeños 10' in r[1] and r[2] == '⭐ Tienda Cielo' and not r[3], str(r))
+    await a.pg.locator('.shrow').scroll_into_view_if_needed(); await a.foto('mis-tiendas')
+    await a.pg.click('#hShopsAll'); comprobar(await a.pg.evaluate("tab") == 'shops', '«Ver todas» no abre Tiendas')
+
+
+async def p_comparar_modelos(a):
+    """Comparador entre modelos: una columna por modelo, datos de la ficha de telescopio, ganador marcado, solo lo que cambia, añadir y quitar."""
+    b = {"images": [], "discount": 0, "shipping": 0, "category": "Telescopios", "status": "pending", "store": "T"}
+    await a.abrir(extra=[{**b, "id": "md1", "product": "Telescopio NexStar 8SE", "price": 2000, "url": "https://t.es/1", "brand": "Marca", "specs": {"x_apertura": "203", "x_distancia_focal": "2032", "x_peso_total": "15", "x_alimentacion": "Pilas AA, Transformador 12 V"}},
+        {**b, "id": "md2", "product": "Telescopio NexStar 6SE", "price": 1200, "url": "https://t.es/2", "brand": "Marca", "specs": {"x_apertura": "150", "x_distancia_focal": "1500", "x_peso_total": "13"}},
+        {**b, "id": "md3", "product": "Dobson 10 pulgadas", "price": 700, "url": "https://t.es/3", "specs": {"x_apertura": "254"}}, {**b, "id": "md4", "product": "Otra cosa", "category": "Golf", "price": 7, "url": "https://t.es/4"}])
+    await a.pg.evaluate("openProd(key(groupName(items.find(i=>i.id==='md1'))))"); await a.pg.wait_for_timeout(300)
+    await a.pg.click('.pacts [data-models]'); await a.pg.wait_for_timeout(200)
+    c = await a.pg.eval_on_selector_all('#mdList b', 'l=>l.map(x=>x.textContent)'); comprobar(sorted(c) == ['Dobson 10 pulgadas', 'Telescopio NexStar 6SE'], f'candidatos: {c}')
+    await a.pg.click('#mdList [data-mdadd*="6se"]'); await a.pg.click('#mdAdd'); await a.pg.click('#mdList [data-mdadd*="dobson"]')
+    r = await a.pg.evaluate("Object.fromEntries([...document.querySelectorAll('.mdt tbody tr')].map(t=>[t.cells[0].textContent,[...t.cells].slice(1).map(c=>c.textContent+(c.classList.contains('win')?'*':''))]))")
+    comprobar(r['Apertura'] == ['203 mm', '150 mm', '254 mm*'] and r['Aumento máximo útil'] == ['406x', '300x', '508x'] and r['Peso total'][1] == '13 kg*' and r['Mejor precio'][2].endswith('*') and 'Pilas AA' in r['Alimentación'][0], str(r))
+    await a.foto('comparar-modelos'); comprobar('Marca' in r, 'falta la marca')
+    await a.pg.click('#mdSheet [data-mddel] >> nth=2'); await a.pg.click('#mdOnly')
+    l = await a.pg.eval_on_selector_all('.mdt tbody th', 'l=>l.map(x=>x.textContent)'); comprobar('Apertura' in l and 'Marca' not in l, f'solo lo que cambia: {l}')
+    await a.pg.go_back(); await a.pg.wait_for_timeout(200); comprobar(await a.pg.evaluate("$('#mdSheet').hidden&&!!prodKey"), 'Atrás no cierra solo la hoja')
+
+
+async def p_monedas_en_la_fila(a):
+    """Revisar monedas: cada fila dice por qué sale y se confirma o corrige ahí; lo que ya está en euros no sale."""
+    b = {"status": "pending", "images": [], "category": "Pruebas", "store": "Tienda M", "discount": 0, "shipping": 0}
+    await a.abrir(extra=[{**b, "id": "mf1", "product": "Dolar", "price": 17.28, "orig": {"currency": "USD", "shipCurrency": "USD", "price": 18.49, "shipping": 0, "freeFrom": 0, "rate": 1.07}},
+        {**b, "id": "mf2", "product": "Euro", "price": 3.72, "orig": {"currency": "EUR", "shipCurrency": "EUR", "price": 3.76, "shipping": 0, "freeFrom": 0, "rate": 1}},
+        {**b, "id": "mf3", "product": "Coronas mal", "price": 49, "orig": {"currency": "PLN", "shipCurrency": "PLN", "price": 210, "shipping": 0, "freeFrom": 0, "rate": 4.3}, "history": [{"at": "2026-12-01", "price": 49, "total": 49}]}])
+    await a.pg.evaluate("openReview('cur')"); await a.pg.wait_for_timeout(300)
+    ids = await a.pg.eval_on_selector_all('[data-curid]', 'l=>l.map(x=>x.dataset.curid).filter(x=>!x.startsWith("dream"))'); comprobar(sorted(ids) == ['mf1', 'mf3'], f'filas: {ids}')
+    t = await a.pg.inner_text('[data-curid=mf1]'); comprobar('18,49' in t and '17,28' in t and 'Está bien' in t, t); await a.foto('monedas-fila')
+    await a.pg.click('[data-curid=mf1] [data-curok]'); await a.pg.wait_for_timeout(300); i = await a.item('mf1'); comprobar(i['curChecked'] and i['price'] == 17.28, f'confirmar cambia el precio: {i}')
+    await a.pg.select_option('[data-curid=mf3] .cur-c', 'EUR'); await a.pg.fill('[data-curid=mf3] .cur-p', '21'); comprobar(await a.pg.inner_text('[data-curid=mf3] [data-curok]') == 'Corregir', 'no cambia el botón')
+    await a.pg.click('[data-curid=mf3] [data-curok]'); await a.pg.wait_for_timeout(300); i = await a.item('mf3')
+    comprobar(abs(i['price'] - 21) < 0.001 and not i.get('orig') and await a.n('[data-curid^=mf]') == 0, f'corregir: {i}')
+
+
 async def p_precio_portes_total(a):
     # Tarjeta: precio del artículo, portes y total por separado (pedido por Carlos, 19 dic 2026).
     await a.abrir()

@@ -1495,6 +1495,24 @@ Telescopios
 │   ├─► Material del tubo
 │   ├─► Wifi / app
 │   ├─► Peso total ★
+│   ├─► Aumento máximo útil
+│   ├─► Magnitud límite
+│   ├─► Resolución (Dawes)
+│   ├─► Captación de luz (veces el ojo)
+│   ├─► Obstrucción central (por área)
+│   ├─► Recubrimientos
+│   ├─► Espejo o lente
+│   ├─► Detalle de la montura
+│   ├─► Alineación
+│   ├─► Velocidades del motor
+│   ├─► Objetos en memoria
+│   ├─► Alimentación
+│   ├─► Buscador
+│   ├─► Toma de oculares
+│   ├─► Trípode
+│   ├─► Soporte del tubo
+│   ├─► Incluye
+│   ├─► Garantía
 ├─► Ecuatoriales (giran con el cielo)
 ├─► Altazimutales GoTo (siguen solos)
 ├─► Altazimutales manuales

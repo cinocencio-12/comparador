@@ -12,7 +12,7 @@
     return {n,why:`La ficha de ${n} no tiene portes.`};}
   const shipShopCovers=()=>{const r=shipFromShop();return !!(r.free||r.price>0);};
   function shipShopHint(){const h=$('#shipShopHint');if(!h)return;const r=shipFromShop(),own=num(F('fShip').value)>0;$('#shipShop').hidden=!clean(F('fStore').value);
-    h.textContent=own?'':r.free?`Envío gratis según la ficha de ${r.n}.`:r.price>0?`Vacío = ${eur(r.price)} de la ficha de ${r.n}.`:'';}
+    h.textContent=F('fPick').checked?'Lo recoges tú: 0 € de portes'+(own?' (el importe escrito no se suma).':'.'):own?'':r.free?`Envío gratis según la ficha de ${r.n}.`:r.price>0?`Vacío = ${eur(r.price)} de la ficha de ${r.n}.`:'';}
   $('#shipShop').addEventListener('click',()=>{const r=shipFromShop(),h=$('#shipShopHint');
     if(r.price>0){F('fShip').value=fmtIn(r.price);F('fShipCur').value='EUR';cpInh.delete('shipping');curPreview();markMissing();h.textContent=`Copiado de la ficha de ${r.n}: ${eur(r.price)}${r.how?` (${r.how})`:''}. Pulsa Guardar.`;return;}
     h.textContent=r.free?`Envío gratis según la ficha de ${r.n}: déjalo vacío.`:r.why;});

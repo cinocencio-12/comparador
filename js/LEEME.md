@@ -61,3 +61,6 @@ uno del navegador (`tests/run.py paneles` lo comprueba).
 - `48-fichas-completas.js`: «Ficha incompleta»: avisos, apartado de Revisión y hoja para rellenar, marcar desconocido o ignorar; estilos en `css/08-fichas.css`.
 - `49-portes-de-la-tienda.js`: editor, botón «De la tienda» en «Envío» (copia los portes de la ficha de la tienda).
 - `50-etiquetas.js`: hoja para corregir etiquetas y modelos, sugerencias del editor y arreglo de etiquetas partidas en letras; estilos en `css/09-etiquetas.css`.
+- `51-recogida-y-vendedores.js`: recoger en la tienda sin portes, vendedores favoritos, tienda favorita y «Mis tiendas» en Inicio; estilos en `css/10-tiendas-y-modelos.css`.
+- `52-comparar-modelos.js`: comparador entre modelos de la misma categoría.
+- `53-revisar-monedas.js`: por qué sale cada fila de «Revisar monedas» y arreglo ahí mismo.

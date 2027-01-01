@@ -338,7 +338,25 @@
     Nivel | Iniciación / niños=iniciacion|infantil|nin[oa]s · Aficionado=- · Avanzado=-
     Material del tubo | Aluminio=tubo de aluminio · Acero=tubo de acero · Carbono=carbon
     Wifi / app ? | wi-?fi|\bapp\b|starsense
-    Peso total #kg! | 5 · 10 · 15 · 25`};
+    Peso total #kg! | 5 · 10 · 15 · 25
+    Aumento máximo útil &aumax
+    Magnitud límite # | 11 · 12 · 13 · 14 · 15
+    Resolución (Dawes) #" | 0,5 · 0,8 · 1,2
+    Captación de luz (veces el ojo) # | 100 · 300 · 600 · 1000
+    Obstrucción central (por área) #% | 5 · 10 · 15
+    Recubrimientos | StarBright XLT=starbright · Multicapa completo=fully multi|multicapa|fmc · Otro=-
+    Espejo o lente | Esférico=esferic · Parabólico=parabolic · Doblete=doblete|doublet · Triplete=triplete|triplet
+    Detalle de la montura | De un brazo=un brazo|nexstar · Horquilla (dos brazos)=horquilla|fork|\bcpc\b · De sobremesa=sobremesa|tabletop
+    Alineación + | SkyAlign=skyalign|nexstar · StarSense (cámara)=starsense autoalign · GPS=\bgps\b · Con el móvil=starsense explorer|seestar|dwarf|vespera · Manual=-
+    Velocidades del motor # | 4 · 9
+    Objetos en memoria # | 4000 · 10000 · 40000
+    Alimentación + | Pilas AA=pilas · Transformador 12 V=transformador|12 ?v · Batería interna=bateria (?:interna|de litio) · Sin alimentación=-
+    Buscador | Punto rojo=punto rojo|starpointer · Óptico=buscador optico|\d ?x ?\d\d finder · Con el móvil=starsense explorer · No lleva=-
+    Toma de oculares | 1,25"=- · 2"=- · 1,25" y 2"=-
+    Trípode | Acero=tripode de acero · Aluminio=tripode de aluminio · Madera=tripode de madera · No lleva=sobremesa|solo tubo|\bota\b
+    Soporte del tubo | Cola de milano Vixen=vixen|cola de milano · Cola de milano Losmandy=losmandy · Fijo=-
+    Incluye + | Un ocular=- · Varios oculares=- · Diagonal=- · Barlow=- · Transformador=- · Filtro lunar=- · Programa de ordenador=-
+    Garantía #años | 1 · 2 · 3 · 5`};
   DETAILS['Monturas de telescopio']={'*':String.raw`
     Tipo de montura | Ecuatorial=ecuatorial|\beq-?\d · Altazimutal=altaz · Armónica=armonic|strain wave|\bam[35]\b · Star tracker=star ?(tracker|adventurer) · Cuña=cuna|wedge
     Motor / GoTo ? | goto|motor

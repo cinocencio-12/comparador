@@ -13,15 +13,16 @@
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="stylesheet" href="css/01-base.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/02-interfaz.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/03-comparador2.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/04-identidad.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/05-cestas.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/06-categorias.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/07-filtros.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/08-fichas.css?v=2027-01-01c">
-<link rel="stylesheet" href="css/09-etiquetas.css?v=2027-01-01c">
+<link rel="stylesheet" href="css/01-base.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/02-interfaz.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/03-comparador2.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/04-identidad.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/05-cestas.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/06-categorias.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/07-filtros.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/08-fichas.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/09-etiquetas.css?v=2027-01-01d">
+<link rel="stylesheet" href="css/10-tiendas-y-modelos.css?v=2027-01-01d">
 </head>
 <body>
 <div class="wrap">
@@ -168,7 +169,7 @@
     <div class="f c6"><label for="fGroup">Comparar junto con</label><div class="grow"><input id="fGroup" list="groupList" placeholder="Mismo nombre = se comparan juntos"><button class="linkbtn" type="button" id="fLinkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Es el mismo que…</button></div><datalist id="groupList"></datalist></div>
     </div></details>
     <details class="fsec" id="fs-price" open><summary><span><b>Tienda y costes</b><small>Precio, moneda, descuento, cupón, portes e importación</small></span></summary><div class="fg">
-    <div class="f c3"><label for="fStore">Tienda</label><input id="fStore"></div>
+    <div class="f c3"><span class="lblrow"><label for="fStore">Tienda</label><button class="btn small" type="button" id="fShopCard">Ficha</button></span><input id="fStore"></div>
     <div class="f c3"><label for="fPrice">Precio</label><div class="disc"><input id="fPrice" inputmode="decimal" required><select id="fCur" aria-label="Moneda"></select></div><span class="hint" id="curPrev"></span></div>
     <div class="f c3"><label for="fDisc">Descuento</label><div class="disc"><input id="fDisc" inputmode="decimal" placeholder="0"><select id="fDiscType" aria-label="Tipo"><option value="eur">€</option><option value="pct">%</option></select></div></div>
     <div class="f c3"><label for="fCode">Cupón</label><input id="fCode"></div>
@@ -176,6 +177,7 @@
     <label class="selbox" style="grid-column:1/-1"><input type="checkbox" id="fOutEU"> Tienda fuera de la UE (sumar IVA de importación, aduana y banco estimados)</label>
     <label class="selbox" style="grid-column:1/-1"><input type="checkbox" id="fNoShip"> Esta tienda no me lo envía (se aplica a toda la tienda; no cuenta como mejor precio)</label>
     <label class="selbox" style="grid-column:1/-1"><input type="checkbox" id="fVatExcl"> IVA no incluido (el precio de la web es sin IVA: se suma al coste)</label>
+    <label class="selbox" style="grid-column:1/-1"><input type="checkbox" id="fPick"> Lo recojo yo en la tienda (sin portes)</label>
     <div class="f c3"><span class="lblrow"><label for="fShip">Envío</label><button class="btn small" type="button" id="shipShop">De la tienda</button></span><div class="disc"><input id="fShip" inputmode="decimal" placeholder="0"><select id="fShipCur" aria-label="Moneda del envío"></select></div><span class="hint" id="shipShopHint" role="status"></span></div>
     <div class="f c3"><label for="fFree">Envío gratis desde</label><input id="fFree" inputmode="decimal"></div>
     <div class="f c3"><label for="fShipKg">Peso para envío (kg)</label><input id="fShipKg" inputmode="decimal" placeholder="Si no, el de la ficha técnica"><span class="hint" id="shipKgHint"></span></div>
@@ -306,6 +308,17 @@
   <p class="hint" id="etCount"></p>
   <div id="etList"></div>
   <div class="shfoot lkfoot"><button class="btn" type="button" id="etClose">Cerrar</button><button class="btn" type="button" id="etUndo" hidden>Deshacer</button><button class="btn danger delred" type="button" id="etDel" hidden>Borrar</button></div>
+</section>
+<div class="sheet-bg" id="mdBg" hidden></div>
+<section class="sheet" id="mdSheet" role="dialog" aria-modal="true" aria-labelledby="mdTitle" hidden>
+  <div class="grab"></div>
+  <h2 id="mdTitle">Comparar modelos</h2>
+  <p class="hint" id="mdSub"></p>
+  <div class="etbar"><button class="btn small primary" type="button" id="mdAdd">+ Añadir modelo</button><button class="btn small" type="button" id="mdOnly">Solo lo que cambia</button></div>
+  <div id="mdPick" hidden><input class="lksearch" id="mdQ" type="search" placeholder="Buscar en esta categoría…" aria-label="Buscar modelo"><div class="cpts" id="mdList"></div><p><button class="btn small" type="button" id="mdNew">＋ Uno que aún no tengo guardado</button></p></div>
+  <div class="mdwrap" id="mdTable"></div>
+  <p class="hint" id="mdHint"></p>
+  <div class="shfoot lkfoot"><button class="btn" type="button" id="mdClose">Cerrar</button></div>
 </section>
 <div class="sheet-bg" id="vaBg" hidden></div>
 <section class="sheet" id="vaSheet" role="dialog" aria-modal="true" aria-labelledby="vaTitle" hidden>
@@ -455,67 +468,70 @@
   <div class="bar lbacts"><button id="lbFirst" type="button">★ Poner como principal</button><button id="lbCat" type="button">Portada de la categoría</button><button id="lbDel" type="button">Quitar foto</button></div>
 </div>
 
-<script src="js/01-base.js?v=2027-01-01c"></script>
-<script src="js/02-datos.js?v=2027-01-01c"></script>
-<script src="js/03-vistas.js?v=2027-01-01c"></script>
-<script src="js/04-inicio-y-navegacion.js?v=2027-01-01c"></script>
-<script src="js/05-avisos-listas-revision.js?v=2027-01-01c"></script>
-<script src="js/06-ficha.js?v=2027-01-01c"></script>
-<script src="js/07-ajustes-categorias.js?v=2027-01-01c"></script>
-<script src="js/08-claude-y-monedas.js?v=2027-01-01c"></script>
-<script src="js/09-editor.js?v=2027-01-01c"></script>
-<script src="js/10-fotos-y-acciones.js?v=2027-01-01c"></script>
-<script src="js/11-comprobar-y-comprar.js?v=2027-01-01c"></script>
-<script src="js/12-nube.js?v=2027-01-01c"></script>
-<script src="js/13-consejos.js?v=2027-01-01c"></script>
-<script src="js/14-compatibles.js?v=2027-01-01c"></script>
-<script src="js/15-costes.js?v=2027-01-01c"></script>
-<script src="js/17-tiendas.js?v=2027-01-01c"></script>
-<script src="js/18-tendencias.js?v=2027-01-01c"></script>
-<script src="js/19-portes-peso.js?v=2027-01-01c"></script>
-<script src="js/20-familias.js?v=2027-01-01c"></script>
-<script src="js/21-precio-manual.js?v=2027-01-01c"></script>
-<script src="js/22-rebajas.js?v=2027-01-01c"></script>
-<script src="js/23-tanda.js?v=2027-01-01c"></script>
-<script src="js/24-clave-nube.js?v=2027-01-01c"></script>
-<script src="js/25-suenos.js?v=2027-01-01c"></script>
-<script src="js/27-buscar-todo.js?v=2027-01-01c"></script>
-<script src="js/26-mis-cosas.js?v=2027-01-01c"></script>
-<script src="js/28-directorio.js?v=2027-01-01c"></script>
-<script src="js/29-buscar-tiendas.js?v=2027-01-01c"></script>
-<script src="js/31-vincular-accesorios.js?v=2027-01-01c"></script>
-<script src="js/30-mismo-producto.js?v=2027-01-01c"></script>
-<script src="js/32-secciones.js?v=2027-01-01c"></script>
-<script src="js/33-ficha-planta.js?v=2027-01-01c"></script>
-<script src="js/34-enciclopedia.js?v=2027-01-01c"></script>
-<script src="js/35-lego.js?v=2027-01-01c"></script>
-<script src="js/36-carrito.js?v=2027-01-01c"></script>
-<script src="js/37-grafica.js?v=2027-01-01c"></script>
-<script src="js/38-mi-ficha.js?v=2027-01-01c"></script>
-<script src="js/39-envios-y-promos.js?v=2027-01-01c"></script>
-<script src="js/40-cestas.js?v=2027-01-01c"></script>
-<script src="js/41-cestas-compartidas.js?v=2027-01-01c"></script>
-<script src="js/42-mis-categorias.js?v=2027-01-01c"></script>
-<script src="js/43-astronomia.js?v=2027-01-01c"></script>
-<script src="js/43b-categorias-separadas.js?v=2027-01-01c"></script>
-<script src="js/44-detalles-aficiones.js?v=2027-01-01c"></script>
-<script src="js/45-detalles-casa-y-mas.js?v=2027-01-01c"></script>
-<script src="js/45b-detalles-motor-y-calzado.js?v=2027-01-01c"></script>
-<script src="js/45c-detalles-hobbies.js?v=2027-01-01c"></script>
-<script src="js/45d-detalles-coleccionismo.js?v=2027-01-01c"></script>
-<script src="js/45e-detalles-cultura-y-joyeria.js?v=2027-01-01c"></script>
-<script src="js/45f-detalles-deporte.js?v=2027-01-01c"></script>
-<script src="js/45g-detalles-bolsos-casa-y-regalos.js?v=2027-01-01c"></script>
-<script src="js/45h-detalles-musica-ciclismo-y-movilidad.js?v=2027-01-01c"></script>
-<script src="js/45i-detalles-peluches-squishies-y-balines.js?v=2027-01-01c"></script>
-<script src="js/45j-detalles-aparatos-belleza-y-masaje.js?v=2027-01-01c"></script>
-<script src="js/45k-detalles-domotica-y-seguridad.js?v=2027-01-01c"></script>
-<script src="js/45l-detalles-armas-y-ciencias.js?v=2027-01-01c"></script>
-<script src="js/46-detalles-y-filtros.js?v=2027-01-01c"></script>
-<script src="js/47-datos-imprescindibles.js?v=2027-01-01c"></script>
-<script src="js/48-fichas-completas.js?v=2027-01-01c"></script>
-<script src="js/49-portes-de-la-tienda.js?v=2027-01-01c"></script>
-<script src="js/50-etiquetas.js?v=2027-01-01c"></script>
-<script src="js/16-arranque.js?v=2027-01-01c"></script>
+<script src="js/01-base.js?v=2027-01-01d"></script>
+<script src="js/02-datos.js?v=2027-01-01d"></script>
+<script src="js/03-vistas.js?v=2027-01-01d"></script>
+<script src="js/04-inicio-y-navegacion.js?v=2027-01-01d"></script>
+<script src="js/05-avisos-listas-revision.js?v=2027-01-01d"></script>
+<script src="js/06-ficha.js?v=2027-01-01d"></script>
+<script src="js/07-ajustes-categorias.js?v=2027-01-01d"></script>
+<script src="js/08-claude-y-monedas.js?v=2027-01-01d"></script>
+<script src="js/09-editor.js?v=2027-01-01d"></script>
+<script src="js/10-fotos-y-acciones.js?v=2027-01-01d"></script>
+<script src="js/11-comprobar-y-comprar.js?v=2027-01-01d"></script>
+<script src="js/12-nube.js?v=2027-01-01d"></script>
+<script src="js/13-consejos.js?v=2027-01-01d"></script>
+<script src="js/14-compatibles.js?v=2027-01-01d"></script>
+<script src="js/15-costes.js?v=2027-01-01d"></script>
+<script src="js/17-tiendas.js?v=2027-01-01d"></script>
+<script src="js/18-tendencias.js?v=2027-01-01d"></script>
+<script src="js/19-portes-peso.js?v=2027-01-01d"></script>
+<script src="js/20-familias.js?v=2027-01-01d"></script>
+<script src="js/21-precio-manual.js?v=2027-01-01d"></script>
+<script src="js/22-rebajas.js?v=2027-01-01d"></script>
+<script src="js/23-tanda.js?v=2027-01-01d"></script>
+<script src="js/24-clave-nube.js?v=2027-01-01d"></script>
+<script src="js/25-suenos.js?v=2027-01-01d"></script>
+<script src="js/27-buscar-todo.js?v=2027-01-01d"></script>
+<script src="js/26-mis-cosas.js?v=2027-01-01d"></script>
+<script src="js/28-directorio.js?v=2027-01-01d"></script>
+<script src="js/29-buscar-tiendas.js?v=2027-01-01d"></script>
+<script src="js/31-vincular-accesorios.js?v=2027-01-01d"></script>
+<script src="js/30-mismo-producto.js?v=2027-01-01d"></script>
+<script src="js/32-secciones.js?v=2027-01-01d"></script>
+<script src="js/33-ficha-planta.js?v=2027-01-01d"></script>
+<script src="js/34-enciclopedia.js?v=2027-01-01d"></script>
+<script src="js/35-lego.js?v=2027-01-01d"></script>
+<script src="js/36-carrito.js?v=2027-01-01d"></script>
+<script src="js/37-grafica.js?v=2027-01-01d"></script>
+<script src="js/38-mi-ficha.js?v=2027-01-01d"></script>
+<script src="js/39-envios-y-promos.js?v=2027-01-01d"></script>
+<script src="js/40-cestas.js?v=2027-01-01d"></script>
+<script src="js/41-cestas-compartidas.js?v=2027-01-01d"></script>
+<script src="js/42-mis-categorias.js?v=2027-01-01d"></script>
+<script src="js/43-astronomia.js?v=2027-01-01d"></script>
+<script src="js/43b-categorias-separadas.js?v=2027-01-01d"></script>
+<script src="js/44-detalles-aficiones.js?v=2027-01-01d"></script>
+<script src="js/45-detalles-casa-y-mas.js?v=2027-01-01d"></script>
+<script src="js/45b-detalles-motor-y-calzado.js?v=2027-01-01d"></script>
+<script src="js/45c-detalles-hobbies.js?v=2027-01-01d"></script>
+<script src="js/45d-detalles-coleccionismo.js?v=2027-01-01d"></script>
+<script src="js/45e-detalles-cultura-y-joyeria.js?v=2027-01-01d"></script>
+<script src="js/45f-detalles-deporte.js?v=2027-01-01d"></script>
+<script src="js/45g-detalles-bolsos-casa-y-regalos.js?v=2027-01-01d"></script>
+<script src="js/45h-detalles-musica-ciclismo-y-movilidad.js?v=2027-01-01d"></script>
+<script src="js/45i-detalles-peluches-squishies-y-balines.js?v=2027-01-01d"></script>
+<script src="js/45j-detalles-aparatos-belleza-y-masaje.js?v=2027-01-01d"></script>
+<script src="js/45k-detalles-domotica-y-seguridad.js?v=2027-01-01d"></script>
+<script src="js/45l-detalles-armas-y-ciencias.js?v=2027-01-01d"></script>
+<script src="js/46-detalles-y-filtros.js?v=2027-01-01d"></script>
+<script src="js/47-datos-imprescindibles.js?v=2027-01-01d"></script>
+<script src="js/48-fichas-completas.js?v=2027-01-01d"></script>
+<script src="js/49-portes-de-la-tienda.js?v=2027-01-01d"></script>
+<script src="js/50-etiquetas.js?v=2027-01-01d"></script>
+<script src="js/51-recogida-y-vendedores.js?v=2027-01-01d"></script>
+<script src="js/52-comparar-modelos.js?v=2027-01-01d"></script>
+<script src="js/53-revisar-monedas.js?v=2027-01-01d"></script>
+<script src="js/16-arranque.js?v=2027-01-01d"></script>
 </body>
 </html>

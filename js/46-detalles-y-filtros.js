@@ -106,6 +106,8 @@
   // Domótica: la tecnología sale de la categoría y de lo que diga el nombre (hay aparatos con varias); el tipo, de la subcategoría.
   const H_TECS=[['Zigbee',/zigbee/],['Z-Wave',/z-?wave/],['Matter',/\bmatter\b/],['Thread',/\bthread\b/],['Wifi',/wi-?fi|\bshelly\b|\bwlan\b/],['LoRaWAN',/lora ?wan/],['Bluetooth',/bluetooth|\bble\b/],['433 MHz',/\b433/],['868 MHz',/\b868/],['EnOcean',/enocean/],['io-homecontrol / RTS',/io-?homecontrol|somfy (?:io|rts)|\brts\b/],['KNX',/\bknx\b/],['DALI',/\bdali\b/],['Modbus',/modbus|rs-?485/],['BACnet',/bacnet/],['Ethernet / PoE',/ethernet|\bpoe\b|\brj45\b/]];
   const X_CALC={
+    // Telescopios: aumento máximo que aprovecha la óptica, 2 veces la apertura en mm
+    aumax(i,t){const f=X_FIELD.get('x_apertura'),n=f?xVals(i,f,t)[0]:0;return n>0?[`${Math.round(n*2)}x`]:[];},
     tec(i,t){const c=xTxt(catOf(i)),o=H_TECS.filter(([,re])=>re.test(t)).map(x=>x[0]);const d=/^domotica zigbee/.test(c)?'Zigbee':/^domotica z-?wave/.test(c)?'Z-Wave':/^domotica wifi/.test(c)?'Wifi':/^domotica lorawan/.test(c)?'LoRaWAN':{matter:'Matter',thread:'Thread',bluetooth:'Bluetooth',enocean:'EnOcean',knx:'KNX',dali:'DALI',modbus:'Modbus',bacnet:'BACnet'}[(c.match(/^domotica (\w+)$/)||[])[1]]||'';if(d&&!o.includes(d))o.unshift(d);return o;},
     htipo(i,t){const s=norm(xSubOf(catOf(i),i.sub,t));const k=s&&(TAXONOMY[catOf(i)]||[]).find(x=>norm(x)===s);return k?[k]:[];},
     // CO₂ manda sobre «GBB» (hay GBB de CO₂); los dos solo si el texto dice las dos cosas.
@@ -205,7 +207,7 @@
   function specDefs(...sps){const r=SPECS.filter(([k])=>sps.some(s=>s&&s[k])).map(([k,l])=>[k,l]);const xs=new Set(sps.flatMap(s=>Object.keys(s||{}).filter(k=>isXKey(k)&&s[k])));return [...r,...[...xs].map(k=>[k,xLabel(k)])];}
   // Para «Editar a la vez»: [clave, etiqueta, ejemplo, opciones, varias] como SPECS
   function xSpec(k){const f=X_FIELD.get(k);return f?[k,f.label,f.num?f.unit:'',f.bool?SN:f.opts?f.opts.map(o=>o.o):undefined,f.multi]:[k,xLabel(k),''];}
-  const xEditable=(c,f)=>!f.at&&!(f.calc&&f.calc!=='magprop'&&WEAPON_RE.test(c));// en armas, propulsión y blowback salen de «Sistema» y «Blowback»
+  const xEditable=(c,f)=>!f.at&&f.calc!=='aumax'&&!(f.calc&&f.calc!=='magprop'&&WEAPON_RE.test(c));// en armas, propulsión y blowback salen de «Sistema» y «Blowback»
   // ---------- editor ----------
   let xCur={};
   function xRead(){document.querySelectorAll('#xGrid [data-xk]').forEach(el=>{const k=el.dataset.xk;const v=el.matches('.spchips')?[...el.querySelectorAll('input:checked')].map(x=>x.value).join(', '):clean(el.value);if(v)xCur[k]=v;else delete xCur[k];});return {...xCur};}

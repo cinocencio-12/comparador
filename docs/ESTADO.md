@@ -35,6 +35,11 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Decisiones de Carlos (no volver a preguntar)
 - Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
+- «Lo recojo yo en la tienda (sin portes)»: por artículo (Editar) o siempre en una tienda (ficha de la tienda › Recogida). js/51, 1 ene 2027.
+- Ficha de la tienda: favorita, vendedores favoritos con contacto y notas, notas de portes, dirección con mapa. Se abre desde Inicio › Mis tiendas, Editar › «Ficha» junto a Tienda, y Explorar › Tiendas.
+- Comparador entre modelos (js/52): «⚖️ Comparar modelos» en la ficha o en una categoría de Explorar; hasta 4, con todos los datos de la ficha, el ganador marcado y «Solo lo que cambia».
+- Ficha de telescopio ampliada con los datos de la de Amaina (magnitud límite, resolución, obstrucción, alimentación, buscador, recubrimientos, trípode, incluye, garantía…); son también filtros.
+- Revisar monedas: cada fila dice por qué sale y se confirma o corrige ahí (js/53); lo que ya está en euros no sale.
 - Editor, «Envío»: botón «De la tienda» (copia los portes de la ficha de la tienda; js/49). Si la ficha ya los tiene, el campo vacío no se marca en rojo (1 ene 2027).
 - Etiquetas y modelos («Aplica a») se corrigen en «Corregir lista» (editor) o Filtros y herramientas › «🏷️ Corregir etiquetas y modelos»: cambiar nombre, juntar, borrar varias y deshacer (js/50, 1 ene 2027). La fusión partía las etiquetas en letras: arreglado y recuperado.
 - «Sin fotografías»: una foto vertical de tienda (2:3) ya cuenta como foto; solo es «captura» la muy alta (1 ene 2027).

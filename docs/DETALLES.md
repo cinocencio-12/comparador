@@ -1445,7 +1445,7 @@ Además, todas filtran por marca, color, material, talla, «Aplica a» y etiquet
 - **Todas:** Nivel, Estado, Para zurdos, Tipo, Teclas, Mecánica, Polifonía, Síntesis, Altavoces incorporados, Con mueble o soporte, Bluetooth
 
 ## Telescopios
-- **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Material del tubo, Wifi / app, Peso total
+- **Todas:** Óptica, Apertura, Distancia focal, Longitud del tubo, Relación focal, Montura, GoTo (busca solo los objetos), Ideal para, Nivel, Material del tubo, Wifi / app, Peso total, Aumento máximo útil, Magnitud límite, Resolución (Dawes), Captación de luz (veces el ojo), Obstrucción central (por área), Recubrimientos, Espejo o lente, Detalle de la montura, Alineación, Velocidades del motor, Objetos en memoria, Alimentación, Buscador, Toma de oculares, Trípode, Soporte del tubo, Incluye, Garantía
 
 ## Tequila y mezcal
 - **Todas:** Destilado, Reposo, 100 % agave, Agave, Región, Graduación, Botella, Gama (por precio), Edición limitada / numerada, Estuche / caja de regalo

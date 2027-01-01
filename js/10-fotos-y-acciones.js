@@ -67,7 +67,7 @@
   function markMissing(){
     const empty=id=>!clean(F(id).value);
     F('fPrice').classList.toggle('missing',!(num(F('fPrice').value)>0));
-    F('fShip').classList.toggle('missing',!(num(F('fShip').value)>0)&&!(num(F('fFree').value)>0)&&!(typeof shipShopCovers==='function'&&shipShopCovers()));if(typeof shipShopHint==='function'&&document.activeElement!==$('#shipShop'))shipShopHint();
+    F('fShip').classList.toggle('missing',!(num(F('fShip').value)>0)&&!(num(F('fFree').value)>0)&&!F('fPick').checked&&!(typeof shipShopCovers==='function'&&shipShopCovers()));if(typeof shipShopHint==='function'&&document.activeElement!==$('#shipShop'))shipShopHint();
     F('fCategory').classList.toggle('missing',empty('fCategory')||/^otros$/i.test(clean(F('fCategory').value)));
     ['fStore','fUrl','fDesc','fProduct'].forEach(id=>F(id).classList.toggle('missing',empty(id)));
     $('#imgEdit').classList.toggle('missing',!formImgs.length);
@@ -101,7 +101,7 @@
     e.preventDefault();
     const d={};FORM.forEach(([id,k])=>{d[k]=F(id).value.trim();});if(me)d.shareWith=formShare();
     ['price','discount','shipping','freeFrom'].forEach(k=>d[k]=parseIn(d[k]));
-    convertItem(d,F('fCur').value,F('fShipCur').value);d.outsideEU=F('fOutEU').checked;d.vatExcl=F('fVatExcl').checked;d.noShip=F('fNoShip').checked;
+    convertItem(d,F('fCur').value,F('fShipCur').value);d.outsideEU=F('fOutEU').checked;d.vatExcl=F('fVatExcl').checked;d.noShip=F('fNoShip').checked;d.pick=pickForm();
     {const o={};cpInh.forEach((v,k)=>{if(k==='shipping'?num(d.shipping)>0:k==='freeFrom'?num(d.freeFrom)>0:clean(d.code))o[k]=v;});d.inherited=Object.keys(o).length?o:null;}
     d.specs=readSpecs();
     d.url=safeUrl(d.url);d.ean=d.ean.replace(/\s/g,'');d.incomplete=false;
@@ -246,7 +246,7 @@
 
   // Productos a revisar: leídos en otra moneda, con pista de otra moneda, o con precio muy alto (posible yen, NT$…).
   // Lo convertido y ya revisado (curChecked) deja de salir; lo convertido sin revisar sigue saliendo.
-  function curSuspects(){return items.filter(i=>i.status!=='discarded'&&((i.orig&&!i.curChecked)||guessCur(i)||(num(i.price)>=1500&&!i.curChecked)));}
+  function curSuspects(){return items.filter(i=>i.status!=='discarded'&&((i.orig&&!i.curChecked&&foreignCur(i))||guessCur(i)||(num(i.price)>=1500&&!i.curChecked)));}
   let curRows=[];
   function openCurReview(all){
     curRows=(all===true?items.filter(i=>i.status!=='discarded'&&!isUnread(i)):curSuspects()).map(i=>{const o=i.orig;return{it:i,cur:o?o.currency:(guessCur(i)||'EUR'),price:o?o.price:num(i.price),ship:o?o.shipping:num(i.shipping),free:o?o.freeFrom:num(i.freeFrom),dirty:!o&&!!guessCur(i)};});

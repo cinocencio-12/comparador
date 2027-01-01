@@ -65,7 +65,7 @@
   function csCalc(b){const L=csLines(b),M=new Map();L.filter(x=>x.st==='buy').forEach(x=>{const k=shopKey(x.it)||'?';if(!M.has(k))M.set(k,{k,name:(shopRecK(k)||{}).name||shopOf(x.it),list:[]});M.get(k).list.push(x);});
     const c=impCfg();const shopsL=[...M.values()].map(s=>{
       const its=s.list.map(x=>x.it),goods=s.list.reduce((a,x)=>a+calc(x.it).after*x.q,0);
-      const w=orderShip(s.list.flatMap(x=>Array(Math.min(x.q,200)).fill(x.it)));
+      const w=orderShip(s.list.filter(x=>!isPick(x.it)).flatMap(x=>Array(Math.min(x.q,200)).fill(x.it)));
       const ship0=w&&w.price!=null&&!w.sinPeso.length?w.price:Math.max(0,...its.map(shipOf));const free=Math.max(0,...its.map(freeOf));
       const waived=free>0&&goods>=free-0.005,ship=waived?0:ship0,known=waived||ship0>0||its.some(i=>hasShipInfo(i)&&!(num(freeOf(i))>0));
       const out=its.some(outsideEU),fx=its.some(foreignCur);let tax=0;
