@@ -332,9 +332,10 @@ Productos: ${JSON.stringify(list)}`;
   $('#openSettings').addEventListener('click',renderCatEdit);
 
   // ---------- completar fotos de productos antiguos ----------
-  // Un producto "no tiene foto" si no tiene imágenes o si todas son capturas de pantalla (más altas que anchas).
+  // Un producto "no tiene foto" si no tiene imágenes o si todas son capturas de pantalla (de móvil: muy altas, 1,75 veces el ancho o más, y de 600 px
+  // de ancho como poco). Una foto vertical normal (2:3, 3:4) o un recorte estrecho es una foto de verdad.
   const noPhoto=new Set();
-  async function isShot(v){if(typeof v==='string')return false;try{const b=await createImageBitmap(v);return b.height>b.width*1.4;}catch(e){return false;}}
+  async function isShot(v){if(typeof v==='string')return false;try{const b=await createImageBitmap(v);return b.height>=b.width*1.75&&b.width>=600;}catch(e){return false;}}
   async function scanPhotos(){
     noPhoto.clear();const okGroup=new Set(),lack=[];
     for(const it of items){const im=it.images||[];let lacks=!im.length;if(!lacks){lacks=true;for(const v of im){if(!isBad(v)&&!(await isShot(v))){lacks=false;break;}}}

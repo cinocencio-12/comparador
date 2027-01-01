@@ -35,6 +35,7 @@ App personal (PWA) para guardar productos de tiendas online y comparar precio, p
 
 ## Decisiones de Carlos (no volver a preguntar)
 - Todo en castellano y para «burros»: claro, con el paso siguiente a la vista.
+- «Sin fotografías»: una foto vertical de tienda (2:3) ya cuenta como foto; solo es «captura» la muy alta (1 ene 2027).
 - Lo que no dispara no es airsoft: las réplicas decorativas (Denix…) van a Armas históricas › Réplicas decorativas (1 ene 2027). Se mueve solo (`isDeco`, js/43b).
 - Si algo es dudoso, preguntarle; no adivinar (Carlos, 31 dic 2026).
 - Categorías: el árbol, completo aunque muchas ramas no se usen, y cada una con el mismo detalle fino que airsoft (dicho por Carlos el 31 dic 2026).

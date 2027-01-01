@@ -1710,6 +1710,15 @@ async def p_fotos_por_producto(a):
     comprobar(r == [False, True, False, True, False, True], f'fotos por producto mal: {r}')
 
 
+async def p_foto_vertical(a):
+    """Una foto vertical de tienda (2:3) cuenta como foto; una captura del móvil (larga), no."""
+    await a.abrir(extra=EXTRA)
+    r = await a.pg.evaluate("""async()=>{const f=(w,h)=>new Promise(k=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').fillRect(0,0,w,h);c.toBlob(k,'image/jpeg');});
+      const b={price:9,status:'pending',category:'Plantones',store:'T',group:'',url:'https://t.es/x'};const M=[[1080,1620],[900,1200],[179,889],[1080,2376],[1080,6327]];
+      for(let i=0;i<M.length;i++)items.push({...b,id:'fv'+i,product:'Foto vertical '+'abcde'[i],images:[await f(...M[i])]});await scanPhotos();return M.map((_,i)=>noPhoto.has('fv'+i));}""")
+    comprobar(r == [False, False, False, True, True], f'foto vertical o captura mal: {r}')
+
+
 async def p_precio_portes_total(a):
     # Tarjeta: precio del artículo, portes y total por separado (pedido por Carlos, 19 dic 2026).
     await a.abrir()
